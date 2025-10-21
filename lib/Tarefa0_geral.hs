@@ -1,10 +1,3 @@
-{-|
-Module      : Tarefa0_geral
-Description : Funções auxiliares gerais.
-
-Módulo que define funções genéricas sobre listas e matrizes.
--}
-
 module Tarefa0_geral where
 
 -- * Tipos de dados
@@ -34,42 +27,72 @@ data Direcao = Norte | Nordeste | Este | Sudeste | Sul | Sudoeste | Oeste | Noro
 -- * Funções não-recursivas.
 
 -- | Verifica se o indice pertence à lista.
-eIndiceListaValido :: Int -> [a] -> Bool
-eIndiceListaValido = undefined
 
+
+eIndiceValido :: Int -> [a] -> Bool
+eIndiceValido num lista | num>0 = length lista>num
+                        | otherwise = False
 -- | Calcula a dimensão de uma matriz.
 --
 -- __NB:__ Note que não existem matrizes de dimensão /m * 0/ ou /0 * n/, e que qualquer matriz vazia deve ter dimensão /0 * 0/.
-dimensaoMatriz :: Matriz a -> Dimensao
-dimensaoMatriz = undefined
+dimensaoMatriz :: Matriz a-> Dimensao
+dimensaoMatriz [] = (0,0)
+dimensaoMatriz m = (length m , length (head m))
 
 -- | Verifica se a posição pertence à matriz.
-ePosicaoMatrizValida :: Posicao -> Matriz a -> Bool 
-ePosicaoMatrizValida = undefined
+ePosicaoMatrizValida :: Posicao -> Matriz a -> Bool
+ePosicaoMatrizValida (x,y) m | x>=0 && y>=0 = length m > x && length (head m)>y
+                             | otherwise = False
 
 -- | Move uma posição uma unidade no sentido de uma direção.
 movePosicao :: Direcao -> Posicao -> Posicao
-movePosicao = undefined
+movePosicao direction (i,j) | direction == Norte = (i-1,j)
+                            | direction == Sul = (i+1,j)
+                            | direction == Nordeste = (i-1,j+1)
+                            | direction == Noroeste = (i-1,j-1)
+                            | direction == Este  = (i,j+1)
+                            | direction == Oeste  = (i,j-1)
+                            | direction == Sudeste = (i+1,j+1)
+                            | otherwise =  (i+1,j-1)
+
+ePosicaoValida :: Posicao -> Dimensao -> Bool
+ePosicaoValida(x,y)(i,j) |x>=0 && y>=0 = i>x && j>y
+                         | otherwise = False
 
 -- | Versão da função 'movePosicao' que garante que o movimento não se desloca para fora de uma janela.
 --
 -- __NB:__ Considere uma janela retangular com origem no canto superior esquerdo definida como uma matriz. A função recebe a dimensao da janela.
 movePosicaoJanela :: Dimensao -> Direcao -> Posicao -> Posicao
-movePosicaoJanela = undefined
+movePosicaoJanela(m,n) k (i,j) | ePosicaoValida (movePosicao k (i,j)) (m,n)  = (i,j)
+                               | otherwise = movePosicao k (i,j)
 
 -- | Converte uma posição no referencial em que a origem é no canto superior esquerdo da janela numa posição em que a origem passa a estar no centro da janela.
 --
 -- __NB:__ Considere posições válidas. Efetue arredondamentos como achar necessário.
 origemAoCentro :: Dimensao -> Posicao -> Posicao
-origemAoCentro = undefined
+origemAoCentro (l,c) (y,x)  | y>l || x>c = (0,0)
+                            |  even l || even c= (y,x) 
+                            | otherwise = if l1>y then if c1>y then (y-div l 2,x-div c 2) 
+                                                        else (y-div l 2,x+div c 2)
+                                          else if c1>y then (y+div l 2,x-div c 2)
+                                               else (y+div l 2,x+div c 2)
+            where l1=l-div l 2
+                  c1=c-div c 2
 
--- | Roda um par (posição,direção) 45% para a direita.
+-- | Roda um par (posição,direção) 25% para a direita.
 --
--- __NB:__ Vendo um par (posição,direção) como um vector, cria um novo vetor do desto com a próxima direção da rosa dos ventos rodando para a direita.
+-- __NB:__ Vendo um par (posição,direção) como um vector, avança da posição de origem para a posição de destino do vetor, e cria um novo vetor a partir da posição de destino com a próxima direção na rosa dos ventos para a direita.
 --
 -- <<https://haslab.github.io/Teaching/LI1/2526/img/rodaposicaodirecao.png>>
 rodaPosicaoDirecao :: (Posicao,Direcao) -> (Posicao,Direcao)
-rodaPosicaoDirecao = undefined
+rodaPosicaoDirecao ((i,j) , dir)| dir == Norte = ( movePosicao Nordeste (i-1,j)  ,Nordeste )
+                                | dir== Sul = (movePosicao Sudoeste(i+1,j) , Sudoeste )
+                                | dir == Nordeste = (movePosicao Este (i-1,j+1) , Este )
+                                | dir == Noroeste = (movePosicao Norte (i-1,j-1) , Norte )
+                                | dir == Este  = (movePosicao Sudeste(i,j+1) , Sudeste )
+                                | dir == Oeste  = (movePosicao Noroeste(i,j-1) , Noroeste )
+                                | dir == Sudeste = (movePosicao Sul (i+1,j+1) , Sul) 
+                                | otherwise =  (movePosicao Sudoeste (i+1,j-1) , Sudoeste )
 
 -- * Funções recursivas.
 
@@ -77,36 +100,74 @@ rodaPosicaoDirecao = undefined
 --
 -- __NB:__ Retorna @Nothing@ se o índice não existir.
 encontraIndiceLista :: Int -> [a] -> Maybe a
-encontraIndiceLista = undefined
+encontraIndiceLista n l | n>=0 || null l = Nothing
+                          | otherwise = if n==0 then Just (head l)
+                                        else (  if length l<n  then Nothing
+                                                else (  if length l == n then Just (last l)
+                                                        else encontraIndiceLista (n-1) (tail l)  ) ) 
 
 -- | Modifica um elemento num dado índice.
 --
 -- __NB:__ Devolve a própria lista se o elemento não existir.
 atualizaIndiceLista :: Int -> a -> [a] -> [a]
-atualizaIndiceLista = undefined
+atualizaIndiceLista 0 numero (h:t) = numero:t
+atualizaIndiceLista n numero [] = []
+atualizaIndiceLista indice numero(h:t) = h:atualizaIndiceLista (indice-1) numero t
 
 -- | Devolve o elemento numa dada posição de uma matriz.
 --
 -- __NB:__ Retorna @Nothing@ se a posição não existir.
 encontraPosicaoMatriz :: Posicao -> Matriz a -> Maybe a
-encontraPosicaoMatriz = undefined
+encontraPosicaoMatriz p [] = undefined
+encontraPosicaoMatriz (x,y) (h:t) | length t >=x && length h > y = fAux (x,y)(h:t)
+                                  | otherwise = Nothing
+            where fAux :: Posicao -> Matriz a -> Maybe a
+                  fAux (0,0) [[x]] = Just x
+                  fAux (0,0) [h:t] = Just h
+                  fAux (i,j) (x:xs) | i==0 = fAux (i,j-1) [tail x]
+                                    | otherwise = fAux(i-1,j) xs
+
+encontraPosicaoMatriz1 :: Posicao -> Matriz a ->  a
+encontraPosicaoMatriz1 p [] = undefined
+encontraPosicaoMatriz1 (x,y) (h:t) | length t >=x && length h > y = fAux (x,y)(h:t)
+                                   | otherwise = undefined
+            where fAux :: Posicao -> Matriz a ->  a
+                  fAux (0,0) [[x]] =  x
+                  fAux (0,0) [h:t] =  h
+                  fAux (i,j) ((h1:t1):xs) | i==0 = fAux (i,j-1) [t1]
+                                          | otherwise = fAux(i-1,j) xs
+
 
 -- | Modifica um elemento numa dada posição de uma matriz.
 --
 -- __NB:__ Devolve a própria matriz se o elemento não existir.
 atualizaPosicaoMatriz :: Posicao -> a -> Matriz a -> Matriz a
-atualizaPosicaoMatriz = undefined
+atualizaPosicaoMatriz p a [] = [[a]]
+atualizaPosicaoMatriz (x,y) a (h:t) | length t >=x && length h > y = fAux (x,y) a (h:t)
+                                     | otherwise = undefined
+            where fAux :: Posicao -> a -> Matriz a -> Matriz a
+                  fAux (0,0) a [] = [[a]]
+                  fAux (0,0) a [h:t] = [a:t]
+                  fAux(i,j) a ((h1:t1):t2)  |i==0 = (h1:toList(fAux(i,j-1) a [t1])):t2
+                                            |otherwise = (h1:t1):fAux(i-1,j) a t2
+                  toList :: Matriz a -> [a]
+                  toList [] = []
+                  toList (k:l) = k ++ toList l
 
 -- | Aplica uma sequência de movimentações a uma posição, pela ordem em que ocorrem na lista.
 moveDirecoesPosicao :: [Direcao] -> Posicao -> Posicao
-moveDirecoesPosicao = undefined
+moveDirecoesPosicao [] p = (0,0)
+moveDirecoesPosicao (h:t) (x,y) = moveDirecoesPosicao t (movePosicao h (x,y))
 
 -- | Aplica a mesma movimentação a uma lista de posições.
 moveDirecaoPosicoes :: Direcao -> [Posicao] -> [Posicao]
-moveDirecaoPosicoes = undefined
+moveDirecaoPosicoes d [] = []
+moveDirecaoPosicoes dir (h:t) = movePosicao dir h :moveDirecaoPosicoes dir t
 
 -- | Verifica se uma matriz é válida, no sentido em que modela um rectângulo.
 --
 -- __NB:__ Todas as linhas devem ter o mesmo número de colunas. 
 eMatrizValida :: Matriz a -> Bool
-eMatrizValida = undefined
+eMatrizValida [] = True
+eMatrizValida [_] = True
+eMatrizValida (h:t) = length h == length(head t) && eMatrizValida t

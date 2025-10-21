@@ -1,62 +1,102 @@
-{-|
-Module      : Tarefa0_2025
-Description : Funções auxiliares.
-
-Módulo que define funções auxiliares que serão úteis na resolução do trabalho prático de LI1\/LP1 em 2025\/26.
--}
-
--- | Este módulo 
 module Tarefa0_2025 where
-    
 import Labs2025
 
 -- | Retorna a quantidade de munições disponíveis de uma minhoca para uma dada arma.
 encontraQuantidadeArmaMinhoca :: TipoArma -> Minhoca -> Int
-encontraQuantidadeArmaMinhoca = undefined
+encontraQuantidadeArmaMinhoca Jetpack Minhoca{jetpackMinhoca = a} = a
+encontraQuantidadeArmaMinhoca Escavadora Minhoca{escavadoraMinhoca = a} = a
+encontraQuantidadeArmaMinhoca Bazuca Minhoca{bazucaMinhoca = a} = a
+encontraQuantidadeArmaMinhoca Mina Minhoca{minaMinhoca = a} = a
+encontraQuantidadeArmaMinhoca Dinamite Minhoca{dinamiteMinhoca = a} = a
 
--- | Atualia a quantidade de munições disponíveis de uma minhoca para uma dada arma.
+-------------------------------------------------------------------------------------------------
+
 atualizaQuantidadeArmaMinhoca :: TipoArma -> Minhoca -> Int -> Minhoca
-atualizaQuantidadeArmaMinhoca = undefined
+atualizaQuantidadeArmaMinhoca   Jetpack minhoca novaM       = minhoca {jetpackMinhoca = novaM}
+atualizaQuantidadeArmaMinhoca   Escavadora minhoca novaM    = minhoca {escavadoraMinhoca = novaM}
+atualizaQuantidadeArmaMinhoca   Bazuca minhoca novaM        = minhoca{bazucaMinhoca = novaM}
+atualizaQuantidadeArmaMinhoca   Mina minhoca novaM          = minhoca {minaMinhoca = novaM}
+atualizaQuantidadeArmaMinhoca   Dinamite minhoca novaM      = minhoca {dinamiteMinhoca = novaM}
 
 -- | Verifica se um tipo de terreno é destrutível, i.e., pode ser destruído por explosões.
---
+------------------------------------------------------------------------------------------------------------
 -- __NB:__ Apenas @Terra@ é destrutível.
 eTerrenoDestrutivel :: Terreno -> Bool
-eTerrenoDestrutivel = undefined
+eTerrenoDestrutivel terreno | terreno == Terra = True
+                            | otherwise = False
+
 
 -- | Verifica se um tipo de terreno é opaco, i.e., não permite que objetos ou minhocas se encontrem por cima dele.
---
+-----------------------------------------------------------------------------------------------------------------
 -- __NB:__ Apenas @Terra@ ou @Pedra@ são opacos.
 eTerrenoOpaco :: Terreno -> Bool
-eTerrenoOpaco = undefined
+eTerrenoOpaco terreno   | terreno == Pedra || terreno == Terra = True
+                        | otherwise = False
 
 -- | Verifica se uma posição do mapa está livre, i.e., pode ser ocupada por um objeto ou minhoca.
---
+-----------------------------------------------------------------------------------------------------------
 -- __NB:__ Uma posição está livre se não contiver um terreno opaco.
 ePosicaoMapaLivre :: Posicao -> Mapa -> Bool
-ePosicaoMapaLivre = undefined
+ePosicaoMapaLivre _ [] = False
+ePosicaoMapaLivre (x,y) (h:t) | length t >= x && length h > y = fAux (x,y) h t
+                              | otherwise = False
+              where fAux :: Posicao -> [Terreno] -> Mapa -> Bool
+                    fAux p [] l = fAux p (head l) l
+                    fAux _ [k] _ = not(eTerrenoOpaco k)
+                    fAux (x1,y1) (h1:t1) [] |  y1 ==0 = not(eTerrenoOpaco h1)
+                                            |  otherwise = fAux(x1, y1 -1) t1 []
+                    fAux (x1,y1)(h1:t1)(h2:t2)| x1 == 0 && y1 ==0 = not(eTerrenoOpaco h1)
+                                              | x1==0 && y1 /=0 = fAux(x1, y1 -1) t1 []
+                                              | otherwise = fAux(x1-1 , y1) h2 t2
 
+----------------------------------------------------------------------------------------------------------------
 -- | Verifica se uma posição do estado está livre, i.e., pode ser ocupada por um objeto ou minhoca.
 --
 -- __NB:__ Uma posição está livre se o mapa estiver livre e se não estiver já uma minhoca ou um barril nessa posição.
 ePosicaoEstadoLivre :: Posicao -> Estado -> Bool
-ePosicaoEstadoLivre = undefined
+ePosicaoEstadoLivre (x,y) Estado {mapaEstado =m,objetosEstado =b , minhocasEstado = l}
+     = ePosicaoMapaLivre(x,y)m && testaBarril(x,y)b && testaMinhoca(x,y)l
+        where testaBarril :: Posicao -> [Objeto] -> Bool
+              testaBarril (_,_) [] = True -- se nao houver nenhum barril retorna True
+              testaBarril(x1,y1) ((Barril {posicaoBarril=(x2,y2)}):_) | x1==x2 && y1==y2 = False --se tiver um barril entao retornamos falso
+                                                                      | otherwise = True
+              testaBarril(x1,y1) (_:t) = testaBarril(x1,y1) t
+              testaMinhoca :: Posicao -> [Minhoca] -> Bool
+              testaMinhoca (_,_) [] = True -- mesmo conceito de cima
+              testaMinhoca(x1,y1) ((Minhoca {posicaoMinhoca=Just (x2,y2)}):_) | x1==x2 && y1==y2 = False
+                                                                            | otherwise = True
+              testaMinhoca(x1,y1) (_:t) = testaMinhoca(x1,y1) t
+    -----------------------------------------------------------------------------------------
 
 -- | Verifica se numa lista de objetos já existe um disparo feito para uma dada arma por uma dada minhoca.
 minhocaTemDisparo :: TipoArma -> NumMinhoca -> [Objeto] -> Bool
-minhocaTemDisparo = undefined
+minhocaTemDisparo ak47 indice ((Disparo{donoDisparo=i , tipoDisparo=tipo}):_) = i==indice && ak47 == tipo
+minhocaTemDisparo arma indice (_:t) = minhocaTemDisparo arma indice t
+minhocaTemDisparo _ _ [] = False
 
+-------------------------------------------------------------------------------------------------------------
 -- | Destrói uma dada posição no mapa (tipicamente como consequência de uma explosão).
 --
 -- __NB__: Só terrenos @Terra@ pode ser destruídos.
 destroiPosicao :: Posicao -> Mapa -> Mapa
-destroiPosicao = undefined
-
+destroiPosicao _ []  = []
+destroiPosicao (x,y) (h:t)  | length t >= x && length h > y = fAux(x,y)(h:t)              
+                            | otherwise = undefined
+                where fAux :: Posicao -> Mapa -> Mapa
+                      fAux _ [] = []
+                      fAux(0,0) (h1:t1) | eTerrenoDestrutivel (head h1) = (Ar:tail h1):t1
+                                        | otherwise = h1:t1
+                      fAux (i,j)(h1:t1) | i==0 = (head h1:toList(fAux (i,j-1) [tail h1])):t1
+                                        | otherwise = h1:fAux (i-1,j) t1
+                      toList :: Mapa -> [Terreno]
+                      toList [] = []
+                      toList (m:n) = m ++ toList n
 -- Adiciona um novo objeto a um estado.
+-----------------------------------------------------------------------------------------------------------------
 --
 -- __NB__: A posição onde é inserido não é relevante.
 adicionaObjeto :: Objeto -> Estado -> Estado
-adicionaObjeto = undefined
+adicionaObjeto a estado = estado{objetosEstado = [a]}
 
 
-
+        
