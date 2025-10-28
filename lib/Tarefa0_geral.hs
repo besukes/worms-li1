@@ -56,7 +56,7 @@ movePosicao direction (i,j) | direction == Norte = (i-1,j)
                             | otherwise =  (i+1,j-1)
 
 ePosicaoValida :: Posicao -> Dimensao -> Bool
-ePosicaoValida(x,y)(i,j) |x>=0 && y>=0 = i>x && j>y
+ePosicaoValida(x,y)(i,j) | x>=0 && y>=0 = i>x && j>y
                          | otherwise = False
 
 -- | Versão da função 'movePosicao' que garante que o movimento não se desloca para fora de uma janela.
@@ -128,14 +128,14 @@ encontraPosicaoMatriz (x,y) (h:t) | length t >=x && length h > y = fAux (x,y)(h:
                                     | otherwise = fAux(i-1,j) xs
 
 encontraPosicaoMatriz1 :: Posicao -> Matriz a ->  a
-encontraPosicaoMatriz1 p [] = undefined
+encontraPosicaoMatriz1 _ [] = undefined
 encontraPosicaoMatriz1 (x,y) (h:t) | length t >=x && length h > y = fAux (x,y)(h:t)
                                    | otherwise = undefined
             where fAux :: Posicao -> Matriz a ->  a
-                  fAux (0,0) [[x]] =  x
-                  fAux (0,0) [h:t] =  h
+                  fAux(0,0) (h3:_) = head h3
                   fAux (i,j) ((h1:t1):xs) | i==0 = fAux (i,j-1) [t1]
                                           | otherwise = fAux(i-1,j) xs
+                  fAux _ _ = error "Matriz Vazia"
 
 
 -- | Modifica um elemento numa dada posição de uma matriz.

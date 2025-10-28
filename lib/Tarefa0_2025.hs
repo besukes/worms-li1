@@ -58,13 +58,13 @@ ePosicaoEstadoLivre (x,y) Estado {mapaEstado =m,objetosEstado =b , minhocasEstad
      = ePosicaoMapaLivre(x,y)m && testaBarril(x,y)b && testaMinhoca(x,y)l
         where testaBarril :: Posicao -> [Objeto] -> Bool
               testaBarril (_,_) [] = True -- se nao houver nenhum barril retorna True
-              testaBarril(x1,y1) ((Barril {posicaoBarril=(x2,y2)}):_) | x1==x2 && y1==y2 = False --se tiver um barril entao retornamos falso
-                                                                      | otherwise = True
+              testaBarril(x1,y1) ((Barril {posicaoBarril=(x2,y2)}):t) | x1==x2 && y1==y2 = False --se tiver um barril entao retornamos falso
+                                                                      | otherwise = testaBarril(x1,y1) t
               testaBarril(x1,y1) (_:t) = testaBarril(x1,y1) t
               testaMinhoca :: Posicao -> [Minhoca] -> Bool
               testaMinhoca (_,_) [] = True -- mesmo conceito de cima
-              testaMinhoca(x1,y1) ((Minhoca {posicaoMinhoca=Just (x2,y2)}):_) | x1==x2 && y1==y2 = False
-                                                                            | otherwise = True
+              testaMinhoca(x1,y1) ((Minhoca {posicaoMinhoca=Just (x2,y2)}):t) | x1==x2 && y1==y2 = False
+                                                                              | otherwise = testaMinhoca(x1,y1) t
               testaMinhoca(x1,y1) (_:t) = testaMinhoca(x1,y1) t
     -----------------------------------------------------------------------------------------
 
