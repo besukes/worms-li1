@@ -56,7 +56,7 @@ movePosicao direction (i,j) | direction == Norte = (i-1,j)
                             | otherwise =  (i+1,j-1)
 
 ePosicaoValida :: Posicao -> Dimensao -> Bool
-ePosicaoValida(x,y)(i,j) | x>=0 && y>=0 = i>x && j>y
+ePosicaoValida(x,y)(i,j) |x>=0 && y>=0 = i>x && j>y
                          | otherwise = False
 
 -- | Versão da função 'movePosicao' que garante que o movimento não se desloca para fora de uma janela.
@@ -105,27 +105,30 @@ encontraIndiceLista n l | n>=0 || null l = Nothing
                                         else (  if length l<n  then Nothing
                                                 else (  if length l == n then Just (last l)
                                                         else encontraIndiceLista (n-1) (tail l)  ) ) 
+                                                        
+
 
 -- | Modifica um elemento num dado índice.
 --
 -- __NB:__ Devolve a própria lista se o elemento não existir.
 atualizaIndiceLista :: Int -> a -> [a] -> [a]
-atualizaIndiceLista 0 numero (h:t) = numero:t
-atualizaIndiceLista n numero [] = []
+atualizaIndiceLista 0 numero (_:t) = numero:t
+atualizaIndiceLista _ _ [] = []
 atualizaIndiceLista indice numero(h:t) = h:atualizaIndiceLista (indice-1) numero t
 
 -- | Devolve o elemento numa dada posição de uma matriz.
 --
 -- __NB:__ Retorna @Nothing@ se a posição não existir.
 encontraPosicaoMatriz :: Posicao -> Matriz a -> Maybe a
-encontraPosicaoMatriz p [] = undefined
+encontraPosicaoMatriz _ [] = undefined
 encontraPosicaoMatriz (x,y) (h:t) | length t >=x && length h > y = fAux (x,y)(h:t)
                                   | otherwise = Nothing
             where fAux :: Posicao -> Matriz a -> Maybe a
-                  fAux (0,0) [[x]] = Just x
-                  fAux (0,0) [h:t] = Just h
-                  fAux (i,j) (x:xs) | i==0 = fAux (i,j-1) [tail x]
+                  fAux (0,0) [[x1]] = Just x1
+                  fAux (0,0) [h1:_] = Just h1
+                  fAux (i,j) (x1:xs) | i==0 = fAux (i,j-1) [tail x1]
                                     | otherwise = fAux(i-1,j) xs
+                  fAux _ _ = error "deu erro"
 
 encontraPosicaoMatriz1 :: Posicao -> Matriz a ->  a
 encontraPosicaoMatriz1 _ [] = undefined
@@ -133,7 +136,7 @@ encontraPosicaoMatriz1 (x,y) (h:t) | length t >=x && length h > y = fAux (x,y)(h
                                    | otherwise = undefined
             where fAux :: Posicao -> Matriz a ->  a
                   fAux(0,0) (h3:_) = head h3
-                  fAux (i,j) ((h1:t1):xs) | i==0 = fAux (i,j-1) [t1]
+                  fAux (i,j) ((_:t1):xs) | i==0 = fAux (i,j-1) [t1]
                                           | otherwise = fAux(i-1,j) xs
                   fAux _ _ = error "Matriz Vazia"
 
@@ -142,26 +145,27 @@ encontraPosicaoMatriz1 (x,y) (h:t) | length t >=x && length h > y = fAux (x,y)(h
 --
 -- __NB:__ Devolve a própria matriz se o elemento não existir.
 atualizaPosicaoMatriz :: Posicao -> a -> Matriz a -> Matriz a
-atualizaPosicaoMatriz p a [] = [[a]]
+atualizaPosicaoMatriz _ a [] = [[a]]
 atualizaPosicaoMatriz (x,y) a (h:t) | length t >=x && length h > y = fAux (x,y) a (h:t)
                                      | otherwise = undefined
             where fAux :: Posicao -> a -> Matriz a -> Matriz a
-                  fAux (0,0) a [] = [[a]]
-                  fAux (0,0) a [h:t] = [a:t]
-                  fAux(i,j) a ((h1:t1):t2)  |i==0 = (h1:toList(fAux(i,j-1) a [t1])):t2
-                                            |otherwise = (h1:t1):fAux(i-1,j) a t2
+                  fAux (0,0) a1 [] = [[a1]]
+                  fAux (0,0) a1 [_:t1] = [a1:t1]
+                  fAux(i,j) a1 ((h1:t1):t2) |i==0 = (h1:toList(fAux(i,j-1) a1 [t1])):t2
+                                            |otherwise = (h1:t1):fAux(i-1,j) a1 t2
+                  fAux _ _ _= error "deu erro"
                   toList :: Matriz a -> [a]
                   toList [] = []
                   toList (k:l) = k ++ toList l
 
 -- | Aplica uma sequência de movimentações a uma posição, pela ordem em que ocorrem na lista.
 moveDirecoesPosicao :: [Direcao] -> Posicao -> Posicao
-moveDirecoesPosicao [] p = (0,0)
+moveDirecoesPosicao [] _ = (0,0)
 moveDirecoesPosicao (h:t) (x,y) = moveDirecoesPosicao t (movePosicao h (x,y))
 
 -- | Aplica a mesma movimentação a uma lista de posições.
 moveDirecaoPosicoes :: Direcao -> [Posicao] -> [Posicao]
-moveDirecaoPosicoes d [] = []
+moveDirecaoPosicoes _ [] = []
 moveDirecaoPosicoes dir (h:t) = movePosicao dir h :moveDirecaoPosicoes dir t
 
 -- | Verifica se uma matriz é válida, no sentido em que modela um rectângulo.

@@ -55,18 +55,19 @@ ePosicaoMapaLivre (x,y) (h:t) | length t >= x && length h > y = fAux (x,y) h t
 -- __NB:__ Uma posição está livre se o mapa estiver livre e se não estiver já uma minhoca ou um barril nessa posição.
 ePosicaoEstadoLivre :: Posicao -> Estado -> Bool
 ePosicaoEstadoLivre (x,y) Estado {mapaEstado =m,objetosEstado =b , minhocasEstado = l}
-     = ePosicaoMapaLivre(x,y)m && testaBarril(x,y)b && testaMinhoca(x,y)l
-        where testaBarril :: Posicao -> [Objeto] -> Bool
-              testaBarril (_,_) [] = True -- se nao houver nenhum barril retorna True
-              testaBarril(x1,y1) ((Barril {posicaoBarril=(x2,y2)}):t) | x1==x2 && y1==y2 = False --se tiver um barril entao retornamos falso
-                                                                      | otherwise = testaBarril(x1,y1) t
-              testaBarril(x1,y1) (_:t) = testaBarril(x1,y1) t
-              testaMinhoca :: Posicao -> [Minhoca] -> Bool
-              testaMinhoca (_,_) [] = True -- mesmo conceito de cima
-              testaMinhoca(x1,y1) ((Minhoca {posicaoMinhoca=Just (x2,y2)}):t) | x1==x2 && y1==y2 = False
-                                                                              | otherwise = testaMinhoca(x1,y1) t
-              testaMinhoca(x1,y1) (_:t) = testaMinhoca(x1,y1) t
+     = ePosicaoMapaLivre(x,y)m && testaBarril(x,y)b && testaMinhoca(x,y)l 
     -----------------------------------------------------------------------------------------
+testaBarril :: Posicao -> [Objeto] -> Bool
+testaBarril (_,_) [] = True -- se nao houver nenhum barril retorna True
+testaBarril(x1,y1) ((Barril {posicaoBarril=(x2,y2)}):t) | x1==x2 && y1==y2 = False --se tiver um barril entao retornamos falso
+                                                        | otherwise = testaBarril(x1,y1) t
+testaBarril(x1,y1) (_:t) = testaBarril(x1,y1) t
+---------------------------------------------------------------------------------------------------
+testaMinhoca :: Posicao -> [Minhoca] -> Bool
+testaMinhoca (_,_) [] = True -- mesmo conceito de cima
+testaMinhoca (x1,y1) ((Minhoca {posicaoMinhoca=Just (x2,y2)}):t) | x1==x2 && y1==y2 = False
+                                                                 | otherwise = testaMinhoca(x1,y1) t
+testaMinhoca (x1,y1) (_:t) = testaMinhoca(x1,y1) t
 
 -- | Verifica se numa lista de objetos já existe um disparo feito para uma dada arma por uma dada minhoca.
 minhocaTemDisparo :: TipoArma -> NumMinhoca -> [Objeto] -> Bool
@@ -96,7 +97,8 @@ destroiPosicao (x,y) (h:t)  | length t >= x && length h > y = fAux(x,y)(h:t)
 --
 -- __NB__: A posição onde é inserido não é relevante.
 adicionaObjeto :: Objeto -> Estado -> Estado
-adicionaObjeto a estado = estado{objetosEstado = [a]}
+adicionaObjeto a Estado{objetosEstado = l ,minhocasEstado = k , mapaEstado = k1} 
+      = Estado{objetosEstado = a:l ,minhocasEstado = k , mapaEstado = k1}
 
 
         
