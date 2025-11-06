@@ -8,7 +8,6 @@ encontraQuantidadeArmaMinhoca Escavadora Minhoca{escavadoraMinhoca = a} = a
 encontraQuantidadeArmaMinhoca Bazuca Minhoca{bazucaMinhoca = a} = a
 encontraQuantidadeArmaMinhoca Mina Minhoca{minaMinhoca = a} = a
 encontraQuantidadeArmaMinhoca Dinamite Minhoca{dinamiteMinhoca = a} = a
-
 -------------------------------------------------------------------------------------------------
 
 atualizaQuantidadeArmaMinhoca :: TipoArma -> Minhoca -> Int -> Minhoca
@@ -70,10 +69,11 @@ testaMinhoca (x1,y1) ((Minhoca {posicaoMinhoca=Just (x2,y2)}):t) | x1==x2 && y1=
 testaMinhoca (x1,y1) (_:t) = testaMinhoca(x1,y1) t
 
 -- | Verifica se numa lista de objetos já existe um disparo feito para uma dada arma por uma dada minhoca.
-minhocaTemDisparo :: TipoArma -> NumMinhoca -> [Objeto] -> Bool
-minhocaTemDisparo ak47 indice ((Disparo{donoDisparo=i , tipoDisparo=tipo}):_) = i==indice && ak47 == tipo
+minhocaTemDisparo :: TipoArma -> Int -> [Objeto] -> Bool
+minhocaTemDisparo _ _ [] = True
+minhocaTemDisparo arma indice ((Disparo{tipoDisparo=tipo , donoDisparo = dono}):t) =  not(dono == indice && tipo == arma) && minhocaTemDisparo arma indice t
 minhocaTemDisparo arma indice (_:t) = minhocaTemDisparo arma indice t
-minhocaTemDisparo _ _ [] = False
+
 
 -------------------------------------------------------------------------------------------------------------
 -- | Destrói uma dada posição no mapa (tipicamente como consequência de uma explosão).
@@ -100,5 +100,26 @@ adicionaObjeto :: Objeto -> Estado -> Estado
 adicionaObjeto a Estado{objetosEstado = l ,minhocasEstado = k , mapaEstado = k1} 
       = Estado{objetosEstado = a:l ,minhocasEstado = k , mapaEstado = k1}
 
+estaNoAr :: Mapa -> Posicao -> Bool -- retorna se esta no ar ou nao pretendida
+estaNoAr [] _ = False
+estaNoAr mapa (p,p2) = ePosicaoValida (p,p2) dimensao && ePosicaoValida (p+1,p2) dimensao 
+            && (procura == Ar || procura == Agua)
+      where procura = encontraPosicaoMatriz1 (p+1,p2) mapa
+            dimensao = dimensaoMatriz mapa
+
 
         
+roda45 :: (Posicao,Direcao) -> (Posicao,Direcao)
+roda45 ((i,j) , dir)| dir == Norte = ( (i+1,j)  ,Norte )
+                    | dir== Sul = ((i+1,j) , Norte )
+                    | dir == Nordeste = ((i-1,j+1) , Este )
+                    | dir == Noroeste = ((i-1,j-1) , Oeste )
+                    | dir == Este  = ((i,j+1) , Sudeste )
+                    | dir == Oeste  = ((i,j-1) , Sudoeste )
+                    | dir == Sudeste = ((i+1,j+1) , Sul) 
+                    | otherwise =  ((i+1,j-1) , Sul )
+
+removeObjeto :: [a] -> Int -> [a]
+removeObjeto [] _ = []
+removeObjeto (_:t) 0 = t
+removeObjeto (h:t) n = h:removeObjeto t (n-1)

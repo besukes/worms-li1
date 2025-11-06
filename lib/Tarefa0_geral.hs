@@ -28,7 +28,6 @@ data Direcao = Norte | Nordeste | Este | Sudeste | Sul | Sudoeste | Oeste | Noro
 
 -- | Verifica se o indice pertence à lista.
 
-
 eIndiceValido :: Int -> [a] -> Bool
 eIndiceValido num lista | num>0 = length lista>num
                         | otherwise = False
@@ -37,7 +36,7 @@ eIndiceValido num lista | num>0 = length lista>num
 -- __NB:__ Note que não existem matrizes de dimensão /m * 0/ ou /0 * n/, e que qualquer matriz vazia deve ter dimensão /0 * 0/.
 dimensaoMatriz :: Matriz a-> Dimensao
 dimensaoMatriz [] = (0,0)
-dimensaoMatriz m = (length m , length (head m))
+dimensaoMatriz m = (length m -1, length (head m) -1)
 
 -- | Verifica se a posição pertence à matriz.
 ePosicaoMatrizValida :: Posicao -> Matriz a -> Bool
@@ -56,8 +55,7 @@ movePosicao direction (i,j) | direction == Norte = (i-1,j)
                             | otherwise =  (i+1,j-1)
 
 ePosicaoValida :: Posicao -> Dimensao -> Bool
-ePosicaoValida(x,y)(i,j) |x>=0 && y>=0 = i>x && j>y
-                         | otherwise = False
+ePosicaoValida(x,y)(i,j) = x>=0 && y>=0 && i>=x && j>=y
 
 -- | Versão da função 'movePosicao' que garante que o movimento não se desloca para fora de uma janela.
 --
@@ -85,14 +83,14 @@ origemAoCentro (l,c) (y,x)  | y>l || x>c = (0,0)
 --
 -- <<https://haslab.github.io/Teaching/LI1/2526/img/rodaposicaodirecao.png>>
 rodaPosicaoDirecao :: (Posicao,Direcao) -> (Posicao,Direcao)
-rodaPosicaoDirecao ((i,j) , dir)| dir == Norte = ( movePosicao Nordeste (i-1,j)  ,Nordeste )
-                                | dir== Sul = (movePosicao Sudoeste(i+1,j) , Sudoeste )
-                                | dir == Nordeste = (movePosicao Este (i-1,j+1) , Este )
-                                | dir == Noroeste = (movePosicao Norte (i-1,j-1) , Norte )
-                                | dir == Este  = (movePosicao Sudeste(i,j+1) , Sudeste )
-                                | dir == Oeste  = (movePosicao Noroeste(i,j-1) , Noroeste )
-                                | dir == Sudeste = (movePosicao Sul (i+1,j+1) , Sul) 
-                                | otherwise =  (movePosicao Sudoeste (i+1,j-1) , Sudoeste )
+rodaPosicaoDirecao ((i,j) , dir)| dir == Norte = ( (i-1,j)  ,Nordeste )
+                                | dir== Sul = ((i+1,j) , Sudoeste )
+                                | dir == Nordeste = ((i-1,j+1) , Este )
+                                | dir == Noroeste = ((i-1,j-1) , Norte )
+                                | dir == Este  = ((i,j+1) , Sudeste )
+                                | dir == Oeste  = ((i,j-1) , Noroeste )
+                                | dir == Sudeste = ((i+1,j+1) , Sul) 
+                                | otherwise =  ((i+1,j-1) , Sudoeste )
 
 -- * Funções recursivas.
 
@@ -100,14 +98,12 @@ rodaPosicaoDirecao ((i,j) , dir)| dir == Norte = ( movePosicao Nordeste (i-1,j) 
 --
 -- __NB:__ Retorna @Nothing@ se o índice não existir.
 encontraIndiceLista :: Int -> [a] -> Maybe a
-encontraIndiceLista n l | n>=0 || null l = Nothing
-                          | otherwise = if n==0 then Just (head l)
-                                        else (  if length l<n  then Nothing
-                                                else (  if length l == n then Just (last l)
-                                                        else encontraIndiceLista (n-1) (tail l)  ) ) 
-                                                        
-
-
+encontraIndiceLista _ [] = Nothing
+encontraIndiceLista 0 (h:_) = Just h
+encontraIndiceLista n (h:t) | n < 0 = Nothing
+                            | n > length (h:t) = Nothing
+                            | otherwise = encontraIndiceLista (n-1) t
+                                                     
 -- | Modifica um elemento num dado índice.
 --
 -- __NB:__ Devolve a própria lista se o elemento não existir.
