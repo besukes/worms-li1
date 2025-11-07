@@ -122,7 +122,8 @@ testesTarefa2 = [(0,Dispara Bazuca Norte,estadoReal),(1,Dispara Bazuca Sul,estad
     (0,Dispara Escavadora Norte,estado8),(-1,Dispara Escavadora Norte,estado8),(0,Move Norte,estado8),(1,Move Este,estadoReal),
     (0,Move Norte,estadoReal),(1,Move Sul,estadoReal),(0,Move Sul,estado7),(1,Move Norte,estado7),(1,Move Sudeste,estadoReal),
     (1,Move Norte,estadoReal),(0,Move Este,estado9),(0,Move Oeste,estado9),(1,Move Sudoeste,estado9),
-    (0,Dispara Escavadora Este,estado9),(0,Move Nordeste,estado6),(1,Dispara Bazuca Norte,estado9),(0,Dispara Jetpack Este,estado10)]
+    (0,Dispara Escavadora Este,estado9),(0,Move Nordeste,estado6),(1,Dispara Bazuca Norte,estado9),(0,Dispara Jetpack Este,estado10),
+    (3,Move Norte,estado10)]
 
 dataTarefa2 :: IO TaskData
 dataTarefa2 = do
