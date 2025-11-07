@@ -82,7 +82,7 @@ minhocaTemDisparo arma indice (_:t) = minhocaTemDisparo arma indice t
 destroiPosicao :: Posicao -> Mapa -> Mapa
 destroiPosicao _ []  = []
 destroiPosicao (x,y) (h:t)  | length t >= x && length h > y = fAux(x,y)(h:t)              
-                            | otherwise = undefined
+                            | otherwise = h:t
                 where fAux :: Posicao -> Mapa -> Mapa
                       fAux _ [] = []
                       fAux(0,0) (h1:t1) | eTerrenoDestrutivel (head h1) = (Ar:tail h1):t1
@@ -100,26 +100,25 @@ adicionaObjeto :: Objeto -> Estado -> Estado
 adicionaObjeto a Estado{objetosEstado = l ,minhocasEstado = k , mapaEstado = k1} 
       = Estado{objetosEstado = a:l ,minhocasEstado = k , mapaEstado = k1}
 
-estaNoAr :: Mapa -> Posicao -> Bool -- retorna se esta no ar ou nao pretendida
+estaNoAr :: Mapa -> Posicao -> Bool -- retorna se esta no ar ou nao
 estaNoAr [] _ = False
 estaNoAr mapa (p,p2) = ePosicaoValida (p,p2) dimensao && ePosicaoValida (p+1,p2) dimensao 
             && (procura == Ar || procura == Agua)
       where procura = encontraPosicaoMatriz1 (p+1,p2) mapa
             dimensao = dimensaoMatriz mapa
 
-
-        
 roda45 :: (Posicao,Direcao) -> (Posicao,Direcao)
 roda45 ((i,j) , dir)| dir == Norte = ( (i+1,j)  ,Norte )
                     | dir== Sul = ((i+1,j) , Norte )
                     | dir == Nordeste = ((i-1,j+1) , Este )
                     | dir == Noroeste = ((i-1,j-1) , Oeste )
-                    | dir == Este  = ((i,j+1) , Sudeste )
-                    | dir == Oeste  = ((i,j-1) , Sudoeste )
+                    | dir == Este  = ((i+1,j+1) , Sudeste )
+                    | dir == Oeste  = ((i+1,j-1) , Sudoeste )
                     | dir == Sudeste = ((i+1,j+1) , Sul) 
                     | otherwise =  ((i+1,j-1) , Sul )
 
-removeObjeto :: [a] -> Int -> [a]
-removeObjeto [] _ = []
-removeObjeto (_:t) 0 = t
-removeObjeto (h:t) n = h:removeObjeto t (n-1)
+removeDaLista :: [a] -> Int -> [a]
+removeDaLista (_:t) 0 = t
+removeDaLista (h:t) n = h:removeDaLista t (n-1)
+removeDaLista [] _ = []
+

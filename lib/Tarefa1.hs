@@ -1,4 +1,3 @@
-
 {-|
 Module      : Tarefa1
 Description : Validação de estados.
