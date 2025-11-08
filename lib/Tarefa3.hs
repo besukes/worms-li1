@@ -38,18 +38,18 @@ avancaMinhoca estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado =
                             ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                             dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5} m
                     | terreno == Just Ar || terreno == Just Agua || terreno == Nothing = 
-                            if ePosicaoValida (i+1,j) dim 
-                                then if terreno == Just Agua then Minhoca{posicaoMinhoca = Just (i+1,j),vidaMinhoca = Morta
+                                Minhoca{posicaoMinhoca = calculaPos2 (i+1,j) dim,vidaMinhoca = calculaVida terreno k
                                                                 ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                                                                 dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
-                                     else Minhoca{posicaoMinhoca = Just (i+1,j),vidaMinhoca = k
-                                                ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
-                                                dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
-                            else Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta
-                                                            ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
-                                                            dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
                     | otherwise = minhoca1
-                                where terreno = encontraPosicaoMatriz (i+1,j) m
+                                where   terreno = encontraPosicaoMatriz (i+1,j) m
+                                        calculaVida :: Maybe Terreno -> VidaMinhoca -> VidaMinhoca
+                                        calculaVida terreno1 vida | terreno1 == Just Agua = Morta
+                                                                  | terreno == Nothing = Morta
+                                                                  | otherwise = vida
+                                        calculaPos2 :: Posicao -> Dimensao -> Maybe Posicao 
+                                        calculaPos2 pos dim1 | ePosicaoValida pos dim1 = Just pos
+                                                             | otherwise = Nothing
                 funcaoAvanca _ _ = error "impossible"
 ---------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------------
@@ -165,17 +165,11 @@ a minha continua na mesma posição e avança no tempo(isto acontece pois indica
 no sitio onde está).--}
                             Mina->  if k==0 then Right(explode pos 1 1 3)
                                      else   if ePosicaoValida proxPos dim then
-                                                if estaNoAr mapa pos && testaBarril proxPos lob && testaMinhoca proxPos lme
-                                                     then Left Disparo{direcaoDisparo= Norte
-                                                                      ,posicaoDisparo=proxPos
+                                                Left Disparo{direcaoDisparo= Norte
+                                                                      ,posicaoDisparo=calculaPos pos estado
                                                                       ,tipoDisparo=arma
                                                                       ,tempoDisparo=Just (k-1)
                                                                       ,donoDisparo=n}
-                                                else Left Disparo{direcaoDisparo=Norte
-                                                                  ,posicaoDisparo=pos
-                                                                  ,tipoDisparo=arma
-                                                                  ,tempoDisparo=Just (k-1)
-                                                                  ,donoDisparo=n}
                                             else Right []
                             _ -> error "impossivel"                 
     | otherwise = Left ob
@@ -183,12 +177,10 @@ no sitio onde está).--}
                       proxPos = movePosicao Sul pos
                       dim = dimensaoMatriz mapa
                       estaEmParabola = dir /= Norte && dir /= Sul
-avancaObjeto estado@Estado{objetosEstado = lob, minhocasEstado = _ ,mapaEstado = mapa} _
+avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = _ ,mapaEstado = _} _
     ob@Barril {posicaoBarril=(i,j),explodeBarril = bool}
     | validaEstado estado = if bool then Right (explode (i,j) 1 2 5)
-                            else if estaNoAr mapa (i,j) && testaBarril (i+1,j) lob 
-                                    then Left Barril{posicaoBarril=(i,j),explodeBarril=True}
-                                 else Left ob 
+                            else Left Barril{posicaoBarril=(i,j),explodeBarril=ePosicaoEstadoLivre (i+1,j) estado}
     | otherwise = Left ob
 ---------------------------------------------------------------------------------------------------
 -- | Para uma lista de posições afetadas por uma explosão, recebe um estado e calcula o novo estado em que esses danos são aplicados.
@@ -228,10 +220,10 @@ aplicaMinhocas [] l = l
 aplicaMinhocas danos (morta@Minhoca{vidaMinhoca = Morta ,posicaoMinhoca = _ 
                                         ,jetpackMinhoca = _,escavadoraMinhoca =_,dinamiteMinhoca =_
                                         ,minaMinhoca = _,bazucaMinhoca = _}:ms) = morta:aplicaMinhocas danos ms
-aplicaMinhocas danos (via@Minhoca{vidaMinhoca = Viva k  ,posicaoMinhoca = Just pos 
+aplicaMinhocas danos (viva@Minhoca{vidaMinhoca = Viva k  ,posicaoMinhoca = Just pos 
                                         ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
                                         ,minaMinhoca = m4,bazucaMinhoca = m5}:ms)
- = fAuxiliar danos via : aplicaMinhocas danos ms
+ = fAuxiliar danos viva : aplicaMinhocas danos ms
     where fAuxiliar :: Danos -> Minhoca -> Minhoca
           fAuxiliar [] m = m
           fAuxiliar (d:ds) m
