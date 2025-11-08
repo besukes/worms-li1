@@ -11,6 +11,7 @@ import Data.Either
 
 import Labs2025
 import Tarefa1(validaEstado)
+import Tarefa2(existeminhoca)
 import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,eTerrenoOpaco,testaMinhoca,removeDaLista,destroiPosicao)
 
 type Dano = Int
@@ -216,11 +217,35 @@ aplicaObjetos lista (x:xs)
                                 _ -> Disparo{direcaoDisparo=dir,posicaoDisparo=pos1,tipoDisparo=arma,
                                                 tempoDisparo=Just 0,donoDisparo=n}
                 | otherwise = funcAux t ob
-
+funcaocv :: Int -> Int -> VidaMinhoca
+funcaocv vida dano 
+ | vida - dano < 0  = Morta
+ | otherwise  = Viva danoaplicado
+ where danoaplicado = vida - dano
 aplicaMinhocas :: Danos -> [Minhoca] -> [Minhoca]
 aplicaMinhocas _ [] = []
 aplicaMinhocas [] l = l
-aplicaMinhocas d m = undefined
+aplicaMinhocas danos (morta@Minhoca{vidaMinhoca = Morta ,posicaoMinhoca = _ 
+                                        ,jetpackMinhoca = _,escavadoraMinhoca =_,dinamiteMinhoca =_
+                                        ,minaMinhoca = _,bazucaMinhoca = _}:ms) = morta:aplicaMinhocas danos ms
+aplicaMinhocas danos (via@Minhoca{vidaMinhoca = Viva k  ,posicaoMinhoca = Just pos 
+                                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
+                                        ,minaMinhoca = m4,bazucaMinhoca = m5}:ms)
+ = fAuxiliar danos via : aplicaMinhocas danos ms
+    where fAuxiliar :: Danos -> Minhoca -> Minhoca
+          fAuxiliar [] m = m
+          fAuxiliar (d:ds) m
+           | pos == fst d = Minhoca{vidaMinhoca = funcaocv k (snd d) ,posicaoMinhoca = Just pos 
+                                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
+                                        ,minaMinhoca = m4,bazucaMinhoca = m5}
+           | otherwise = fAuxiliar ds m
+           
+                               
+
+aplicaMinhocas _ _ = error "wow, impossivel"
+
+                                        
+                                        
 
 aplicaMapa :: Danos -> Mapa -> Mapa
 aplicaMapa [] mapa = mapa
