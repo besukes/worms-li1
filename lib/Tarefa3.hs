@@ -11,7 +11,6 @@ import Data.Either
 
 import Labs2025
 import Tarefa1(validaEstado)
-import Tarefa2(existeminhoca)
 import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,eTerrenoOpaco,testaMinhoca,removeDaLista,destroiPosicao)
 
 type Dano = Int
@@ -38,9 +37,9 @@ avancaMinhoca estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado =
                 funcaoAvanca minhoca1@Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca = k
                             ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                             dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5} m
-                    | terreno == Ar || terreno == Agua = 
+                    | terreno == Just Ar || terreno == Just Agua || terreno == Nothing = 
                             if ePosicaoValida (i+1,j) dim 
-                                then if terreno == Agua then Minhoca{posicaoMinhoca = Just (i+1,j),vidaMinhoca = Morta
+                                then if terreno == Just Agua then Minhoca{posicaoMinhoca = Just (i+1,j),vidaMinhoca = Morta
                                                                 ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                                                                 dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
                                      else Minhoca{posicaoMinhoca = Just (i+1,j),vidaMinhoca = k
@@ -50,7 +49,7 @@ avancaMinhoca estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado =
                                                             ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                                                             dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
                     | otherwise = minhoca1
-                                where terreno = encontraPosicaoMatriz1 (i+1,j) m
+                                where terreno = encontraPosicaoMatriz (i+1,j) m
                 funcaoAvanca _ _ = error "impossible"
 ---------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------------
@@ -68,11 +67,11 @@ explodeAux (x,y) indice limite diametro
             ((x+indice,y+1),danoCausado2):((x+indice,y-1),danoCausado2):((x+1,y-indice),danoCausado2):
             ((x+1,y+indice),danoCausado2):((x-indice,y+1),danoCausado2):((x-indice,y-1),danoCausado2):
             ((x-1,y-indice),danoCausado2):((x-1,y+indice),danoCausado2)
-            :explodeAux (x,y) (indice+1) limite (diametro-2*indice)
+            :explodeAux (x,y) (indice+1) limite (diametro-2)
         else 
             (posNorte,danoCausado1):(posSul,danoCausado1):(posEste,danoCausado1):(posOeste,danoCausado1):
             (posNordeste,danoCausado2):(posNoroeste,danoCausado2):(posSudeste,danoCausado2):(posSudoeste,danoCausado2):
-            explodeAux (x,y) (indice+1) limite (diametro-2*indice)
+            explodeAux (x,y) (indice+1) limite (diametro-2)
     | otherwise = []
          where  danoCausado1 = (diametro-2)*10 -- dano causado aos pontos que estejam , nesse dado momento , mais proximos da explosao
                 danoCausado2 = (diametro-3)*10 -- dano causado aos penultimos pontos mais distantes da explosao
@@ -217,6 +216,7 @@ aplicaObjetos lista (x:xs)
                                 _ -> Disparo{direcaoDisparo=dir,posicaoDisparo=pos1,tipoDisparo=arma,
                                                 tempoDisparo=Just 0,donoDisparo=n}
                 | otherwise = funcAux t ob
+
 funcaocv :: Int -> Int -> VidaMinhoca
 funcaocv vida dano 
  | vida - dano < 0  = Morta
@@ -239,13 +239,7 @@ aplicaMinhocas danos (via@Minhoca{vidaMinhoca = Viva k  ,posicaoMinhoca = Just p
                                         ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
                                         ,minaMinhoca = m4,bazucaMinhoca = m5}
            | otherwise = fAuxiliar ds m
-           
-                               
-
 aplicaMinhocas _ _ = error "wow, impossivel"
-
-                                        
-                                        
 
 aplicaMapa :: Danos -> Mapa -> Mapa
 aplicaMapa [] mapa = mapa

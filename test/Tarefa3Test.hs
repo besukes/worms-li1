@@ -6,7 +6,7 @@ import Magic
 
 m1 :: Minhoca
 m1 = Minhoca{posicaoMinhoca = Just (1,1),
- vidaMinhoca = Viva 100 ,
+ vidaMinhoca = Viva 59 ,
   jetpackMinhoca = 10 , 
   bazucaMinhoca = 10 ,
    escavadoraMinhoca = 10,
@@ -178,11 +178,12 @@ estadoTeste =Estado
     , objetosEstado =
         [
         Disparo {posicaoDisparo = (1,3), direcaoDisparo = Sudeste, tipoDisparo = Dinamite, tempoDisparo = Just 0, donoDisparo = 0},
-        Disparo{posicaoDisparo = (9,6),direcaoDisparo = Norte,tipoDisparo = Mina,tempoDisparo = Just 2, donoDisparo = 0}
+        Disparo{posicaoDisparo = (9,6),direcaoDisparo = Norte,tipoDisparo = Mina,tempoDisparo = Just 2, donoDisparo = 0},
+        Disparo{posicaoDisparo = (0,0),direcaoDisparo = Sul,tipoDisparo = Dinamite,tempoDisparo = Just 1, donoDisparo = 1}
         ]
     , minhocasEstado =
         [Minhoca {posicaoMinhoca = Just (6,8), vidaMinhoca = Viva 80, jetpackMinhoca = 1, 
-        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62}
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62},m6
         ]
     }
 estadoTeste2 :: Estado
@@ -192,13 +193,22 @@ estadoTeste2 = Estado{objetosEstado =[Disparo{posicaoDisparo = (0,3),direcaoDisp
                                 Disparo{posicaoDisparo = (2,1),direcaoDisparo = Oeste,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}]
         , minhocasEstado = [m5,m6] 
         ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Ar,Terra,Ar,Ar,Ar],[Terra,Terra,Terra,Terra,Agua],[Pedra,Pedra,Pedra,Ar,Agua]]}
-
+estadoTeste3 :: Estado
+estadoTeste3 = Estado{objetosEstado =[Disparo{posicaoDisparo = (2,2),direcaoDisparo = Norte,
+                                tipoDisparo = Dinamite,tempoDisparo = Just 0, donoDisparo = 0}]
+        , minhocasEstado = [m4] 
+        ,mapaEstado = [[Terra,Terra,Terra,Terra,Terra],
+                      [Terra,Terra,Terra,Terra,Terra],
+                      [Terra,Terra,Ar,Terra,Terra],
+                      [Terra,Terra,Terra,Terra,Terra],
+                      [Terra,Terra,Terra,Terra,Terra]]}
 -- | Definir aqui os testes do grupo para a Tarefa 3
 testesTarefa3 :: [Estado]
 testesTarefa3 = [estadosArabes,estadosUnidos,estadosUnidos1,estadoReal,
                 mapaInvalido,soMinhocas,soObjetos,estado1,estado7,
                 estadoBazuca,estadoBazuca2,estadoBazuca3,estadoMina,estadoMina2,estadoMina3,
-                estadoNovo,estadoNovo1,estadoNovo2,estadoTeste,estadoTeste2]
+                estadoNovo,estadoNovo1,estadoNovo2,estadoTeste,estadoTeste2,estadoTeste3]
+
 
 dataTarefa3 :: IO TaskData
 dataTarefa3 = do
