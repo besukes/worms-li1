@@ -11,7 +11,7 @@ import Data.Either
 
 import Labs2025
 import Tarefa1(validaEstado)
-import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,eTerrenoOpaco,testaMinhoca,removeDaLista)
+import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,eTerrenoOpaco,testaMinhoca,removeDaLista,destroiPosicao)
 
 type Dano = Int
 type Danos = [(Posicao,Dano)]
@@ -64,8 +64,9 @@ explodeAux (x,y) indice limite diametro
         if indice > 1 then 
             (posNorte,danoCausado1):(posSul,danoCausado1):(posEste,danoCausado1):(posOeste,danoCausado1):
             (posNordeste,danoCausado3):(posNoroeste,danoCausado3):(posSudeste,danoCausado3):(posSudoeste,danoCausado3):
-            ((x+indice,y+1),danoCausado2):((x+indice,y-1),danoCausado2):((x+1,y-indice),danoCausado2):((x+1,y+indice),danoCausado2):
-            ((x-indice,y+1),danoCausado2):((x-indice,y-1),danoCausado2):((x-1,y-indice),danoCausado2):((x-1,y+indice),danoCausado2)
+            ((x+indice,y+1),danoCausado2):((x+indice,y-1),danoCausado2):((x+1,y-indice),danoCausado2):
+            ((x+1,y+indice),danoCausado2):((x-indice,y+1),danoCausado2):((x-indice,y-1),danoCausado2):
+            ((x-1,y-indice),danoCausado2):((x-1,y+indice),danoCausado2)
             :explodeAux (x,y) (indice+1) limite (diametro-2*indice)
         else 
             (posNorte,danoCausado1):(posSul,danoCausado1):(posEste,danoCausado1):(posOeste,danoCausado1):
@@ -102,7 +103,7 @@ calculaPos (x,y) Estado{objetosEstado = lob , minhocasEstado = lme ,mapaEstado =
                 where moveMina = (x+1,y)
 calculaTempo :: Posicao -> [Minhoca] -> Maybe Ticks
 calculaTempo pos l | testaAtivaMina pos l = Just 2
-                     | otherwise = Nothing
+                   | otherwise = Nothing
 --------------------------------------------------------------------------------------------------------------------------
 -- | Para um dado estado, dado o índice de um objeto na lista de objetos e o estado desse objeto, retorna o novo estado do objeto no próximo tick ou, caso o objeto expluda, uma lista de posições afetadas com o dano associado.
 avancaObjeto :: Estado -> NumObjeto -> Objeto -> Either Objeto Danos
@@ -192,4 +193,36 @@ avancaObjeto estado@Estado{objetosEstado = lob, minhocasEstado = _ ,mapaEstado =
 ---------------------------------------------------------------------------------------------------
 -- | Para uma lista de posições afetadas por uma explosão, recebe um estado e calcula o novo estado em que esses danos são aplicados.
 aplicaDanos :: Danos -> Estado -> Estado
-aplicaDanos _ _ = undefined
+aplicaDanos [] estado = estado
+aplicaDanos listaDanos Estado{objetosEstado=lOb,minhocasEstado = lme,mapaEstado = mapa}
+    = Estado{objetosEstado = aplicaObjetos novaLista lOb , minhocasEstado = aplicaMinhocas novaLista lme
+            , mapaEstado = aplicaMapa novaLista mapa}
+        where novaLista = filter (\(pos,_) -> ePosicaoValida pos dim) listaDanos
+              dim = dimensaoMatriz mapa
+aplicaObjetos :: Danos -> [Objeto] -> [Objeto]
+aplicaObjetos _ [] = []
+aplicaObjetos [] l = l
+aplicaObjetos lista (x:xs)
+    = funcAux lista x:aplicaObjetos lista xs
+        where funcAux :: Danos -> Objeto -> Objeto
+              funcAux [] ob = ob
+              funcAux ((pos,_):t) ob@Barril{posicaoBarril=pos1,explodeBarril = _}
+                | pos == pos1 = Barril{posicaoBarril=pos1,explodeBarril=True}
+                | otherwise = funcAux t ob
+              funcAux ((pos,_):t) ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos1,tipoDisparo=arma,
+                                                tempoDisparo=_,donoDisparo=n}
+                | pos == pos1 = case arma of 
+                                Bazuca -> ob
+                                _ -> Disparo{direcaoDisparo=dir,posicaoDisparo=pos1,tipoDisparo=arma,
+                                                tempoDisparo=Just 0,donoDisparo=n}
+                | otherwise = funcAux t ob
+
+aplicaMinhocas :: Danos -> [Minhoca] -> [Minhoca]
+aplicaMinhocas _ [] = []
+aplicaMinhocas [] l = l
+aplicaMinhocas d m = undefined
+
+aplicaMapa :: Danos -> Mapa -> Mapa
+aplicaMapa [] mapa = mapa
+aplicaMapa ((pos,_):xs) mapa 
+    = aplicaMapa xs (destroiPosicao pos mapa)
