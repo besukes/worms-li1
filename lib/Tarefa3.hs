@@ -202,15 +202,9 @@ aplicaObjetos lista (x:xs)
               funcAux ((pos,_):t) ob@Barril{posicaoBarril=pos1,explodeBarril = _}
                 | pos == pos1 = Barril{posicaoBarril=pos1,explodeBarril=True}
                 | otherwise = funcAux t ob
-              funcAux ((pos,_):t) ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos1,tipoDisparo=arma,
-                                                tempoDisparo=_,donoDisparo=n}
-                | pos == pos1 = case arma of 
-                                Bazuca -> ob
-                                Mina -> Disparo{direcaoDisparo=dir,posicaoDisparo=pos1,tipoDisparo=arma,
-                                                tempoDisparo=Just 0,donoDisparo=n}
-                                _ -> Disparo{direcaoDisparo=dir,posicaoDisparo=pos1,tipoDisparo=arma,
-                                                tempoDisparo=Just 0,donoDisparo=n}
-                | otherwise = funcAux t ob
+              funcAux _ ob@Disparo{direcaoDisparo=_,posicaoDisparo=_,tipoDisparo=_,
+                                                tempoDisparo=_,donoDisparo=_}
+                = ob
 
 funcaocv :: Int -> Int -> VidaMinhoca
 funcaocv vida dano 
@@ -224,15 +218,15 @@ aplicaMinhocas danos (morta@Minhoca{vidaMinhoca = Morta ,posicaoMinhoca = _
                                         ,jetpackMinhoca = _,escavadoraMinhoca =_,dinamiteMinhoca =_
                                         ,minaMinhoca = _,bazucaMinhoca = _}:ms) = morta:aplicaMinhocas danos ms
 aplicaMinhocas danos (viva@Minhoca{vidaMinhoca = Viva k  ,posicaoMinhoca = Just pos 
-                                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
-                                        ,minaMinhoca = m4,bazucaMinhoca = m5}:ms)
+                                  ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
+                                  ,minaMinhoca = m4,bazucaMinhoca = m5}:ms)
  = fAuxiliar danos viva : aplicaMinhocas danos ms
     where fAuxiliar :: Danos -> Minhoca -> Minhoca
           fAuxiliar [] m = m
           fAuxiliar (d:ds) m
            | pos == fst d = Minhoca{vidaMinhoca = funcaocv k (snd d) ,posicaoMinhoca = Just pos 
-                                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
-                                        ,minaMinhoca = m4,bazucaMinhoca = m5}
+                                    ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
+                                    ,minaMinhoca = m4,bazucaMinhoca = m5}
            | otherwise = fAuxiliar ds m
 aplicaMinhocas _ _ = error "wow, impossivel"
 
@@ -248,5 +242,6 @@ somaPar((pos,danos):(pos1,danos1):t)
    = fAux (pos,danos) ((pos1,danos1):t) :somaPar ((pos1,danos1):t)
         where fAux :: (Posicao,Dano) -> Danos -> (Posicao,Dano)
               fAux p [] = p
-              fAux (posAtual,danosAtual) ((x,y):t1) | posAtual == x = fAux (x,danosAtual+y) t1
-                                                    | otherwise = fAux (posAtual,danosAtual) t1
+              fAux (posAtual,danosAtual) ((x,y):t1) 
+                | posAtual == x = fAux (x,danosAtual+y) t1
+                | otherwise = fAux (posAtual,danosAtual) t1
