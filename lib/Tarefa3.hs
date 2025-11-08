@@ -11,7 +11,6 @@ import Data.Either
 
 import Labs2025
 import Tarefa1(validaEstado)
-import Tarefa2(existeminhoca)
 import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,eTerrenoOpaco,testaMinhoca,removeDaLista,destroiPosicao)
 
 type Dano = Int
