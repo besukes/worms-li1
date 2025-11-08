@@ -187,9 +187,10 @@ avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = _ ,mapaEstado = _
 aplicaDanos :: Danos -> Estado -> Estado
 aplicaDanos [] estado = estado
 aplicaDanos listaDanos Estado{objetosEstado=lOb,minhocasEstado = lme,mapaEstado = mapa}
-    = Estado{objetosEstado = aplicaObjetos novaLista lOb , minhocasEstado = aplicaMinhocas novaLista lme
-            , mapaEstado = aplicaMapa novaLista mapa}
+    = Estado{objetosEstado = aplicaObjetos listaDanosFinal lOb , minhocasEstado = aplicaMinhocas listaDanosFinal lme
+            , mapaEstado = aplicaMapa listaDanosFinal mapa}
         where novaLista = filter (\(pos,_) -> ePosicaoValida pos dim) listaDanos
+              listaDanosFinal = somaPar novaLista
               dim = dimensaoMatriz mapa
 aplicaObjetos :: Danos -> [Objeto] -> [Objeto]
 aplicaObjetos _ [] = []
@@ -205,6 +206,8 @@ aplicaObjetos lista (x:xs)
                                                 tempoDisparo=_,donoDisparo=n}
                 | pos == pos1 = case arma of 
                                 Bazuca -> ob
+                                Mina -> Disparo{direcaoDisparo=dir,posicaoDisparo=pos1,tipoDisparo=arma,
+                                                tempoDisparo=Just 0,donoDisparo=n}
                                 _ -> Disparo{direcaoDisparo=dir,posicaoDisparo=pos1,tipoDisparo=arma,
                                                 tempoDisparo=Just 0,donoDisparo=n}
                 | otherwise = funcAux t ob
@@ -237,3 +240,13 @@ aplicaMapa :: Danos -> Mapa -> Mapa
 aplicaMapa [] mapa = mapa
 aplicaMapa ((pos,_):xs) mapa 
     = aplicaMapa xs (destroiPosicao pos mapa)
+
+somaPar :: Danos -> Danos
+somaPar [] = []
+somaPar [(p,d)] = [(p,d)]
+somaPar((pos,danos):(pos1,danos1):t) 
+   = fAux (pos,danos) ((pos1,danos1):t) :somaPar ((pos1,danos1):t)
+        where fAux :: (Posicao,Dano) -> Danos -> (Posicao,Dano)
+              fAux p [] = p
+              fAux (posAtual,danosAtual) ((x,y):t1) | posAtual == x = fAux (x,danosAtual+y) t1
+                                                    | otherwise = fAux (posAtual,danosAtual) t1
