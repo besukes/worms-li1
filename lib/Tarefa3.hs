@@ -46,7 +46,7 @@ avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado
                 funcaoAvanca Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca = k
                             ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                             dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5} m
-                    | terreno == Nothing || ((terreno == Just Ar || terreno == Just Agua) && testaBarril (i+1,j) ob)
+                    | terreno == Nothing || ((terreno == Just Ar || terreno == Just Agua) && testaBarril (i+1,j) ob && testaMinhoca (i+1,j) me)
                                = Minhoca{posicaoMinhoca = calculaPos2 (i+1,j) dim,vidaMinhoca = calculaVida terreno k
                                                                 ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                                                                 dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
@@ -54,7 +54,6 @@ avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado
                                         ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                                         dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
                                 where   terreno = encontraPosicaoMatriz (i+1,j) m
-                                        terreno2 = encontraPosicaoMatriz (i+2,j) m
                                         calculaVida :: Maybe Terreno -> VidaMinhoca -> VidaMinhoca
                                         calculaVida _ (Viva 0) = Morta
                                         calculaVida terreno1 vida | terreno1 == Just Agua = Morta
@@ -63,13 +62,9 @@ avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado
                                         calculaPos2 :: Posicao -> Dimensao -> Maybe Posicao 
                                         calculaPos2 (a,b) dim1 
                                             | ePosicaoValida (a,b) dim1 
-                                                = if not(testaMinhoca (a,b) me) then 
-                                                    if terreno2 == Just Agua || terreno2 == Just Ar || terreno2 == Nothing 
-                                                        then  Just (a,b)     
-                                                    else Just (a-1,b) 
-                                                  else Just (a,b)   
+                                                = Just (a,b)   
                                             | otherwise = Nothing
-                funcaoAvanca _ _ = error "impossible"
+                funcaoAvanca _ _ = error "impossivel"
 ---------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------------
 {- | explode | Função responsavel por definir os 'Danos'(par de ('Posicao','Dano') ,define os espaços da matriz onde existem danos) -}
@@ -233,8 +228,7 @@ aplicaDanos [] estado = estado
 aplicaDanos listaDanos Estado{objetosEstado=lOb,minhocasEstado = lme,mapaEstado = mapa}
     = Estado{objetosEstado = aplicaObjetos listaDanosFinal lOb , minhocasEstado = aplicaMinhocas listaDanosFinal lme
             , mapaEstado = aplicaMapa listaDanosFinal mapa}
-        where novaLista = filter (\(pos,_) -> ePosicaoValida pos dim) listaDanos
-              listaDanosFinal = somaPar novaLista
+        where listaDanosFinal = filter (\(pos,_) -> ePosicaoValida pos dim) listaDanos
               dim = dimensaoMatriz mapa
 {- |aplicaObjetos| Função responsável por aplicar o estado de iminência de explosão nos barrís existentes 
 
@@ -291,22 +285,9 @@ aplicaMinhocas danos (viva@Minhoca{vidaMinhoca = Viva k  ,posicaoMinhoca = Just 
                                     ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
                                     ,minaMinhoca = m4,bazucaMinhoca = m5}
            | otherwise = fAuxiliar ds m
-aplicaMinhocas _ _ = error "wow, impossivel"
+aplicaMinhocas _ _ = error "impossivel"
 {- | aplicaMapa | Função responsável por destruir todos os terrenos 'Terra' que estejam dentro da área de explosão , previamente definida em 'Danos' -} 
 aplicaMapa :: Danos -> Mapa -> Mapa
 aplicaMapa [] mapa = mapa
 aplicaMapa ((pos,_):xs) mapa 
     = aplicaMapa xs (destroiPosicao pos mapa)
-
-{- | somaPar | Com uma lista , previamente filtrada , de 'Danos' ( i.e , apenas posições dentro do mapa), para todas as posições iguais soma os respetivos danos ,
- obtendo uma lista final onde não há posições repetidas   -} 
-somaPar :: Danos -> Danos
-somaPar [] = []
-somaPar [(p,d)] = [(p,d)]
-somaPar((pos,danos):(pos1,danos1):t) 
-   = fAux (pos,danos) ((pos1,danos1):t) :somaPar ((pos1,danos1):t)
-        where fAux :: (Posicao,Dano) -> Danos -> (Posicao,Dano)
-              fAux p [] = p
-              fAux ((p1,p2),danosAtual) (((p3,p4),y):t1) 
-                | p1==p3 && p2==p4 = fAux ((p1,p2),danosAtual+y) t1
-                | otherwise = fAux ((p1,p2),danosAtual) t1

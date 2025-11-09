@@ -254,7 +254,7 @@ efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = 
                                         ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
                                         ,minaMinhoca = m4,bazucaMinhoca = m5} 
                                         = encontraIndiceLista n minhocas
-efetuarmove _ _ _ = error "imposible"
+efetuarmove _ _ _ = error "impossivel"
 -- | Função principal da Tarefa 2. Recebe o índice de uma minhoca na lista de minhocas, uma jogada, um estado e retorna um novo estado em que essa minhoca efetuou essa jogada.
 efetuaJogada :: NumMinhoca -> Jogada -> Estado -> Estado
 efetuaJogada _ _ estado@Estado{objetosEstado = _ ,minhocasEstado = [], mapaEstado = _} = estado
