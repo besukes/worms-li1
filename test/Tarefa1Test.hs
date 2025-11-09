@@ -191,6 +191,34 @@ objetosEstado = [Disparo{posicaoDisparo = (3,0),direcaoDisparo = Oeste,tipoDispa
 , minhocasEstado = [m7] 
 ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Terra,Terra,Terra,Agua,Agua],[Pedra,Pedra,Pedra,Agua,Agua]]}
 
+estado8 :: Estado
+estado8 =Estado
+    { mapaEstado =
+        [[Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Terra,Ar,Ar,Ar]
+        ,[Terra,Terra,Terra,Terra,Agua]
+        ,[Pedra,Pedra,Pedra,Ar,Agua]
+        ]
+    , objetosEstado =
+        [Disparo {posicaoDisparo = (4,4), direcaoDisparo = Norte, tipoDisparo = Dinamite, tempoDisparo = Just 0, donoDisparo = 1}
+        ,Disparo {posicaoDisparo = (2,2), direcaoDisparo = Norte, tipoDisparo = Dinamite, tempoDisparo = Just 4, donoDisparo = 0}
+        ,Disparo {posicaoDisparo = (2,3), direcaoDisparo = Norte, tipoDisparo = Mina, tempoDisparo = Nothing, donoDisparo = 0}
+        ]
+    , minhocasEstado =
+        [Minhoca {posicaoMinhoca = Nothing, vidaMinhoca = Morta, jetpackMinhoca = 10, escavadoraMinhoca = 10, bazucaMinhoca = 10, minaMinhoca = 10, dinamiteMinhoca = 10},
+        Minhoca {posicaoMinhoca = Just (1,1), vidaMinhoca = Viva 59, jetpackMinhoca = 10, escavadoraMinhoca = 10, bazucaMinhoca = 10, minaMinhoca = 10, dinamiteMinhoca = 10}
+        ]
+    }
+estado9 :: Estado
+estado9 =Estado
+    { mapaEstado =
+        [[Ar,Ar,Ar],[Terra,Terra,Terra]]
+    , objetosEstado = []
+    , minhocasEstado =
+        [Minhoca {posicaoMinhoca = Nothing, vidaMinhoca = Morta, jetpackMinhoca = 10, escavadoraMinhoca = 10, bazucaMinhoca = 10, minaMinhoca = 10, dinamiteMinhoca = 10},
+        Minhoca {posicaoMinhoca = Just (0,1), vidaMinhoca = Viva 0, jetpackMinhoca = 10, escavadoraMinhoca = 10, bazucaMinhoca = 10, minaMinhoca = 10, dinamiteMinhoca = 10}]
+    }
 
 ---------------------------------------------------------------------------------------------------------------------------------------
 -- | Definir aqui os testes do grupo para a Tarefa 1
@@ -198,7 +226,8 @@ testesTarefa1 :: [Estado]
 testesTarefa1 = [estadosArabes,estadosUnidos,estadosUnidos1,estadoReal,
                 mapaInvalido,estadoPortugues,soMinhocas,soObjetos,estado1,
                 estadoDisparoInvalido1,estadoDisparoInvalido2,estado6,estado7,
-                estadoBazuca,estadoBazuca2,estadoBazuca3,estadoBazuca4,estadoMunicao1,estadoMunicao2]
+                estadoBazuca,estadoBazuca2,estadoBazuca3,estadoBazuca4,estadoMunicao1,
+                estadoMunicao2,estado8,estado9]
 
 dataTarefa1 :: IO TaskData
 dataTarefa1 = do

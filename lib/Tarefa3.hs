@@ -127,8 +127,8 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado 
                                         else Right []
                     else Right(explode pos 1 2 5)
         Mina->  if ePosicaoValida moveMina dim then
-                    Left Disparo{direcaoDisparo=Norte,posicaoDisparo=calculaPos pos estado,tipoDisparo=arma,
-                                tempoDisparo=calculaTempo moveMina novaLista,donoDisparo=n}
+                    Left Disparo{direcaoDisparo=Norte,posicaoDisparo=testaPos,tipoDisparo=arma,
+                                tempoDisparo=calculaTempo testaPos novaLista,donoDisparo=n}
                 else Right []
 {--Para o caso da mina sem tempo de disparo,começamos por verificar se a posição por debaixo da mina é valida, pois, como só recebemos estados 
 válidos, se isto não acontecer , então a mina está em queda livre (pois a mina não pode estar num terreno opaco e portanto estarà em Água/Ar), oque 
@@ -143,6 +143,7 @@ pois ambas são executadas de qualquer maneira , apenas temos de trocar o output
                           dim = dimensaoMatriz mapa
                           moveMina = movePosicao Sul pos
                           novaLista = removeDaLista lme n
+                          testaPos = calculaPos pos estado
 avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo=Just k,donoDisparo=n}
     | validaEstado estado = case arma of
@@ -200,9 +201,8 @@ aplicaObjetos lista (x:xs)
               funcAux ((pos,_):t) ob@Barril{posicaoBarril=pos1,explodeBarril = _}
                 | pos == pos1 = Barril{posicaoBarril=pos1,explodeBarril=True}
                 | otherwise = funcAux t ob
-              funcAux _ ob@Disparo{direcaoDisparo=_,posicaoDisparo=_,tipoDisparo=_,
-                                                tempoDisparo=_,donoDisparo=_}
-                = ob
+              funcAux _ ob@Disparo{direcaoDisparo=_,posicaoDisparo=_,tipoDisparo=_,tempoDisparo=_,donoDisparo=_} = ob
+
 
 funcaocv :: Int -> Int -> VidaMinhoca
 funcaocv vida dano 
@@ -240,6 +240,6 @@ somaPar((pos,danos):(pos1,danos1):t)
    = fAux (pos,danos) ((pos1,danos1):t) :somaPar ((pos1,danos1):t)
         where fAux :: (Posicao,Dano) -> Danos -> (Posicao,Dano)
               fAux p [] = p
-              fAux (posAtual,danosAtual) ((x,y):t1) 
-                | posAtual == x = fAux (x,danosAtual+y) t1
-                | otherwise = fAux (posAtual,danosAtual) t1
+              fAux ((p1,p2),danosAtual) (((p3,p4),y):t1) 
+                | p1==p3 && p2==p4 = fAux ((p1,p2),danosAtual+y) t1
+                | otherwise = fAux ((p1,p2),danosAtual) t1

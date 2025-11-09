@@ -38,7 +38,7 @@ validaObjeto ((Disparo{posicaoDisparo = (i,j),tipoDisparo = arma,direcaoDisparo 
         | arma == Mina = (tempo == Nothing || (tempo>=Just 0 && tempo <=Just 2)) 
                     && posvalida
                     && testaposicao && (e>indice && indice>=0) && minhocaTemDisparo Mina indice t && validaObjeto t novoEstado e
-        | otherwise = tempo >=Just 0 && tempo<= Just 4 
+        | otherwise = (tempo >=Just 0) && (tempo <= Just 4)
                     && posvalida 
                     && testaposicao && (e>indice && indice>=0) && minhocaTemDisparo Dinamite indice t && validaObjeto t novoEstado e
                 where origem = roda180((i,j),direction)
@@ -66,21 +66,23 @@ validaMinhocas :: [Minhoca] -> Estado -> Bool
 validaMinhocas [] _ = True
 validaMinhocas ((Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Viva _}):_) _ = False
 validaMinhocas ((Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta,
-        jetpackMinhoca = m1, escavadoraMinhoca =m2, bazucaMinhoca =m3, minaMinhoca =m4, dinamiteMinhoca =m5}):t) e 
-                = m1 >=0 && m2>=0 && m3 >=0 && m4>=0 && m5>=0 && validaMinhocas t e
+        jetpackMinhoca = m1, escavadoraMinhoca = m2, bazucaMinhoca = m3, minaMinhoca = m4, dinamiteMinhoca = m5}):t)
+        Estado{objetosEstado = obEstado , minhocasEstado = (_:t1) ,mapaEstado = mapa} 
+                = (m1 >=0 && m2>=0 && m3 >=0 && m4>=0 && m5>=0) && validaMinhocas t e
+                where e = Estado{objetosEstado = obEstado , minhocasEstado = t1 ,mapaEstado = mapa}
 validaMinhocas ((Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca = Viva k,
         jetpackMinhoca = m1, escavadoraMinhoca =m2, bazucaMinhoca =m3, minaMinhoca =m4, dinamiteMinhoca =m5}):t1) 
         Estado{objetosEstado = obEstado , minhocasEstado = (_:t) ,mapaEstado = mapa} 
                 = ePosicaoValida(i,j) (dimensaoMatriz mapa) && encontraPosicaoMatriz1(i,j) mapa /= Agua
                 && ePosicaoEstadoLivre (i,j) estado && m1 >=0 && m2>=0 && m3 >=0 && m4>=0 && m5>=0
-                && (k <= 100) && k >=0 && validaMinhocas t1 estado
-        where estado = Estado{objetosEstado = obEstado , minhocasEstado = t,mapaEstado = mapa} 
+                && (k <= 100) && (k >=0) && validaMinhocas t1 estado
+                        where estado = Estado{objetosEstado = obEstado , minhocasEstado = t,mapaEstado = mapa} 
 validaMinhocas ((Minhoca{posicaoMinhoca = Just (i,j),
         vidaMinhoca = Morta,jetpackMinhoca = m1, escavadoraMinhoca =m2, bazucaMinhoca =m3, minaMinhoca =m4, dinamiteMinhoca =m5}):k) 
         Estado{objetosEstado = obEstado , minhocasEstado = (_:t1) ,mapaEstado = mapa} 
                 = ePosicaoValida (i,j) (dimensaoMatriz mapa) && ePosicaoEstadoLivre (i,j) estado && 
                  m1 >=0 && m2>=0 && m3 >=0 && m4>=0 && m5>=0 && validaMinhocas k estado
-        where estado = Estado{objetosEstado = obEstado , minhocasEstado = t1,mapaEstado = mapa} 
+                        where estado = Estado{objetosEstado = obEstado , minhocasEstado = t1,mapaEstado = mapa} 
 validaMinhocas _ _ = error "Impossivel parar aqui"
 --------------------------------------------------------------------------------------------------------------------------------------
 -- | Função principal da Tarefa 1. Recebe um estado e retorna se este é válido ou não.

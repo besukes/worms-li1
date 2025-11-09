@@ -37,16 +37,8 @@ eTerrenoOpaco terreno   | terreno == Pedra || terreno == Terra = True
 -- __NB:__ Uma posição está livre se não contiver um terreno opaco.
 ePosicaoMapaLivre :: Posicao -> Mapa -> Bool
 ePosicaoMapaLivre _ [] = False
-ePosicaoMapaLivre (x,y) (h:t) | length t >= x && length h > y = fAux (x,y) h t
+ePosicaoMapaLivre (x,y) (h:t) | length t >= x && length h > y = not(eTerrenoOpaco (encontraPosicaoMatriz1 (x,y) (h:t)))
                               | otherwise = False
-              where fAux :: Posicao -> [Terreno] -> Mapa -> Bool
-                    fAux p [] l = fAux p (head l) l
-                    fAux _ [k] _ = not(eTerrenoOpaco k)
-                    fAux (x1,y1) (h1:t1) [] |  y1 ==0 = not(eTerrenoOpaco h1)
-                                            |  otherwise = fAux(x1, y1 -1) t1 []
-                    fAux (x1,y1)(h1:t1)(h2:t2)| x1 == 0 && y1 ==0 = not(eTerrenoOpaco h1)
-                                              | x1==0 && y1 /=0 = fAux(x1, y1 -1) t1 []
-                                              | otherwise = fAux(x1-1 , y1) h2 t2
 
 ----------------------------------------------------------------------------------------------------------------
 -- | Verifica se uma posição do estado está livre, i.e., pode ser ocupada por um objeto ou minhoca.
