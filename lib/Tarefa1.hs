@@ -10,13 +10,7 @@ import Labs2025(dimensaoMatriz,eMatrizValida,ePosicaoMatrizValida,ePosicaoValida
  Estado(..),Mapa,Minhoca(..),Objeto(Barril, Disparo, posicaoBarril, posicaoDisparo,direcaoDisparo, tempoDisparo, tipoDisparo, donoDisparo),Terreno(Agua),TipoArma(..),
  VidaMinhoca(Morta, Viva) )
 import Tarefa0_2025 (ePosicaoEstadoLivre , ePosicaoMapaLivre,eTerrenoOpaco,testaBarril,minhocaTemDisparo)
-------------------------------------------------------------------------------
---cabal clean && rm -rf t1-feedback.tix
---cabal run --enable-coverage t1-feedback
-{--./runhpc.sh t1-feedback-}
----------------------------------------------------------------------------------------------------------------------------
-                
-------------------------------------------------fAux _ p = error "Matriz Vazia"-------------------------------------------------------------------------------
+--------------------------------------------------------------Funcoes Tarefa1-------------------------------------------------------------------------------
 -- |validaObjeto|---
 --Funcao responsavel por validar a posicao de um dado objeto , como tambem o tipo de arma ,dono de disparo , tempo de disparo e se este for um disparo valido 
 --, i.e, se for um disparo do tipo "dinamite" , "bazuca" ou "mina"

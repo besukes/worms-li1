@@ -12,7 +12,11 @@ import Data.Either
 import Labs2025
 import Tarefa1(validaEstado)
 import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,testaMinhoca,removeDaLista,destroiPosicao)
-
+-------------------------------------------------------------------------------------------------------------------------------------
+--cabal clean && rm -rf t3-feedback.tix
+--cabal run --enable-coverage t3-feedback
+{--./runhpc.sh t3-feedback-}
+------------------------------------------------------------------------------------------------------------------------------------
 type Dano = Int
 type Danos = [(Posicao,Dano)]
 
@@ -266,7 +270,7 @@ aplicaObjetos lista (x:xs)
    Retorna Minhoca Morta   -}  
 funcaocv :: Int -> Int -> VidaMinhoca
 funcaocv vida dano 
- | vida - dano < 0  = Morta
+ | vida - dano <= 0  = Morta
  | otherwise  = Viva danoaplicado
  where danoaplicado = vida - dano
 {- | aplicaMinhocas | Função responsável por aplicar os 'Danos' previamente calculados a uma lista de minhocas , verifica se a minhoca(á qual está a aplicar o dano) está viva -} 
