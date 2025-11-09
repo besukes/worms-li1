@@ -57,13 +57,14 @@ avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado
                                                                   | terreno1 == Nothing = Morta
                                                                   | otherwise = vida
                                         calculaPos2 :: Posicao -> Dimensao -> Maybe Posicao 
-                                        calculaPos2 (a,b) dim1 | ePosicaoValida (a,b) dim1 
+                                        calculaPos2 (a,b) dim1 
+                                            | ePosicaoValida (a,b) dim1 
                                                 = if not(testaMinhoca (a,b) me) then 
                                                     if terreno2 == Just Agua || terreno2 == Just Ar || terreno2 == Nothing 
                                                         then  Just (a,b)     
                                                     else Just (a-1,b) 
                                                   else Just (a,b)   
-                                                               | otherwise = Nothing
+                                            | otherwise = Nothing
                 funcaoAvanca _ _ = error "impossible"
 ---------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------------
