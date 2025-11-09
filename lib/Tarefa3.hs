@@ -11,7 +11,7 @@ import Data.Either
 
 import Labs2025
 import Tarefa1(validaEstado)
-import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,eTerrenoOpaco,testaMinhoca,removeDaLista,destroiPosicao)
+import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,testaMinhoca,removeDaLista,destroiPosicao)
 
 type Dano = Int
 type Danos = [(Posicao,Dano)]
@@ -104,7 +104,18 @@ calculaPos (x,y) Estado{objetosEstado = lob , minhocasEstado = lme ,mapaEstado =
 calculaTempo :: Posicao -> [Minhoca] -> Maybe Ticks
 calculaTempo pos l | testaAtivaMina pos l = Just 2
                    | otherwise = Nothing
---------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+calculaDir :: Bool -> Direcao -> Direcao
+calculaDir bool dir | bool = dir
+                    | otherwise = Norte
+------------------------------------------------------------------------------------------------------------------------------------
+calculaProxPosicao :: Bool -> Posicao -> Posicao -> Estado -> Posicao
+calculaProxPosicao estaEmParabola posAtual posParabola estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = mapa}
+    | estaEmParabola && ePosicaoEstadoLivre posParabola estado = posParabola
+    | estaNoAr mapa posAtual && ePosicaoEstadoLivre posNova estado = posNova
+    | otherwise = posAtual
+                where posNova = movePosicao Sul posAtual
+---------------------------------------------------------------------------------------------------------------------------------
 -- | Para um dado estado, dado o índice de um objeto na lista de objetos e o estado desse objeto, retorna o novo estado do objeto no próximo tick ou, caso o objeto expluda, uma lista de posições afetadas com o dano associado.
 avancaObjeto :: Estado -> NumObjeto -> Objeto -> Either Objeto Danos
 avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado = mapa} _ 
@@ -132,29 +143,16 @@ pois ambas são executadas de qualquer maneira , apenas temos de trocar o output
                           dim = dimensaoMatriz mapa
                           moveMina = movePosicao Sul pos
                           novaLista = removeDaLista lme n
-avancaObjeto estado@Estado{objetosEstado = lob , minhocasEstado = lme ,mapaEstado = mapa} _ 
+avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo=Just k,donoDisparo=n}
     | validaEstado estado = case arma of
                             Dinamite-> if k==0 then Right(explode pos 1 3 7)
                                        else if ePosicaoValida posNova dim then
-                                                if estaEmParabola && testaBarril posNova lob && not(eTerrenoOpaco (encontraPosicaoMatriz1 posNova mapa))
-                                                    && testaMinhoca posNova lme
-                                                        then Left Disparo{direcaoDisparo=dirNova
-                                                                        ,posicaoDisparo=posNova
-                                                                        ,tipoDisparo=arma
-                                                                        ,tempoDisparo=Just (k-1)
-                                                                        ,donoDisparo=n}
-                                                else    if estaNoAr mapa pos && testaBarril proxPos lob && testaMinhoca proxPos lme
-                                                            then Left Disparo{direcaoDisparo=Norte
-                                                                            ,posicaoDisparo=proxPos
-                                                                            ,tipoDisparo=arma
-                                                                            ,tempoDisparo=Just (k-1)
-                                                                            ,donoDisparo=n}
-                                                         else Left Disparo{direcaoDisparo=Norte
-                                                                            ,posicaoDisparo=pos
-                                                                            ,tipoDisparo=arma
-                                                                            ,tempoDisparo=Just (k-1)
-                                                                            ,donoDisparo=n}
+                                                Left Disparo{direcaoDisparo=calculaDir estaEmParabola dirNova
+                                                            ,posicaoDisparo=calculaProxPosicao estaEmParabola pos posNova estado
+                                                            ,tipoDisparo=arma
+                                                            ,tempoDisparo=Just (k-1)
+                                                            ,donoDisparo=n}
                                             else Right []
 {--Para o caso da dinamite , primeiro verificamos se ela está na iminência de explodir , se isso se verificar retorna a lista das posicoes afetadas
 com os respetivos danos ,se não, ela testa se a posicao para onde a dinamite quer ir é valida (se nao for indica que nao haverá danos causados).
