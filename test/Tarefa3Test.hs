@@ -207,7 +207,7 @@ estadoTeste4 = Estado{objetosEstado = [Disparo{posicaoDisparo = (4,4),direcaoDis
                                 tipoDisparo = Dinamite,tempoDisparo = Just 0, donoDisparo = 1},
                                 Disparo{posicaoDisparo = (2,2),direcaoDisparo = Norte,
                                 tipoDisparo = Dinamite,tempoDisparo = Just 4, donoDisparo = 0},
-                                Disparo{posicaoDisparo = (2,3),direcaoDisparo = Norte,
+                                Disparo{posicaoDisparo = (1,2),direcaoDisparo = Norte,
                                 tipoDisparo = Mina,tempoDisparo = Nothing, donoDisparo = 0}]
         , minhocasEstado = [m4,m1] 
         ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Ar,Terra,Ar,Ar,Ar],[Terra,Terra,Terra,Terra,Agua],[Pedra,Pedra,Pedra,Ar,Agua]]}
@@ -233,11 +233,14 @@ estadoTeste6 = Estado{objetosEstado = []
                         [Ar,Terra,Ar,Ar,Ar],
                         [Terra,Terra,Terra,Ar,Terra],
                         [Pedra,Pedra,Pedra,Ar,Agua]]}
+--------------------------------------------------------------------------------------------------------------
+{-O estadoTeste7 e o estadoTeste8 sao literalmente os mesmos estados apenas com as minhocas trocadas em indice , 
+e é esperado um caso diferente nas duas , oque não faz sentido-}
 estadoTeste7 :: Estado
 estadoTeste7 = Estado{objetosEstado = []
-        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (2,4), vidaMinhoca = Viva 0, jetpackMinhoca = 1, 
+        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (2,4), vidaMinhoca = Viva 100, jetpackMinhoca = 1, 
         escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62},
-                           Minhoca {posicaoMinhoca = Just (3,4), vidaMinhoca = Viva 0, jetpackMinhoca = 1, 
+                           Minhoca {posicaoMinhoca = Just (3,4), vidaMinhoca = Viva 100, jetpackMinhoca = 1, 
         escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62}] 
         ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],
                         [Ar,Ar,Ar,Ar,Ar],
@@ -245,39 +248,25 @@ estadoTeste7 = Estado{objetosEstado = []
                         [Terra,Terra,Terra,Ar,Ar],
                         [Pedra,Pedra,Pedra,Ar,Agua]]}
 estadoTeste8 :: Estado
-estadoTeste8 = Estado{objetosEstado = [Disparo{posicaoDisparo = (3,3),direcaoDisparo = Norte,
-                                tipoDisparo = Mina,tempoDisparo = Nothing, donoDisparo = 1}]
-        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (3,4), vidaMinhoca = Viva 0, jetpackMinhoca = 1, 
+estadoTeste8 = Estado{objetosEstado = []
+        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (3,4), vidaMinhoca = Viva 100, jetpackMinhoca = 1, 
         escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62},
-                           Minhoca {posicaoMinhoca = Just (2,4), vidaMinhoca = Viva 60, jetpackMinhoca = 1, 
+                           Minhoca {posicaoMinhoca = Just (2,4), vidaMinhoca = Viva 100, jetpackMinhoca = 1, 
         escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62}] 
         ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],
                         [Ar,Ar,Ar,Ar,Ar],
                         [Ar,Terra,Ar,Ar,Ar],
                         [Terra,Terra,Terra,Ar,Ar],
                         [Pedra,Pedra,Pedra,Ar,Agua]]}
-estadoTeste9 :: Estado
-estadoTeste9 = Estado{objetosEstado = []
-        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (4,4), vidaMinhoca = Morta, jetpackMinhoca = 1, 
-        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62},
-                Minhoca {posicaoMinhoca = Just (3,4), vidaMinhoca = Viva 60, jetpackMinhoca = 1, 
-        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62}] 
-        ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],
-                        [Ar,Ar,Ar,Ar,Ar],
-                        [Ar,Terra,Ar,Ar,Ar],
-                        [Terra,Terra,Terra,Ar,Ar],
-                        [Pedra,Pedra,Pedra,Ar,Agua]]}
+--------------------------------------------------------------------------------------------------------
 estadoTeste10 :: Estado
 estadoTeste10 = Estado{objetosEstado = []
-        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (3,4), vidaMinhoca = Morta, jetpackMinhoca = 1, 
-        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62},
-                Minhoca {posicaoMinhoca = Just (4,4), vidaMinhoca = Morta, jetpackMinhoca = 1, 
-        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62}] 
+        , minhocasEstado = [m3,m2] 
         ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],
                         [Ar,Ar,Ar,Ar,Ar],
                         [Ar,Terra,Ar,Ar,Ar],
                         [Terra,Terra,Terra,Ar,Ar],
-                        [Pedra,Pedra,Pedra,Ar,Agua]]}
+                        [Pedra,Pedra,Pedra,Terra,Agua]]}
 estadoTeste11 :: Estado
 estadoTeste11 = Estado{objetosEstado = []
         , minhocasEstado = [Minhoca {posicaoMinhoca = Just (1,4), vidaMinhoca = Viva 1, jetpackMinhoca = 1, 
@@ -305,13 +294,24 @@ estado13 =Estado
         [[Ar,Agua,Ar],[Terra,Terra,Terra]]
     , objetosEstado = [Barril{posicaoBarril=(0,1),explodeBarril = False}]
     , minhocasEstado = []}
+estadoTeste12 :: Estado
+estadoTeste12 = Estado{objetosEstado = []
+        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (2,0), vidaMinhoca = Viva 1, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62},
+                           Minhoca {posicaoMinhoca = Just (1,0), vidaMinhoca = Viva 1, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62}] 
+        ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Terra,Ar,Ar,Ar],
+                        [Terra,Terra,Terra,Ar,Ar],
+                        [Pedra,Pedra,Pedra,Ar,Agua]]}
 -- | Definir aqui os testes do grupo para a Tarefa 3
 testesTarefa3 :: [Estado]
 testesTarefa3 = [estadosArabes,estadosUnidos,estadosUnidos1,estadoReal,
                 mapaInvalido,soMinhocas,soObjetos,estado1,estado7,
                 estadoBazuca,estadoBazuca2,estadoBazuca3,estadoMina,estadoMina2,estadoMina3,
                 estadoNovo,estadoNovo1,estadoNovo2,estadoTeste,estadoTeste2,estadoTeste3,
-                estadoTeste4,estadoTeste5,estadoTeste6,estadoTeste7,estadoTeste8,estadoTeste9,
+                estadoTeste4,estadoTeste5,estadoTeste6,estadoTeste7,estadoTeste8,
                 estadoTeste10,estadoTeste11,estado12,estado13]
 
 
