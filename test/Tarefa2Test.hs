@@ -61,6 +61,14 @@ m7 = Minhoca{posicaoMinhoca = Just (0,0),
    escavadoraMinhoca = 10,
     minaMinhoca = 10,
      dinamiteMinhoca = 10}
+m8 :: Minhoca
+m8 = Minhoca{posicaoMinhoca = Just (1,0),
+ vidaMinhoca = Viva 0,
+  jetpackMinhoca = 0 , 
+  bazucaMinhoca = 10 ,
+   escavadoraMinhoca = 10,
+    minaMinhoca = 10,
+     dinamiteMinhoca = 10}
 estadoReal :: Estado
 estadoReal =Estado {objetosEstado = 
     [Disparo{posicaoDisparo = (4,0),direcaoDisparo = Norte,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 1},
@@ -107,6 +115,10 @@ estado10 :: Estado
 estado10 = Estado {objetosEstado = [] ,
             minhocasEstado = [m7] ,
             mapaEstado = [[Ar,Ar],[Terra,Terra]]}
+estado11 :: Estado
+estado11 = Estado {objetosEstado = [] ,
+            minhocasEstado = [m8,m7] ,
+            mapaEstado = [[Ar,Ar],[Ar,Ar],[Terra,Terra]]}
 
 -- | Definir aqui os testes do grupo para a Tarefa 2
 testesTarefa2 :: [(NumMinhoca,Jogada,Estado)]
@@ -123,7 +135,7 @@ testesTarefa2 = [(0,Dispara Bazuca Norte,estadoReal),(1,Dispara Bazuca Sul,estad
     (0,Move Norte,estadoReal),(1,Move Sul,estadoReal),(0,Move Sul,estado7),(1,Move Norte,estado7),(1,Move Sudeste,estadoReal),
     (1,Move Norte,estadoReal),(0,Move Este,estado9),(0,Move Oeste,estado9),(1,Move Sudoeste,estado9),
     (0,Dispara Escavadora Este,estado9),(0,Move Nordeste,estado6),(1,Dispara Bazuca Norte,estado9),(0,Dispara Jetpack Este,estado10),
-    (3,Move Norte,estado10)]
+    (3,Move Norte,estado10),(1,Move Este,estado11)]
 
 dataTarefa2 :: IO TaskData
 dataTarefa2 = do

@@ -27,29 +27,43 @@ avancaEstado e@(Estado mapa objetos minhocas) = foldr aplicaDanos e' danoss
 
 ---------------------------------------------------------------------------------------------
 -- | Para um dado estado, dado o índice de uma minhoca na lista de minhocas e o estado dessa minhoca, retorna o novo estado da minhoca no próximo tick.
+{-Criamos o calculaPos2 no intuito de avançar a Minhoca tendo em conta várias condições.
+Verificamos que o estado que o avancaMinhoca recebe é ,efetivamente, sempre o mesmo , não sofrendo alterações mesmo depois das minhocas se terem movido,
+oque implica que tivemos de verificar uma condição muito especifica , quando duas minhocas estão uma em cima da outra , pois , neste caso,
+ou fazemos com que elas caiam juntas ao mesmo tempo , ou teremos de fazer com que apenas a de baixo caia , e a de cima se mantenha na mesma posição , para 
+um avanço de tick . Decidimos que seria melhor ambas cairem juntas. -}
 avancaMinhoca :: Estado -> NumMinhoca -> Minhoca -> Minhoca
-avancaMinhoca estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = mapa} _ minhoca
+avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = mapa} _ minhoca
     | validaEstado estado = funcaoAvanca minhoca mapa
     | otherwise = minhoca
          where  dim = dimensaoMatriz mapa
                 funcaoAvanca :: Minhoca -> Mapa -> Minhoca
                 funcaoAvanca minhoca1@Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _= minhoca1
-                funcaoAvanca minhoca1@Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca = k
+                funcaoAvanca Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca = k
                             ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                             dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5} m
-                    | terreno == Just Ar || terreno == Just Agua || terreno == Nothing = 
-                                Minhoca{posicaoMinhoca = calculaPos2 (i+1,j) dim,vidaMinhoca = calculaVida terreno k
+                    | terreno == Nothing || ((terreno == Just Ar || terreno == Just Agua) && testaBarril (i+1,j) ob)
+                               = Minhoca{posicaoMinhoca = calculaPos2 (i+1,j) dim,vidaMinhoca = calculaVida terreno k
                                                                 ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                                                                 dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
-                    | otherwise = minhoca1
+                    | otherwise = Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca = calculaVida terreno k
+                                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
+                                        dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
                                 where   terreno = encontraPosicaoMatriz (i+1,j) m
+                                        terreno2 = encontraPosicaoMatriz (i+2,j) m
                                         calculaVida :: Maybe Terreno -> VidaMinhoca -> VidaMinhoca
+                                        calculaVida _ (Viva 0) = Morta
                                         calculaVida terreno1 vida | terreno1 == Just Agua = Morta
-                                                                  | terreno == Nothing = Morta
+                                                                  | terreno1 == Nothing = Morta
                                                                   | otherwise = vida
                                         calculaPos2 :: Posicao -> Dimensao -> Maybe Posicao 
-                                        calculaPos2 pos dim1 | ePosicaoValida pos dim1 = Just pos
-                                                             | otherwise = Nothing
+                                        calculaPos2 (a,b) dim1 | ePosicaoValida (a,b) dim1 
+                                                = if not(testaMinhoca (a,b) me) then 
+                                                    if terreno2 == Just Agua || terreno2 == Just Ar || terreno2 == Nothing 
+                                                        then  Just (a,b)     
+                                                    else Just (a-1,b) 
+                                                  else Just (a,b)   
+                                                               | otherwise = Nothing
                 funcaoAvanca _ _ = error "impossible"
 ---------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------------

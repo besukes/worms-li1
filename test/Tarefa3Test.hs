@@ -224,12 +224,89 @@ estadoTeste5 = Estado{objetosEstado = [Disparo{posicaoDisparo = (4,4),direcaoDis
                         [Ar,Terra,Ar,Ar,Ar],
                         [Terra,Terra,Terra,Ar,Agua],
                         [Pedra,Pedra,Pedra,Ar,Agua]]}
+estadoTeste6 :: Estado
+estadoTeste6 = Estado{objetosEstado = []
+        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (2,4), vidaMinhoca = Viva 0, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62}] 
+        ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Terra,Ar,Ar,Ar],
+                        [Terra,Terra,Terra,Ar,Terra],
+                        [Pedra,Pedra,Pedra,Ar,Agua]]}
+estadoTeste7 :: Estado
+estadoTeste7 = Estado{objetosEstado = []
+        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (2,4), vidaMinhoca = Viva 0, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62},
+                           Minhoca {posicaoMinhoca = Just (3,4), vidaMinhoca = Viva 0, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62}] 
+        ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Terra,Ar,Ar,Ar],
+                        [Terra,Terra,Terra,Ar,Ar],
+                        [Pedra,Pedra,Pedra,Ar,Agua]]}
+estadoTeste8 :: Estado
+estadoTeste8 = Estado{objetosEstado = [Disparo{posicaoDisparo = (3,3),direcaoDisparo = Norte,
+                                tipoDisparo = Mina,tempoDisparo = Nothing, donoDisparo = 1}]
+        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (3,4), vidaMinhoca = Viva 0, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62},
+                           Minhoca {posicaoMinhoca = Just (2,4), vidaMinhoca = Viva 60, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62}] 
+        ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Terra,Ar,Ar,Ar],
+                        [Terra,Terra,Terra,Ar,Ar],
+                        [Pedra,Pedra,Pedra,Ar,Agua]]}
+estadoTeste9 :: Estado
+estadoTeste9 = Estado{objetosEstado = []
+        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (4,4), vidaMinhoca = Morta, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62},
+                Minhoca {posicaoMinhoca = Just (3,4), vidaMinhoca = Viva 60, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62}] 
+        ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Terra,Ar,Ar,Ar],
+                        [Terra,Terra,Terra,Ar,Ar],
+                        [Pedra,Pedra,Pedra,Ar,Agua]]}
+estadoTeste10 :: Estado
+estadoTeste10 = Estado{objetosEstado = []
+        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (3,4), vidaMinhoca = Morta, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62},
+                Minhoca {posicaoMinhoca = Just (4,4), vidaMinhoca = Morta, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62}] 
+        ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Terra,Ar,Ar,Ar],
+                        [Terra,Terra,Terra,Ar,Ar],
+                        [Pedra,Pedra,Pedra,Ar,Agua]]}
+estadoTeste11 :: Estado
+estadoTeste11 = Estado{objetosEstado = []
+        , minhocasEstado = [Minhoca {posicaoMinhoca = Just (1,4), vidaMinhoca = Viva 1, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62},
+                           Minhoca {posicaoMinhoca = Just (2,4), vidaMinhoca = Viva 1, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62},
+                           Minhoca {posicaoMinhoca = Just (3,4), vidaMinhoca = Viva 1, jetpackMinhoca = 1, 
+        escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 62}] 
+        ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Ar,Ar,Ar,Ar],
+                        [Ar,Terra,Ar,Ar,Ar],
+                        [Terra,Terra,Terra,Ar,Ar],
+                        [Pedra,Pedra,Pedra,Ar,Agua]]}
+estado12 :: Estado
+estado12 =Estado
+    { mapaEstado =
+        [[Ar,Ar,Ar],[Terra,Terra,Terra]]
+    , objetosEstado = [Disparo{posicaoDisparo = (0,1),direcaoDisparo = Norte,
+                                tipoDisparo = Mina,tempoDisparo = Nothing, donoDisparo = 1}]
+    , minhocasEstado = [Minhoca {posicaoMinhoca = Just (0,2), vidaMinhoca = Morta, 
+                                jetpackMinhoca = 10, escavadoraMinhoca = 10, bazucaMinhoca = 10, minaMinhoca = 10, dinamiteMinhoca = 10},m4]}
 -- | Definir aqui os testes do grupo para a Tarefa 3
 testesTarefa3 :: [Estado]
 testesTarefa3 = [estadosArabes,estadosUnidos,estadosUnidos1,estadoReal,
                 mapaInvalido,soMinhocas,soObjetos,estado1,estado7,
                 estadoBazuca,estadoBazuca2,estadoBazuca3,estadoMina,estadoMina2,estadoMina3,
-                estadoNovo,estadoNovo1,estadoNovo2,estadoTeste,estadoTeste2,estadoTeste3,estadoTeste4,estadoTeste5]
+                estadoNovo,estadoNovo1,estadoNovo2,estadoTeste,estadoTeste2,estadoTeste3,
+                estadoTeste4,estadoTeste5,estadoTeste6,estadoTeste7,estadoTeste8,estadoTeste9,
+                estadoTeste10,estadoTeste11,estado12]
 
 
 dataTarefa3 :: IO TaskData
