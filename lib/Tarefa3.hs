@@ -68,10 +68,11 @@ avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado
                 funcaoAvanca _ _ = error "impossible"
 ---------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------------
-----------------------------------------------------------------------------------------------------------------
+{- | explode | Função responsavel por definir os 'Danos'(par de ('Posicao','Dano') ,define os espaços da matriz onde existem danos) -}
 explode :: Posicao  -> Int -> Int -> Int -> Danos
 explode (x,y) n lim diametro
     = ((x,y),10*diametro):explodeAux (x,y) n lim diametro 
+{- | explodeAux | Função auxiliar á função 'explode' , define os limites de uma explosão para calcular a area de explosão-}
 explodeAux :: Posicao -> Int -> Int -> Int -> Danos 
 explodeAux (x,y) indice limite diametro 
     | limite == indice = [(posNorte,danoCausado1),(posSul,danoCausado1),(posOeste,danoCausado1),(posEste,danoCausado1)]
@@ -101,29 +102,36 @@ explodeAux (x,y) indice limite diametro
                 posSudoeste = (x+indice,y-indice)
                 --intermedio = div indice 2
 -------------------------------------------------------------------------------------------------------------------------
-{--|avancaObjeto(Mina,tempo Nothing)|
+{- |avancaObjeto(Mina,tempo Nothing)|
     Se uma minhoca se encontrar dentro da zona de explosao de uma mina então a mina irà ativar-se,
-    caso contrário continua na mesma posição mas virada para norte ou caí,também virada para norte--}
+    caso contrário continua na mesma posição mas virada para norte ou caí,também virada para norte
+
+== __Casos possiveis de ativação:__ 
+ Se a posição de uma minhoca(que não seja o dono da mina) estiver a /Norte/ /Sul/ /Este/ /Oeste/ ou na posição da própria mina , esta retorna True-}
 testaAtivaMina :: Posicao -> [Minhoca] -> Bool
 testaAtivaMina pos l = not(testaMinhoca pos l) || not(testaMinhoca pos1 l) || not(testaMinhoca pos2 l) || not(testaMinhoca pos3 l) || not(testaMinhoca pos4 l)
         where pos1= movePosicao Norte pos
               pos2= movePosicao Sul pos
               pos3= movePosicao Este pos
               pos4= movePosicao Oeste pos
------------------------------------------------------------------------------------------------------------------------
+{- |calculaPos | Função  responsável por verificar se uma 'mina' pode cair ou não (efeito da gravidade) -}
 calculaPos :: Posicao -> Estado -> Posicao
 calculaPos (x,y) Estado{objetosEstado = lob , minhocasEstado = lme ,mapaEstado = mapa}
     | estaNoAr mapa (x,y) && testaBarril moveMina lob && testaMinhoca moveMina lme = moveMina
     | otherwise = (x,y)
                 where moveMina = (x+1,y)
+{- |calculaTempo | Função responsável por atualizar uma mina caso 'testaAtivaMina' retorne True ( ou seja , caso exista uma minhoca nas posições definidas pela função 'testaAtivaMina')-}
 calculaTempo :: Posicao -> [Minhoca] -> Maybe Ticks
 calculaTempo pos l | testaAtivaMina pos l = Just 2
                    | otherwise = Nothing
----------------------------------------------------------------------------------------------------------
+{- |calculaDir | Só se aplica para a 'Dinamite' . Se a Dinamite estiver numa movimentação de parábola então devolve a próxima posição rodada 45º para a direita.
+Senão quer dizer que a dinamite está a cair horizontalmente e, portanto , a dinamite ficará voltada para cima por razões gravitícas e portanto tomará a direção norte   -}
 calculaDir :: Bool -> Direcao -> Direcao
 calculaDir bool dir | bool = dir
                     | otherwise = Norte
-------------------------------------------------------------------------------------------------------------------------------------
+{- |calculaProxPosicao | Só se aplica para a 'Dinamite' . Se a Dinamite estiver numa movimentação de parábola e a posição de destino é livre então ela vai para essa posição.
+Senão , quer dizer que a dinamite ou não está em parábola , ou a posição de destino não é livre portanto , testamos se a posição abaixo dela é livre e , se for , então ela desloca-se para essa posição.
+Se estas condições não se concretizarem  então quer dizer que , a dinaminte encontra-se numa posição no qual está impedida de mover e , portanto, retorna a posição atual  -}
 calculaProxPosicao :: Bool -> Posicao -> Posicao -> Estado -> Posicao
 calculaProxPosicao estaEmParabola posAtual posParabola estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = mapa}
     | estaEmParabola && ePosicaoEstadoLivre posParabola estado = posParabola
@@ -131,7 +139,39 @@ calculaProxPosicao estaEmParabola posAtual posParabola estado@Estado{objetosEsta
     | otherwise = posAtual
                 where posNova = movePosicao Sul posAtual
 ---------------------------------------------------------------------------------------------------------------------------------
--- | Para um dado estado, dado o índice de um objeto na lista de objetos e o estado desse objeto, retorna o novo estado do objeto no próximo tick ou, caso o objeto expluda, uma lista de posições afetadas com o dano associado.
+{- |avancaObjeto|  Para um dado estado, dado o índice de um objeto na lista de objetos e o estado desse objeto, retorna o novo estado do objeto no próximo tick ou, caso o objeto exploda, uma lista de posições afetadas com o dano associado. 
+
+
+==   __Caso de Mina (Sem tempo de Disparo):__
+Para o caso da mina sem tempo de disparo,começamos por verificar se a posição por debaixo da mina é valida, pois, como só recebemos estados 
+válidos, se isto não acontecer , então a mina está em queda livre (pois a mina não pode estar num terreno opaco e portanto estarà em Água/Ar), oque 
+implica que ela cairá para fora do mapa(0 posições afetadas por esta mina).
+Caso a posição por debaixo da mina seja válida , então começamos por testar se ela está no ar , e depois testamos se a posição para onde ela vai ,ou fica,
+possui alguma minhoca (que não o dono) que a possa ativar, e retorna o objeto tendo em conta todas estas
+condições (É de notar que a ordem pela qual se faz a verificacao se está no ar ou se ativaMina é indiferente,
+pois ambas são executadas de qualquer maneira , apenas temos de trocar o output).  
+
+== __Caso de Bazuca:__
+Se a posição atual da bazuca for estado livre então se a próxima posição tendo em conta a direção dela:
+For válida : Vai para a próxima posição 
+Se não for válida  , i.e , se for para fora da matriz , então não aplica danos
+Se a posição atual não for estado livre , então explode , sendo o centro da explosão a posição atual  
+                                                             
+
+== __Caso de Dinamite:__
+Para o caso da dinamite , primeiro verificamos se ela está na iminência de explodir , se isso se verificar retorna a lista das posicoes afetadas
+com os respetivos danos ,se não, ela testa se a posicao para onde a dinamite quer ir é valida (se não for,indica que não haverá danos causados).
+Depois disso verifica se a dinamite ainda está a efetuar um movimento do tipo parabola e , se este for o caso , e se a proxima posição deste 
+movimento for livre,a dinamite desloca se para esse mesmo local , se isso não se verificar , a função testa se a posição abaixo da dinamite é livre.
+Se a nova posição for livre,então a dinamite desce uma unidade e fica nessa posição , avançando no tempo , caso isso não se verifique,
+a dinamite continua na mesma posição e avança no tempo(isto acontece pois indica nos que a dinamite encontra se numa condição em que apenas pode permanecer 
+no sitio onde está).
+
+== __Caso de Mina (Com tempo de disparo):__
+Se a mina estiver na iminência de explodir , então executamos a função 'explodir' com os respetivos paramêtros.
+Senão , verificamos se a próxima posição dela(Tendo em conta a direção) é válida , pois , se não for , não aplica danos.
+Se a posição for válida fazemos a 'calculaPos'
+-}
 avancaObjeto :: Estado -> NumObjeto -> Objeto -> Either Objeto Danos
 avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo = Nothing,donoDisparo=n}
@@ -145,13 +185,6 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado 
                     Left Disparo{direcaoDisparo=Norte,posicaoDisparo=testaPos,tipoDisparo=arma,
                                 tempoDisparo=calculaTempo testaPos novaLista,donoDisparo=n}
                 else Right []
-{--Para o caso da mina sem tempo de disparo,começamos por verificar se a posição por debaixo da mina é valida, pois, como só recebemos estados 
-válidos, se isto não acontecer , então a mina está em queda livre (pois a mina não pode estar num terreno opaco e portanto estarà em Água/Ar), oque 
-implica que ela cairá para fora do mapa(0 posições afetadas por esta mina).
-Caso a posição por debaixo da mina seja válida , então começamos por testar se ela está no ar , e depois testamos se a posição para onde ela vai ,ou fica,
-possui alguma minhoca (que não o dono) que a possa ativar, e retorna o objeto tendo em conta todas estas
-condições (É de notar que a ordem pela qual se faz a verificacao se está no ar ou se ativaMina é indiferente,
-pois ambas são executadas de qualquer maneira , apenas temos de trocar o output).  --}
         _ -> error "impossivel"                
     | otherwise = Left ob
                     where proxPos = movePosicao dir pos
@@ -170,13 +203,6 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = 
                                                             ,tempoDisparo=Just (k-1)
                                                             ,donoDisparo=n}
                                             else Right []
-{--Para o caso da dinamite , primeiro verificamos se ela está na iminência de explodir , se isso se verificar retorna a lista das posicoes afetadas
-com os respetivos danos ,se não, ela testa se a posicao para onde a dinamite quer ir é valida (se nao for indica que nao haverá danos causados).
-Depois disso verifica se a dinamite ainda está a efetuar um movimento do tipo parabola e , se este for o caso , e se a proxima posição deste 
-movimento for livre,a dinamite desloca se para esse mesmo local , se isso não se verificar , a função testa se a posição abaixo da dinamite é livre.
-Se a nova posição for livre,então a dinamite desce uma unidade e fica nessa posição , avançando no tempo , caso isso não se verifique,
-a minha continua na mesma posição e avança no tempo(isto acontece pois indica nos que a dinamite encontra se numa condição em que apenas pode permanecer 
-no sitio onde está).--}
                             Mina->  if k==0 then Right(explode pos 1 1 3)
                                      else   if ePosicaoValida proxPos dim then
                                                 Left Disparo{direcaoDisparo= Norte
@@ -206,6 +232,15 @@ aplicaDanos listaDanos Estado{objetosEstado=lOb,minhocasEstado = lme,mapaEstado 
         where novaLista = filter (\(pos,_) -> ePosicaoValida pos dim) listaDanos
               listaDanosFinal = somaPar novaLista
               dim = dimensaoMatriz mapa
+{- |aplicaObjetos| Função responsável por aplicar o estado de iminência de explosão nos barrís existentes 
+
+
+
+==   __Exemplo de uso__:
+
+  Se existe uma explosão  ,e se existe um outro barril que esteja dentro da área de explosão  , este barril irá de forma consequente , entrar em estado de iminência de explosão 
+
+Este caso funciona para qualquer barril dentro da lista de objetos que esteja na range de explosão -}
 aplicaObjetos :: Danos -> [Objeto] -> [Objeto]
 aplicaObjetos _ [] = []
 aplicaObjetos [] l = l
@@ -218,12 +253,23 @@ aplicaObjetos lista (x:xs)
                 | otherwise = funcAux t ob
               funcAux _ ob@Disparo{direcaoDisparo=_,posicaoDisparo=_,tipoDisparo=_,tempoDisparo=_,donoDisparo=_} = ob
 
+{- | funcaocv | Função Auxiliar usada para calcular a diferença de vida/dano quando uma minhoca está dentro da área de uma explosão (Usada na 'aplicaMinhocas')
 
+
+
+==   __Se Dano < HP da minhoca__:
+
+   Retorna Minhoca Viva (HP da minhoca - Dano)
+
+==   __Se Dano > HP da Minhoca__: 
+
+   Retorna Minhoca Morta   -}  
 funcaocv :: Int -> Int -> VidaMinhoca
 funcaocv vida dano 
  | vida - dano < 0  = Morta
  | otherwise  = Viva danoaplicado
  where danoaplicado = vida - dano
+{- | aplicaMinhocas | Função responsável por aplicar os 'Danos' previamente calculados a uma lista de minhocas , verifica se a minhoca(á qual está a aplicar o dano) está viva -} 
 aplicaMinhocas :: Danos -> [Minhoca] -> [Minhoca]
 aplicaMinhocas _ [] = []
 aplicaMinhocas [] l = l
@@ -242,12 +288,14 @@ aplicaMinhocas danos (viva@Minhoca{vidaMinhoca = Viva k  ,posicaoMinhoca = Just 
                                     ,minaMinhoca = m4,bazucaMinhoca = m5}
            | otherwise = fAuxiliar ds m
 aplicaMinhocas _ _ = error "wow, impossivel"
-
+{- | aplicaMapa | Função responsável por destruir todos os terrenos 'Terra' que estejam dentro da área de explosão , previamente definida em 'Danos' -} 
 aplicaMapa :: Danos -> Mapa -> Mapa
 aplicaMapa [] mapa = mapa
 aplicaMapa ((pos,_):xs) mapa 
     = aplicaMapa xs (destroiPosicao pos mapa)
 
+{- | somaPar | Com uma lista , previamente filtrada , de 'Danos' ( i.e , apenas posições dentro do mapa), para todas as posições iguais soma os respetivos danos ,
+ obtendo uma lista final onde não há posições repetidas   -} 
 somaPar :: Danos -> Danos
 somaPar [] = []
 somaPar [(p,d)] = [(p,d)]

@@ -54,6 +54,7 @@ movePosicao direction (i,j) | direction == Norte = (i-1,j)
                             | direction == Sudeste = (i+1,j+1)
                             | otherwise =  (i+1,j-1)
 
+{- | ePosicaoValida | Função responsável verificar se uma posição está dentro de uma matriz -}
 ePosicaoValida :: Posicao -> Dimensao -> Bool
 ePosicaoValida(x,y)(i,j) = x>=0 && y>=0 && i>=x && j>=y
 
@@ -125,7 +126,7 @@ encontraPosicaoMatriz (x,y) (h:t) | length t >=x && length h > y = fAux (x,y)(h:
                   fAux (i,j) (x1:xs) | i==0 = fAux (i,j-1) [tail x1]
                                     | otherwise = fAux(i-1,j) xs
                   fAux _ _ = error "deu erro"
-
+{- | encontraPosicaoMatriz1 | Função responsável por encontrar o 'Terreno' numa dada posição da matriz (diferente da encontraPosicaoMatriz , esta retorna um 'Terreno' , usado nas fichas posteriores para retorno de terrenos sem "Maybe" (mais fácil de usar)) -}
 encontraPosicaoMatriz1 :: Posicao -> Matriz a ->  a
 encontraPosicaoMatriz1 _ [] = undefined
 encontraPosicaoMatriz1 (x,y) (h:t) | length t >=x && length h > y = fAux (x,y)(h:t)

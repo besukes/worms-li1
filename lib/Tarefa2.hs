@@ -3,6 +3,14 @@ Module      : Tarefa2
 Description : Efetuar jogadas.
 
 Módulo para a realização da Tarefa 2 de LI1\/LP1 em 2025\/26.
+
+
+O codigo torna se dificil de ler com tantos "ifs" e "elses" mas torna o codigo bem menos extenso
+e leva a que nao tenha de se definir varias funcoes que chamam varios elementos (oque podia piorar a perfomance)
+pois podemos executar a jogada numa só função que calcula os valores necessários apenas uma vez 
+efetivamente dividir o código desta forma tornou a correção de bugs mais eficiente pois os estados
+são todos definidos caso-a-caso pelo que é mais fácil detetar o erro (observando o feedback)
+
 -}
 module Tarefa2 where
 
@@ -11,8 +19,8 @@ import Tarefa1(validaEstado)
 import Tarefa0_2025(eTerrenoDestrutivel,destroiPosicao,encontraQuantidadeArmaMinhoca,
                     ePosicaoEstadoLivre,adicionaObjeto,estaNoAr,testaBarril,testaMinhoca)
 
-{-- | testaMinhocasObjetos | responsável por testar se para um tipo de arma a minhoca tem munição suficiente 
- e ,se para o mesmo número de minhoca ,já existe um disparo desse tipo na lista de objetos pertencente à mesma--}
+{- | testaMinhocasObjetos | responsável por testar se para um tipo de arma a minhoca tem munição suficiente 
+ e ,se para o mesmo número de minhoca ,já existe um disparo desse tipo na lista de objetos pertencente à mesma-}
 testaMinhocasObjetos :: NumMinhoca -> Jogada -> Maybe Minhoca -> [Objeto] -> Bool
 testaMinhocasObjetos _ _ Nothing _ = False
 testaMinhocasObjetos _ _ (Just (Minhoca{vidaMinhoca=Morta})) _ = False
@@ -26,8 +34,15 @@ testaMinhocasObjetos n (Dispara  arma  _) (Just minhoca@(Minhoca{vidaMinhoca=Viv
                     | otherwise = ftestaObjeto n1 arma1 t
 testaMinhocasObjetos _ _ _ _ = error "impossivel"
 
-{-- | aplicaJogada | é uma funcao que para uma dada minhoca , um tipo de arma e numero de minhoca (anteriormente verificados),
-segue uma serie de condições e aplica a devida jogada --}
+{- | aplicaJogada | é uma funcao que para uma dada minhoca , um tipo de arma e numero de minhoca (anteriormente verificados),
+segue uma serie de condições e aplica a devida jogada
+
+== __Justificação do uso de uma minhoca com Patterns Not matched:__
+
+Apesar do haskell considerar a "Just Minhoca" (que se encontra no where desta função) como "Patterns Not matched"
+                é feita a devida verificao da minhoca ANTES desta ser usada , pelo que só é calculada a Minhoca caso esta possua posicao
+                e esteja viva...
+ -}
 aplicaJogada :: NumMinhoca -> Jogada -> Estado -> Estado
 aplicaJogada iM jogada@(Dispara  arma  dir) estado@Estado{objetosEstado = objetos,minhocasEstado = minhocas , mapaEstado = mapa}
     | verificacao = case arma of
@@ -78,9 +93,7 @@ aplicaJogada iM jogada@(Dispara  arma  dir) estado@Estado{objetosEstado = objeto
                                         ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
                                         ,minaMinhoca = m4,bazucaMinhoca = m5} 
                                         = encontraIndiceLista iM minhocas
-                {--Apesar do haskell considerar a "Just Minhoca" de cima como "Patterns unmatched"
-                é feita a devida verificao da minhoca ANTES desta ser usada , pelo que só é calculada a Minhoca caso esta possua posicao
-                e esteja viva...--}
+                
                   dimensao = dimensaoMatriz mapa
                   moverPos = movePosicao dir (i,j)
                   eposvalida = ePosicaoValida moverPos dimensao
@@ -147,25 +160,63 @@ aplicaJogada iM jogada@(Dispara  arma  dir) estado@Estado{objetosEstado = objeto
                                                 ,dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}) minhocasLista
                                                     , mapaEstado = mapa}
 aplicaJogada _ _ _ = error "impossivel"
-
+{- |calculaPosObjeto| Função que verifica se é possível fazer a movimentação de um objeto para a sua próxima posição, caso contrário permanece na mesma-}
 calculaPosObjeto :: Bool -> Posicao -> Posicao -> Posicao
 calculaPosObjeto posLivre posAtual proxPos | posLivre = proxPos
                                            | otherwise = posAtual
+{- |calculaVida| Função que verifica se uma 'Minhoca' está Viva e se está na água
+
+== __Minhoca Morta:__
+
+Retorna VidaMinhoca = Morta
+
+== __Minhoca Viva Dentro da Água:__
+
+Retorna VidaMinhoca = Morta
+
+== __Minhoca Viva fora da Água:__
+
+Retorna VidaMinhoca = Viva k (sendo k o valor da vida antes de se aplicar a verificação) 
+-}
 calculaVida :: Bool -> VidaMinhoca -> VidaMinhoca
 calculaVida _ Morta = Morta
 calculaVida naoNaAgua (Viva k) | naoNaAgua = Viva k
                                | otherwise = Morta
-
+{- | existeminhoca | Função responsável por verificar se existe uma minhoca viva ,
+ usado no 'efetuaJogada' como verificação pois uma minhoca morta não se mexe 
+-}
 existeminhoca ::  Maybe Minhoca -> Bool
 existeminhoca Nothing  = False
 existeminhoca (Just (Minhoca{vidaMinhoca=Morta})) = False
 existeminhoca (Just (Minhoca{vidaMinhoca = Viva _})) = True
+{- | efetuarmove| responsável por fazer a movimentação da minhoca , que posteriormente é usado no efetuaJogada , verifica se a minhoca está no ar/água
+, se irá se movimentar para água ou 
+se irá tentar movimentar para terreno opaco/objeto 
 
+== __Está no 'Ar', Existe um 'Barril' , Existe uma 'Minhoca':__ 
+Não existe movimento , retorna estado atual
+
+== __Fora do mapa:__
+
+Retorna estado novo com essa minhoca a ter 'vidaMinhoca' 'Morta' e 'posicaoMinhoca' = Nothing
+
+== __Movimenta-se para a água:__
+
+Retorna estado novo com essa minhoca a ter 'vidaMinhoca' 'Morta' e a sua posição será a posição para onde se moveu
+
+== __Se não se aplica a segunda , a terceira e "Está no 'Ar'":__
+
+Retorna estado novo , com as novas alterações , verifica antes se esta posição não é ocupada por um terreno /opaco/ /'Barril'/ /'Minhoca'/
+
+== __Justificação para o uso de uma minhoca com patterns not matched__:
+
+Pela mesma razão do 'aplicaJogada'
+-}
 efetuarmove :: NumMinhoca -> Jogada -> Estado -> Estado
 efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = minhocas , mapaEstado = mapa}
--- Está no ar , não existe movimento , retorna estado atual
+
  | estaNoAr mapa (i,j) && testaBarril (i+1,j) obj && testaMinhoca (i+1,j) minhocas = estadomover
- -- fora do mapa
+ 
  | not inmapa = Estado{objetosEstado = obj , mapaEstado = mapa , minhocasEstado = atualizaIndiceLista n 
     Minhoca{vidaMinhoca = Morta,
     posicaoMinhoca = Nothing,
@@ -174,7 +225,7 @@ efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = 
     dinamiteMinhoca = m3,
     minaMinhoca = m4,
     bazucaMinhoca = m5} minhocas}
-  --Movimenta-se para a água
+
  | encontraPosicaoMatriz1 chegada mapa == Agua  && verificaPos
   = Estado{objetosEstado = obj , mapaEstado = mapa , minhocasEstado = atualizaIndiceLista n 
     Minhoca{vidaMinhoca = Morta,
@@ -184,7 +235,7 @@ efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = 
     dinamiteMinhoca = m3,
     minaMinhoca = m4,
     bazucaMinhoca = m5} minhocas}
- -- Válida para maior parte
+ 
  | otherwise = if not verificaPos then estadomover
                else Estado{objetosEstado = obj , minhocasEstado = atualizaIndiceLista n 
                             Minhoca{vidaMinhoca = Viva k ,
@@ -213,20 +264,5 @@ efetuaJogada n jogada@(Dispara _ _) estado@Estado{objetosEstado = _ ,minhocasEst
 efetuaJogada n move@(Move _) estadomover@Estado{objetosEstado = _ ,minhocasEstado = me, mapaEstado = _}
     | n >= 0 && existeminhoca (encontraIndiceLista n me) && validaEstado estadomover = efetuarmove n move estadomover
     | otherwise = estadomover
-{-- o codigo torna se dificil de ler com tantos "ifs" e "elses" mas torna o codigo bem menos extenso
-e leva a que nao tenha de se definir varias funcoes que chamam varios elementos (oque podia piorar a perfomance)
-pois podemos executar a jogada numa só função que calcula os valores necessários apenas uma vez--}
-{--efetivamente dividir o código desta forma tornou a correção de bugs mais eficiente pois os estados
-são todos definidos caso-a-caso pelo que é mais fácil detetar o erro (observando o feedback)--}
 
-{--consideramos que a função efetuaJogada demonstrou se eficiente pois , para um Disparo , apenas
-percorre a lista das Minhocas 1 veze e a dos objetos 1 + (n^2) vezes , sendo 
-n o numero de objetos numa lista, para validar o estado(percorre (n^2) vezes para verificar que nao existe um
-barril na mesma posicao de um disparo(que nao seja bazuca) ou para verificar
-se para o mesmo tipo de disparo existe outro objeto com o mesmo nome)
- , 2 vezes a lista das Minhocas e 1 vez a lista dos objetos nas funcoes da Tarefa2
-(percorre a lista das Minhocas a primeira vez para encontrar a minhoca de indice "n" e depois para alterar
-a municao dessa mesma minhoca.
-Percorre a lista dos objetos para verificar se o Disparo pode ser efetuado ,i.e, se nao existe
-um disparo para a mesma arma com o mesmo indice de minhoca nessa lista)--}
 

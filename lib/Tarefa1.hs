@@ -46,7 +46,7 @@ validaObjeto ((Disparo{posicaoDisparo = (i,j),tipoDisparo = arma,direcaoDisparo 
                       testaposicao = ePosicaoMapaLivre (i,j) m && testaBarril(i,j) t1
                       novoEstado = Estado {mapaEstado = m ,objetosEstado = t1 , minhocasEstado = me}
 validaObjeto _ _ _ = error "Impossivel parar aqui"
--- | Funcao que verifica a posicao anterior de um projetil
+{- |roda180| Funcao que verifica a posicao anterior de um projetil -}
 roda180:: (Posicao,Direcao) -> Posicao
 roda180((i,j) , dir)| dir == Norte = (i+1,j)
                     | dir == Sul = (i-1,j) 
@@ -57,11 +57,11 @@ roda180((i,j) , dir)| dir == Norte = (i+1,j)
                     | dir == Sudeste = (i-1,j-1)
                     | dir == Sudoeste = (i-1,j+1)
                     | otherwise = error "impossivel"
--------- | Funcao que testa se o mapa esta valido---------------------------------------------------------------------------------
+{-|testaMapa | Função que testa se o 'Mapa' está válido -}
 testaMapa :: Mapa -> Bool
 testaMapa [] = False
 testaMapa (h:t) = eMatrizValida (h:t)
---- | Verifica se as minhocas tem uma posicao e vida concordantes com a posicao das mesmas e se estao numa posicao valida 
+{- |validaMinhocas| Função que verifica se as 'Minhoca's tem uma 'posicao' e vida concordantes com a posicao das mesmas e se estao numa posicao valida -}
 validaMinhocas :: [Minhoca] -> Estado -> Bool
 validaMinhocas [] _ = True
 validaMinhocas ((Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Viva _}):_) _ = False
@@ -85,7 +85,7 @@ validaMinhocas ((Minhoca{posicaoMinhoca = Just (i,j),
                         where estado = Estado{objetosEstado = obEstado , minhocasEstado = t1,mapaEstado = mapa} 
 validaMinhocas _ _ = error "Impossivel parar aqui"
 --------------------------------------------------------------------------------------------------------------------------------------
--- | Função principal da Tarefa 1. Recebe um estado e retorna se este é válido ou não.
+{- |validaEstado| Função principal da Tarefa 1. Recebe um estado e retorna se este é válido ou não.-}
 validaEstado :: Estado -> Bool
 validaEstado Estado{objetosEstado=[] , minhocasEstado = [] , mapaEstado = m} 
         =testaMapa m
