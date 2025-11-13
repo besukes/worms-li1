@@ -43,6 +43,9 @@ avancaObjetoJogada e objetos (i,objeto') = if elem objeto' objetos
     then avancaObjeto e i objeto'
     else Left objeto'
 
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------------------------------------------------------
 -- | Para um número de ticks desde o início da tática, dado um estado, determina a próxima jogada.
 jogadaTatica :: Ticks -> Estado -> (NumMinhoca,Jogada)
 jogadaTatica t e = undefined
@@ -64,11 +67,17 @@ calculaPosicoes (i,j) | i>=0 = calculaLinha i j ++ calculaPosicoes (i-1,j)
           calculaLinha ind coluna 
             | coluna >= 0 = (ind,coluna):calculaLinha ind (coluna-1)
             | otherwise = []
------------------------------------------------------------------------Exemplo----------------------------------------------------------------------
-m1 :: [[Terreno]]
+-----------------------------------------------------------------------Exemplos------------------------------------------------------------------------
+m1 :: Mapa
 m1 = [[Terra,Terra,Terra,Terra,Terra],
-                      [Terra,Terra,Terra,Terra,Terra],
-                      [Terra,Terra,Ar,Terra,Terra],
-                      [Terra,Terra,Terra,Terra,Terra],
-                      [Terra,Terra,Terra,Terra,Terra]]
+      [Terra,Terra,Terra,Terra,Terra],
+      [Terra,Terra,Ar,Terra,Terra],
+      [Terra,Terra,Terra,Terra,Terra],
+      [Terra,Terra,Terra,Terra,Terra]]
+m2 :: Mapa
+m2 = [[Ar,Ar,Ar,Ar,Ar]
+    ,[Ar,Ar,Ar,Ar,Ar]
+    ,[Ar,Terra,Ar,Ar,Ar]
+    ,[Terra,Terra,Terra,Terra,Agua]
+    ,[Pedra,Pedra,Pedra,Ar,Agua]]
 -----------------------------------------------------------------------------------------------
