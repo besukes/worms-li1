@@ -45,13 +45,32 @@ avancaObjetoJogada e objetos (i,objeto') = if elem objeto' objetos
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------
 
-----------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------
 -- | Para um número de ticks desde o início da tática, dado um estado, determina a próxima jogada.
 jogadaTatica :: Ticks -> Estado -> (NumMinhoca,Jogada)
-jogadaTatica t e = undefined
+jogadaTatica _ estado@Estado{minhocasEstado= [] , objetosEstado = obE , mapaEstado = mapa} = (0,Move Norte)
+jogadaTatica t estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa} 
+    | temDisparo = if null(procuraTerrenosTerra mapa) then 
+                                funcaoAvancaMinhocas estado temDisparo
+                              else destruirTerrenos estado
+    | otherwise = funcaoAvancaMinhocas estado temDisparo
+                        where temDisparo = temMunicaoMinhocas mE
 
+funcaoAvancaMinhocas :: Estado -> Bool -> (NumMinhoca,Jogada)
+funcaoAvancaMinhocas estado
+    False = if podeSairMapa estado then
+                indicacoes estado
+            else (0,Move Norte)
+funcaoAvancaMinhocas estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa} 
+    True= undefined
 
------------------------------------------------------------Encontrar todos os Terrenos Terra----------------------------------------------------------
+podeSairMapa :: Estado -> Bool
+podeSairMapa Estado{minhocasEstado= [] , objetosEstado = _ , mapaEstado = _} = False
+podeSairMapa Estado{minhocasEstado= _ , objetosEstado = _ , mapaEstado = []}  = False
+podeSairMapa Estado{minhocasEstado= (h:t) , objetosEstado = obE , mapaEstado = mapa}
+    = minhocaSaiMapa h obE mapa && podeSairMapa Estado{minhocasEstado= t , objetosEstado = obE , mapaEstado = mapa}
+
+---------------------------------------------------------------Encontrar todos os Terrenos Terra----------------------------------------------------------
 procuraTerrenosTerra :: Mapa -> [Posicao]
 procuraTerrenosTerra [] = []
 procuraTerrenosTerra m = funcaoTerrenoTerra m  $ calculaPosicoes $ dimensaoMatriz m
@@ -80,4 +99,12 @@ m2 = [[Ar,Ar,Ar,Ar,Ar]
     ,[Ar,Terra,Ar,Ar,Ar]
     ,[Terra,Terra,Terra,Terra,Agua]
     ,[Pedra,Pedra,Pedra,Ar,Agua]]
------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+temMunicaoMinhocas :: [Minhoca] -> Bool
+temMunicaoMinhocas l = foldr ((&&).municaoUmaMinhoca) False l
+
+municaoUmaMinhoca :: Minhoca -> Bool
+municaoUmaMinhoca Minhoca{jetpackMinhoca = mun1 , bazucaMinhoca = mun2,escavadoraMinhoca=mun3,minaMinhoca=mun4,dinamiteMinhoca=mun5} 
+        = mun1 >0 && mun2 > 0 && mun3 >0 && mun4 > 0 && mun5 >0
+
+
