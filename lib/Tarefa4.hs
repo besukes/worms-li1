@@ -43,34 +43,47 @@ avancaObjetoJogada e objetos (i,objeto') = if elem objeto' objetos
     then avancaObjeto e i objeto'
     else Left objeto'
 
-----------------------------------------------------------------------------------------------------------------------------------------------------
-
----------------------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------Funcao Principal da Tarefa4----------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -- | Para um número de ticks desde o início da tática, dado um estado, determina a próxima jogada.
 jogadaTatica :: Ticks -> Estado -> (NumMinhoca,Jogada)
 jogadaTatica _ Estado{minhocasEstado= [] , objetosEstado = _ , mapaEstado = _} = (0,Move Norte)
 jogadaTatica t estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa} 
-    | temDisparo = if null(procuraTerrenosTerra mapa) then 
+    | temDisparo =  if null(procuraTerrenosTerra mapa) then 
                                 funcaoAvancaMinhocas estado temDisparo
-                              else destruirTerrenos estado
+                    else destruirTerrenos estado
     | otherwise = funcaoAvancaMinhocas estado temDisparo
                         where temDisparo = temMunicaoMinhocas mE
---------------------------------------------------------------Pondera Qual a melhor minhoca para Avancar---------------------------------------------------------
+
+destruirTerrenos :: Estado -> (NumMinhoca,Jogada)
+destruirTerrenos e = undefined
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------Pondera Qual a melhor minhoca para Avancar-----------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 funcaoAvancaMinhocas :: Estado -> Bool -> (NumMinhoca,Jogada)
-funcaoAvancaMinhocas estado
-    False = if podeSairMapa estado then
-                indicacoes estado
+funcaoAvancaMinhocas estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa} 
+    False = if podeDestruirMinhoca estado then
+                indicacoes (minhocaSaiMapa mE obE mapa)
             else (0,Move Norte)
 funcaoAvancaMinhocas estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa} 
     True= undefined
+   
+indicacoes :: [(NumMinhoca,Jogada,Bool)] -> (NumMinhoca,Jogada)
+indicacoes e = undefined
 
-podeSairMapa :: Estado -> Bool
-podeSairMapa Estado{minhocasEstado= [] , objetosEstado = _ , mapaEstado = _} = False
-podeSairMapa Estado{minhocasEstado= _ , objetosEstado = _ , mapaEstado = []}  = False
-podeSairMapa Estado{minhocasEstado= (h:t) , objetosEstado = obE , mapaEstado = mapa}
-    = minhocaSaiMapa h obE mapa && podeSairMapa Estado{minhocasEstado= t , objetosEstado = obE , mapaEstado = mapa}
+minhocaSaiMapa :: [Minhoca] -> [Objeto] -> Mapa -> [(NumMinhoca,Jogada,Bool)]
+minhocaSaiMapa [] _ _ = [(0,Move Norte,False)]
+minhocaSaiMapa _ _ [] = [(0,Move Norte,False)]
+minhocaSaiMapa (h:t) lOb mapa =  undefined
 
----------------------------------------------------------------Encontrar todos os Terrenos Terra----------------------------------------------------------
+podeDestruirMinhoca :: Estado -> Bool
+podeDestruirMinhoca estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa}  
+    = undefined
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------Encontrar todos os Terrenos Terra------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 procuraTerrenosTerra :: Mapa -> [Posicao]
 procuraTerrenosTerra [] = []
 procuraTerrenosTerra m = funcaoTerrenoTerra m  $ calculaPosicoes $ dimensaoMatriz m
@@ -85,11 +98,13 @@ calculaPosicoes (i,j) | i>=0 = calculaLinha i j ++ calculaPosicoes (i-1,j)
           calculaLinha ind coluna 
             | coluna >= 0 = (ind,coluna):calculaLinha ind (coluna-1)
             | otherwise = []
-------------------------------------------------------------Verificar Municao Minhocas-----------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------Verificar Municao Minhocas-----------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 temMunicaoMinhocas :: [Minhoca] -> Bool
-temMunicaoMinhocas l = foldr ((&&).municaoUmaMinhoca) False l
+temMunicaoMinhocas l = foldr ((||).municaoUmaMinhoca) False l
 municaoUmaMinhoca :: Minhoca -> Bool
 municaoUmaMinhoca Minhoca{jetpackMinhoca = mun1 , bazucaMinhoca = mun2,escavadoraMinhoca=mun3,minaMinhoca=mun4,dinamiteMinhoca=mun5} 
-        = mun1 >0 && mun2 > 0 && mun3 >0 && mun4 > 0 && mun5 >0
+        = mun1 >0 || mun2 > 0 || mun3 >0 || mun4 > 0 || mun5 >0
 
 
