@@ -48,14 +48,14 @@ avancaObjetoJogada e objetos (i,objeto') = if elem objeto' objetos
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 -- | Para um número de ticks desde o início da tática, dado um estado, determina a próxima jogada.
 jogadaTatica :: Ticks -> Estado -> (NumMinhoca,Jogada)
-jogadaTatica _ estado@Estado{minhocasEstado= [] , objetosEstado = obE , mapaEstado = mapa} = (0,Move Norte)
+jogadaTatica _ Estado{minhocasEstado= [] , objetosEstado = _ , mapaEstado = _} = (0,Move Norte)
 jogadaTatica t estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa} 
     | temDisparo = if null(procuraTerrenosTerra mapa) then 
                                 funcaoAvancaMinhocas estado temDisparo
                               else destruirTerrenos estado
     | otherwise = funcaoAvancaMinhocas estado temDisparo
                         where temDisparo = temMunicaoMinhocas mE
-
+--------------------------------------------------------------Pondera Qual a melhor minhoca para Avancar---------------------------------------------------------
 funcaoAvancaMinhocas :: Estado -> Bool -> (NumMinhoca,Jogada)
 funcaoAvancaMinhocas estado
     False = if podeSairMapa estado then
@@ -74,7 +74,6 @@ podeSairMapa Estado{minhocasEstado= (h:t) , objetosEstado = obE , mapaEstado = m
 procuraTerrenosTerra :: Mapa -> [Posicao]
 procuraTerrenosTerra [] = []
 procuraTerrenosTerra m = funcaoTerrenoTerra m  $ calculaPosicoes $ dimensaoMatriz m
-
 funcaoTerrenoTerra :: Mapa -> [Posicao] -> [Posicao]
 funcaoTerrenoTerra _ [] = []
 funcaoTerrenoTerra mapa l
@@ -86,23 +85,9 @@ calculaPosicoes (i,j) | i>=0 = calculaLinha i j ++ calculaPosicoes (i-1,j)
           calculaLinha ind coluna 
             | coluna >= 0 = (ind,coluna):calculaLinha ind (coluna-1)
             | otherwise = []
------------------------------------------------------------------------Exemplos------------------------------------------------------------------------
-m1 :: Mapa
-m1 = [[Terra,Terra,Terra,Terra,Terra],
-      [Terra,Terra,Terra,Terra,Terra],
-      [Terra,Terra,Ar,Terra,Terra],
-      [Terra,Terra,Terra,Terra,Terra],
-      [Terra,Terra,Terra,Terra,Terra]]
-m2 :: Mapa
-m2 = [[Ar,Ar,Ar,Ar,Ar]
-    ,[Ar,Ar,Ar,Ar,Ar]
-    ,[Ar,Terra,Ar,Ar,Ar]
-    ,[Terra,Terra,Terra,Terra,Agua]
-    ,[Pedra,Pedra,Pedra,Ar,Agua]]
--------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------Verificar Municao Minhocas-----------------------------------------------------------------------------------
 temMunicaoMinhocas :: [Minhoca] -> Bool
 temMunicaoMinhocas l = foldr ((&&).municaoUmaMinhoca) False l
-
 municaoUmaMinhoca :: Minhoca -> Bool
 municaoUmaMinhoca Minhoca{jetpackMinhoca = mun1 , bazucaMinhoca = mun2,escavadoraMinhoca=mun3,minaMinhoca=mun4,dinamiteMinhoca=mun5} 
         = mun1 >0 && mun2 > 0 && mun3 >0 && mun4 > 0 && mun5 >0
