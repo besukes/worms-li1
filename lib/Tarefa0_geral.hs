@@ -124,7 +124,7 @@ encontraPosicaoMatriz (x,y) (h:t) | length t >=x && length h > y = fAux (x,y)(h:
                   fAux (0,0) [[x1]] = Just x1
                   fAux (0,0) [h1:_] = Just h1
                   fAux (i,j) (x1:xs) | i==0 = fAux (i,j-1) [tail x1]
-                                    | otherwise = fAux(i-1,j) xs
+                                     | otherwise = fAux(i-1,j) xs
                   fAux _ _ = error "deu erro"
 {- | encontraPosicaoMatriz1 | Função responsável por encontrar o 'Terreno' numa dada posição da matriz (diferente da encontraPosicaoMatriz , esta retorna um 'Terreno' , usado nas fichas posteriores para retorno de terrenos sem "Maybe" (mais fácil de usar)) -}
 encontraPosicaoMatriz1 :: Posicao -> Matriz a ->  a
@@ -134,7 +134,7 @@ encontraPosicaoMatriz1 (x,y) (h:t) | length t >=x && length h > y = fAux (x,y)(h
             where fAux :: Posicao -> Matriz a ->  a
                   fAux(0,0) (h3:_) = head h3
                   fAux (i,j) ((_:t1):xs) | i==0 = fAux (i,j-1) [t1]
-                                          | otherwise = fAux(i-1,j) xs
+                                         | otherwise = fAux(i-1,j) xs
                   fAux _ _ = error "Matriz Vazia"
 
 
