@@ -106,9 +106,6 @@ municaoUmaMinhoca Minhoca{jetpackMinhoca = mun1 , bazucaMinhoca = mun2,escavador
 temMunicaoArma :: Minhoca -> Bool
 temMunicaoArma Minhoca{bazucaMinhoca = mun1,minaMinhoca=mun2,dinamiteMinhoca=mun3} 
     = mun1 > 0 || mun2 >0 || mun3 >0
-temMunicaoJetpack :: Minhoca -> Bool 
-temMunicaoJetpack Minhoca{jetpackMinhoca = mun1}
-    = mun1>0
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --------------------------------------------------Verifica se uma Minhoca Consegue Chegar a uma Posicao-----------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -123,26 +120,41 @@ consegueChegarP (x,y) mapa indice ticks Minhoca{jetpackMinhoca = mun1 ,posicaoMi
     | x == xi && y == yi = (indice,calculaJogada (x,y) (dimensaoMatriz mapa),ticks,True)
     | otherwise =  undefined
 
-filtraResultado :: [(NumMinhoca,Jogada,Ticks,Bool)] -> (NumMinhoca,Jogada,Ticks,Bool)
-filtraResultado _ = undefined
-
-
-saiDoMapa :: Mapa -> Minhoca -> NumMinhoca -> Dimensao -> (NumMinhoca,Jogada,Ticks,Bool)
-saiDoMapa _  Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _ _= (0,Move Norte,0,False)
-saiDoMapa _  Minhoca{posicaoMinhoca = Just _,vidaMinhoca = Morta} _ _= (0,Move Norte,0,False)
-saiDoMapa mapa minhoca@Minhoca{jetpackMinhoca = _ ,posicaoMinhoca = Just (xi,yi),vidaMinhoca = Viva _} indice (_,dY)
-    | xi == 0 = (indice,Move Norte,1,True)
-    | otherwise = if yi == dY then (indice,Move Este,1,True)
-                  else if yi == 0 then (indice,Move Oeste,1,True)
-                       else filtraResultado(chegaNaPosicao (extremosMatriz(posicoesExtremos (dimensaoMatriz mapa))) mapa (minhoca,indice))
+calculaJogada = undefined
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------Verifica se uma Minhoca sai do Mapa e retorna o Caminho mais proximo para tal-----------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+{- Funcao que filtra o Caminho mais proximo para a minhoca Sair do Mapa -}
+filtraResultado :: [[[Posicao]]] -> [Posicao] -- [Posicao] = a <=> [[a]] -> a
+filtraResultado [] = []
+filtraResultado ([]:u) = filtraResultado u
+filtraResultado ((h:y):u) = fAux (y:u) (length h) h
+            where fAux :: [[[Posicao]]] -> Int -> [Posicao] -> [Posicao]
+                  fAux [] _ l = l
+                  fAux ([]:t) n l = fAux t n l
+                  fAux ((h1:t):t1) n l | novoIndice <= n = fAux (t:t1) novoIndice h1
+                                       | otherwise = fAux (t:t1) n l
+                            where novoIndice = length h1
+{- Funcao Principal de verificar se a minhoca sai do mapa -}
+saiDoMapa :: Mapa -> Minhoca -> NumMinhoca -> Estado -> [(NumMinhoca,[Posicao],Bool)]
+saiDoMapa _  Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _ _= [(0,[],False)]
+saiDoMapa _  Minhoca{posicaoMinhoca = Just _,vidaMinhoca = Morta} _ _= [(0,[],False)]
+saiDoMapa mapa minhoca@Minhoca{jetpackMinhoca = _ ,posicaoMinhoca = Just (xi,yi),vidaMinhoca = Viva _} indice estado
+    | xi == 0 = [(indice,[(xi-1,yi)],True)]
+    | otherwise = if yi == dY then [(indice,[(xi,yi+1)],True)]
+                  else if yi == 0 then [(indice,[(xi,yi-1)],True)]
+                       else [(indice,lPosicao,boolean)]
+        where lPosicao = filtraResultado (map (\h -> algoritmoPosicao h (xi,yi) minhoca True True estado [[(xi,yi)]]) (extremosMatrizFiltra(posicoesExtremos dim)))
+              boolean = not (null lPosicao)
+              dim@(_,dY) = dimensaoMatriz mapa
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------Calcula os Extremos de um Mapa-----------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-extremosMatriz :: [Posicao] -> [Posicao]
-extremosMatriz [] = []
-extremosMatriz (h:t) | elem h t = extremosMatriz t
-                     | otherwise = h:extremosMatriz t
+extremosMatrizFiltra :: [Posicao] -> [Posicao]
+extremosMatrizFiltra [] = []
+extremosMatrizFiltra (h:t) | elem h t = extremosMatrizFiltra t
+                           | otherwise = h:extremosMatrizFiltra t
 posicoesExtremos :: Dimensao -> [Posicao]
 posicoesExtremos (i,j) = calculaLinhas (i,j) (i,j) ++ calculaColunas (i,j) (i,j)
     where calculaLinhas :: Dimensao -> Dimensao -> [Posicao]
@@ -155,8 +167,8 @@ posicoesExtremos (i,j) = calculaLinhas (i,j) (i,j) ++ calculaColunas (i,j) (i,j)
                                        | d2==0 = (x,0):calculaColunas(d1,d2) (x-1,y)
                                        | d1==0 = (0,y):calculaColunas(d1,d2-y) (x,y)
                                        | otherwise = (d1,d2):calculaColunas(d1-1,d2) (x,y)
-
-----------------------------------------------------------------------Mapas------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------Testes-------------------------------------------------------------------------------------------
 m1 :: Mapa
 m1 = [[Terra,Terra,Terra,Terra,Terra],
       [Terra,Terra,Terra,Terra,Terra],
@@ -166,9 +178,30 @@ m1 = [[Terra,Terra,Terra,Terra,Terra],
 m2 :: Mapa
 m2 = [[Ar,Ar,Ar,Ar,Ar]
     ,[Ar,Ar,Ar,Ar,Ar]
-    ,[Ar,Terra,Ar,Ar,Ar]
+    ,[Ar,Ar,Ar,Ar,Ar]
     ,[Terra,Terra,Terra,Terra,Agua]
     ,[Pedra,Pedra,Pedra,Ar,Agua]]
+estadoTeste :: Estado
+estadoTeste = Estado{objetosEstado = [] ,minhocasEstado = [minhoca1,minhoca2] , mapaEstado = m2}
+estadoTest2 :: Estado
+estadoTest2 = Estado{objetosEstado = [] ,minhocasEstado = [minhoca1] , mapaEstado = m1}
+
+minhoca1 :: Minhoca
+minhoca1 = Minhoca{posicaoMinhoca = Just (2,2),
+ vidaMinhoca = Viva 1,
+  jetpackMinhoca = 10 , 
+  bazucaMinhoca = 10 ,
+   escavadoraMinhoca = 10,
+    minaMinhoca = 10,
+     dinamiteMinhoca = 10}
+minhoca2 :: Minhoca
+minhoca2 = Minhoca{posicaoMinhoca = Just (2,4),
+ vidaMinhoca = Viva 1,
+  jetpackMinhoca = 10 , 
+  bazucaMinhoca = 10 ,
+   escavadoraMinhoca = 10,
+    minaMinhoca = 10,
+     dinamiteMinhoca = 10}
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ---------------------------------------Algoritmo que verifica se uma Minhoca chega a uma posicao e retorna todas as posicoes movimentacoes dela-----------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -177,7 +210,7 @@ algoritmoPosicao posPretendida@(p1,p2) posInicial
         minhoca@Minhoca{posicaoMinhoca = Just posAtual@(x,y) ,jetpackMinhoca = _} movEsquerda movDireita estado@Estado{mapaEstado=mapa} l
     | encontraPosicaoMatriz1 posAtual mapa == Agua = []
     | estaNoAr mapa posAtual = undefined
-    | p1==x && p2==y = []
+    | p1==x && p2==y = [[(x,y)]]
     | otherwise =   if dX <= 0 then 
                         if movEsquerda then 
                             algoritmoEsquerda posPretendida posInicial minhoca movDireita estado l
