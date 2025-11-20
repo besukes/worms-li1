@@ -66,7 +66,7 @@ destruirTerrenos e = undefined
 funcaoAvancaMinhocas :: Estado -> Bool -> (NumMinhoca,Jogada)
 funcaoAvancaMinhocas estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa} 
     False = if True then
-                indicacoes (minhocaSaiMapa mE obE mapa)
+                undefined
             else (0,Move Norte)
 funcaoAvancaMinhocas estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa} 
     True= undefined
@@ -74,10 +74,7 @@ funcaoAvancaMinhocas estado@Estado{minhocasEstado= mE , objetosEstado = obE , ma
 indicacoes :: [(NumMinhoca,Jogada,Bool)] -> (NumMinhoca,Jogada)
 indicacoes e = undefined
 
-minhocaSaiMapa :: [Minhoca] -> [Objeto] -> Mapa -> [(NumMinhoca,Jogada,Bool)]
-minhocaSaiMapa [] _ _ = [(0,Move Norte,False)]
-minhocaSaiMapa _ _ [] = [(0,Move Norte,False)]
-minhocaSaiMapa (h:t) lOb mapa =  undefined
+
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ---------------------------------------------------------------Encontrar todos os Terrenos de um dado Tipo------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------
