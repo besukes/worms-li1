@@ -209,14 +209,14 @@ algoritmoPosicao :: Posicao -> Posicao -> Minhoca -> Bool -> Bool -> Estado -> [
 algoritmoPosicao posPretendida@(p1,p2) posInicial
         minhoca@Minhoca{posicaoMinhoca = Just posAtual@(x,y) ,jetpackMinhoca = _
                         ,bazucaMinhoca=_,minaMinhoca = _,dinamiteMinhoca=_
-                        ,escavadoraMinhoca=_,vidaMinhoca = _} movEsquerda movDireita estado@Estado{mapaEstado=mapa} l@(h:t)
+                        ,escavadoraMinhoca=_,vidaMinhoca = _} movEsquerda movDireita estado@Estado{mapaEstado=mapa} l
     | not(ePosicaoValida posAtual (dimensaoMatriz mapa)) = []
     | encontraPosicaoMatriz1 posAtual mapa == Agua = []
     | estaNoAr mapa posAtual = 
             if movEsquerda || movDireita then
                 algoritmoNoAr posPretendida posInicial minhoca movEsquerda movDireita estado l
             else []
-    | p1==x && p2==y = (h:t)
+    | p1==x && p2==y = l
     | otherwise =   if dX <= 0 then 
                         if movEsquerda then 
                             algoritmoEsquerda posPretendida posInicial minhoca movDireita estado l
