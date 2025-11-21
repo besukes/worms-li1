@@ -229,6 +229,7 @@ algoritmoPosicao posPretendida@(p1,p2) posInicial
                                 algoritmoEsquerda posPretendida posInicial minhoca movDireita estado l
                               else []
             where dX = p1-x
+            
 algoritmoEsquerda :: Posicao -> Posicao -> Minhoca -> Bool -> Estado -> [[Posicao]] -> [[Posicao]]
 algoritmoEsquerda posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k 
                                         ,bazucaMinhoca=mB,dinamiteMinhoca=mD
@@ -279,6 +280,7 @@ algoritmoEsquerda posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMin
                           avancaParaBaixo = ePosicaoEstadoLivre posEsqBaixo estado
                           avancaParaCima = ePosicaoEstadoLivre posEsqCima estado
                           dim = dimensaoMatriz mapa
+
 algoritmoDireita :: Posicao -> Posicao -> Minhoca -> Bool -> Estado -> [[Posicao]] -> [[Posicao]]
 algoritmoDireita posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k 
                                         ,bazucaMinhoca=mB,dinamiteMinhoca=mD,escavadoraMinhoca=mE
@@ -329,6 +331,7 @@ algoritmoDireita posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinh
                           avancaParaBaixo = ePosicaoEstadoLivre posDirBaixo estado
                           avancaParaCima = ePosicaoEstadoLivre posDirCima estado
                           dim = dimensaoMatriz mapa
+
 algoritmoNoAr :: Posicao -> Posicao -> Minhoca -> Bool -> Bool -> Estado -> [[Posicao]]-> [[Posicao]]
 algoritmoNoAr posPretendida@(p1,_) posInicial Minhoca{posicaoMinhoca = Just posAtual@(x,y) ,jetpackMinhoca = mJ
         ,bazucaMinhoca=mB,minaMinhoca = mM,dinamiteMinhoca=mD
@@ -343,10 +346,12 @@ algoritmoNoAr posPretendida@(p1,_) posInicial Minhoca{posicaoMinhoca = Just posA
                      algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca= Just (x-1,y),
                                 jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
                                 escavadoraMinhoca=mE,vidaMinhoca=k} movEsquerda movDireita estado (((x-1,y):h):t)
+-----------------------------------------------------------------------------------------------------------------------------------
             else  algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca= Just proxPosEsq,
                                 jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
                                 escavadoraMinhoca=mE,vidaMinhoca=k} novoBoolEsq movDireita estado 
                                     (calculaLista proxPosEsq posInicial (h:t))
+-----------------------------------------------------------------------------------------------------------------------------------
     | movDireita = if validoDireita && validoCima && mJ >= (x-p1)
                 then algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca= Just (x,y+1),
                                 jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
@@ -355,10 +360,12 @@ algoritmoNoAr posPretendida@(p1,_) posInicial Minhoca{posicaoMinhoca = Just posA
                      algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca= Just (x-1,y),
                                 jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
                                 escavadoraMinhoca=mE,vidaMinhoca=k} movEsquerda movDireita estado (((x-1,y):h):t)
+--------------------------------------------------------------------------------------------------------------------------------------------
             else algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca= Just proxPosDir,
                                 jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
                                 escavadoraMinhoca=mE,vidaMinhoca=k} movEsquerda novoBoolDir estado 
                                     (calculaLista proxPosDir posInicial (h:t))
+----------------------------------------------------------------------------------------------------------------------------------------------
     | otherwise = []
             where posValidaEsq = ePosicaoValida (x,y-1) dim
                   validoEsquerda = posValidaEsq
@@ -376,6 +383,9 @@ algoritmoNoAr posPretendida@(p1,_) posInicial Minhoca{posicaoMinhoca = Just posA
                   proxPosDir = calculaPosicaoD validoDireita validoCima mS mL posInicial posAtual
                   novoBoolEsq = validoEsquerda || validoCima
                   novoBoolDir = validoDireita || validoCima
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------Funcoes Auxiliares da Funcao AlgoritmoNoAr-----------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 calculaPosicaoE :: Bool -> Bool -> Bool -> Bool -> Posicao -> Posicao -> Posicao 
 calculaPosicaoE vE vC mS mL posI (x,y)
     | vE && mL = (x,y-1)
@@ -390,37 +400,9 @@ calculaLista :: Posicao -> Posicao -> [[Posicao]] -> [[Posicao]]
 calculaLista pA pI (h:t)
     | pA==pI = [[pI]]
     | otherwise = (pA:h):t
-
+-----------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------
 {- TO DO LIST
 1- uma funcao que pega na posicao pretendida , na lista de listas de posicoes de possivel movimento da minhoca(funcao algoritmo) 
     e retorna a proxima jogada e um bool (pares),sendo a jogada o prox movimento da minhoca tendo em conta a lista de posicoes 
     (ATENCAO!! fazer o reverse dessa lista antes) e o bool sendo o caso da minhoca chegar ou nao a essa posicao-}
-                           
-                
-    
-
-
-{- else if validoEsquerda && mJ>0 then 
-                    [(x,y-1)]:algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca= Just (x,y-1),
-                                jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
-                                escavadoraMinhoca=mE,vidaMinhoca=k} movEsquerda movDireita estado ([(x,y-1)]:l)
-                else if mj >= (x-pi) then 
-                    [(x-1,y)]:algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca= Just (x-1,y),
-                                jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
-                                escavadoraMinhoca=mE,vidaMinhoca=k} movEsquerda movDireita estado ([(x-1,y)]:l)
-                    else algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca= Just posInicial,
-                                jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
-                                escavadoraMinhoca=mE,vidaMinhoca=k} False movDireita estado ([posInicial])
-        else  algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca= Just posInicial,
-                                jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
-                                escavadoraMinhoca=mE,vidaMinhoca=k} False movDireita estado ([posInicial])
-            where validoEsquerdo = ePosicaoValida (x,y-1) dim 
-                                    && not(eTerrenoOpaco(encontraPosicaoMatriz1 (x,y-1) mapa))
-                  validoCima = ePosicaoValida (x-1,y) dim 
-                                    && not(eTerrenoOpaco(encontraPosicaoMatriz1 (x-1,y) mapa))
-                  validoDireita = ePosicaoValida (x,y+1) dim 
-                                    && not(eTerrenoOpaco(encontraPosicaoMatriz1 (x,y+1) mapa))
-                  dim = dimensaoMatriz mapa
-                  municaoSubirSuficiente = mJ >= (x-p1)
-                  municaoLadoSuficiente = mJ> 0 -}
-
