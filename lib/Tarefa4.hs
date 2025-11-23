@@ -196,6 +196,11 @@ estadoTeste :: Estado
 estadoTeste = Estado{objetosEstado = [] ,minhocasEstado = [minhoca1,minhoca2] , mapaEstado = m2}
 estadoTest2 :: Estado
 estadoTest2 = Estado{objetosEstado = [] ,minhocasEstado = [minhoca1] , mapaEstado = m1}
+estadosUnidos1 :: Estado
+estadosUnidos1 = Estado {
+objetosEstado = [Disparo{posicaoDisparo = (2,0),direcaoDisparo = Norte,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}] 
+, minhocasEstado = [mi1,mi2] 
+,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Terra,Terra,Terra,Agua,Agua],[Pedra,Pedra,Pedra,Agua,Agua]]}
 
 minhoca1 :: Minhoca
 minhoca1 = Minhoca{posicaoMinhoca = Just (2,2),
@@ -213,6 +218,28 @@ minhoca2 = Minhoca{posicaoMinhoca = Just (2,3),
    escavadoraMinhoca = 10,
     minaMinhoca = 10,
      dinamiteMinhoca = 10}
+mi1 :: Minhoca
+mi1 = Minhoca{posicaoMinhoca = Just (1,1),
+ vidaMinhoca = Viva 59 ,
+  jetpackMinhoca = 10 , 
+  bazucaMinhoca = 10 ,
+   escavadoraMinhoca = 10,
+    minaMinhoca = 10,
+     dinamiteMinhoca = 10}      
+mi2 :: Minhoca
+mi2 = Minhoca{posicaoMinhoca = Just (2,3),
+ vidaMinhoca = Viva 1,
+  jetpackMinhoca = 10 , 
+  bazucaMinhoca = 10 ,
+   escavadoraMinhoca = 10,
+    minaMinhoca = 10,
+     dinamiteMinhoca = 10}
+
+objetoTeste :: Objeto
+objetoTeste = Disparo{posicaoDisparo = (2,0),direcaoDisparo = Sul,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}
+
+danoTodosOsDisparos :: Objeto -> Estado -> [Danos]
+danoTodosOsDisparos n estado = devolveTodosOsDanos (todosOsDisparos n) estado
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ---------------------------------------Algoritmo que verifica se uma Minhoca chega a uma posicao e retorna todas as posicoes movimentacoes dela------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -411,76 +438,60 @@ calculaLista :: Posicao -> Posicao -> [[Posicao]] -> [[Posicao]]
 calculaLista pA pI (h:t)
     | pA==pI = [[pI]]
     | otherwise = (pA:h):t
-mi1 :: Minhoca
-mi1 = Minhoca{posicaoMinhoca = Just (1,1),
- vidaMinhoca = Viva 59 ,
-  jetpackMinhoca = 10 , 
-  bazucaMinhoca = 10 ,
-   escavadoraMinhoca = 10,
-    minaMinhoca = 10,
-     dinamiteMinhoca = 10}      
-mi2 :: Minhoca
-mi2 = Minhoca{posicaoMinhoca = Just (2,3),
- vidaMinhoca = Viva 1,
-  jetpackMinhoca = 10 , 
-  bazucaMinhoca = 10 ,
-   escavadoraMinhoca = 10,
-    minaMinhoca = 10,
-     dinamiteMinhoca = 10}
-estadosUnidos1 :: Estado
-estadosUnidos1 = Estado {
-objetosEstado = [Disparo{posicaoDisparo = (2,0),direcaoDisparo = Norte,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}] 
-, minhocasEstado = [mi1,mi2] 
-,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Terra,Terra,Terra,Agua,Agua],[Pedra,Pedra,Pedra,Agua,Agua]]}
-
-
-funcaoalt :: Either Objeto Danos -> Estado -> Danos
-funcaoalt (Left ob) estado = funcaoalt( avancaObjeto estado 0 ob) estado
-funcaoalt (Right danos) _ = danos
-
-obj :: Objeto
-obj = Disparo{posicaoDisparo = (2,0),direcaoDisparo = Sul,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}
-
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------Funcoes que para um dado Objeto calculam a lista final de danos desse mesmo---------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
 todosOsDisparos :: Objeto -> [Objeto]
-todosOsDisparos dis = [calculaTodasDirecao dis Sul, calculaTodasDirecao dis Norte, calculaTodasDirecao dis Este , calculaTodasDirecao dis Oeste , calculaTodasDirecao dis Nordeste , calculaTodasDirecao dis Noroeste , calculaTodasDirecao dis Sudeste , calculaTodasDirecao dis Sudoeste ]
-  where calculaTodasDirecao :: Objeto -> Direcao -> Objeto 
-        calculaTodasDirecao Disparo{posicaoDisparo = (x,y),
-          direcaoDisparo = _,
-          tipoDisparo = arma,
-          tempoDisparo = tempo,
-           donoDisparo = n} dire = Disparo{posicaoDisparo = (x,y),
-          direcaoDisparo = dire,
-          tipoDisparo = arma,
-          tempoDisparo = tempo,
-           donoDisparo = n}
+todosOsDisparos dis = [calculaTodasDirecao dis Sul, calculaTodasDirecao dis Norte, calculaTodasDirecao dis Este , 
+                      calculaTodasDirecao dis Oeste , calculaTodasDirecao dis Nordeste , calculaTodasDirecao dis Noroeste , 
+                      calculaTodasDirecao dis Sudeste , calculaTodasDirecao dis Sudoeste ]
+                where calculaTodasDirecao :: Objeto -> Direcao -> Objeto 
+                      calculaTodasDirecao Disparo{posicaoDisparo = (x,y),direcaoDisparo = _,tipoDisparo = arma,
+                        tempoDisparo = tempo,donoDisparo = n} dire = Disparo{posicaoDisparo = (x,y),direcaoDisparo = dire,tipoDisparo = arma,
+                                                                            tempoDisparo = tempo,donoDisparo = n}
 
-todososdanos :: [Objeto] -> Estado -> [Danos]
-todososdanos l estado = map (\h -> funcaoalt (Left h) estado) l
+devolveTodosOsDanos :: [Objeto] -> Estado -> [Danos]
+devolveTodosOsDanos l estado = map (\h -> funcaoDevolveDanosFinais (Left h) estado) l
 
-reverso :: [Danos] -> [Danos]
-reverso [] = []
-reverso (h:t) = reverso t ++ [h]
+funcaoDevolveDanosFinais :: Either Objeto Danos -> Estado -> Danos
+funcaoDevolveDanosFinais (Left ob) estado = funcaoDevolveDanosFinais (avancaObjeto estado 0 ob) estado
+funcaoDevolveDanosFinais(Right d) _ = d
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------Funcao que dado todas as Posicoes que a Minhoca pode Chegar ,Retorna todas as listas de danos Possiveis---------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+calculaDanosPossiveis :: [Posicao] -> NumMinhoca -> Estado -> [[Danos]]
+calculaDanosPossiveis [] _ _ = []
+calculaDanosPossiveis l n e = map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
+                                ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = n}) e) l
+                                                        ++
+                              map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
+                                ,tipoDisparo = Dinamite,tempoDisparo = Just 4,donoDisparo = n}) e) l
+                                                        ++
+                              map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
+                                ,tipoDisparo = Mina,tempoDisparo = Nothing,donoDisparo = n}) e) l
+{- o indice da [[Danos]] seria 
+    0- Para todos os Danos Possiveis da Bazuca
+    1- Para todos os Danos Possiveis da Dinamite
+    2- Para todos os Danos Possiveis da Mina
+        o indice de cada [Danos] seria
+            1- Para disparo Sul
+            2- Para disparo Norte
+            3- Para disparo Este
+            4- Para disparo Oeste
+            5- Para disparo Nordeste
+            6- Para disparo Noroeste
+            7- Para disparo Sudeste
+            8- Para disparo Sudoeste
+-}
+    
 
-removelista :: [Danos] -> [Danos]
-removelista [] = []
-removelista (h:t) = t
-
-todos :: [Danos] -> [Danos]
-todos [] = []
-todos l = reverso (removelista (reverso l))
-
-
-danos :: [Danos]
-danos = todos (danoTodosOsDisparos obj estadosUnidos1)
-
-danoTodosOsDisparos :: Objeto -> Estado -> [Danos]
-danoTodosOsDisparos n estado = todososdanos (todosOsDisparos n) estado
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 {- TO DO LIST
 1- uma funcao que,para varios testes de posicoes , pega na lista de posicoes do algoritmoPosicao e retorna a posicao final em que a minhoca pode chegar , se esta 
 chegar a posicao pretendida
 2- uma funcao que devolve ,para o momento inicial do disparo ,a lista final de danos , ja tendo em conta a movimentacao do objeto.
+    (FEITO - DEVOLVE TODOS OS DANOS COMPOSTO COM TODOS OS DISPAROS)
 3- uma funcao que pega na lista de todas as posicoes em que a minhoca pode chegar (terrenos Ar) e calcula qual dessas posicoes, para todos os disparos possiveis,
 destroi mais terrenos terra
  4- uma funcao generica que recebe uma lista de posicoes e testa para quais a minhoca consegue chegar devolvendo a respectiva lista -}
