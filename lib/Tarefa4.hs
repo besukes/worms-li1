@@ -106,18 +106,29 @@ temMunicaoArma Minhoca{bazucaMinhoca = mun1,minaMinhoca=mun2,dinamiteMinhoca=mun
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --------------------------------------------------Verifica se uma Minhoca Consegue Chegar a uma Posicao-----------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-chegaNaPosicao :: [Posicao] -> Mapa -> (Minhoca,NumMinhoca) -> [(NumMinhoca,Jogada,Ticks,Bool)]
-chegaNaPosicao _ _ (Minhoca{vidaMinhoca = Morta},n) = [(n,Move Norte,0,False)]
-chegaNaPosicao [] _ _ = []
-chegaNaPosicao lPosicoes m (minhoca@Minhoca{jetpackMinhoca = _,posicaoMinhoca = Just _,vidaMinhoca = Viva _},nM)
-    = map (\posicao -> consegueChegarP posicao m nM 0 minhoca) lPosicoes
-{- Funcao principal que ve se a minhoca consegue chegar na posicao -}
-consegueChegarP :: Posicao -> Mapa -> NumMinhoca -> Ticks -> Minhoca -> (NumMinhoca,Jogada,Ticks,Bool)
-consegueChegarP (x,y) mapa indice ticks Minhoca{jetpackMinhoca = mun1 ,posicaoMinhoca = Just (xi,yi),vidaMinhoca = Viva k}
-    | x == xi && y == yi = (indice,calculaJogada (x,y) (dimensaoMatriz mapa),ticks,True)
-    | otherwise =  undefined
-
-calculaJogada = undefined
+calculaJogada :: (NumMinhoca,[Posicao],Bool) -> Mapa -> (NumMinhoca,Jogada,Bool)
+calculaJogada (i,_,False) _= (i,Move Norte,False)
+calculaJogada(i,[],_) _= (i,Move Norte,False)
+calculaJogada(i,l,True) mapa= jogadaAux (reverse l) 
+    where (_,coluna) = dimensaoMatriz mapa
+          jogadaAux :: [Posicao]  -> (NumMinhoca,Jogada,Bool)
+          jogadaAux [(x,y)] | x == 0 = (i,Move Norte,True)
+                            | not(estaNoAr mapa (x,y)) = (i,testaColuna y coluna,True)
+                            | otherwise = (i,Move Norte,False)
+          jogadaAux ((x,y):(e,r):_) = (i,moveMinhoca (x,y) (e,r),True)
+testaColuna :: Int -> Int -> Jogada
+testaColuna j coluna | j == 0 = Move Oeste
+                     | j == coluna = Move Este
+moveMinhoca :: Posicao -> Posicao -> Jogada
+moveMinhoca (x,y) (i,j) | dif == (-1,0) = Move Norte
+                        | dif == (1,0) = Move Sul
+                        | dif  == (-1,-1) = Move Noroeste
+                        | dif == (-1,1) = Move Nordeste
+                        | dif == (0,-1) = Move Oeste
+                        | dif == (0,1) = Move Este
+                        | dif == (1,-1) = Move Sudoeste
+                        | dif == (1,1) = Move Sudeste
+        where dif = (i-x,j-y)
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ---------------------------------------------Verifica se uma Minhoca sai do Mapa e retorna o Caminho mais proximo para tal-----------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -133,15 +144,12 @@ filtraResultado ((h:y):u) = fAux (y:u) (length h) h
                                        | otherwise = fAux (t:t1) n l
                             where novoIndice = length h1
 {- Funcao Principal de verificar se a minhoca sai do mapa -}
-saiDoMapa :: Mapa -> Minhoca -> NumMinhoca -> Estado -> [(NumMinhoca,[Posicao],Bool)]
-saiDoMapa _  Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _ _= [(0,[],False)]
-saiDoMapa _  Minhoca{posicaoMinhoca = Just _,vidaMinhoca = Morta} _ _= [(0,[],False)]
-saiDoMapa mapa minhoca@Minhoca{jetpackMinhoca = _ ,posicaoMinhoca = Just (xi,yi),vidaMinhoca = Viva _} indice estado
-    | not(ePosicaoValida (xi,yi) (dimensaoMatriz mapa) ) = [(indice,[],True)]
-    | xi == 0 = [(indice,[(xi-1,yi)],True)]
-    | otherwise = if yi == dY && not(estaNoAr mapa (xi,yi)) then [(indice,[(xi,yi+1)],True)]
-                  else if yi == 0 && not(estaNoAr mapa (xi,yi)) then [(indice,[(xi,yi-1)],True)]
-                       else [(indice,lPosicao,boolean)]
+saiDoMapa ::  Minhoca -> NumMinhoca -> Estado -> (NumMinhoca,[Posicao],Bool)
+saiDoMapa Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _ _= (0,[],False)
+saiDoMapa Minhoca{posicaoMinhoca = Just _,vidaMinhoca = Morta} _ _= (0,[],False)
+saiDoMapa minhoca@Minhoca{jetpackMinhoca = _ ,posicaoMinhoca = Just (xi,yi),vidaMinhoca = Viva _} indice estado@Estado{mapaEstado = mapa}
+    | not(ePosicaoValida (xi,yi) (dimensaoMatriz mapa) ) = (indice,[],True)
+    | otherwise = (indice,lPosicao,boolean)
         where lPosicao = filtraResultado (map (\h -> algoritmoPosicao h (xi,yi) minhoca True True estado [[(xi,yi)]]) lExtremosFiltrada)
               boolean = not (null lPosicao)
               dim@(_,dY) = dimensaoMatriz mapa
@@ -403,6 +411,7 @@ calculaLista pA pI (h:t)
 -----------------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------------
 {- TO DO LIST
-1- uma funcao que pega na posicao pretendida , na lista de listas de posicoes de possivel movimento da minhoca(funcao algoritmo) 
-    e retorna a proxima jogada e um bool (pares),sendo a jogada o prox movimento da minhoca tendo em conta a lista de posicoes 
-    (ATENCAO!! fazer o reverse dessa lista antes) e o bool sendo o caso da minhoca chegar ou nao a essa posicao-}
+1- FEITO! (FUNCAO CALCULAJOGADA)
+2- uma funcao que testa para o momento inicial do disparo a lista final de danos , ja tendo em conta a movimentacao do objeto.
+3- duas funcoes, uma que pega em todos os terrenos Ar e retorna uma lista de todas as posicoes em que a minhoca pode chegar,
+ e outra que pega nessa mesma lista e calcula qual dessas posicoes, para todos os disparos possiveis, destroi mais terrenos terra-}
