@@ -50,8 +50,8 @@ avancaObjetoJogada e objetos (i,objeto') = if elem objeto' objetos
 -- | Para um número de ticks desde o início da tática, dado um estado, determina a próxima jogada.
 jogadaTatica :: Ticks -> Estado -> (NumMinhoca,Jogada)
 jogadaTatica _ Estado{minhocasEstado= [] , objetosEstado = _ , mapaEstado = _} = (0,Move Norte)
-jogadaTatica t estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa} 
-    | temDisparo =  if null(procuraTerrenos mapa Terra) then 
+jogadaTatica t estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa}
+    | temDisparo =  if null (procuraTerrenos mapa Terra) then
                             funcaoAvancaMinhocas estado temDisparo
                     else destruirTerrenos estado
     | otherwise = funcaoAvancaMinhocas estado temDisparo
@@ -64,13 +64,13 @@ destruirTerrenos e = undefined
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 funcaoAvancaMinhocas :: Estado -> Bool -> (NumMinhoca,Jogada)
-funcaoAvancaMinhocas estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa} 
+funcaoAvancaMinhocas estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa}
     False = if True then
                 undefined
             else (0,Move Norte)
-funcaoAvancaMinhocas estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa} 
+funcaoAvancaMinhocas estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa}
     True= undefined
-   
+
 indicacoes :: [(NumMinhoca,Jogada,Bool)] -> (NumMinhoca,Jogada)
 indicacoes e = undefined
 
@@ -89,7 +89,7 @@ calculaPosicoes :: Dimensao -> [Posicao]
 calculaPosicoes (i,j) | i>=0 = calculaLinha i j ++ calculaPosicoes (i-1,j)
                       | otherwise = []
     where calculaLinha :: Int -> Int -> [Posicao]
-          calculaLinha ind coluna 
+          calculaLinha ind coluna
             | coluna >= 0 = (ind,coluna):calculaLinha ind (coluna-1)
             | otherwise = []
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -98,7 +98,7 @@ calculaPosicoes (i,j) | i>=0 = calculaLinha i j ++ calculaPosicoes (i-1,j)
 temMunicaoMinhocas :: [Minhoca] -> Bool
 temMunicaoMinhocas l = foldr ((||).municaoUmaMinhoca) False l
 municaoUmaMinhoca :: Minhoca -> Bool
-municaoUmaMinhoca Minhoca{bazucaMinhoca = mun2,escavadoraMinhoca=mun3,minaMinhoca=mun4,dinamiteMinhoca=mun5} 
+municaoUmaMinhoca Minhoca{bazucaMinhoca = mun2,escavadoraMinhoca=mun3,minaMinhoca=mun4,dinamiteMinhoca=mun5}
         =  mun2 > 0 || mun3 >0 || mun4 > 0 || mun5 >0
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------Calcula a Jogada da Minhoca tendo em conta a movimentacao da mesma-----------------------------------------------------
@@ -106,11 +106,11 @@ municaoUmaMinhoca Minhoca{bazucaMinhoca = mun2,escavadoraMinhoca=mun3,minaMinhoc
 calculaJogada :: (NumMinhoca,[Posicao],Bool) -> Mapa -> (NumMinhoca,Jogada,Bool)
 calculaJogada (i,_,False) _= (i,Move Norte,False)
 calculaJogada(i,[],_) _= (i,Move Norte,False)
-calculaJogada(i,l,True) mapa= jogadaAux (reverse l) 
+calculaJogada(i,l,True) mapa= jogadaAux (reverse l)
     where (_,coluna) = dimensaoMatriz mapa
           jogadaAux :: [Posicao]  -> (NumMinhoca,Jogada,Bool)
           jogadaAux [(x,y)] | x == 0 = (i,Move Norte,True)
-                            | not(estaNoAr mapa (x,y)) = (i,testaColuna y coluna,True)
+                            | not (estaNoAr mapa (x,y)) = (i,testaColuna y coluna,True)
                             | otherwise = (i,Move Norte,False)
           jogadaAux ((x,y):(e,r):_) = (i,moveMinhoca (x,y) (e,r),True)
 testaColuna :: Int -> Int -> Jogada
@@ -145,12 +145,12 @@ saiDoMapa ::  Minhoca -> NumMinhoca -> Estado -> (NumMinhoca,[Posicao],Bool)
 saiDoMapa Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _ _= (0,[],False)
 saiDoMapa Minhoca{posicaoMinhoca = Just _,vidaMinhoca = Morta} _ _= (0,[],False)
 saiDoMapa minhoca@Minhoca{jetpackMinhoca = _ ,posicaoMinhoca = Just (xi,yi),vidaMinhoca = Viva _} indice estado@Estado{mapaEstado = mapa}
-    | not(ePosicaoValida (xi,yi) (dimensaoMatriz mapa) ) = (indice,[],True)
+    | not (ePosicaoValida (xi,yi) (dimensaoMatriz mapa) ) = (indice,[],True)
     | otherwise = (indice,lPosicao,boolean)
         where lPosicao = filtraResultado (map (\h -> algoritmoPosicao h (xi,yi) minhoca True True estado [[(xi,yi)]]) lExtremosFiltrada)
               boolean = not (null lPosicao)
               dim = dimensaoMatriz mapa
-              lExtremos = extremosMatrizFiltra(posicoesExtremos dim)
+              lExtremos = extremosMatrizFiltra (posicoesExtremos dim)
               lExtremosFiltrada = filter (\h -> ePosicaoEstadoLivre h estado) lExtremos
 minhocasSaemDoMapa :: [(Minhoca,NumMinhoca)]  -> Estado -> [(NumMinhoca,[Posicao],Bool)]
 minhocasSaemDoMapa [] _ = []
@@ -169,14 +169,14 @@ posicoesExtremos :: Dimensao -> [Posicao]
 posicoesExtremos (i,j) = calculaLinhas (i,j) (i,j) ++ calculaColunas (i,j) (i,j)
     where calculaLinhas :: Dimensao -> Dimensao -> [Posicao]
           calculaLinhas (d1,d2) (x,y) | y==0 && x==0 = [(0,0)]
-                                      | d1==0 = (0,y):calculaLinhas(0,d2) (0,y-1)
-                                      | d2==0 = (x,0):calculaLinhas(d1-x,d2) (0,y)
-                                      | otherwise = (d1,d2):calculaLinhas(d1,d2-1) (x,y)
+                                      | d1==0 = (0,y):calculaLinhas (0,d2) (0,y-1)
+                                      | d2==0 = (x,0):calculaLinhas (d1-x,d2) (0,y)
+                                      | otherwise = (d1,d2):calculaLinhas (d1,d2-1) (x,y)
           calculaColunas :: Dimensao -> Dimensao -> [Posicao]
           calculaColunas (d1,d2) (x,y) | x==0 = [(0,0)]
-                                       | d2==0 = (x,0):calculaColunas(d1,d2) (x-1,y)
-                                       | d1==0 = (0,y):calculaColunas(d1,d2-y) (x,y)
-                                       | otherwise = (d1,d2):calculaColunas(d1-1,d2) (x,y)
+                                       | d2==0 = (x,0):calculaColunas (d1,d2) (x-1,y)
+                                       | d1==0 = (0,y):calculaColunas (d1,d2-y) (x,y)
+                                       | otherwise = (d1,d2):calculaColunas (d1-1,d2) (x,y)
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ----------------------------------------------------------------------Testes-----------------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -200,7 +200,7 @@ estadoTest2 = Estado{objetosEstado = [] ,minhocasEstado = [minhoca1] , mapaEstad
 minhoca1 :: Minhoca
 minhoca1 = Minhoca{posicaoMinhoca = Just (2,2),
  vidaMinhoca = Viva 1,
-  jetpackMinhoca = 10 , 
+  jetpackMinhoca = 10 ,
   bazucaMinhoca = 10 ,
    escavadoraMinhoca = 10,
     minaMinhoca = 10,
@@ -208,7 +208,7 @@ minhoca1 = Minhoca{posicaoMinhoca = Just (2,2),
 minhoca2 :: Minhoca
 minhoca2 = Minhoca{posicaoMinhoca = Just (2,3),
  vidaMinhoca = Viva 1,
-  jetpackMinhoca = 10 , 
+  jetpackMinhoca = 10 ,
   bazucaMinhoca = 10 ,
    escavadoraMinhoca = 10,
     minaMinhoca = 10,
@@ -221,15 +221,15 @@ algoritmoPosicao posPretendida@(p1,p2) posInicial
         minhoca@Minhoca{posicaoMinhoca = Just posAtual@(x,y) ,jetpackMinhoca = _
                         ,bazucaMinhoca=_,minaMinhoca = _,dinamiteMinhoca=_
                         ,escavadoraMinhoca=_,vidaMinhoca = _} movEsquerda movDireita estado@Estado{mapaEstado=mapa} l
-    | not(ePosicaoValida posAtual (dimensaoMatriz mapa)) = []
+    | not (ePosicaoValida posAtual (dimensaoMatriz mapa)) = []
     | encontraPosicaoMatriz1 posAtual mapa == Agua = []
-    | estaNoAr mapa posAtual = 
+    | estaNoAr mapa posAtual =
             if movEsquerda || movDireita then
                 algoritmoNoAr posPretendida posInicial minhoca movEsquerda movDireita estado l
             else []
     | p1==x && p2==y = l
-    | otherwise =   if dX <= 0 then 
-                        if movEsquerda then 
+    | otherwise =   if dX <= 0 then
+                        if movEsquerda then
                             algoritmoEsquerda posPretendida posInicial minhoca movDireita estado l
                         else if movDireita then
                                 algoritmoDireita posPretendida posInicial minhoca movEsquerda estado l
@@ -240,17 +240,17 @@ algoritmoPosicao posPretendida@(p1,p2) posInicial
                                 algoritmoEsquerda posPretendida posInicial minhoca movDireita estado l
                               else []
             where dX = p1-x
-            
+
 algoritmoEsquerda :: Posicao -> Posicao -> Minhoca -> Bool -> Estado -> [[Posicao]] -> [[Posicao]]
-algoritmoEsquerda posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k 
+algoritmoEsquerda posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k
                                         ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                         ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveDireita estado@Estado{mapaEstado=mapa} (h:t)
-    | ePosicaoEstadoLivre posEsq estado 
+    | ePosicaoEstadoLivre posEsq estado
         = if estaNoAr mapa posEsq then
-            algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posEsqBaixo,jetpackMinhoca = municao,vidaMinhoca =k 
+            algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posEsqBaixo,jetpackMinhoca = municao,vidaMinhoca =k
                                                     ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                     ,escavadoraMinhoca=mE,minaMinhoca=mM} True boolMoveDireita estado ((posEsqBaixo:h):t)
-          else algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posEsq,jetpackMinhoca = municao,vidaMinhoca =k 
+          else algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posEsq,jetpackMinhoca = municao,vidaMinhoca =k
                                                     ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                     ,escavadoraMinhoca=mE,minaMinhoca=mM} True boolMoveDireita estado ((posEsq:h):t)
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -265,7 +265,7 @@ algoritmoEsquerda posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMin
                                                   ,vidaMinhoca =k,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                   ,escavadoraMinhoca=mE,minaMinhoca=mM} True boolMoveDireita estado ((posEsqBaixo:h):t)
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
-         else if avancaParaCima then 
+         else if avancaParaCima then
                 algoritmoPosicao posP posI Minhoca{posicaoMinhoca = Just posEsqCima ,jetpackMinhoca = municao
                                                   ,vidaMinhoca =k,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                   ,escavadoraMinhoca=mE,minaMinhoca=mM} True boolMoveDireita estado ((posEsqCima:h):t)
@@ -274,15 +274,15 @@ algoritmoEsquerda posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMin
                                                   ,escavadoraMinhoca=mE,minaMinhoca=mM} True boolMoveDireita estado ((posEsqBaixo:h):t)
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
-    | otherwise = if not(ePosicaoValida posEsqCima dim) || not(ePosicaoValida posEsqBaixo dim) || not(ePosicaoValida posEsq dim) 
-                        then algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca =k 
+    | otherwise = if not (ePosicaoValida posEsqCima dim) || not (ePosicaoValida posEsqBaixo dim) || not (ePosicaoValida posEsq dim)
+                        then algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca =k
                                                                 ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                                 ,escavadoraMinhoca=mE,minaMinhoca=mM} False boolMoveDireita estado [[posI]]
                   else if p1<x && municao >= (x-p1) && ePosicaoEstadoLivre (x-1,y) estado then
                             algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just (x-1,y),jetpackMinhoca = municao-1,vidaMinhoca =k
                                                               ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                               ,escavadoraMinhoca=mE,minaMinhoca=mM} False boolMoveDireita estado (((x-1,y):h):t)
-                        else algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca =k 
+                        else algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca =k
                                                                 ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                                 ,escavadoraMinhoca=mE,minaMinhoca=mM} False boolMoveDireita estado [[posI]]
                     where posEsq = (x,y-1)
@@ -293,15 +293,15 @@ algoritmoEsquerda posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMin
                           dim = dimensaoMatriz mapa
 
 algoritmoDireita :: Posicao -> Posicao -> Minhoca -> Bool -> Estado -> [[Posicao]] -> [[Posicao]]
-algoritmoDireita posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k 
+algoritmoDireita posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k
                                         ,bazucaMinhoca=mB,dinamiteMinhoca=mD,escavadoraMinhoca=mE
                                         ,minaMinhoca=mM} boolMoveEsquerda estado@Estado{mapaEstado=mapa} (h:t)
-    | ePosicaoEstadoLivre posDir estado 
+    | ePosicaoEstadoLivre posDir estado
         = if estaNoAr mapa posDir then
-            algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posDirBaixo,jetpackMinhoca = municao,vidaMinhoca =k 
+            algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posDirBaixo,jetpackMinhoca = municao,vidaMinhoca =k
                                                     ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                     ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda True estado ((posDirBaixo:h):t)
-          else algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posDir,jetpackMinhoca = municao,vidaMinhoca =k 
+          else algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posDir,jetpackMinhoca = municao,vidaMinhoca =k
                                                     ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                     ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda True estado ((posDir:h):t)
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -316,7 +316,7 @@ algoritmoDireita posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinh
                                                   ,vidaMinhoca =k,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                   ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda True estado ((posDirBaixo:h):t)
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-         else if avancaParaCima then 
+         else if avancaParaCima then
                 algoritmoPosicao posP posI Minhoca{posicaoMinhoca = Just posDirCima ,jetpackMinhoca = municao
                                                   ,vidaMinhoca =k,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                   ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda True estado ((posDirCima:h):t)
@@ -325,15 +325,15 @@ algoritmoDireita posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinh
                                                   ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda True estado ((posDirBaixo:h):t)
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-    | otherwise = if not(ePosicaoValida posDirCima dim) || not(ePosicaoValida posDirBaixo dim) || not(ePosicaoValida posDir dim) 
-                        then algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca =k 
+    | otherwise = if not (ePosicaoValida posDirCima dim) || not (ePosicaoValida posDirBaixo dim) || not (ePosicaoValida posDir dim)
+                        then algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca =k
                                                                 ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                                 ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda False estado [[posI]]
                   else if p1<x && municao >= (x-p1) && ePosicaoEstadoLivre (x-1,y) estado then
                             algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just (x-1,y),jetpackMinhoca = municao-1,vidaMinhoca =k
                                                               ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                               ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda False estado (((x-1,y):h):t)
-                        else algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca = k  
+                        else algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca = k
                                                                 ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                                 ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda False estado [[posI]]
                     where posDir = (x,y+1)
@@ -346,9 +346,9 @@ algoritmoDireita posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinh
 algoritmoNoAr :: Posicao -> Posicao -> Minhoca -> Bool -> Bool -> Estado -> [[Posicao]]-> [[Posicao]]
 algoritmoNoAr posPretendida@(p1,_) posInicial Minhoca{posicaoMinhoca = Just posAtual@(x,y) ,jetpackMinhoca = mJ
         ,bazucaMinhoca=mB,minaMinhoca = mM,dinamiteMinhoca=mD
-        ,escavadoraMinhoca=mE,vidaMinhoca = k} movEsquerda movDireita 
+        ,escavadoraMinhoca=mE,vidaMinhoca = k} movEsquerda movDireita
         estado@Estado{mapaEstado=mapa} (h:t)
-    | movEsquerda = 
+    | movEsquerda =
             if validoEsquerda && validoCima && mJ >= (x-p1)
                 then algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca= Just (x,y-1),
                                 jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
@@ -360,7 +360,7 @@ algoritmoNoAr posPretendida@(p1,_) posInicial Minhoca{posicaoMinhoca = Just posA
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
             else  algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca= Just proxPosEsq,
                                 jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
-                                escavadoraMinhoca=mE,vidaMinhoca=k} novoBoolEsq movDireita estado 
+                                escavadoraMinhoca=mE,vidaMinhoca=k} novoBoolEsq movDireita estado
                                     (calculaLista proxPosEsq posInicial (h:t))
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
     | movDireita = if validoDireita && validoCima && mJ >= (x-p1)
@@ -374,19 +374,19 @@ algoritmoNoAr posPretendida@(p1,_) posInicial Minhoca{posicaoMinhoca = Just posA
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
             else algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca= Just proxPosDir,
                                 jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
-                                escavadoraMinhoca=mE,vidaMinhoca=k} movEsquerda novoBoolDir estado 
+                                escavadoraMinhoca=mE,vidaMinhoca=k} movEsquerda novoBoolDir estado
                                     (calculaLista proxPosDir posInicial (h:t))
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
     | otherwise = []
             where posValidaEsq = ePosicaoValida (x,y-1) dim
                   validoEsquerda = posValidaEsq
-                                    && not(eTerrenoOpaco(encontraPosicaoMatriz1 (x,y-1) mapa))
-                  posValidaCima = ePosicaoValida (x-1,y) dim 
+                                    && not (eTerrenoOpaco (encontraPosicaoMatriz1 (x,y-1) mapa))
+                  posValidaCima = ePosicaoValida (x-1,y) dim
                   validoCima = posValidaCima
-                                    && not(eTerrenoOpaco(encontraPosicaoMatriz1 (x-1,y) mapa))
-                  posValidaDireita = ePosicaoValida (x,y+1) dim 
+                                    && not (eTerrenoOpaco (encontraPosicaoMatriz1 (x-1,y) mapa))
+                  posValidaDireita = ePosicaoValida (x,y+1) dim
                   validoDireita = posValidaDireita
-                                    && not(eTerrenoOpaco(encontraPosicaoMatriz1 (x,y+1) mapa))
+                                    && not (eTerrenoOpaco (encontraPosicaoMatriz1 (x,y+1) mapa))
                   dim = dimensaoMatriz mapa
                   mS = mJ >= (x-p1)
                   mL = mJ>0
@@ -397,12 +397,12 @@ algoritmoNoAr posPretendida@(p1,_) posInicial Minhoca{posicaoMinhoca = Just posA
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ---------------------------------------------------------------Funcoes Auxiliares da Funcao AlgoritmoNoAr--------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-calculaPosicaoE :: Bool -> Bool -> Bool -> Bool -> Posicao -> Posicao -> Posicao 
+calculaPosicaoE :: Bool -> Bool -> Bool -> Bool -> Posicao -> Posicao -> Posicao
 calculaPosicaoE vE vC mS mL posI (x,y)
     | vE && mL = (x,y-1)
     | vC && mS = (x-1,y)
     | otherwise = posI
-calculaPosicaoD :: Bool -> Bool -> Bool -> Bool -> Posicao -> Posicao -> Posicao 
+calculaPosicaoD :: Bool -> Bool -> Bool -> Bool -> Posicao -> Posicao -> Posicao
 calculaPosicaoD vE vC mS mL posI (x,y)
     | vE && mL = (x,y+1)
     | vC && mS = (x-1,y)
@@ -411,6 +411,70 @@ calculaLista :: Posicao -> Posicao -> [[Posicao]] -> [[Posicao]]
 calculaLista pA pI (h:t)
     | pA==pI = [[pI]]
     | otherwise = (pA:h):t
+mi1 :: Minhoca
+mi1 = Minhoca{posicaoMinhoca = Just (1,1),
+ vidaMinhoca = Viva 59 ,
+  jetpackMinhoca = 10 , 
+  bazucaMinhoca = 10 ,
+   escavadoraMinhoca = 10,
+    minaMinhoca = 10,
+     dinamiteMinhoca = 10}      
+mi2 :: Minhoca
+mi2 = Minhoca{posicaoMinhoca = Just (2,3),
+ vidaMinhoca = Viva 1,
+  jetpackMinhoca = 10 , 
+  bazucaMinhoca = 10 ,
+   escavadoraMinhoca = 10,
+    minaMinhoca = 10,
+     dinamiteMinhoca = 10}
+estadosUnidos1 :: Estado
+estadosUnidos1 = Estado {
+objetosEstado = [Disparo{posicaoDisparo = (2,0),direcaoDisparo = Norte,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}] 
+, minhocasEstado = [mi1,mi2] 
+,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Terra,Terra,Terra,Agua,Agua],[Pedra,Pedra,Pedra,Agua,Agua]]}
+
+
+funcaoalt :: Either Objeto Danos -> Estado -> Danos
+funcaoalt (Left ob) estado = funcaoalt( avancaObjeto estado 0 ob) estado
+funcaoalt (Right danos) _ = danos
+
+obj :: Objeto
+obj = Disparo{posicaoDisparo = (2,0),direcaoDisparo = Sul,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}
+
+todosOsDisparos :: Objeto -> [Objeto]
+todosOsDisparos dis = [calculaTodasDirecao dis Sul, calculaTodasDirecao dis Norte, calculaTodasDirecao dis Este , calculaTodasDirecao dis Oeste , calculaTodasDirecao dis Nordeste , calculaTodasDirecao dis Noroeste , calculaTodasDirecao dis Sudeste , calculaTodasDirecao dis Sudoeste ]
+  where calculaTodasDirecao :: Objeto -> Direcao -> Objeto 
+        calculaTodasDirecao Disparo{posicaoDisparo = (x,y),
+          direcaoDisparo = _,
+          tipoDisparo = arma,
+          tempoDisparo = tempo,
+           donoDisparo = n} dire = Disparo{posicaoDisparo = (x,y),
+          direcaoDisparo = dire,
+          tipoDisparo = arma,
+          tempoDisparo = tempo,
+           donoDisparo = n}
+
+todososdanos :: [Objeto] -> Estado -> [Danos]
+todososdanos l estado = map (\h -> funcaoalt (Left h) estado) l
+
+reverso :: [Danos] -> [Danos]
+reverso [] = []
+reverso (h:t) = reverso t ++ [h]
+
+removelista :: [Danos] -> [Danos]
+removelista [] = []
+removelista (h:t) = t
+
+todos :: [Danos] -> [Danos]
+todos [] = []
+todos l = reverso (removelista (reverso l))
+
+
+danos :: [Danos]
+danos = todos (danoTodosOsDisparos obj estadosUnidos1)
+
+danoTodosOsDisparos :: Objeto -> Estado -> [Danos]
+danoTodosOsDisparos n estado = todososdanos (todosOsDisparos n) estado
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 {- TO DO LIST
