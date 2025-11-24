@@ -12,7 +12,7 @@ import Data.Either
 import Labs2025
 import Tarefa2 ( efetuaJogada )
 import Tarefa3
-import Tarefa0_2025(eTerrenoDestrutivel,estaNoAr,ePosicaoEstadoLivre,eTerrenoOpaco)
+import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,eTerrenoOpaco)
 
 -- | Função principal da Tarefa 4. Dado um estado retorna uma lista de jogadas, com exatamente 100 jogadas.
 tatica :: Estado -> [(NumMinhoca,Jogada)]
@@ -201,7 +201,25 @@ estadosUnidos1 = Estado {
 objetosEstado = [Disparo{posicaoDisparo = (2,0),direcaoDisparo = Norte,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}] 
 , minhocasEstado = [mi1,mi2] 
 ,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Terra,Terra,Terra,Agua,Agua],[Pedra,Pedra,Pedra,Agua,Agua]]}
-
+estadoTesteImportante :: Estado
+estadoTesteImportante = Estado
+    { mapaEstado =
+        [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
+        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
+        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ]
+    , objetosEstado =
+        []
+    , minhocasEstado =
+        [minhoca3]
+    }
 minhoca1 :: Minhoca
 minhoca1 = Minhoca{posicaoMinhoca = Just (2,2),
  vidaMinhoca = Viva 1,
@@ -218,6 +236,15 @@ minhoca2 = Minhoca{posicaoMinhoca = Just (2,3),
    escavadoraMinhoca = 10,
     minaMinhoca = 10,
      dinamiteMinhoca = 10}
+minhoca3 :: Minhoca
+minhoca3 = Minhoca {posicaoMinhoca = Just (4,7)
+, vidaMinhoca = Viva 100, 
+    jetpackMinhoca = 1,
+     escavadoraMinhoca = 1, 
+     bazucaMinhoca = 1, 
+     minaMinhoca = 1,
+      dinamiteMinhoca = 1}
+        
 mi1 :: Minhoca
 mi1 = Minhoca{posicaoMinhoca = Just (1,1),
  vidaMinhoca = Viva 59 ,
@@ -305,6 +332,10 @@ algoritmoEsquerda posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMin
                         then algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca =k
                                                                 ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                                 ,escavadoraMinhoca=mE,minaMinhoca=mM} False boolMoveDireita estado [[posI]]
+                                                            ++ 
+                             algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k
+                                                                ,bazucaMinhoca=mB,dinamiteMinhoca=mD
+                                                                ,escavadoraMinhoca=mE,minaMinhoca=mM} False boolMoveDireita estado (h:t)
                   else if p1<x && municao >= (x-p1) && ePosicaoEstadoLivre (x-1,y) estado then
                             algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just (x-1,y),jetpackMinhoca = municao-1,vidaMinhoca =k
                                                               ,bazucaMinhoca=mB,dinamiteMinhoca=mD
@@ -312,6 +343,10 @@ algoritmoEsquerda posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMin
                         else algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca =k
                                                                 ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                                 ,escavadoraMinhoca=mE,minaMinhoca=mM} False boolMoveDireita estado [[posI]]
+                                                            ++ 
+                             algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k
+                                                                ,bazucaMinhoca=mB,dinamiteMinhoca=mD
+                                                                ,escavadoraMinhoca=mE,minaMinhoca=mM} False boolMoveDireita estado (h:t) 
                     where posEsq = (x,y-1)
                           posEsqCima = (x-1,y-1)
                           posEsqBaixo = (x+1,y-1)
@@ -356,6 +391,10 @@ algoritmoDireita posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinh
                         then algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca =k
                                                                 ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                                 ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda False estado [[posI]]
+                                                            ++
+                             algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k
+                                                                ,bazucaMinhoca=mB,dinamiteMinhoca=mD
+                                                                ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda False estado (h:t)            
                   else if p1<x && municao >= (x-p1) && ePosicaoEstadoLivre (x-1,y) estado then
                             algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just (x-1,y),jetpackMinhoca = municao-1,vidaMinhoca =k
                                                               ,bazucaMinhoca=mB,dinamiteMinhoca=mD
@@ -363,6 +402,10 @@ algoritmoDireita posP@(p1,_) posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinh
                         else algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca = k
                                                                 ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                                 ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda False estado [[posI]]
+                                                                ++
+                             algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k
+                                                                ,bazucaMinhoca=mB,dinamiteMinhoca=mD
+                                                                ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda False estado (h:t) 
                     where posDir = (x,y+1)
                           posDirCima = (x-1,y+1)
                           posDirBaixo = (x+1,y+1)
@@ -457,18 +500,21 @@ funcaoDevolveDanosFinais :: Either Objeto Danos -> Estado -> Danos
 funcaoDevolveDanosFinais (Left ob) estado = funcaoDevolveDanosFinais (avancaObjeto estado 0 ob) estado
 funcaoDevolveDanosFinais(Right d) _ = d
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
-----------------------------------Funcao que dado todas as Posicoes que a Minhoca pode Chegar ,Retorna todas as listas de danos Possiveis---------------------------------------
+----------------------------------Funcoes que dado todas as Posicoes que a Minhoca pode Chegar ,Retorna todas as listas de danos Possiveis--------------------------
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
-calculaDanosPossiveis :: [Posicao] -> NumMinhoca -> Estado -> [[Danos]]
-calculaDanosPossiveis [] _ _ = []
-calculaDanosPossiveis l n e = map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
+calculaDanosPossiveisB :: [Posicao] -> NumMinhoca -> Estado -> [[Danos]]
+calculaDanosPossiveisB [] _ _ = []
+calculaDanosPossiveisB l n e = map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
                                 ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = n}) e) l
-                                                        ++
-                              map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
+calculaDanosPossiveisD ::  [Posicao] -> NumMinhoca -> Estado -> [[Danos]]
+calculaDanosPossiveisD [] _ _ = []
+calculaDanosPossiveisD l n e = map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
                                 ,tipoDisparo = Dinamite,tempoDisparo = Just 4,donoDisparo = n}) e) l
-                                                        ++
-                              map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
+calculaDanosPossiveisM :: [Posicao] -> NumMinhoca -> Estado -> [[Danos]]
+calculaDanosPossiveisM [] _ _ = []
+calculaDanosPossiveisM l n e = map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
                                 ,tipoDisparo = Mina,tempoDisparo = Nothing,donoDisparo = n}) e) l
+                                                                              
 {- o indice da [[Danos]] seria 
     0- Para todos os Danos Possiveis da Bazuca
     1- Para todos os Danos Possiveis da Dinamite
