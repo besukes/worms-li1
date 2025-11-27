@@ -160,6 +160,26 @@ minhocasSaemDoMapa l estado = map (\(minhoca,numM) -> saiDoMapa minhoca numM est
 minhocaPar :: [Minhoca] -> Int -> [(Minhoca,NumMinhoca)]
 minhocaPar [] _= []
 minhocaPar (h:t) n = (h,n-1):minhocaPar t (n+1) -- tem sempre que ser chamada com n=1
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------Calcula os Extremos de um Mapa-----------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+extremosMatrizFiltra :: [Posicao] -> [Posicao]
+extremosMatrizFiltra [] = []
+extremosMatrizFiltra (h:t) | elem h t = extremosMatrizFiltra t
+                           | otherwise = h:extremosMatrizFiltra t
+posicoesExtremos :: Dimensao -> [Posicao]
+posicoesExtremos (i,j) = calculaLinhas (i,j) (i,j) ++ calculaColunas (i,j) (i,j)
+    where calculaLinhas :: Dimensao -> Dimensao -> [Posicao]
+          calculaLinhas (d1,d2) (x,y) | y==0 && x==0 = [(0,0)]
+                                      | d1==0 = (0,y):calculaLinhas (0,d2) (0,y-1)
+                                      | d2==0 = (x,0):calculaLinhas (d1-x,d2) (0,y)
+                                      | otherwise = (d1,d2):calculaLinhas (d1,d2-1) (x,y)
+          calculaColunas :: Dimensao -> Dimensao -> [Posicao]
+          calculaColunas (d1,d2) (x,y) | x==0 = [(0,0)]
+                                       | d2==0 = (x,0):calculaColunas (d1,d2) (x-1,y)
+                                       | d1==0 = (0,y):calculaColunas (d1,d2-y) (x,y)
+                                       | otherwise = (d1,d2):calculaColunas (d1-1,d2) (x,y)
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------Verifica se uma Minhoca chega numa Posicao e retorna o Caminho mais proximo para tal----------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -181,183 +201,6 @@ filtraCaminho [x] = x
 filtraCaminho (h1:h2:t) | length h1 <= length h2 
                             = filtraCaminho (h1:t)
                         | otherwise = filtraCaminho(h2:t)
------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-------------------------------------------------------------------Calcula os Extremos de um Mapa-----------------------------------------------------------------------
------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-extremosMatrizFiltra :: [Posicao] -> [Posicao]
-extremosMatrizFiltra [] = []
-extremosMatrizFiltra (h:t) | elem h t = extremosMatrizFiltra t
-                           | otherwise = h:extremosMatrizFiltra t
-posicoesExtremos :: Dimensao -> [Posicao]
-posicoesExtremos (i,j) = calculaLinhas (i,j) (i,j) ++ calculaColunas (i,j) (i,j)
-    where calculaLinhas :: Dimensao -> Dimensao -> [Posicao]
-          calculaLinhas (d1,d2) (x,y) | y==0 && x==0 = [(0,0)]
-                                      | d1==0 = (0,y):calculaLinhas (0,d2) (0,y-1)
-                                      | d2==0 = (x,0):calculaLinhas (d1-x,d2) (0,y)
-                                      | otherwise = (d1,d2):calculaLinhas (d1,d2-1) (x,y)
-          calculaColunas :: Dimensao -> Dimensao -> [Posicao]
-          calculaColunas (d1,d2) (x,y) | x==0 = [(0,0)]
-                                       | d2==0 = (x,0):calculaColunas (d1,d2) (x-1,y)
-                                       | d1==0 = (0,y):calculaColunas (d1,d2-y) (x,y)
-                                       | otherwise = (d1,d2):calculaColunas (d1-1,d2) (x,y)
----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-----------------------------------------------------------------------Testes-----------------------------------------------------------------------------------------
----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-m1 :: Mapa
-m1 = [[Terra,Terra,Terra,Terra,Terra],
-      [Terra,Terra,Terra,Terra,Terra],
-      [Terra,Terra,Ar,Terra,Terra],
-      [Terra,Terra,Terra,Terra,Terra],
-      [Terra,Terra,Terra,Terra,Terra]]
-m2 :: Mapa
-m2 = [[Ar,Ar,Ar,Ar,Ar]
-    ,[Ar,Ar,Ar,Ar,Ar]
-    ,[Ar,Ar,Ar,Ar,Ar]
-    ,[Terra,Terra,Terra,Terra,Terra]
-    ,[Pedra,Pedra,Pedra,Ar,Agua]]
-estadoTeste :: Estado
-estadoTeste = Estado{objetosEstado = [] ,minhocasEstado = [minhoca1,minhoca2] , mapaEstado = m2}
-estadoTest2 :: Estado
-estadoTest2 = Estado{objetosEstado = [] ,minhocasEstado = [minhoca1] , mapaEstado = m1}
-estadosUnidos1 :: Estado
-estadosUnidos1 = Estado {
-objetosEstado = [Disparo{posicaoDisparo = (2,0),direcaoDisparo = Norte,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}] 
-, minhocasEstado = [mi1,mi2] 
-,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Terra,Terra,Terra,Agua,Agua],[Pedra,Pedra,Pedra,Agua,Agua]]}
-estadoTesteImportante :: Estado
-estadoTesteImportante = Estado
-    { mapaEstado =
-        [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
-        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
-        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
-        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
-        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ]
-    , objetosEstado =
-        []
-    , minhocasEstado =
-        [minhoca3]
-    }
-er :: Estado
-er = Estado
-    { mapaEstado =
-        [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
-        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
-        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
-        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
-        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ]
-    , objetosEstado =
-        []
-    , minhocasEstado =
-        [Minhoca {posicaoMinhoca = Just (4,5), vidaMinhoca = Viva 100, jetpackMinhoca = 2, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
-        ]
-    }
-sigma :: Estado
-sigma = Estado
-    { mapaEstado =
-        [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
-        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
-        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
-        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
-        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ]
-    , objetosEstado =
-        []
-    , minhocasEstado =
-        [Minhoca {posicaoMinhoca = Just (4,5), vidaMinhoca = Viva 100, jetpackMinhoca = 2, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
-        ,minhoca2]
-    }
-testeFinal :: Estado
-testeFinal = Estado
-    { mapaEstado =
-        [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
-        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
-        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
-        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
-        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ]
-    , objetosEstado =
-        []
-    , minhocasEstado =
-        [Minhoca {posicaoMinhoca = Just (4,8), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
-        ,Minhoca {posicaoMinhoca = Just (2,2), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
-        ,Minhoca {posicaoMinhoca = Just (8,0), vidaMinhoca = Viva 100, jetpackMinhoca = 1, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
-        ]
-    }
-
-minhoca1 :: Minhoca
-minhoca1 = Minhoca{posicaoMinhoca = Just (2,2),
- vidaMinhoca = Viva 1,
-  jetpackMinhoca = 10 ,
-  bazucaMinhoca = 10 ,
-   escavadoraMinhoca = 10,
-    minaMinhoca = 10,
-     dinamiteMinhoca = 10}
-minhoca2 :: Minhoca
-minhoca2 = Minhoca{posicaoMinhoca = Just (2,3),
- vidaMinhoca = Viva 1,
-  jetpackMinhoca = 10 ,
-  bazucaMinhoca = 10 ,
-   escavadoraMinhoca = 10,
-    minaMinhoca = 10,
-     dinamiteMinhoca = 10}
-minhoca3 :: Minhoca
-minhoca3 = Minhoca {posicaoMinhoca = Just (4,7)
-, vidaMinhoca = Viva 100, 
-    jetpackMinhoca = 1,
-     escavadoraMinhoca = 1, 
-     bazucaMinhoca = 1, 
-     minaMinhoca = 1,
-      dinamiteMinhoca = 1}
-        
-mi1 :: Minhoca
-mi1 = Minhoca{posicaoMinhoca = Just (1,1),
- vidaMinhoca = Viva 59 ,
-  jetpackMinhoca = 10 , 
-  bazucaMinhoca = 10 ,
-   escavadoraMinhoca = 10,
-    minaMinhoca = 10,
-     dinamiteMinhoca = 10}      
-mi2 :: Minhoca
-mi2 = Minhoca{posicaoMinhoca = Just (2,3),
- vidaMinhoca = Viva 1,
-  jetpackMinhoca = 10 , 
-  bazucaMinhoca = 10 ,
-   escavadoraMinhoca = 10,
-    minaMinhoca = 10,
-     dinamiteMinhoca = 10}
-
-objetoTeste :: Objeto
-objetoTeste = Disparo{posicaoDisparo = (2,0),direcaoDisparo = Sul,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}
-
-danoTodosOsDisparos :: Objeto -> Estado -> [Danos]
-danoTodosOsDisparos n estado = devolveTodosOsDanos (todosOsDisparos n) estado
-
-teste1 :: [([Posicao], NumMinhoca)]
-teste1 = posicoesPossiveis estadoTesteImportante (posicoesLivres estadoTesteImportante) 0
-testeErro :: (NumMinhoca, [Posicao])
-testeErro = chegaNaPosicao 0 (3,15) er
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ---------------------------------------Algoritmo que verifica se uma Minhoca chega a uma posicao e retorna todas as posicoes movimentacoes dela------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -792,3 +635,161 @@ chegar a posicao pretendida
 3- uma funcao que pega na lista de todas as posicoes em que a minhoca pode chegar (terrenos Ar) e calcula qual dessas posicoes, para todos os disparos possiveis,
 destroi mais terrenos terra
  4- uma funcao generica que recebe uma lista de posicoes e testa para quais a minhoca consegue chegar devolvendo a respectiva lista -}
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------Testes-----------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+m1 :: Mapa
+m1 = [[Terra,Terra,Terra,Terra,Terra],
+      [Terra,Terra,Terra,Terra,Terra],
+      [Terra,Terra,Ar,Terra,Terra],
+      [Terra,Terra,Terra,Terra,Terra],
+      [Terra,Terra,Terra,Terra,Terra]]
+m2 :: Mapa
+m2 = [[Ar,Ar,Ar,Ar,Ar]
+    ,[Ar,Ar,Ar,Ar,Ar]
+    ,[Ar,Ar,Ar,Ar,Ar]
+    ,[Terra,Terra,Terra,Terra,Terra]
+    ,[Pedra,Pedra,Pedra,Ar,Agua]]
+estadoTeste :: Estado
+estadoTeste = Estado{objetosEstado = [] ,minhocasEstado = [minhoca1,minhoca2] , mapaEstado = m2}
+estadoTest2 :: Estado
+estadoTest2 = Estado{objetosEstado = [] ,minhocasEstado = [minhoca1] , mapaEstado = m1}
+estadosUnidos1 :: Estado
+estadosUnidos1 = Estado {
+objetosEstado = [Disparo{posicaoDisparo = (2,0),direcaoDisparo = Norte,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}] 
+, minhocasEstado = [mi1,mi2] 
+,mapaEstado = [[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Ar,Ar,Ar,Ar,Ar],[Terra,Terra,Terra,Agua,Agua],[Pedra,Pedra,Pedra,Agua,Agua]]}
+estadoTesteImportante :: Estado
+estadoTesteImportante = Estado
+    { mapaEstado =
+        [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
+        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
+        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ]
+    , objetosEstado =
+        []
+    , minhocasEstado =
+        [minhoca3]
+    }
+er :: Estado
+er = Estado
+    { mapaEstado =
+        [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
+        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
+        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ]
+    , objetosEstado =
+        []
+    , minhocasEstado =
+        [Minhoca {posicaoMinhoca = Just (4,5), vidaMinhoca = Viva 100, jetpackMinhoca = 2, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
+        ]
+    }
+sigma :: Estado
+sigma = Estado
+    { mapaEstado =
+        [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
+        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
+        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ]
+    , objetosEstado =
+        []
+    , minhocasEstado =
+        [Minhoca {posicaoMinhoca = Just (4,5), vidaMinhoca = Viva 100, jetpackMinhoca = 2, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
+        ,minhoca2]
+    }
+testeFinal :: Estado
+testeFinal = Estado
+    { mapaEstado =
+        [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
+        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
+        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ]
+    , objetosEstado =
+        []
+    , minhocasEstado =
+        [Minhoca {posicaoMinhoca = Just (4,8), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
+        ,Minhoca {posicaoMinhoca = Just (2,2), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
+        ,Minhoca {posicaoMinhoca = Just (8,0), vidaMinhoca = Viva 100, jetpackMinhoca = 1, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
+        ]
+    }
+
+minhoca1 :: Minhoca
+minhoca1 = Minhoca{posicaoMinhoca = Just (2,2),
+ vidaMinhoca = Viva 1,
+  jetpackMinhoca = 10 ,
+  bazucaMinhoca = 10 ,
+   escavadoraMinhoca = 10,
+    minaMinhoca = 10,
+     dinamiteMinhoca = 10}
+minhoca2 :: Minhoca
+minhoca2 = Minhoca{posicaoMinhoca = Just (2,3),
+ vidaMinhoca = Viva 1,
+  jetpackMinhoca = 10 ,
+  bazucaMinhoca = 10 ,
+   escavadoraMinhoca = 10,
+    minaMinhoca = 10,
+     dinamiteMinhoca = 10}
+minhoca3 :: Minhoca
+minhoca3 = Minhoca {posicaoMinhoca = Just (4,7)
+, vidaMinhoca = Viva 100, 
+    jetpackMinhoca = 1,
+     escavadoraMinhoca = 1, 
+     bazucaMinhoca = 1, 
+     minaMinhoca = 1,
+      dinamiteMinhoca = 1}
+        
+mi1 :: Minhoca
+mi1 = Minhoca{posicaoMinhoca = Just (1,1),
+ vidaMinhoca = Viva 59 ,
+  jetpackMinhoca = 10 , 
+  bazucaMinhoca = 10 ,
+   escavadoraMinhoca = 10,
+    minaMinhoca = 10,
+     dinamiteMinhoca = 10}      
+mi2 :: Minhoca
+mi2 = Minhoca{posicaoMinhoca = Just (2,3),
+ vidaMinhoca = Viva 1,
+  jetpackMinhoca = 10 , 
+  bazucaMinhoca = 10 ,
+   escavadoraMinhoca = 10,
+    minaMinhoca = 10,
+     dinamiteMinhoca = 10}
+
+objetoTeste :: Objeto
+objetoTeste = Disparo{posicaoDisparo = (2,0),direcaoDisparo = Sul,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}
+
+danoTodosOsDisparos :: Objeto -> Estado -> [Danos]
+danoTodosOsDisparos n estado = devolveTodosOsDanos (todosOsDisparos n) estado
+
+teste1 :: [([Posicao], NumMinhoca)]
+teste1 = posicoesPossiveis estadoTesteImportante (posicoesLivres estadoTesteImportante) 0
+testeErro :: (NumMinhoca, [Posicao])
+testeErro = chegaNaPosicao 0 (3,15) er
