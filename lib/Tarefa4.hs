@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wno-incomplete-patterns #-}
-{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 {-|
 Module      : Tarefa4
 Description : Implementar uma tática de jogo.
@@ -146,28 +145,30 @@ saiDoMapa Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _ _= (0,[],False
 saiDoMapa Minhoca{posicaoMinhoca = Just _,vidaMinhoca = Morta} _ _= (0,[],False)
 saiDoMapa minhoca@Minhoca{jetpackMinhoca = _ ,posicaoMinhoca = Just (xi,yi),vidaMinhoca = Viva _} indice estado@Estado{mapaEstado = mapa}
     | not (ePosicaoValida (xi,yi) (dimensaoMatriz mapa) ) = (indice,[],True)
+    | xi == 0 || yi==0 || yi == u = (indice,[(xi,yi)],True)
     | otherwise = (indice,lPosicao,boolean)
         where lPosicao = filtraResultado (map (\h -> algoritmoPosicao h (xi,yi) minhoca True True estimativaTicks estado [[(xi,yi)]]) lExtremosFiltrada)
               boolean = not (null lPosicao)
               dim@(_,u) = dimensaoMatriz mapa
-              lExtremos = extremosMatrizFiltra (posicoesExtremos dim)
+              lExtremos = extremosMatrizFiltra (posicoesExtremos dim) estado
               lExtremosFiltrada = filter (\h -> ePosicaoEstadoLivre h estado) lExtremos
-              estimativaTicks = (9.6)*log(fromIntegral(div u 2))
+              estimativaTicks = 9.6*log(fromIntegral(div u 2))
 
 minhocasSaemDoMapa :: [(Minhoca,NumMinhoca)]  -> Estado -> [(NumMinhoca,[Posicao],Bool)]
 minhocasSaemDoMapa [] _ = []
 minhocasSaemDoMapa l estado = map (\(minhoca,numM) -> saiDoMapa minhoca numM estado) l
-minhocaPar :: [Minhoca] -> Int -> [(Minhoca,NumMinhoca)]
-minhocaPar [] _= []
-minhocaPar (h:t) n = (h,n-1):minhocaPar t (n+1) -- tem sempre que ser chamada com n=1
-
+minhocaPar :: Estado -> Int -> [(Minhoca,NumMinhoca)]
+minhocaPar Estado{minhocasEstado= []} _= []
+minhocaPar Estado{minhocasEstado= (h:t)} n = (h,n-1):minhocaPar novoEstado (n+1) -- tem sempre que ser chamada com n=1
+            where novoEstado = Estado{minhocasEstado=t,objetosEstado=[],mapaEstado=[]}
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------------------------Calcula os Extremos de um Mapa-----------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-extremosMatrizFiltra :: [Posicao] -> [Posicao]
-extremosMatrizFiltra [] = []
-extremosMatrizFiltra (h:t) | elem h t = extremosMatrizFiltra t
-                           | otherwise = h:extremosMatrizFiltra t
+extremosMatrizFiltra :: [Posicao] -> Estado -> [Posicao]
+extremosMatrizFiltra [] _ = []
+extremosMatrizFiltra (h:t) e | elem h t || ePosicaoEstadoLivre (movePosicao Sul h) e
+                                = extremosMatrizFiltra t e
+                             | otherwise = h:extremosMatrizFiltra t e
 posicoesExtremos :: Dimensao -> [Posicao]
 posicoesExtremos (i,j) = calculaLinhas (i,j) (i,j) ++ calculaColunas (i,j) (i,j)
     where calculaLinhas :: Dimensao -> Dimensao -> [Posicao]
@@ -189,7 +190,7 @@ chegaNaPosicao numM posDesejada estado@Estado{minhocasEstado = l ,mapaEstado = m
     | otherwise = (numM,filtraCaminho listaPosicoes)
         where minhocaSelecionada@Minhoca{posicaoMinhoca= Just (x,y)} = auxEncontraMinhoca (encontraIndiceLista numM l)
               listaPosicoes = algoritmoPosicao posDesejada (x,y) minhocaSelecionada True True ticksEsperados estado [[(x,y)]]
-              ticksEsperados = (9.6)*log(fromIntegral(div u 2))
+              ticksEsperados = 9.6*log(fromIntegral(div u 2))
               (_,u) = dimensaoMatriz m
               auxEncontraMinhoca :: Maybe Minhoca -> Minhoca
               auxEncontraMinhoca (Just minhoca@Minhoca{posicaoMinhoca=Just _}) = minhoca
@@ -650,6 +651,31 @@ m2 = [[Ar,Ar,Ar,Ar,Ar]
     ,[Ar,Ar,Ar,Ar,Ar]
     ,[Terra,Terra,Terra,Terra,Terra]
     ,[Pedra,Pedra,Pedra,Ar,Agua]]
+m3 :: Mapa 
+m3= [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
+        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
+        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ]
+m4 :: Mapa
+m4 = [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
+        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
+        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ]
+
 estadoTeste :: Estado
 estadoTeste = Estado{objetosEstado = [] ,minhocasEstado = [minhoca1,minhoca2] , mapaEstado = m2}
 estadoTest2 :: Estado
@@ -700,18 +726,7 @@ er = Estado
     }
 sigma :: Estado
 sigma = Estado
-    { mapaEstado =
-        [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
-        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
-        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
-        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
-        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ]
+    { mapaEstado = m4
     , objetosEstado =
         []
     , minhocasEstado =
@@ -752,7 +767,7 @@ minhoca1 = Minhoca{posicaoMinhoca = Just (2,2),
 minhoca2 :: Minhoca
 minhoca2 = Minhoca{posicaoMinhoca = Just (2,3),
  vidaMinhoca = Viva 1,
-  jetpackMinhoca = 10 ,
+  jetpackMinhoca = 100 ,
   bazucaMinhoca = 10 ,
    escavadoraMinhoca = 10,
     minaMinhoca = 10,
