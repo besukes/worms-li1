@@ -1,4 +1,5 @@
 {-# OPTIONS_GHC -Wno-incomplete-patterns #-}
+{-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 {-|
 Module      : Tarefa4
 Description : Implementar uma tática de jogo.
@@ -12,7 +13,7 @@ import Data.Either
 import Labs2025
 import Tarefa2 ( efetuaJogada )
 import Tarefa3
-import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,eTerrenoOpaco)
+import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre)
 
 -- | Função principal da Tarefa 4. Dado um estado retorna uma lista de jogadas, com exatamente 100 jogadas.
 tatica :: Estado -> [(NumMinhoca,Jogada)]
@@ -103,14 +104,13 @@ municaoUmaMinhoca Minhoca{bazucaMinhoca = mun2,escavadoraMinhoca=mun3,minaMinhoc
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------Calcula a Jogada da Minhoca tendo em conta a movimentacao da mesma-----------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-calculaJogada :: (NumMinhoca,[Posicao],Bool) -> Mapa -> (NumMinhoca,Jogada,Bool)
-calculaJogada (i,_,False) _= (i,Move Norte,False)
-calculaJogada(i,[],_) _= (i,Move Norte,False)
-calculaJogada(i,l,True) mapa= jogadaAux (reverse l)
+calculaJogada :: (NumMinhoca,[Posicao]) -> Estado -> (NumMinhoca,Jogada,Bool)
+calculaJogada(i,[]) _= (i,Move Norte,False)
+calculaJogada(i,l) estado@Estado{mapaEstado = mapa}= jogadaAux (reverse l)
     where (_,coluna) = dimensaoMatriz mapa
           jogadaAux :: [Posicao]  -> (NumMinhoca,Jogada,Bool)
           jogadaAux [(x,y)] | x == 0 = (i,Move Norte,True)
-                            | not (estaNoAr mapa (x,y)) = (i,testaColuna y coluna,True)
+                            | not (ePosicaoEstadoLivre (x,y)  estado) = (i,testaColuna y coluna,True)
                             | otherwise = (i,Move Norte,False)
           jogadaAux ((x,y):(e,r):_) = (i,moveMinhoca (x,y) (e,r),True)
 testaColuna :: Int -> Int -> Jogada
