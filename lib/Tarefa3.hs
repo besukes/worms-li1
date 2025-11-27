@@ -115,7 +115,7 @@ testaAtivaMina pos l = not(testaMinhoca pos l) || not(testaMinhoca pos1 l) || no
               pos4= movePosicao Oeste pos
 {- |calculaPos | Função  responsável por verificar se uma 'mina' pode cair ou não (efeito da gravidade) -}
 calculaPos :: Posicao -> Estado -> Posicao
-calculaPos (x,y) estado@Estado{objetosEstado = lob , minhocasEstado = lme ,mapaEstado = mapa}
+calculaPos (x,y) estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = _}
     | ePosicaoEstadoLivre moveMina estado = moveMina
     | otherwise = (x,y)
                 where moveMina = (x+1,y)
@@ -196,8 +196,14 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = 
     | validaEstado estado || True = case arma of
                             Dinamite-> if k==0 then Right(explode pos 1 3 7)
                                        else if ePosicaoValida posNova dim then
-                                                Left Disparo{direcaoDisparo=calculaDir estaEmParabola dirNova
+                                                if ePosicaoEstadoLivre posNova estado then
+                                                    Left Disparo{direcaoDisparo=calculaDir estaEmParabola dirNova
                                                             ,posicaoDisparo=calculaProxPosicao estaEmParabola pos posNova estado
+                                                            ,tipoDisparo=arma
+                                                            ,tempoDisparo=Just (k-1)
+                                                            ,donoDisparo=n}
+                                                else Left Disparo{direcaoDisparo= Norte
+                                                            ,posicaoDisparo=proxPos
                                                             ,tipoDisparo=arma
                                                             ,tempoDisparo=Just (k-1)
                                                             ,donoDisparo=n}

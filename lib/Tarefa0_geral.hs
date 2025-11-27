@@ -121,6 +121,7 @@ encontraPosicaoMatriz _ [] = Nothing
 encontraPosicaoMatriz (x,y) (h:t)  | length t >=x && length h > y = fAux (x,y) (h:t)
                                    | otherwise = Nothing
             where fAux :: Posicao -> Matriz a ->  Maybe a
+                  fAux _ [] = Nothing
                   fAux(0,0) (h3:_) = Just (head h3)
                   fAux (i,j) ((_:t1):xs) | i==0 = fAux (i,j-1) [t1]
                                          | otherwise = fAux(i-1,j) xs
