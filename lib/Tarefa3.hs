@@ -38,15 +38,15 @@ ou fazemos com que elas caiam juntas ao mesmo tempo , ou teremos de fazer com qu
 um avanço de tick . Decidimos que seria melhor ambas cairem juntas. -}
 avancaMinhoca :: Estado -> NumMinhoca -> Minhoca -> Minhoca
 avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = mapa} _ minhoca
-    | validaEstado estado = funcaoAvanca minhoca mapa
-    | otherwise = minhoca
+    | validaEstado estado || True = funcaoAvanca minhoca mapa
+    | otherwise  = minhoca
          where  dim = dimensaoMatriz mapa
                 funcaoAvanca :: Minhoca -> Mapa -> Minhoca
                 funcaoAvanca minhoca1@Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _= minhoca1
                 funcaoAvanca Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca = k
                             ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                             dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5} m
-                    | testaBarril (i+1,j) ob && testaMinhoca (i+1,j) me && estaNoAr mapa (i,j)
+                    | testaBarril (i+1,j) ob && testaMinhoca (i+1,j) me && (estaNoAr mapa (i,j) || not(ePosicaoValida (i+1,j) dim))
                         = case terreno of
                             Nothing -> Minhoca{posicaoMinhoca= Nothing,vidaMinhoca = Morta
                                                                 ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
@@ -174,7 +174,7 @@ Se a posição for válida fazemos a 'calculaPos'
 avancaObjeto :: Estado -> NumObjeto -> Objeto -> Either Objeto Danos
 avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo = Nothing,donoDisparo=n}
-    | validaEstado estado = case arma of
+    | validaEstado estado || True = case arma of
         Bazuca->    if ePosicaoEstadoLivre pos estado then 
                                         if ePosicaoValida proxPos dim then 
                                             Left (Disparo{direcaoDisparo=dir,posicaoDisparo=proxPos,tipoDisparo=arma,tempoDisparo=Nothing,donoDisparo=n})
@@ -193,7 +193,7 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado 
                           testaPos = calculaPos pos estado
 avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo=Just k,donoDisparo=n}
-    | validaEstado estado = case arma of
+    | validaEstado estado || True = case arma of
                             Dinamite-> if k==0 then Right(explode pos 1 3 7)
                                        else if ePosicaoValida posNova dim then
                                                 Left Disparo{direcaoDisparo=calculaDir estaEmParabola dirNova
@@ -218,7 +218,7 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = 
                       estaEmParabola = dir /= Norte && dir /= Sul
 avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = _ ,mapaEstado = _} _
     ob@Barril {posicaoBarril=(i,j),explodeBarril = bool}
-    | validaEstado estado = if bool then Right (explode (i,j) 1 2 5)
+    | validaEstado estado || True = if bool then Right (explode (i,j) 1 2 5)
                             else Left Barril{posicaoBarril=(i,j),explodeBarril=ePosicaoEstadoLivre (i+1,j) estado}
     | otherwise = Left ob
 ---------------------------------------------------------------------------------------------------
@@ -291,3 +291,15 @@ aplicaMapa :: Danos -> Mapa -> Mapa
 aplicaMapa [] mapa = mapa
 aplicaMapa ((pos,_):xs) mapa 
     = aplicaMapa xs (destroiPosicao pos mapa)
+
+
+testaa :: Estado
+testaa = Estado {mapaEstado = [[Ar,Ar,Ar],[Ar,Ar,Ar],[Pedra,Pedra,Pedra]], 
+    objetosEstado = [Disparo {posicaoDisparo = (1,2), direcaoDisparo = Norte, 
+                tipoDisparo = Mina, tempoDisparo = Nothing, donoDisparo = 0}], 
+    minhocasEstado = [Minhoca {posicaoMinhoca = Just (1,2), vidaMinhoca = Viva 100, 
+        jetpackMinhoca = 1, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, 
+        dinamiteMinhoca = 1},
+                    Minhoca {posicaoMinhoca = Just (0,0), vidaMinhoca = Viva 100, 
+        jetpackMinhoca = 1, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, 
+        dinamiteMinhoca = 1}]}

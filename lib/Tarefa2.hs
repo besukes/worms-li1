@@ -216,7 +216,6 @@ efetuarmove :: NumMinhoca -> Jogada -> Estado -> Estado
 efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = minhocas , mapaEstado = mapa}
 
  | estaNoAr mapa (i,j) && testaBarril (i+1,j) obj && testaMinhoca (i+1,j) minhocas = estadomover
- 
  | not inmapa = Estado{objetosEstado = obj , mapaEstado = mapa , minhocasEstado = atualizaIndiceLista n 
     Minhoca{vidaMinhoca = Morta,
     posicaoMinhoca = Nothing,
@@ -225,7 +224,6 @@ efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = 
     dinamiteMinhoca = m3,
     minaMinhoca = m4,
     bazucaMinhoca = m5} minhocas}
-
  | encontraPosicaoMatriz1 chegada mapa == Agua  && verificaPos
   = Estado{objetosEstado = obj , mapaEstado = mapa , minhocasEstado = atualizaIndiceLista n 
     Minhoca{vidaMinhoca = Morta,
@@ -235,7 +233,6 @@ efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = 
     dinamiteMinhoca = m3,
     minaMinhoca = m4,
     bazucaMinhoca = m5} minhocas}
- 
  | otherwise = if not verificaPos then estadomover
                else Estado{objetosEstado = obj , minhocasEstado = atualizaIndiceLista n 
                             Minhoca{vidaMinhoca = Viva k ,

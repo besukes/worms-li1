@@ -12,7 +12,7 @@ import Data.Either
 import Labs2025
 import Tarefa2 ( efetuaJogada )
 import Tarefa3
-import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre)
+import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,eTerrenoOpaco)
 
 -- | Função principal da Tarefa 4. Dado um estado retorna uma lista de jogadas, com exatamente 100 jogadas.
 tatica :: Estado -> [(NumMinhoca,Jogada)]
@@ -103,13 +103,14 @@ municaoUmaMinhoca Minhoca{bazucaMinhoca = mun2,escavadoraMinhoca=mun3,minaMinhoc
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------Calcula a Jogada da Minhoca tendo em conta a movimentacao da mesma-----------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-calculaJogada :: (NumMinhoca,[Posicao]) -> Estado -> (NumMinhoca,Jogada,Bool)
-calculaJogada(i,[]) _= (i,Move Norte,False)
-calculaJogada(i,l) estado@Estado{mapaEstado = mapa}= jogadaAux (reverse l)
+calculaJogada :: (NumMinhoca,[Posicao],Bool) -> Mapa -> (NumMinhoca,Jogada,Bool)
+calculaJogada (i,_,False) _= (i,Move Norte,False)
+calculaJogada(i,[],_) _= (i,Move Norte,False)
+calculaJogada(i,l,True) mapa= jogadaAux (reverse l)
     where (_,coluna) = dimensaoMatriz mapa
           jogadaAux :: [Posicao]  -> (NumMinhoca,Jogada,Bool)
           jogadaAux [(x,y)] | x == 0 = (i,Move Norte,True)
-                            | not (ePosicaoEstadoLivre (x,y)  estado) = (i,testaColuna y coluna,True)
+                            | not (estaNoAr mapa (x,y)) = (i,testaColuna y coluna,True)
                             | otherwise = (i,Move Norte,False)
           jogadaAux ((x,y):(e,r):_) = (i,moveMinhoca (x,y) (e,r),True)
 testaColuna :: Int -> Int -> Jogada
@@ -145,30 +146,48 @@ saiDoMapa Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _ _= (0,[],False
 saiDoMapa Minhoca{posicaoMinhoca = Just _,vidaMinhoca = Morta} _ _= (0,[],False)
 saiDoMapa minhoca@Minhoca{jetpackMinhoca = _ ,posicaoMinhoca = Just (xi,yi),vidaMinhoca = Viva _} indice estado@Estado{mapaEstado = mapa}
     | not (ePosicaoValida (xi,yi) (dimensaoMatriz mapa) ) = (indice,[],True)
-    | xi == 0 || yi==0 || yi == u = (indice,[(xi,yi)],True)
     | otherwise = (indice,lPosicao,boolean)
         where lPosicao = filtraResultado (map (\h -> algoritmoPosicao h (xi,yi) minhoca True True estimativaTicks estado [[(xi,yi)]]) lExtremosFiltrada)
               boolean = not (null lPosicao)
               dim@(_,u) = dimensaoMatriz mapa
-              lExtremos = extremosMatrizFiltra (posicoesExtremos dim) estado
+              lExtremos = extremosMatrizFiltra (posicoesExtremos dim)
               lExtremosFiltrada = filter (\h -> ePosicaoEstadoLivre h estado) lExtremos
-              estimativaTicks = 9.6*log(fromIntegral(div u 2))
+              estimativaTicks = (9.6)*log(fromIntegral(div u 2))
 
 minhocasSaemDoMapa :: [(Minhoca,NumMinhoca)]  -> Estado -> [(NumMinhoca,[Posicao],Bool)]
 minhocasSaemDoMapa [] _ = []
 minhocasSaemDoMapa l estado = map (\(minhoca,numM) -> saiDoMapa minhoca numM estado) l
-minhocaPar :: Estado -> Int -> [(Minhoca,NumMinhoca)]
-minhocaPar Estado{minhocasEstado= []} _= []
-minhocaPar Estado{minhocasEstado= (h:t)} n = (h,n-1):minhocaPar novoEstado (n+1) -- tem sempre que ser chamada com n=1
-            where novoEstado = Estado{minhocasEstado=t,objetosEstado=[],mapaEstado=[]}
+minhocaPar :: [Minhoca] -> Int -> [(Minhoca,NumMinhoca)]
+minhocaPar [] _= []
+minhocaPar (h:t) n = (h,n-1):minhocaPar t (n+1) -- tem sempre que ser chamada com n=1
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------Verifica se uma Minhoca chega numa Posicao e retorna o Caminho mais proximo para tal----------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+chegaNaPosicao :: NumMinhoca -> Posicao -> Estado -> (NumMinhoca,[Posicao])
+chegaNaPosicao numM posDesejada estado@Estado{minhocasEstado = l ,mapaEstado = m}
+    | x<0 || y <0 = (-1,[])
+    | otherwise = (numM,filtraCaminho listaPosicoes)
+        where minhocaSelecionada@Minhoca{posicaoMinhoca= Just (x,y)} = auxEncontraMinhoca (encontraIndiceLista numM l)
+              listaPosicoes = algoritmoPosicao posDesejada (x,y) minhocaSelecionada True True ticksEsperados estado [[(x,y)]]
+              ticksEsperados = (9.6)*log(fromIntegral(div u 2))
+              (_,u) = dimensaoMatriz m
+              auxEncontraMinhoca :: Maybe Minhoca -> Minhoca
+              auxEncontraMinhoca (Just minhoca@Minhoca{posicaoMinhoca=Just _}) = minhoca
+              auxEncontraMinhoca _ = Minhoca{posicaoMinhoca=Just (-1,-1),vidaMinhoca=Morta,jetpackMinhoca=0
+                                            ,dinamiteMinhoca=0,bazucaMinhoca=0,minaMinhoca=0,escavadoraMinhoca=0}
+filtraCaminho :: [[Posicao]] -> [Posicao]
+filtraCaminho [] = []
+filtraCaminho [x] = x
+filtraCaminho (h1:h2:t) | length h1 <= length h2 
+                            = filtraCaminho (h1:t)
+                        | otherwise = filtraCaminho(h2:t)
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------------------------Calcula os Extremos de um Mapa-----------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-extremosMatrizFiltra :: [Posicao] -> Estado -> [Posicao]
-extremosMatrizFiltra [] _ = []
-extremosMatrizFiltra (h:t) e | elem h t || ePosicaoEstadoLivre (movePosicao Sul h) e
-                                = extremosMatrizFiltra t e
-                             | otherwise = h:extremosMatrizFiltra t e
+extremosMatrizFiltra :: [Posicao] -> [Posicao]
+extremosMatrizFiltra [] = []
+extremosMatrizFiltra (h:t) | elem h t = extremosMatrizFiltra t
+                           | otherwise = h:extremosMatrizFiltra t
 posicoesExtremos :: Dimensao -> [Posicao]
 posicoesExtremos (i,j) = calculaLinhas (i,j) (i,j) ++ calculaColunas (i,j) (i,j)
     where calculaLinhas :: Dimensao -> Dimensao -> [Posicao]
@@ -181,27 +200,7 @@ posicoesExtremos (i,j) = calculaLinhas (i,j) (i,j) ++ calculaColunas (i,j) (i,j)
                                        | d2==0 = (x,0):calculaColunas (d1,d2) (x-1,y)
                                        | d1==0 = (0,y):calculaColunas (d1,d2-y) (x,y)
                                        | otherwise = (d1,d2):calculaColunas (d1-1,d2) (x,y)
------------------------------------------------------------------------------------------------------------------------------------------------------------------------
--------------------------------------------Verifica se uma Minhoca chega numa Posicao e retorna o Caminho mais proximo para tal----------------------------------------
------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-chegaNaPosicao :: NumMinhoca -> Posicao -> Estado -> (NumMinhoca,[Posicao])
-chegaNaPosicao numM posDesejada estado@Estado{minhocasEstado = l ,mapaEstado = m}
-    | x<0 || y <0 = (-1,[])
-    | otherwise = (numM,filtraCaminho listaPosicoes)
-        where minhocaSelecionada@Minhoca{posicaoMinhoca= Just (x,y)} = auxEncontraMinhoca (encontraIndiceLista numM l)
-              listaPosicoes = algoritmoPosicao posDesejada (x,y) minhocaSelecionada True True ticksEsperados estado [[(x,y)]]
-              ticksEsperados = 9.6*log(fromIntegral(div u 2))
-              (_,u) = dimensaoMatriz m
-              auxEncontraMinhoca :: Maybe Minhoca -> Minhoca
-              auxEncontraMinhoca (Just minhoca@Minhoca{posicaoMinhoca=Just _}) = minhoca
-              auxEncontraMinhoca _ = Minhoca{posicaoMinhoca=Just (-1,-1),vidaMinhoca=Morta,jetpackMinhoca=0
-                                            ,dinamiteMinhoca=0,bazucaMinhoca=0,minaMinhoca=0,escavadoraMinhoca=0}
-filtraCaminho :: [[Posicao]] -> [Posicao]
-filtraCaminho [] = []
-filtraCaminho [x] = x
-filtraCaminho (h1:h2:t) | length h1 <= length h2 
-                            = filtraCaminho (h1:t)
-                        | otherwise = filtraCaminho(h2:t)
+
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ---------------------------------------Algoritmo que verifica se uma Minhoca chega a uma posicao e retorna todas as posicoes movimentacoes dela------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -555,7 +554,6 @@ calculaPosicaoParEsq :: Bool -> Bool -> Bool -> Posicao -> (Posicao,Posicao)
 calculaPosicaoParEsq vE vC vNO (x,y) | vE && vC = ((x,y-1),(x-1,y))
                                      | vE && vNO= ((x,y-1),(x-1,y-1))
                                      | otherwise = ((x-1,y),(x-1,y-1))
-
 otimizadora :: Posicao -> [[Posicao]] -> Int -> Bool
 otimizadora _ [] n = n>=2 
 otimizadora p (h:t) n | n>=2 = True
@@ -564,7 +562,6 @@ otimizadora p (h:t) n | n>=2 = True
               fAux _ [] i = i
               fAux pos (u:k) i | pos==u = fAux pos k (i+1)
                                | otherwise = fAux pos k i
-
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------Funcoes que para um dado Objeto calculam a lista final de danos desse mesmo---------------------------------------
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -625,18 +622,7 @@ calculaDanosPossiveisM l n e = map (\h -> devolveTodosOsDanos (todosOsDisparos D
             8- Para disparo Sudoeste
 -}
     
-
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-{- TO DO LIST
-1- uma funcao que,para varios testes de posicoes , pega na lista de posicoes do algoritmoPosicao e retorna a posicao final em que a minhoca pode chegar , se esta 
-chegar a posicao pretendida
-2- uma funcao que devolve ,para o momento inicial do disparo ,a lista final de danos , ja tendo em conta a movimentacao do objeto.
-    (FEITO - DEVOLVE TODOS OS DANOS COMPOSTO COM TODOS OS DISPAROS)
-3- uma funcao que pega na lista de todas as posicoes em que a minhoca pode chegar (terrenos Ar) e calcula qual dessas posicoes, para todos os disparos possiveis,
-destroi mais terrenos terra
- 4- uma funcao generica que recebe uma lista de posicoes e testa para quais a minhoca consegue chegar devolvendo a respectiva lista -}
- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ----------------------------------------------------------------------Testes-----------------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 m1 :: Mapa
@@ -651,31 +637,6 @@ m2 = [[Ar,Ar,Ar,Ar,Ar]
     ,[Ar,Ar,Ar,Ar,Ar]
     ,[Terra,Terra,Terra,Terra,Terra]
     ,[Pedra,Pedra,Pedra,Ar,Agua]]
-m3 :: Mapa 
-m3= [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
-        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
-        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
-        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
-        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ]
-m4 :: Mapa
-m4 = [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
-        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
-        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
-        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
-        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
-        ]
-
 estadoTeste :: Estado
 estadoTeste = Estado{objetosEstado = [] ,minhocasEstado = [minhoca1,minhoca2] , mapaEstado = m2}
 estadoTest2 :: Estado
@@ -726,7 +687,18 @@ er = Estado
     }
 sigma :: Estado
 sigma = Estado
-    { mapaEstado = m4
+    { mapaEstado =
+        [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
+        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra]
+        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ]
     , objetosEstado =
         []
     , minhocasEstado =
@@ -767,7 +739,7 @@ minhoca1 = Minhoca{posicaoMinhoca = Just (2,2),
 minhoca2 :: Minhoca
 minhoca2 = Minhoca{posicaoMinhoca = Just (2,3),
  vidaMinhoca = Viva 1,
-  jetpackMinhoca = 100 ,
+  jetpackMinhoca = 10 ,
   bazucaMinhoca = 10 ,
    escavadoraMinhoca = 10,
     minaMinhoca = 10,
@@ -808,3 +780,13 @@ teste1 :: [([Posicao], NumMinhoca)]
 teste1 = posicoesPossiveis estadoTesteImportante (posicoesLivres estadoTesteImportante) 0
 testeErro :: (NumMinhoca, [Posicao])
 testeErro = chegaNaPosicao 0 (3,15) er
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+{- TO DO LIST
+1- uma funcao que,para varios testes de posicoes , pega na lista de posicoes do algoritmoPosicao e retorna a posicao final em que a minhoca pode chegar , se esta 
+chegar a posicao pretendida
+2- uma funcao que devolve ,para o momento inicial do disparo ,a lista final de danos , ja tendo em conta a movimentacao do objeto.
+    (FEITO - DEVOLVE TODOS OS DANOS COMPOSTO COM TODOS OS DISPAROS)
+3- uma funcao que pega na lista de todas as posicoes em que a minhoca pode chegar (terrenos Ar) e calcula qual dessas posicoes, para todos os disparos possiveis,
+destroi mais terrenos terra
+ 4- uma funcao generica que recebe uma lista de posicoes e testa para quais a minhoca consegue chegar devolvendo a respectiva lista -}
