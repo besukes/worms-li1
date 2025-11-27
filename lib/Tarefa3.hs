@@ -46,8 +46,12 @@ avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado
                 funcaoAvanca Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca = k
                             ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                             dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5} m
-                    | terreno == Nothing || ((terreno == Just Ar || terreno == Just Agua) && testaBarril (i+1,j) ob && testaMinhoca (i+1,j) me)
-                               = Minhoca{posicaoMinhoca = calculaPos2 (i+1,j) dim,vidaMinhoca = calculaVida terreno k
+                    | testaBarril (i+1,j) ob && testaMinhoca (i+1,j) me && estaNoAr mapa (i,j)
+                        = case terreno of
+                            Nothing -> Minhoca{posicaoMinhoca= Nothing,vidaMinhoca = Morta
+                                                                ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
+                                                                dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
+                            _ -> Minhoca{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida terreno k
                                                                 ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                                                                 dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
                     | otherwise = Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca = calculaVida terreno k
@@ -56,14 +60,10 @@ avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado
                                 where   terreno = encontraPosicaoMatriz (i+1,j) m
                                         calculaVida :: Maybe Terreno -> VidaMinhoca -> VidaMinhoca
                                         calculaVida _ (Viva 0) = Morta
-                                        calculaVida terreno1 vida | terreno1 == Just Agua = Morta
-                                                                  | terreno1 == Nothing = Morta
-                                                                  | otherwise = vida
-                                        calculaPos2 :: Posicao -> Dimensao -> Maybe Posicao 
-                                        calculaPos2 (a,b) dim1 
-                                            | ePosicaoValida (a,b) dim1 
-                                                = Just (a,b)   
-                                            | otherwise = Nothing
+                                        calculaVida terreno1 vida = case terreno1 of
+                                                                    Nothing -> Morta
+                                                                    Just Agua -> Morta
+                                                                    _ -> vida
                 funcaoAvanca _ _ = error "impossivel"
 ---------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------------
@@ -115,8 +115,8 @@ testaAtivaMina pos l = not(testaMinhoca pos l) || not(testaMinhoca pos1 l) || no
               pos4= movePosicao Oeste pos
 {- |calculaPos | Função  responsável por verificar se uma 'mina' pode cair ou não (efeito da gravidade) -}
 calculaPos :: Posicao -> Estado -> Posicao
-calculaPos (x,y) Estado{objetosEstado = lob , minhocasEstado = lme ,mapaEstado = mapa}
-    | estaNoAr mapa (x,y) && testaBarril moveMina lob && testaMinhoca moveMina lme = moveMina
+calculaPos (x,y) estado@Estado{objetosEstado = lob , minhocasEstado = lme ,mapaEstado = mapa}
+    | ePosicaoEstadoLivre moveMina estado = moveMina
     | otherwise = (x,y)
                 where moveMina = (x+1,y)
 {- |calculaTempo | Função responsável por atualizar uma mina caso 'testaAtivaMina' retorne True ( ou seja , caso exista uma minhoca nas posições definidas pela função 'testaAtivaMina')-}
