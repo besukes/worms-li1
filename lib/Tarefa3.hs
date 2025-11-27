@@ -38,7 +38,7 @@ ou fazemos com que elas caiam juntas ao mesmo tempo , ou teremos de fazer com qu
 um avanço de tick . Decidimos que seria melhor ambas cairem juntas. -}
 avancaMinhoca :: Estado -> NumMinhoca -> Minhoca -> Minhoca
 avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = mapa} _ minhoca
-    | validaEstado estado || True = funcaoAvanca minhoca mapa
+    | validaEstado estado = funcaoAvanca minhoca mapa
     | otherwise  = minhoca
          where  dim = dimensaoMatriz mapa
                 funcaoAvanca :: Minhoca -> Mapa -> Minhoca
@@ -174,7 +174,7 @@ Se a posição for válida fazemos a 'calculaPos'
 avancaObjeto :: Estado -> NumObjeto -> Objeto -> Either Objeto Danos
 avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo = Nothing,donoDisparo=n}
-    | validaEstado estado || True = case arma of
+    | validaEstado estado  = case arma of
         Bazuca->    if ePosicaoEstadoLivre pos estado then 
                                         if ePosicaoValida proxPos dim then 
                                             Left (Disparo{direcaoDisparo=dir,posicaoDisparo=proxPos,tipoDisparo=arma,tempoDisparo=Nothing,donoDisparo=n})
@@ -193,7 +193,7 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado 
                           testaPos = calculaPos pos estado
 avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo=Just k,donoDisparo=n}
-    | validaEstado estado || True = case arma of
+    | validaEstado estado = case arma of
                             Dinamite-> if k==0 then Right(explode pos 1 3 7)
                                        else if ePosicaoValida posNova dim then
                                                 if ePosicaoEstadoLivre posNova estado then
@@ -224,7 +224,7 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = 
                       estaEmParabola = dir /= Norte && dir /= Sul
 avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = _ ,mapaEstado = _} _
     ob@Barril {posicaoBarril=(i,j),explodeBarril = bool}
-    | validaEstado estado || True = if bool then Right (explode (i,j) 1 2 5)
+    | validaEstado estado = if bool then Right (explode (i,j) 1 2 5)
                             else Left Barril{posicaoBarril=(i,j),explodeBarril=ePosicaoEstadoLivre (i+1,j) estado}
     | otherwise = Left ob
 ---------------------------------------------------------------------------------------------------
