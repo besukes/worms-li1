@@ -556,18 +556,39 @@ devolveTodosOsDanos l estado = map (\h -> funcaoDevolveDanosFinais (Left h) esta
 funcaoDevolveDanosFinais :: Either Objeto Danos -> Estado -> Danos
 funcaoDevolveDanosFinais (Left ob) estado = funcaoDevolveDanosFinais (avancaObjeto estado 0 ob) estado
 funcaoDevolveDanosFinais(Right d) _ = d
+
+calculaDanosPossiveisObjeto :: [Posicao] -> NumMinhoca -> Estado -> TipoArma -> ([[Danos]],NumMinhoca)
+calculaDanosPossiveisObjeto [] n _ _= ([],n)
+calculaDanosPossiveisObjeto l n e ob = case ob of
+                                    Bazuca -> (map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
+                                            ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = n}) e) l , n)
+                                    Dinamite -> (map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
+                                            ,tipoDisparo = Dinamite,tempoDisparo = Just 4,donoDisparo = n}) e) l , n)
+                                    _ -> (map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
+                                            ,tipoDisparo = Mina,tempoDisparo = Nothing,donoDisparo = n}) e) l , n)
+
+todosObjetos :: Estado -> NumMinhoca -> [Posicao] -> [([[Danos]],NumMinhoca)]
+todosObjetos estado@(Estado{minhocasEstado=(_:t),mapaEstado=m,objetosEstado=ob}) n posLivres
+    = calculaDanosPossiveisObjeto posLivres n estado Bazuca 
+        : calculaDanosPossiveisObjeto posLivres n estado Dinamite 
+        : todosObjetos novoEstado (n+1) posLivres
+            where novoEstado = Estado{mapaEstado=m ,objetosEstado=ob,minhocasEstado=t}
+todosObjetos _ _ _ = []
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ----------------------------------Funcoes que dado todas as Posicoes que a Minhoca pode Chegar ,Retorna todas as listas de danos Possiveis-------------------------
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
-posicoesPossiveisFinal :: Estado -> Int -> [([Posicao],NumMinhoca)] 
-posicoesPossiveisFinal estado@(Estado{mapaEstado = mapa,minhocasEstado = (h:t),objetosEstado = ob}) n
-    = filtraPosicoes minhoca estado ticks posLivres : posicoesPossiveisFinal novoEstado (n+1)
+fPosicoesLivres :: Estado -> [Posicao]
+fPosicoesLivres Estado{mapaEstado = []} = []
+fPosicoesLivres estado@Estado{mapaEstado = mapa} = filter (\h -> ePosicaoEstadoLivre h estado) (procuraTerrenos mapa Ar)
+
+posicoesPossiveisFinal :: Estado -> Int -> [Posicao] -> [([Posicao],NumMinhoca)] 
+posicoesPossiveisFinal estado@(Estado{mapaEstado = mapa,minhocasEstado = (h:t),objetosEstado = ob}) n posLivres
+    = filtraPosicoes minhoca estado ticks posLivres : posicoesPossiveisFinal novoEstado (n+1) posLivres
             where minhoca = head(minhocaPar (h:t) n) 
-                  posLivres = filter (\h1 -> ePosicaoEstadoLivre h1 estado) (procuraTerrenos mapa Ar)
                   ticks = 4.8*log(fromIntegral(div u2 2))
                   (_,u2) = dimensaoMatriz mapa
                   novoEstado = Estado{mapaEstado = mapa ,minhocasEstado = t,objetosEstado = ob}
-posicoesPossiveisFinal _ _ = []
+posicoesPossiveisFinal _ _ _= []
 filtraPosicoes :: (Minhoca,NumMinhoca) -> Estado -> Float -> [Posicao] -> ([Posicao],NumMinhoca)
 filtraPosicoes (Minhoca{posicaoMinhoca= Nothing},i) _ _ _ = ([],i)
 filtraPosicoes (Minhoca{vidaMinhoca= Morta},i) _ _ _ = ([],i)
@@ -593,18 +614,6 @@ posicaoPertence (h:t) lAlgoritmo | pertenceAux h lAlgoritmo = (h:m,ms)
           pertenceAux p (h1:t1) = elem p h1 || pertenceAux p t1
           (m,ms) = posicaoPertence t lAlgoritmo
               
-calculaDanosPossiveisB :: [Posicao] -> NumMinhoca -> Estado -> [[Danos]]
-calculaDanosPossiveisB [] _ _ = []
-calculaDanosPossiveisB l n e = map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
-                                ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = n}) e) l
-calculaDanosPossiveisD ::  [Posicao] -> NumMinhoca -> Estado -> [[Danos]]
-calculaDanosPossiveisD [] _ _ = []
-calculaDanosPossiveisD l n e = map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
-                                ,tipoDisparo = Dinamite,tempoDisparo = Just 4,donoDisparo = n}) e) l
-calculaDanosPossiveisM :: [Posicao] -> NumMinhoca -> Estado -> [[Danos]]
-calculaDanosPossiveisM [] _ _ = []
-calculaDanosPossiveisM l n e = map (\h -> devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
-                                ,tipoDisparo = Mina,tempoDisparo = Nothing,donoDisparo = n}) e) l
                                                                               
 {- o indice da [[Danos]] seria 
     0- Para todos os Danos Possiveis da Bazuca
@@ -821,10 +830,13 @@ testeErro :: (NumMinhoca, [Posicao])
 testeErro = chegaNaPosicao 0 (3,15) er
 
 testeSigma :: [([Posicao], NumMinhoca)]
-testeSigma = posicoesPossiveisFinal mapaEnorme 1
+testeSigma = posicoesPossiveisFinal mapaEnorme 1 (fPosicoesLivres mapaEnorme)
 
-testeImp :: Int -> [([Posicao], NumMinhoca)]
-testeImp = posicoesPossiveisFinal estadoTesteImportante
+testeImp ::[([Posicao], NumMinhoca)]
+testeImp = posicoesPossiveisFinal estadoTesteImportante 1 (fPosicoesLivres estadoTesteImportante)
+
+testeObjetos :: [([[Danos]], NumMinhoca)]
+testeObjetos = todosObjetos estadoTesteImportante 0 (fPosicoesLivres estadoTesteImportante)
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 {- TO DO LIST
