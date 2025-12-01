@@ -236,7 +236,8 @@ algoritmoPosicao posPretendida@(p1,p2) posInicial@(i1,i2)
                         else    if movDireita then 
                                     l ++ algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca = Just posInicial ,jetpackMinhoca = mJ
                                                                 ,bazucaMinhoca=mB,minaMinhoca = mM,dinamiteMinhoca=mD
-                                                                ,escavadoraMinhoca=mE,vidaMinhoca = k} False True ticksOriginal estado [[posInicial]]
+                                                                ,escavadoraMinhoca=mE,vidaMinhoca = k} False True (fromIntegral(length l)) 
+                                                                estado [[posInicial]]
                                 else l
     | ePosicaoEstadoLivre (x+1,y) estado =
         if (x,y)==posInicial then 
@@ -252,8 +253,7 @@ algoritmoPosicao posPretendida@(p1,p2) posInicial@(i1,i2)
                   else if movDireita then
                             algoritmoDireita posPretendida posInicial minhoca movEsquerda ticksEsperados estado l
                        else []
-                            where dim@(_,u2) = dimensaoMatriz mapa
-                                  ticksOriginal = 9.6*log(fromIntegral(div u2 2))
+                            where dim = dimensaoMatriz mapa
 algoritmoEsquerda :: Posicao -> Posicao -> Minhoca -> Bool -> Float -> Estado -> [[Posicao]] -> [[Posicao]]
 algoritmoEsquerda posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k
                                         ,bazucaMinhoca=mB,dinamiteMinhoca=mD
@@ -664,7 +664,6 @@ ordenaListaFinal :: [([([Danos],Posicao)],NumMinhoca,Int)] -> [([([Danos],Posica
 ordenaListaFinal [] = []
 ordenaListaFinal ((lDanosP,n,k):xs) = ordenaListaFinal [x1 | x1@(_,_,i)<-xs , i>=k] ++ [(lDanosP,n)] ++ ordenaListaFinal [x1 | x1@(_,_,i)<-xs,i<k]
 
---((l,posicao,isMax):tDanos,nMinhoca)
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------Funcoes que dado um estado retorna as posicoes em que uma minhoca consegue chegar---------------------------------
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
