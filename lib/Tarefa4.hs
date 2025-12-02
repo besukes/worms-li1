@@ -199,7 +199,7 @@ funcaoChegaNaPosicao posMinhoca@(_,_) minhoca estimativa estado (h@(_,_):t)
         where listaDePosicoes = filtraCaminho ( algoritmoPosicao h posMinhoca minhoca True True estimativa estado [[posMinhoca]] )
 
 minhocasSaemDoMapa :: Estado -> [(NumMinhoca,[Posicao],Bool)]
-minhocasSaemDoMapa estado@Estado{minhocasEstado=l} = map (\(minhoca,numM) -> saiDoMapa minhoca numM estado ForaDoMapa) lista
+minhocasSaemDoMapa estado@Estado{minhocasEstado=l} = map (\(minhoca,numM) -> saiDoMapaOuAgua minhoca numM estado ForaDoMapa) lista
         where lista = minhocaPar l 1
 minhocaPar :: [Minhoca] -> Int -> [(Minhoca,NumMinhoca)]
 minhocaPar [] _= []
