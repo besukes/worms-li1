@@ -267,7 +267,8 @@ algoritmoPosicao posPretendida@(p1,p2) posInicial@(i1,i2)
                         else    if movDireita then 
                                     l ++ algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca = Just posInicial ,jetpackMinhoca = mJ
                                                                 ,bazucaMinhoca=mB,minaMinhoca = mM,dinamiteMinhoca=mD
-                                                                ,escavadoraMinhoca=mE,vidaMinhoca = k} False True ticksOriginal estado [[posInicial]]
+                                                                ,escavadoraMinhoca=mE,vidaMinhoca = k} False True (fromIntegral(length l)) 
+                                                                estado [[posInicial]]
                                 else l
     | ePosicaoEstadoLivre (x+1,y) estado =
         if (x,y)==posInicial then 
@@ -283,8 +284,7 @@ algoritmoPosicao posPretendida@(p1,p2) posInicial@(i1,i2)
                   else if movDireita then
                             algoritmoDireita posPretendida posInicial minhoca movEsquerda ticksEsperados estado l
                        else []
-                            where dim@(_,u2) = dimensaoMatriz mapa
-                                  ticksOriginal = 9.6*log(fromIntegral(div u2 2))
+                            where dim = dimensaoMatriz mapa
 algoritmoEsquerda :: Posicao -> Posicao -> Minhoca -> Bool -> Float -> Estado -> [[Posicao]] -> [[Posicao]]
 algoritmoEsquerda posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k
                                         ,bazucaMinhoca=mB,dinamiteMinhoca=mD
@@ -604,7 +604,7 @@ ordenaDanos :: [Danos] -> [Posicao] -> ([Danos],Int)
 ordenaDanos [] _  = ([],0)
 ordenaDanos lD lP = (newSort listaNova , maxDanos)
         where maxDanos = calculaMaxDanos listaNova 0 
-              listaNova = (zip lD (map (\h -> danosParaInt h lP) lD))
+              listaNova = zip lD (map (\h -> danosParaInt h lP) lD)
 danosParaInt :: Danos -> [Posicao] -> Int
 danosParaInt [] _ = 0
 danosParaInt ((pos,_):t) lista 
@@ -624,12 +624,14 @@ funcaoDevolveDanosFinais(Right d) _ = d
 calculaDanosPossiveisObjeto :: [Posicao] -> NumMinhoca -> Estado -> TipoArma -> (([([Danos],Posicao)],Int), NumMinhoca)
 calculaDanosPossiveisObjeto [] n _ _= (([],0),n)
 calculaDanosPossiveisObjeto l n e ob = case ob of
-                                    Bazuca -> (ordenar(map (\h -> (devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
-                                            ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = n}) e,h)) l) , n)
-                                    Dinamite -> (ordenar(map (\h -> (devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
-                                            ,tipoDisparo = Dinamite,tempoDisparo = Just 4,donoDisparo = n}) e,h)) l) , n)
-                                    _ -> (ordenar(map (\h -> (devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
-                                            ,tipoDisparo = Mina,tempoDisparo = Nothing,donoDisparo = n}) e,h)) l) , n)
+                                    Bazuca -> (ordenar(map (\pos -> (devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = pos ,direcaoDisparo = Norte
+                                            ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = n}) e,pos)) l) , n)
+                                    Dinamite -> (ordenar(map (\pos -> (devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = pos ,direcaoDisparo = Norte
+                                            ,tipoDisparo = Dinamite,tempoDisparo = Just 4,donoDisparo = n}) e,pos)) l) , n)
+                                    _ -> (([],0),n)
+                                   -- _ -> (ordenar(map (\pos -> (devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = pos ,direcaoDisparo = Norte
+                                           -- ,tipoDisparo = Mina,tempoDisparo = Nothing,donoDisparo = n}) e,pos)) l) , n)
+                                
 ordenar :: [(([Danos],Int),Posicao)] -> ([([Danos],Posicao)],Int)
 ordenar [] = ([],0)
 ordenar lista = (novoSort lista,maxDmg lista 0)
@@ -644,17 +646,28 @@ novoSort (((lD,n),pos):t) = novoSort[x | x@((_,i),_) <- t , i>=n] ++ [(lD,pos)] 
 todosObjetos :: Estado -> NumMinhoca -> [Posicao] -> [(([([Danos],Posicao)],Int),NumMinhoca)]
 todosObjetos estado@(Estado{minhocasEstado=(h:t),mapaEstado=m,objetosEstado=ob}) n posLivres
     | temDisparoDinamite && temDisparoBazuca
-        = calculaDanosPossiveisObjeto posLivres n estado Bazuca 
-        : calculaDanosPossiveisObjeto posLivres n estado Dinamite 
+        = calculaDanosPossiveisObjeto (posLivresMinhoca h posLivres maxDist) n estado Bazuca 
+        : calculaDanosPossiveisObjeto (posLivresMinhoca h posLivres maxDist) n estado Dinamite 
         : todosObjetos novoEstado (n+1) posLivres
     | temDisparoDinamite = 
-        calculaDanosPossiveisObjeto posLivres n estado Dinamite : todosObjetos novoEstado (n+1) posLivres
-    | temDisparoBazuca = calculaDanosPossiveisObjeto posLivres n estado Bazuca : todosObjetos novoEstado (n+1) posLivres
+        calculaDanosPossiveisObjeto (posLivresMinhoca h posLivres maxDist) n estado Dinamite 
+        : todosObjetos novoEstado (n+1) posLivres
+    | temDisparoBazuca = 
+        calculaDanosPossiveisObjeto (posLivresMinhoca h posLivres maxDist) n estado Bazuca 
+        : todosObjetos novoEstado (n+1) posLivres
     | otherwise = todosObjetos novoEstado (n+1) posLivres
             where novoEstado = Estado{mapaEstado=m ,objetosEstado=ob,minhocasEstado=t}
                   temDisparoDinamite = temDisparo h Dinamite
-                  temDisparoBazuca = temDisparo h Bazuca
-todosObjetos _ _ _ = []
+                  temDisparoBazuca = temDisparo h Bazuca 
+                  (_,u) = dimensaoMatriz m
+                  maxDist = 4.8*log(fromIntegral(div u 2))
+todosObjetos _ _ _= []
+posLivresMinhoca :: Minhoca -> [Posicao] -> Float -> [Posicao]
+posLivresMinhoca Minhoca{posicaoMinhoca=Just (x,y),vidaMinhoca= Viva _} lista ticks
+    = filter (\(p1,p2) -> not(fromIntegral(abs(x-p1))>=ticks 
+            || fromIntegral(abs(y-p2))>=ticks)) lista
+posLivresMinhoca _ _ _ = []
+
 {- o indice da [([Danos],Posicao)] seria 
     0- Para todos os Danos Possiveis da Bazuca
     1- Para todos os Danos Possiveis da Dinamite
@@ -680,9 +693,8 @@ alteraLista [] = []
 alteraLista (((l,i),n):t) = (l,n,i):alteraLista t
 ordenaListaFinal :: [([([Danos],Posicao)],NumMinhoca,Int)] -> [([([Danos],Posicao)],NumMinhoca)]
 ordenaListaFinal [] = []
-ordenaListaFinal ((lDanos,n,k):xs) = ordenaListaFinal [x1 | x1@(_,_,i)<-xs , i>=k] ++ [(lDanos,n)] ++ ordenaListaFinal [x1 | x1@(_,_,i)<-xs,i<k]
+ordenaListaFinal ((lDanosP,n,k):xs) = ordenaListaFinal [x1 | x1@(_,_,i)<-xs , i>=k] ++ [(lDanosP,n)] ++ ordenaListaFinal [x1 | x1@(_,_,i)<-xs,i<k]
 
---((l,posicao,isMax):tDanos,nMinhoca)
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------Funcoes que dado um estado retorna as posicoes em que uma minhoca consegue chegar---------------------------------
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -926,12 +938,19 @@ testeSigma = posicoesPossiveisFinal mapaEnorme 1 (fPosicoesLivres mapaEnorme)
 testeImp ::[([Posicao], NumMinhoca)]
 testeImp = posicoesPossiveisFinal estadoTesteImportante 1 (fPosicoesLivres estadoTesteImportante)
 
+testeEstragos :: (([([Danos],Posicao)],Int), NumMinhoca)
+testeEstragos = (ordenar(map (\h -> (devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
+                                            ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = 0}) mapaEnorme,h)) l) , 0)
+        where l = fPosicoesLivres mapaEnorme
+disparo1 :: Objeto 
+disparo1 = Disparo{posicaoDisparo = (6,7) ,direcaoDisparo = Norte
+                                            ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = 0}
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 quickSort :: Ord a => [a] -> [a]
 quickSort [] = []
-quickSort (x:xs) = quickSort[y | y<-xs,y<x] ++ [x] ++ quickSort[y|y<-xs ,y>=x]
+quickSort (x:xs) = quickSort[y | y<-xs,y>=x] ++ [x] ++ quickSort[y |y<-xs ,y<x]
 
 {- TO DO LIST
 1- uma funcao que,para varios testes de posicoes , pega na lista de posicoes do algoritmoPosicao e retorna a posicao final em que a minhoca pode chegar , se esta 
