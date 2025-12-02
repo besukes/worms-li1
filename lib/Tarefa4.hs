@@ -13,8 +13,9 @@ import Labs2025
 import Tarefa2 ( efetuaJogada )
 import Tarefa3
 import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre)
-import GHC.Read (lexP)
-import GHC.Arr (listArray)
+
+data MovimentacaoMaisProxima = Esquerda | Direita
+data PosicaoDestino = ForaDoMapa | ParaAgua
 
 -- | Função principal da Tarefa 4. Dado um estado retorna uma lista de jogadas, com exatamente 100 jogadas.
 tatica :: Estado -> [(NumMinhoca,Jogada)]
@@ -52,25 +53,35 @@ avancaObjetoJogada e objetos (i,objeto') = if elem objeto' objetos
 -- | Para um número de ticks desde o início da tática, dado um estado, determina a próxima jogada.
 jogadaTatica :: Ticks -> Estado -> (NumMinhoca,Jogada)
 jogadaTatica _ Estado{minhocasEstado= [] , objetosEstado = _ , mapaEstado = _} = (0,Move Norte)
-jogadaTatica t estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa}
-    | temMunicao =  if null (procuraTerrenos mapa Terra) then
-                            funcaoAvancaMinhocas estado temMunicao
-                    else destruirTerrenos estado
-    | otherwise = funcaoAvancaMinhocas estado temMunicao
+jogadaTatica t estado@Estado{minhocasEstado= mE , objetosEstado = _ , mapaEstado = mapa}
+    | temMunicao && not (null (procuraTerrenos mapa Terra)) =
+            destruirTerrenos estado t
+    | otherwise = funcaoAvancaMinhocas estado t 0 temMunicao 
                         where temMunicao = temMunicaoMinhocas mE
 
-destruirTerrenos :: Estado -> (NumMinhoca,Jogada)
+destruirTerrenos :: Estado -> Ticks -> (NumMinhoca,Jogada)
 destruirTerrenos e = undefined
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------Pondera Qual a melhor minhoca para Avancar------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-funcaoAvancaMinhocas :: Estado -> Bool -> (NumMinhoca,Jogada)
-funcaoAvancaMinhocas estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa}
-    False = if True then
-                undefined
-            else (0,Move Norte)
-funcaoAvancaMinhocas estado@Estado{minhocasEstado= mE , objetosEstado = obE , mapaEstado = mapa}
+funcaoAvancaMinhocas :: Estado -> Ticks -> NumMinhoca -> Bool-> (NumMinhoca,Jogada)
+funcaoAvancaMinhocas Estado{minhocasEstado= []} _ _ _
+         = (0,Move Norte)
+funcaoAvancaMinhocas estado@Estado{minhocasEstado= (h:t) , objetosEstado = ob , mapaEstado = mapa} ticks nMinhoca
+    False = if (saiForaDoMapa || chegaNaAgua ) && (lFM < ticks || lCA <ticks)
+                        then (num,jogada)
+            else funcaoAvancaMinhocas novoEstado ticks (nMinhoca+1) False
+                    where k1@(_,lForaDoMapa,saiForaDoMapa) = saiDoMapaOuAgua h nMinhoca estado ForaDoMapa
+                          k2@(_,lChegaNaAgua,chegaNaAgua) = saiDoMapaOuAgua h nMinhoca estado ParaAgua
+                          lFM = length lForaDoMapa
+                          lCA = length lChegaNaAgua
+                          listaMaisRapida = if lFM<lCA then
+                                                k1
+                                            else k2
+                          (num,jogada,_) = calculaJogada listaMaisRapida mapa
+                          novoEstado = Estado{minhocasEstado= t , objetosEstado = ob , mapaEstado = mapa}
+funcaoAvancaMinhocas estado@Estado{minhocasEstado= (h:t) , objetosEstado = obE , mapaEstado = mapa} ticks nMinhoca
     True= undefined
 
 indicacoes :: [(NumMinhoca,Jogada,Bool)] -> (NumMinhoca,Jogada)
@@ -154,22 +165,42 @@ filtraResultado ((h:y):u) = fAux (y:u) (length h) h
                                        | otherwise = fAux (t:t1) n l
                             where novoIndice = length h1
 {- Funcao Principal de verificar se a minhoca sai do mapa -}
-saiDoMapa ::  Minhoca -> NumMinhoca -> Estado -> (NumMinhoca,[Posicao],Bool)
-saiDoMapa Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _ _= (0,[],False)
-saiDoMapa Minhoca{posicaoMinhoca = Just _,vidaMinhoca = Morta} _ _= (0,[],False)
-saiDoMapa minhoca@Minhoca{jetpackMinhoca = _ ,posicaoMinhoca = Just (xi,yi),vidaMinhoca = Viva _} indice estado@Estado{mapaEstado = mapa}
+saiDoMapaOuAgua::  Minhoca -> NumMinhoca -> Estado -> PosicaoDestino -> (NumMinhoca,[Posicao],Bool)
+saiDoMapaOuAgua Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _ _ _= (0,[],False)
+saiDoMapaOuAgua Minhoca{posicaoMinhoca = Just _,vidaMinhoca = Morta} _ _ _= (0,[],False)
+saiDoMapaOuAgua minhoca@Minhoca{jetpackMinhoca = _ ,posicaoMinhoca = Just (xi,yi),vidaMinhoca = Viva _} indice estado@Estado{mapaEstado = mapa} pDestino
     | not (ePosicaoValida (xi,yi) (dimensaoMatriz mapa) ) = (indice,[],True)
-    | otherwise = (indice,lPosicao,boolean)
-        where lPosicao = filtraResultado (map (\h -> algoritmoPosicao h (xi,yi) minhoca True True estimativaTicks estado [[(xi,yi)]]) lExtremosFiltrada)
-              boolean = not (null lPosicao)
+    | otherwise = case pDestino of
+                    ForaDoMapa -> (indice,saiMaisRapidamente,boolMapa)
+                    _ -> (indice,chegaNaAgua,boolAgua)
+        where boolMapa = not (null saiMaisRapidamente)
+              boolAgua = not (null chegaNaAgua)
               dim@(_,u) = dimensaoMatriz mapa
               lExtremos = extremosMatrizFiltra (posicoesExtremos dim)
-              lExtremosFiltrada = filter (\h -> ePosicaoEstadoLivre h estado) lExtremos
+              lExtremosFiltrada = sortMaisProxima(filter (\h -> ePosicaoEstadoLivre h estado) lExtremos) (xi,yi)
+              lAgua = procuraTerrenos mapa Agua
+              lAguaFiltrada = sortMaisProxima(filter (\h -> ePosicaoEstadoLivre h estado) lAgua) (xi,yi)
+              chegaNaAgua = funcaoChegaNaPosicao (xi,yi) minhoca estimativaTicks estado lAguaFiltrada
               estimativaTicks = 9.6*log(fromIntegral(div u 2))
+              saiMaisRapidamente = funcaoChegaNaPosicao (xi,yi) minhoca estimativaTicks estado lExtremosFiltrada
 
-minhocasSaemDoMapa :: [(Minhoca,NumMinhoca)]  -> Estado -> [(NumMinhoca,[Posicao],Bool)]
-minhocasSaemDoMapa [] _ = []
-minhocasSaemDoMapa l estado = map (\(minhoca,numM) -> saiDoMapa minhoca numM estado) l
+{-Função que ordena a lista de procura de posições para ser em ordem crescente , tendo em conta a distância dessa mesma posição
+à posição da minhoca-}
+sortMaisProxima :: [Posicao] -> Posicao -> [Posicao]
+sortMaisProxima [] _ = []
+sortMaisProxima ((p1,p2):t) (x,y) = sortMaisProxima [k | k@(k1,k2) <- t , (k1-x)*(k1-x) + (k2-y)*(k2-y) < d] (x,y) ++ [(p1,p2)]
+                                    ++ sortMaisProxima [k | k@(k1,k2) <- t , (k1-x)*(k1-x) + (k2-y)*(k2-y) >= d] (x,y)
+            where d = (p1-x)*(p1-x) + (p2-y)*(p2-y)
+funcaoChegaNaPosicao :: Posicao -> Minhoca -> Float -> Estado -> [Posicao] -> [Posicao]
+funcaoChegaNaPosicao _ _ _ _ [] = []
+funcaoChegaNaPosicao posMinhoca@(_,_) minhoca estimativa estado (h@(_,_):t) 
+    | not (null listaDePosicoes) = listaDePosicoes
+    | otherwise = funcaoChegaNaPosicao posMinhoca minhoca estimativa estado t
+        where listaDePosicoes = filtraCaminho ( algoritmoPosicao h posMinhoca minhoca True True estimativa estado [[posMinhoca]] )
+
+minhocasSaemDoMapa :: Estado -> [(NumMinhoca,[Posicao],Bool)]
+minhocasSaemDoMapa estado@Estado{minhocasEstado=l} = map (\(minhoca,numM) -> saiDoMapa minhoca numM estado ForaDoMapa) lista
+        where lista = minhocaPar l 1
 minhocaPar :: [Minhoca] -> Int -> [(Minhoca,NumMinhoca)]
 minhocaPar [] _= []
 minhocaPar (h:t) n = (h,n-1):minhocaPar t (n+1) -- tem sempre que ser chamada com n=1
