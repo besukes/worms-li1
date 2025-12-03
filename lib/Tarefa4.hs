@@ -100,7 +100,7 @@ destruirTerrenos (((lDanos,pos):t,n):t1) ticks estado@Estado{minhocasEstado=lMe,
                   lDirecao = [Sul,Norte,Este,Oeste,Nordeste,Noroeste,Sudeste,Sudoeste]
                   (_,jogada,_) = calculaJogada (n,listaDeMovimentacao,True) mapa
 comparaListaDeDanos :: [Danos] -> NumMinhoca -> [(Danos,Int)] -> [(Danos,Int)] -> [Direcao] -> Ticks -> [([([Danos],Posicao)],NumMinhoca)]
-    -> Estado -> (NumMinhoca,Jogada)
+                        -> Estado -> (NumMinhoca,Jogada)
 comparaListaDeDanos (h:t) n ((danos,tempo):t1) l (d1:d2) ticks listaReferencia estadoReferencia
     | h==danos && tempo<ticks = (n,Dispara Bazuca d1)
     | otherwise = comparaListaDeDanos t n t1 l d2 ticks listaReferencia estadoReferencia
@@ -127,8 +127,8 @@ ondeAvanca estado@Estado{minhocasEstado=Minhoca{posicaoMinhoca=Just pos@(i,j),es
                   novoEstado = Estado{minhocasEstado=t,mapaEstado=mapa,objetosEstado=[]}
                   calculaJogadaEscavadora :: [Direcao] -> [Posicao] -> (NumMinhoca,Jogada)
                   calculaJogadaEscavadora [] _ = ondeAvanca novoEstado (numM+1) lista
-                  calculaJogadaEscavadora (h:t1) l | elem (movePosicao h pos) l = (numM,Move h)
-                                                  | otherwise = calculaJogadaEscavadora t1 l
+                  calculaJogadaEscavadora (h:t1) l | elem (movePosicao h pos) l = (numM,Dispara Escavadora h)
+                                                   | otherwise = calculaJogadaEscavadora t1 l
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------Pondera Qual a melhor minhoca para Avancar------------------------------------------------------------
@@ -288,7 +288,7 @@ chegaNaPosicao numM posDesejada estado@Estado{minhocasEstado = l ,mapaEstado = m
     | otherwise = (numM,filtraCaminho listaPosicoes)
         where minhocaSelecionada@Minhoca{posicaoMinhoca= Just (x,y)} = auxEncontraMinhoca (encontraIndiceLista numM l)
               listaPosicoes = algoritmoPosicao posDesejada (x,y) minhocaSelecionada True True ticksEsperados estado [[(x,y)]]
-              ticksEsperados = 4.8*log(fromIntegral(div u 2))
+              ticksEsperados = 9.6*log(fromIntegral(div u 2))
               (_,u) = dimensaoMatriz m
               auxEncontraMinhoca :: Maybe Minhoca -> Minhoca
               auxEncontraMinhoca (Just minhoca@Minhoca{posicaoMinhoca=Just _}) = minhoca
