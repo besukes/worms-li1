@@ -104,6 +104,11 @@ encontraIndiceLista 0 (h:_) = Just h
 encontraIndiceLista n (h:t) | n < 0 = Nothing
                             | n > length (h:t) = Nothing
                             | otherwise = encontraIndiceLista (n-1) t
+encontraIndiceLista1 :: Int -> [a] -> a
+encontraIndiceLista1 _ [] = error "Nao existe esse indice"
+encontraIndiceLista1 0 (h:_) = h
+encontraIndiceLista1 n (h:t) | n < 0 || n>length(h:t)= error "Nao existe esse indice"
+                             | otherwise = encontraIndiceLista1 (n-1) t
                                                      
 -- | Modifica um elemento num dado índice.
 --
