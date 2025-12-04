@@ -237,7 +237,7 @@ estado9 =Estado
 
 -- | Definir aqui os testes do grupo para a Tarefa 4
 testesTarefa4 :: [Estado]
-testesTarefa4 = [estadoTesteImportante,estado9]
+testesTarefa4 = [estadoTesteImportante,estado9,mapaEnorme]
 
 dataTarefa4 :: IO TaskData
 dataTarefa4 = do
