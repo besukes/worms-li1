@@ -218,8 +218,8 @@ disparo1 = Disparo{posicaoDisparo = (6,7) ,direcaoDisparo = Norte
                                             ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = 0}
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-estado8 :: Estado
-estado8 =Estado
+estado9 :: Estado
+estado9 =Estado
     { mapaEstado =
         [[Ar,Ar,Ar,Ar,Ar]
         ,[Ar,Ar,Ar,Ar,Ar]
@@ -228,18 +228,16 @@ estado8 =Estado
         ,[Pedra,Pedra,Pedra,Ar,Agua]
         ]
     , objetosEstado =
-        [Disparo {posicaoDisparo = (2,2), direcaoDisparo = Norte, tipoDisparo = Dinamite, tempoDisparo = Just 4, donoDisparo = 0}
-        ,Disparo {posicaoDisparo = (2,3), direcaoDisparo = Norte, tipoDisparo = Mina, tempoDisparo = Nothing, donoDisparo = 0}
-        ]
+        []
     , minhocasEstado =
         [
-        Minhoca {posicaoMinhoca = Just (1,1), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 10, bazucaMinhoca = 10, minaMinhoca = 10, dinamiteMinhoca = 10}
+        Minhoca {posicaoMinhoca = Just (1,1), vidaMinhoca = Viva 100, jetpackMinhoca = 0, escavadoraMinhoca = 0, bazucaMinhoca = 0, minaMinhoca = 0, dinamiteMinhoca = 0}
         ]
     }
 
 -- | Definir aqui os testes do grupo para a Tarefa 4
 testesTarefa4 :: [Estado]
-testesTarefa4 = [estadoTesteImportante,estado8]
+testesTarefa4 = [estadoTesteImportante,estado9]
 
 dataTarefa4 :: IO TaskData
 dataTarefa4 = do

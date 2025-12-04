@@ -26,7 +26,7 @@ import Labs2025
       NumObjeto,
       Objeto(Disparo, donoDisparo, posicaoDisparo, direcaoDisparo,
              tipoDisparo, tempoDisparo),
-      Terreno(Ar, Agua, Terra),
+      Terreno(Ar, Agua, Terra,Pedra),
       Ticks,
       TipoArma(..),
       VidaMinhoca(Morta, Viva),
@@ -160,6 +160,7 @@ posAcimaMinhoca Minhoca{posicaoMinhoca=Nothing} _ = False
 posAcimaMinhoca Minhoca{vidaMinhoca = Morta} _ = False
 posAcimaMinhoca Minhoca{posicaoMinhoca=Just (x,y)} e = ePosicaoEstadoLivre (x-1,y) e
 calculaMelhorJogada :: [(NumMinhoca,Jogada,Int)] -> (NumMinhoca,Jogada)
+calculaMelhorJogada [] = (0,Move Norte)
 calculaMelhorJogada [(n,j,_)] = (n,j)
 calculaMelhorJogada ((n,j,i):(n1,j1,i1):t) | i<i1 = calculaMelhorJogada ((n,j,i):t)
                                            | otherwise = calculaMelhorJogada ((n1,j1,i1):t)
@@ -256,9 +257,9 @@ saiDoMapaOuAgua minhoca@Minhoca{jetpackMinhoca = _ ,posicaoMinhoca = Just (xi,yi
               lExtremosFiltrada = sortMaisProxima(filter (\h -> ePosicaoEstadoLivre h estado) lExtremos) (xi,yi)
               lAgua = procuraTerrenos mapa Agua
               lAguaFiltrada = sortMaisProxima(filter (\h -> ePosicaoEstadoLivre h estado) lAgua) (xi,yi)
-              chegaNaAgua = funcaoChegaNaPosicao (xi,yi) minhoca estimativaTicks estado lAguaFiltrada
+              chegaNaAgua = funcaoChegaNaPosicao (xi,yi) indice estimativaTicks estado lAguaFiltrada
               estimativaTicks = 9.6*log(fromIntegral(div u 2))
-              saiMaisRapidamente = funcaoChegaNaPosicao (xi,yi) minhoca estimativaTicks estado lExtremosFiltrada
+              saiMaisRapidamente = funcaoChegaNaPosicao (xi,yi) indice estimativaTicks estado lExtremosFiltrada
 
 {-Função que ordena a lista de procura de posições para ser em ordem crescente , tendo em conta a distância dessa mesma posição
 à posição da minhoca-}
@@ -267,12 +268,13 @@ sortMaisProxima [] _ = []
 sortMaisProxima ((p1,p2):t) (x,y) = sortMaisProxima [k | k@(k1,k2) <- t , (k1-x)*(k1-x) + (k2-y)*(k2-y) < d] (x,y) ++ [(p1,p2)]
                                     ++ sortMaisProxima [k | k@(k1,k2) <- t , (k1-x)*(k1-x) + (k2-y)*(k2-y) >= d] (x,y)
             where d = (p1-x)*(p1-x) + (p2-y)*(p2-y)
-funcaoChegaNaPosicao :: Posicao -> Minhoca -> Float -> Estado -> [Posicao] -> [Posicao]
+funcaoChegaNaPosicao :: Posicao -> Int -> Float -> Estado -> [Posicao] -> [Posicao]
 funcaoChegaNaPosicao _ _ _ _ [] = []
-funcaoChegaNaPosicao posMinhoca@(_,_) minhoca estimativa estado (h@(_,_):t) 
+funcaoChegaNaPosicao posMinhoca@(_,_) nMinhoca estimativa estado (h:t) 
     | not (null listaDePosicoes) = listaDePosicoes
-    | otherwise = funcaoChegaNaPosicao posMinhoca minhoca estimativa estado t
-        where listaDePosicoes = filtraCaminho ( algoritmoPosicao h posMinhoca minhoca True True estimativa estado [[posMinhoca]] )
+    | otherwise = funcaoChegaNaPosicao posMinhoca nMinhoca estimativa estado t
+        where listaDePosicoes = listaAlgoritmo
+              (_,listaAlgoritmo) = chegaNaPosicao nMinhoca h estado
 minhocasSaemDoMapa :: Estado -> [(NumMinhoca,[Posicao],Bool)]
 minhocasSaemDoMapa estado@Estado{minhocasEstado=l} = map (\(minhoca,numM) -> saiDoMapaOuAgua minhoca numM estado ForaDoMapa) lista
         where lista = minhocaPar l 1
@@ -791,4 +793,22 @@ posicaoPertence (h:t) lAlgoritmo | pertenceAux h lAlgoritmo = (h:m,ms)
     where pertenceAux :: Posicao -> [[Posicao]] -> Bool
           pertenceAux _ [] = False
           pertenceAux p (h1:t1) = elem p h1 || pertenceAux p t1
-          (m,ms) = posicaoPertence t lAlgoritmo                                                                                       
+          (m,ms) = posicaoPertence t lAlgoritmo   
+estado8 :: Estado
+estado8 =Estado
+    { mapaEstado =
+        [[Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Terra,Ar,Ar,Ar]
+        ,[Terra,Terra,Terra,Terra,Agua]
+        ,[Pedra,Pedra,Pedra,Ar,Agua]
+        ]
+    , objetosEstado =
+        [Disparo {posicaoDisparo = (2,2), direcaoDisparo = Norte, tipoDisparo = Dinamite, tempoDisparo = Just 4, donoDisparo = 0}
+        ,Disparo {posicaoDisparo = (2,3), direcaoDisparo = Norte, tipoDisparo = Mina, tempoDisparo = Nothing, donoDisparo = 0}
+        ]
+    , minhocasEstado =
+        [
+        Minhoca {posicaoMinhoca = Just (1,1), vidaMinhoca = Viva 100, jetpackMinhoca = 0, escavadoraMinhoca = 0, bazucaMinhoca = 0, minaMinhoca = 0, dinamiteMinhoca = 0}
+        ]
+    }                                                                                    
