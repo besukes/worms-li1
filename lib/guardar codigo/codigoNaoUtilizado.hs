@@ -138,6 +138,32 @@ posicaoPertence (h:t) lAlgoritmo | pertenceAux h lAlgoritmo = (h:m,ms)
           pertenceAux _ [] = False
           pertenceAux p (h1:t1) = elem p h1 || pertenceAux p t1
           (m,ms) = posicaoPertence t lAlgoritmo   
+
+{- Funcao que filtra o Caminho mais proximo para a minhoca Sair do Mapa -}
+filtraResultado :: [[[Posicao]]] -> [Posicao] -- [Posicao] = a <=> [[a]] -> a
+filtraResultado [] = []
+filtraResultado ([]:u) = filtraResultado u
+filtraResultado ((h:y):u) = fAux (y:u) (length h) h
+            where fAux :: [[[Posicao]]] -> Int -> [Posicao] -> [Posicao]
+                  fAux [] _ l = l
+                  fAux ([]:t) n l = fAux t n l
+                  fAux ((h1:t):t1) n l | novoIndice <= n = fAux (t:t1) novoIndice h1
+                                       | otherwise = fAux (t:t1) n l
+                            where novoIndice = length h1
+
+
+calculaEstragos :: Estado -> DirecaoDestruicao -> [([([Danos],Posicao)],NumMinhoca)]
+calculaEstragos estado@Estado{mapaEstado =mapa} dD
+        = filtraFinal2 $ map filtraFinal1 $ ordenaListaFinal $ alteraLista $ todosObjetos dD estado 0 $ procuraTerrenos mapa Ar
+filtraFinal1 :: ([([Danos],Posicao)],NumMinhoca) -> ([([Danos],Posicao)],NumMinhoca)
+filtraFinal1 ([],n) = ([],n)
+filtraFinal1 (([],_):t1,n) = filtraFinal1 (t1,n)
+filtraFinal1 ((l,p):t1,n) = ((l,p):m,ms)
+        where (m,ms) = filtraFinal1 (t1,n)
+filtraFinal2 :: [([([Danos],Posicao)],NumMinhoca)] -> [([([Danos],Posicao)],NumMinhoca)]
+filtraFinal2 [] = []
+filtraFinal2 (([],_):t) = filtraFinal2 t 
+filtraFinal2 ((l,n):t) = (l,n):filtraFinal2 t
 {-destruirTerrenos2 :: [([([Danos],Posicao)],NumMinhoca)] -> Ticks -> Estado -> (NumMinhoca,Jogada)
 destruirTerrenos2 [] _ estado@(Estado{mapaEstado=mapa}) = ondeAvanca estado 0 $ procuraTerrenos mapa Terra
 destruirTerrenos2 (([],_):t) ticks e = destruirTerrenos t ticks e

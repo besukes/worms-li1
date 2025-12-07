@@ -75,27 +75,31 @@ avancaObjetoJogada e objetos (i,objeto') = if elem objeto' objetos
 jogadaTatica :: Ticks -> Estado -> (NumMinhoca,Jogada)
 jogadaTatica t estado@Estado{minhocasEstado= mE , objetosEstado = _ , mapaEstado = mapa}
     | minhocasDisparam && not ( null $ procuraTerrenos mapa Terra) =
-            destruirTerrenos lista estado t k
+            destruirTerrenos lista estado t
     | otherwise = calculaMelhorJogada(funcaoAvancaMinhocas estado t 0)
                         where minhocasDisparam = temMunicaoMinhocas mE
                               lista = encontraMinhocaPosicaoMaisAcima (zip mE [0..(length mE)])
-                              k = calculaEstragos estado Cima
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-destruirTerrenos :: [(Minhoca,NumMinhoca)] -> Estado -> Ticks -> [([([Danos],Posicao)],NumMinhoca)] -> (NumMinhoca,Jogada)
-destruirTerrenos [] e t _= calculaMelhorJogada(funcaoAvancaMinhocas e t 0)
-destruirTerrenos l@((Minhoca{posicaoMinhoca=Just posicao,dinamiteMinhoca=mD,bazucaMinhoca=mB},_):t) estado@(Estado{mapaEstado=mapa}) ticks k
+destruirTerrenos :: [(Minhoca,NumMinhoca)] -> Estado -> Ticks -> (NumMinhoca,Jogada)
+destruirTerrenos [] e t = calculaMelhorJogada(funcaoAvancaMinhocas e t 0)
+destruirTerrenos l@((Minhoca{posicaoMinhoca=Just posicao,dinamiteMinhoca=mD,bazucaMinhoca=mB},numMinhoca):t) estado@(Estado{mapaEstado=mapa}) ticks
         | null terraAcima = if mD>0 || mB>0 then
                                 if consegueDestruirSemCair then 
-                                    comparaListaDeDanos l estado ticks novaLista novaLista Lados
+                                    comparaListaDeDanos l estado ticks novaLista Lados
                                 else if null novaLista then 
-                                        comparaListaDeDanos l estado ticks listaDanosBaixo listaDanosBaixo Baixo
-                                     else comparaListaDeDanos l estado ticks novaLista novaLista Lados
-                            else destruirTerrenos t estado ticks k
-        | otherwise = comparaListaDeDanos l estado ticks k k Cima
+                                        if null listaDanosBaixo then 
+                                            destruirTerrenos t estado ticks
+                                        else comparaListaDeDanos l estado ticks listaDanosBaixo Baixo
+                                     else comparaListaDeDanos l estado ticks listaDanosLados Lados
+                            else destruirTerrenos t estado ticks
+        | otherwise = comparaListaDeDanos l estado ticks listaDanosCima Cima
                     where terraAcima = existeTerraAcima posicao (procuraTerrenos mapa Terra)
-                          (consegueDestruirSemCair,novaLista) = calculaDestruicaoSemCair (calculaEstragos estado Lados)
-                          listaDanosBaixo = calculaEstragos estado Baixo
-destruirTerrenos _ _ _ _ = (0,Move Norte)
+                          (consegueDestruirSemCair,novaLista) = calculaDestruicaoSemCair listaDanosLados
+                          listaDanosLados = calculaEstragos estado numMinhoca Lados
+                          listaDanosBaixo = calculaEstragos estado numMinhoca Baixo
+                          listaDanosCima = calculaEstragos estado numMinhoca Cima
+
+destruirTerrenos _ _ _ = (0,Move Norte)
 
 calculaDestruicaoSemCair :: [([([Danos],Posicao)],NumMinhoca)] -> (Bool,[([([Danos],Posicao)],NumMinhoca)])
 calculaDestruicaoSemCair [] = (False,[])
@@ -114,18 +118,18 @@ converteDanos :: Danos -> [Posicao]
 converteDanos [] = []
 converteDanos ((p,_):t) = p:converteDanos t
 
-comparaListaDeDanos :: [(Minhoca,NumMinhoca)]->Estado->Ticks->[([([Danos],Posicao)],NumMinhoca)]->[([([Danos],Posicao)],NumMinhoca)]->DirecaoDestruicao-> (NumMinhoca,Jogada)
-comparaListaDeDanos (_:xs) e t [] listaReferencia _= destruirTerrenos xs e t listaReferencia
-comparaListaDeDanos l@((_,indice):xs) e t (([],numMinhoca):t1) listaReferencia dD
-        | indice == numMinhoca = comparaListaDeDanos xs e t listaReferencia listaReferencia dD
-        | otherwise = comparaListaDeDanos l e t t1 listaReferencia dD
-comparaListaDeDanos l@((m,i):_) e t (((danos,pos):t1,n):t2) listaReferencia dD
+comparaListaDeDanos :: [(Minhoca,NumMinhoca)]->Estado->Ticks->[([([Danos],Posicao)],NumMinhoca)]->DirecaoDestruicao-> (NumMinhoca,Jogada)
+comparaListaDeDanos (_:xs) e t [] _= destruirTerrenos xs e t
+comparaListaDeDanos l@((_,indice):xs) e t (([],numMinhoca):t1) dD
+        | indice == numMinhoca = destruirTerrenos xs e t
+        | otherwise = comparaListaDeDanos l e t t1 dD
+comparaListaDeDanos l@((m,i):_) e t (((danos,pos):t1,n):t2) dD
         | i == n = if calculaPosicaoMinhoca m == pos then
                         procuraDanos (m,i) danos t e dD
                    else if existeCaminho  then
                             (i,jogada)
-                        else comparaListaDeDanos l e t ((t1,n):t2) listaReferencia dD
-        | otherwise = comparaListaDeDanos l e t t2 listaReferencia dD
+                        else comparaListaDeDanos l e t ((t1,n):t2) dD
+        | otherwise = comparaListaDeDanos l e t t2 dD
     where (_,jogada,_) = calculaJogada (i,listaAlgoritmo,existeCaminho) e
           (_,listaAlgoritmo) = chegaNaPosicao i pos e
           existeCaminho = not(null listaAlgoritmo) && length listaAlgoritmo < t
@@ -276,10 +280,10 @@ encontraMinhocaPosicaoMaisAcima ((minhoca@Minhoca{posicaoMinhoca=Just (x,y)},n):
 encontraSeEmCima :: Minhoca -> Posicao -> Bool
 encontraSeEmCima Minhoca{posicaoMinhoca=Nothing} _ = False
 encontraSeEmCima Minhoca{vidaMinhoca=Morta} _ = False
-encontraSeEmCima Minhoca{posicaoMinhoca=Just (i,_)} (x,_) = x-i<0
+encontraSeEmCima Minhoca{posicaoMinhoca=Just (i,_)} (x,_) = i<x
 existeTerraAcima :: Posicao -> [Posicao] -> [Posicao]
 existeTerraAcima _ [] = []
-existeTerraAcima (x,_) lista = filter (\(i,_) -> x-i>0) lista
+existeTerraAcima (x,_) lista = filter (\(i,_) -> x>i) lista
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------Calcula a Jogada da Minhoca tendo em conta a movimentacao da mesma-----------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -318,17 +322,6 @@ moveMinhoca (x,y) (i,j) estado  | dif == (-1,0) = if ePosicaoEstadoLivre (x+1,y)
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ---------------------------------------------Verifica se uma Minhoca sai do Mapa e retorna o Caminho mais proximo para tal---------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-{- Funcao que filtra o Caminho mais proximo para a minhoca Sair do Mapa -}
-filtraResultado :: [[[Posicao]]] -> [Posicao] -- [Posicao] = a <=> [[a]] -> a
-filtraResultado [] = []
-filtraResultado ([]:u) = filtraResultado u
-filtraResultado ((h:y):u) = fAux (y:u) (length h) h
-            where fAux :: [[[Posicao]]] -> Int -> [Posicao] -> [Posicao]
-                  fAux [] _ l = l
-                  fAux ([]:t) n l = fAux t n l
-                  fAux ((h1:t):t1) n l | novoIndice <= n = fAux (t:t1) novoIndice h1
-                                       | otherwise = fAux (t:t1) n l
-                            where novoIndice = length h1
 {- Funcao Principal de verificar se a minhoca sai do mapa -}
 saiDoMapaOuAgua::  Minhoca -> NumMinhoca -> Estado -> PosicaoDestino -> (NumMinhoca,[Posicao],Bool)
 saiDoMapaOuAgua Minhoca{posicaoMinhoca = Nothing} _ _ _= (0,[],False)
@@ -491,11 +484,11 @@ algoritmoEsquerda posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = 
     | otherwise = if not (ePosicaoValida posEsqCima dim) || not (ePosicaoValida posEsqBaixo dim) || not (ePosicaoValida posEsq dim)
                         then algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca =k
                                                             ,bazucaMinhoca=mB,dinamiteMinhoca=mD
-                                                            ,escavadoraMinhoca=mE,minaMinhoca=mM} False boolMoveDireita estimativa estado [[posI]]
+                                                            ,escavadoraMinhoca=mE,minaMinhoca=mM} False boolMoveDireita estimativaOriginal estado [[posI]]
                                                             ++ 
                              algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k
                                                                 ,bazucaMinhoca=mB,dinamiteMinhoca=mD
-                                                                ,escavadoraMinhoca=mE,minaMinhoca=mM} False boolMoveDireita estimativaOriginal estado (h:t)
+                                                                ,escavadoraMinhoca=mE,minaMinhoca=mM} False boolMoveDireita estimativa estado (h:t)
                   else if ePosicaoEstadoLivre (x-1,y) estado then
                             algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just (x-1,y),jetpackMinhoca = municao,vidaMinhoca =k
                                                               ,bazucaMinhoca=mB,dinamiteMinhoca=mD
@@ -513,7 +506,7 @@ algoritmoEsquerda posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = 
                           avancaParaBaixo = ePosicaoEstadoLivre posEsqBaixo estado
                           avancaParaCima = ePosicaoEstadoLivre posEsqCima estado
                           dim@(_,d2) = dimensaoMatriz mapa
-                          estimativaOriginal = 9*log(fromIntegral (div d2 2))
+                          estimativaOriginal = 9.6*log(fromIntegral (div d2 2))
 
 algoritmoDireita :: Posicao -> Posicao -> Minhoca -> Bool -> Float -> Estado -> [[Posicao]] -> [[Posicao]]
 algoritmoDireita posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k
@@ -556,11 +549,7 @@ algoritmoDireita posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = m
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
     | otherwise = if not (ePosicaoValida posDirCima dim) || not (ePosicaoValida posDirBaixo dim) || not (ePosicaoValida posDir dim)
-                        then algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just posI,jetpackMinhoca = municao,vidaMinhoca =k
-                                                                ,bazucaMinhoca=mB,dinamiteMinhoca=mD
-                                                                ,escavadoraMinhoca=mE,minaMinhoca=mM} boolMoveEsquerda False estimativaOriginal estado [[posI]]
-                                                            ++
-                             algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k
+                        then algoritmoPosicao posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = municao,vidaMinhoca =k
                                                                 ,bazucaMinhoca=mB,dinamiteMinhoca=mD
                                                                 ,escavadoraMinhoca=mE,minaMinhoca=mM} True False estimativa estado (h:t)            
                   else if ePosicaoEstadoLivre (x-1,y) estado then
@@ -574,8 +563,7 @@ algoritmoDireita posP posI Minhoca{posicaoMinhoca= Just (x,y),jetpackMinhoca = m
                           avancaParaBaixo = ePosicaoEstadoLivre posDirBaixo estado
                           avancaParaCima = ePosicaoEstadoLivre posDirCima estado
                           avancaDireita = ePosicaoEstadoLivre posDir estado
-                          dim@(_,d2) = dimensaoMatriz mapa
-                          estimativaOriginal = 9*log(fromIntegral(div d2 2))
+                          dim = dimensaoMatriz mapa
 
 algoritmoNoAr :: Posicao -> Posicao -> Minhoca -> Bool -> Bool -> Float -> Estado -> [[Posicao]]-> [[Posicao]]
 algoritmoNoAr posPretendida@(x1,y1) posInicial minhoca@Minhoca{posicaoMinhoca = Just posAtual@(x,y) ,jetpackMinhoca = mJ
@@ -592,7 +580,7 @@ algoritmoNoAr posPretendida@(x1,y1) posInicial minhoca@Minhoca{posicaoMinhoca = 
     | movEsquerda =
         if x-x1>0 then
             if mJ>0 then 
-                    if (validoCima && validoNordeste) || (validoCima && validoEsquerda) || (validoEsquerda && validoNordeste) then
+                    if (validoCima && validoNoroeste) || (validoCima && validoEsquerda) || (validoEsquerda && validoNoroeste) then
                                 algoritmoNoAr posPretendida posInicial Minhoca{posicaoMinhoca= Just pos1,
                                         jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
                                         escavadoraMinhoca=mE,vidaMinhoca=k} movEsquerda movDireita (ticksEsperados-1) estado ((pos1:h):t)
@@ -637,7 +625,7 @@ algoritmoNoAr posPretendida@(x1,y1) posInicial minhoca@Minhoca{posicaoMinhoca = 
     | movDireita = 
         if x-x1>0 then
             if mJ>0 then
-                if (validoCima && validoNordeste) || (validoCima && validoEsquerda) || (validoEsquerda && validoNordeste) then
+                if (validoCima && validoNordeste) || (validoCima && validoDireita) || (validoDireita && validoNordeste) then
                             algoritmoNoAr posPretendida posInicial Minhoca{posicaoMinhoca= Just pos3,
                                     jetpackMinhoca =mJ-1,bazucaMinhoca=mB,minaMinhoca=mM,dinamiteMinhoca=mD,
                                     escavadoraMinhoca=mE,vidaMinhoca=k} movEsquerda movDireita (ticksEsperados-1) estado ((pos3:h):t)
@@ -775,14 +763,16 @@ todosOsDisparosPossiveis Disparo{posicaoDisparo = (x,y),direcaoDisparo = _,tipoD
         
                       
 
-devolveTodosOsDanos :: NumMinhoca -> [Objeto] -> Estado -> ([Danos],Int)
-devolveTodosOsDanos n l estado@Estado{mapaEstado=mapa,minhocasEstado=mE}= ordenaDanos(map (\h -> funcaoDevolveDanosFinais (Left h) estado) l) terrenosTerra
+devolveTodosOsDanos :: NumMinhoca -> [Objeto] -> Estado -> DirecaoDestruicao -> ([Danos],Int)
+devolveTodosOsDanos n l estado@Estado{mapaEstado=mapa,minhocasEstado=mE} dD = ordenaDanos(map (\h -> funcaoDevolveDanosFinais (Left h) estado) l) terrenosTerra
     where terrenosTerra = fAux (procuraTerrenos mapa Terra) (encontraIndiceLista n mE)
           fAux :: [Posicao] -> Maybe Minhoca -> [Posicao]
           fAux _ Nothing = []
           fAux _ (Just Minhoca{posicaoMinhoca=Nothing}) = []
-          fAux _ (Just Minhoca{vidaMinhoca=Morta}) = []
-          fAux lpos (Just Minhoca{posicaoMinhoca=Just (x,_)}) = filter(\(i,_) -> x-i>0) lpos
+          fAux _ (Just Minhoca{vidaMinhoca=Morta})  = []
+          fAux lpos (Just Minhoca{posicaoMinhoca=Just (x,_)})  = case dD of
+                                                                Cima -> filter(\(i,_) -> x-i>0) lpos
+                                                                _ -> lpos
 ordenaDanos :: [Danos] -> [Posicao] -> ([Danos],Int)
 ordenaDanos [] _  = ([],0)
 ordenaDanos lD lP = (newSort listaNova , maxDanos)
@@ -806,11 +796,11 @@ funcaoDevolveDanosFinais(Right d) _ = d
 
 calculaDanosPossiveisObjeto :: [Posicao] -> NumMinhoca -> Estado -> TipoArma -> DirecaoDestruicao -> (([([Danos],Posicao)],Int), NumMinhoca)
 calculaDanosPossiveisObjeto [] n _ _ _= (([],0),n)
-calculaDanosPossiveisObjeto l n e ob direcao = case ob of
+calculaDanosPossiveisObjeto l n e ob dD = case ob of
                                     Bazuca -> (ordenar(map (\pos -> (devolveTodosOsDanos n (todosOsDisparosPossiveis Disparo{posicaoDisparo = pos ,direcaoDisparo = Norte
-                                            ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = n} direcao) e,pos)) l) , n)
+                                            ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = n} dD) e dD,pos)) l) , n)
                                     Dinamite -> (ordenar(map (\pos -> (devolveTodosOsDanos n (todosOsDisparosPossiveis Disparo{posicaoDisparo = pos ,direcaoDisparo = Norte
-                                            ,tipoDisparo = Dinamite,tempoDisparo = Just 4,donoDisparo = n} direcao) e,pos)) l) , n)
+                                            ,tipoDisparo = Dinamite,tempoDisparo = Just 4,donoDisparo = n} dD) e dD,pos)) l) , n)
                                     _ -> (([],0),n)
 ordenar :: [(([Danos],Int),Posicao)] -> ([([Danos],Posicao)],Int)
 ordenar [] = ([],0)
@@ -824,41 +814,38 @@ novoSort (((lD,n),pos):t) = novoSort[x | x@((_,i),_) <- t , i>=n] ++ [(lD,pos)] 
 
 
 todosObjetos :: DirecaoDestruicao -> Estado -> NumMinhoca -> [Posicao] -> [(([([Danos],Posicao)],Int),NumMinhoca)]
-todosObjetos d estado@(Estado{minhocasEstado=(h:t),mapaEstado=m,objetosEstado=ob}) n posLivres
-    = case d of 
+todosObjetos dD estado@(Estado{minhocasEstado=(h:_),mapaEstado=m,objetosEstado=_}) n posLivres
+    = case dD of 
         Cima -> if temDisparoBazuca then 
-                    calculaDanosPossiveisObjeto posicoesLivresFinal n estado Bazuca d
-                        : todosObjetos d novoEstado (n+1) posLivres
-                else todosObjetos d novoEstado (n+1) posLivres
+                    [calculaDanosPossiveisObjeto posicoesLivresFinal n estado Bazuca dD]
+                else []
         _ -> if temDisparoDinamite || temDisparoBazuca then
                     if temDisparoDinamite && temDisparoBazuca then
-                            calculaDanosPossiveisObjeto posicoesLivresFinal n estado Dinamite d
-                            :calculaDanosPossiveisObjeto posicoesLivresFinal n estado Bazuca d
-                                : todosObjetos d novoEstado (n+1) posLivres
+                            calculaDanosPossiveisObjeto posicoesLivresFinal n estado Dinamite dD
+                            :[calculaDanosPossiveisObjeto posicoesLivresFinal n estado Bazuca dD]
                     else if temDisparoDinamite then 
-                            calculaDanosPossiveisObjeto posicoesLivresFinal n estado Dinamite d
-                                : todosObjetos d novoEstado (n+1) posLivres
-                         else calculaDanosPossiveisObjeto posicoesLivresFinal n estado Bazuca d
-                                : todosObjetos d novoEstado (n+1) posLivres
-                 else todosObjetos d novoEstado (n+1) posLivres
-    where novoEstado = Estado{mapaEstado=m ,objetosEstado=ob,minhocasEstado=t}
-          temDisparoBazuca = temMunicao h Bazuca 
+                            [calculaDanosPossiveisObjeto posicoesLivresFinal n estado Dinamite dD]
+                         else [calculaDanosPossiveisObjeto posicoesLivresFinal n estado Bazuca dD]
+                 else []
+    where temDisparoBazuca = temMunicao h Bazuca 
           temDisparoDinamite = temMunicao h Dinamite
           (_,u) = dimensaoMatriz m
           maxDist = 4.8*log(fromIntegral(div u 2))
-          posicoesLivresFinal = posLivresMinhoca h posLivres maxDist
+          posicoesLivresFinal = posLivresMinhoca h posLivres maxDist dD
 todosObjetos _ _ _ _= [] 
-posLivresMinhoca :: Minhoca -> [Posicao] -> Float -> [Posicao]
-posLivresMinhoca Minhoca{posicaoMinhoca=Just (x,y),vidaMinhoca= Viva _} lista ticks
-    = filter (\(p1,p2) -> not(fromIntegral(abs(x-p1))>=ticks || fromIntegral(abs(y-p2))>=ticks)) lista
-posLivresMinhoca _ _ _ = []
+posLivresMinhoca :: Minhoca -> [Posicao] -> Float -> DirecaoDestruicao -> [Posicao]
+posLivresMinhoca Minhoca{posicaoMinhoca=Just (x,y),vidaMinhoca= Viva _} lista maxDist dD
+    = case dD of
+        Cima -> filter (\(p1,p2) -> fromIntegral(abs(x-p1))<maxDist && fromIntegral(abs(y-p2))<maxDist && x>p1) lista
+        _ -> filter (\(p1,p2) -> fromIntegral(abs(x-p1))<maxDist && fromIntegral(abs(y-p2))<maxDist) lista
+posLivresMinhoca _ _ _ _= []
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------Funcoes que dado todos os danos possiveis calcula os que causam mais estragos e ordena a lista--------------------------
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
-calculaEstragos :: Estado -> DirecaoDestruicao -> [([([Danos],Posicao)],NumMinhoca)]
-calculaEstragos estado@Estado{mapaEstado =mapa} dD
-        = filtraFinal2 $ map filtraFinal1 $ ordenaListaFinal $ alteraLista $ todosObjetos dD estado 0 $ procuraTerrenos mapa Ar
+calculaEstragos :: Estado -> NumMinhoca-> DirecaoDestruicao -> [([([Danos],Posicao)],NumMinhoca)]
+calculaEstragos estado@Estado{mapaEstado =mapa} n dD
+        = ordenaListaFinal $ alteraLista $ todosObjetos dD estado n $ procuraTerrenos mapa Ar
 
 alteraLista :: [(([([Danos],Posicao)],Int),NumMinhoca)] -> [([([Danos],Posicao)],NumMinhoca,Int)]
 alteraLista [] = []
@@ -867,12 +854,47 @@ ordenaListaFinal :: [([([Danos],Posicao)],NumMinhoca,Int)] -> [([([Danos],Posica
 ordenaListaFinal [] = []
 ordenaListaFinal ((lDanosP,n,k):xs) = ordenaListaFinal [x1 | x1@(_,_,i)<-xs , i>=k] ++ [(lDanosP,n)] ++ ordenaListaFinal [x1 | x1@(_,_,i)<-xs,i<k]
 
-filtraFinal1 :: ([([Danos],Posicao)],NumMinhoca) -> ([([Danos],Posicao)],NumMinhoca)
-filtraFinal1 ([],n) = ([],n)
-filtraFinal1 (([],_):t1,n) = filtraFinal1 (t1,n)
-filtraFinal1 ((l,p):t1,n) = ((l,p):m,ms)
-        where (m,ms) = filtraFinal1 (t1,n)
-filtraFinal2 :: [([([Danos],Posicao)],NumMinhoca)] -> [([([Danos],Posicao)],NumMinhoca)]
-filtraFinal2 [] = []
-filtraFinal2 (([],_):t) = filtraFinal2 t 
-filtraFinal2 ((l,n):t) = (l,n):filtraFinal2 t
+
+
+mapaEnorme :: Estado
+mapaEnorme = Estado
+    { mapaEstado =
+        [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar],
+        [Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar],
+        [Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ]
+    , objetosEstado =
+        []
+    , minhocasEstado =
+        [Minhoca {posicaoMinhoca = Just (4,8), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
+        ,Minhoca {posicaoMinhoca = Just (2,2), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
+        ,Minhoca {posicaoMinhoca = Just (8,0), vidaMinhoca = Viva 100, jetpackMinhoca = 1, escavadoraMinhoca = 1, bazucaMinhoca = 1, minaMinhoca = 1, dinamiteMinhoca = 1}
+        ]
+    }
