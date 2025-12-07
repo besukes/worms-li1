@@ -200,19 +200,7 @@ objetoTeste :: Objeto
 objetoTeste = Disparo{posicaoDisparo = (2,0),direcaoDisparo = Sul,tipoDisparo = Bazuca,tempoDisparo = Nothing, donoDisparo = 0}
 
 
-testeErro :: (NumMinhoca, [Posicao])
-testeErro = chegaNaPosicao 0 (3,15) er
 
-testeSigma :: [([Posicao], NumMinhoca)]
-testeSigma = posicoesPossiveisFinal mapaEnorme 1 (fPosicoesLivres mapaEnorme)
-
-testeImp ::[([Posicao], NumMinhoca)]
-testeImp = posicoesPossiveisFinal estadoTesteImportante 1 (fPosicoesLivres estadoTesteImportante)
-
-testeEstragos :: (([([Danos],Posicao)],Int), NumMinhoca)
-testeEstragos = (ordenar(map (\h -> (devolveTodosOsDanos (todosOsDisparos Disparo{posicaoDisparo = h ,direcaoDisparo = Norte
-                                            ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = 0}) mapaEnorme,h)) l) , 0)
-        where l = fPosicoesLivres mapaEnorme
 disparo1 :: Objeto 
 disparo1 = Disparo{posicaoDisparo = (6,7) ,direcaoDisparo = Norte
                                             ,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = 0}
@@ -237,7 +225,7 @@ estado9 =Estado
 
 -- | Definir aqui os testes do grupo para a Tarefa 4
 testesTarefa4 :: [Estado]
-testesTarefa4 = [estadoTesteImportante,estado9,mapaEnorme]
+testesTarefa4 = [estadoTesteImportante,estado9,testeFinal,sigma,er]
 
 dataTarefa4 :: IO TaskData
 dataTarefa4 = do
