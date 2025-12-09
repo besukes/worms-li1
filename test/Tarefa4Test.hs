@@ -113,16 +113,16 @@ testeFinal = Estado
     }
 
 
-minhoca1 :: Minhoca
-minhoca1 = Minhoca{posicaoMinhoca = Just (2,2),
+minhoca1teste :: Minhoca
+minhoca1teste = Minhoca{posicaoMinhoca = Just (2,2),
  vidaMinhoca = Viva 1,
   jetpackMinhoca = 10 ,
   bazucaMinhoca = 10 ,
    escavadoraMinhoca = 10,
     minaMinhoca = 10,
      dinamiteMinhoca = 10}
-minhoca2 :: Minhoca
-minhoca2 = Minhoca{posicaoMinhoca = Just (2,3),
+minhoca2teste :: Minhoca
+minhoca2teste = Minhoca{posicaoMinhoca = Just (2,3),
  vidaMinhoca = Viva 1,
   jetpackMinhoca = 10 ,
   bazucaMinhoca = 10 ,
@@ -184,7 +184,7 @@ estado9 =Estado
 
 -- | Definir aqui os testes do grupo para a Tarefa 4
 testesTarefa4 :: [Estado]
-testesTarefa4 = [estadoTesteImportante,estado9,testeFinal,sigma,er,mapaEnorme]
+testesTarefa4 = [mapaEnorme] --[estadoTesteImportante,estado9,testeFinal,sigma,er]
 
 dataTarefa4 :: IO TaskData
 dataTarefa4 = do

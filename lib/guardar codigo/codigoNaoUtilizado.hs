@@ -178,6 +178,12 @@ instance Eq Danos where
 funcaoCompara :: Danos -> Danos -> Bool
 funcaoCompara (h:t) l = elem h l && funcaoCompara t l
 funcaoCompara _ _ = True
+
+calculaMelhorJogada :: [(NumMinhoca,Jogada,Int)] -> (NumMinhoca,Jogada)
+calculaMelhorJogada [] = (-1,Move Norte)
+calculaMelhorJogada [(n,j,_)] = (n,j)
+calculaMelhorJogada ((n,j,i):(n1,j1,i1):t) | i<i1 = calculaMelhorJogada ((n,j,i):t)
+                                           | otherwise = calculaMelhorJogada ((n1,j1,i1):t)
 {-destruirTerrenos2 :: [([([Danos],Posicao)],NumMinhoca)] -> Ticks -> Estado -> (NumMinhoca,Jogada)
 destruirTerrenos2 [] _ estado@(Estado{mapaEstado=mapa}) = ondeAvanca estado 0 $ procuraTerrenos mapa Terra
 destruirTerrenos2 (([],_):t) ticks e = destruirTerrenos t ticks e
