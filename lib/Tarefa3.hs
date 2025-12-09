@@ -20,6 +20,7 @@ import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,testaMinhoca
 type Dano = Int
 type Danos = [(Posicao,Dano)]
 
+
 -- | Função principal da Tarefa 3. Avanço o estado do jogo um tick.
 avancaEstado :: Estado -> Estado
 avancaEstado e@(Estado mapa objetos minhocas) = foldr aplicaDanos e' danoss

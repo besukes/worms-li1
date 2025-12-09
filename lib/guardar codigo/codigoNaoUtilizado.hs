@@ -164,6 +164,20 @@ filtraFinal2 :: [([([Danos],Posicao)],NumMinhoca)] -> [([([Danos],Posicao)],NumM
 filtraFinal2 [] = []
 filtraFinal2 (([],_):t) = filtraFinal2 t 
 filtraFinal2 ((l,n):t) = (l,n):filtraFinal2 t
+
+minhocasSaemDoMapa :: Estado -> [(NumMinhoca,[Posicao],Bool)]
+minhocasSaemDoMapa estado@Estado{minhocasEstado=l} = map (\(minhoca,numM) -> saiDoMapaOuAgua minhoca numM estado ForaDoMapa) lista
+        where lista = minhocaPar l 1
+minhocaPar :: [Minhoca] -> Int -> [(Minhoca,NumMinhoca)]
+minhocaPar [] _= []
+minhocaPar (h:t) n = (h,n-1):minhocaPar t (n+1) -- tem sempre que ser chamada com n=1
+
+instance Eq Danos where
+    (==) :: Danos -> Danos -> Bool
+    d1 == d2 = funcaoCompara d1 d2
+funcaoCompara :: Danos -> Danos -> Bool
+funcaoCompara (h:t) l = elem h l && funcaoCompara t l
+funcaoCompara _ _ = True
 {-destruirTerrenos2 :: [([([Danos],Posicao)],NumMinhoca)] -> Ticks -> Estado -> (NumMinhoca,Jogada)
 destruirTerrenos2 [] _ estado@(Estado{mapaEstado=mapa}) = ondeAvanca estado 0 $ procuraTerrenos mapa Terra
 destruirTerrenos2 (([],_):t) ticks e = destruirTerrenos t ticks e
