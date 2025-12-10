@@ -175,7 +175,7 @@ Se a posição for válida fazemos a 'calculaPos'
 avancaObjeto :: Estado -> NumObjeto -> Objeto -> Either Objeto Danos
 avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo = Nothing,donoDisparo=n}
-    | validaEstado estado  = case arma of
+    | validaEstado estado || True  = case arma of
         Bazuca->    if ePosicaoEstadoLivre pos estado then 
                                         if ePosicaoValida proxPos dim then 
                                             Left (Disparo{direcaoDisparo=dir,posicaoDisparo=proxPos,tipoDisparo=arma,tempoDisparo=Nothing,donoDisparo=n})
@@ -194,7 +194,7 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado 
                           testaPos = calculaPos pos estado
 avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo=Just k,donoDisparo=n}
-    | validaEstado estado = case arma of
+    | validaEstado estado || True = case arma of
                             Dinamite-> if k==0 then Right(explode pos 1 3 7)
                                        else if ePosicaoValida posNova dim then
                                                 if ePosicaoEstadoLivre posNova estado then
