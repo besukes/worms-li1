@@ -6,19 +6,17 @@ import Graphics.Gloss
 import Worms
 import Labs2025 (Estado (mapaEstado, minhocasEstado, objetosEstado, Estado))
 import Tarefa0_geral ( dimensaoMatriz ) 
+import GHC.Float ( float2Int)
 
 margemDireita :: Float
-margemDireita = 200.0
+margemDireita = 200
 
 
 
-
-linhabase :: Int -> Picture
-linhabase y = Color black $ Line [(0, fromIntegral y / 2), (0, -(fromIntegral y / 2))]
-
-
-linhahorizontalbase :: Int -> Picture
-linhahorizontalbase x = Color black $ Line [(-(fromIntegral x / 2), 0), (fromIntegral x / 2, 0)]
+colunas' :: Int -> Picture
+colunas' x = Color black $ Line [(-(fromIntegral x / 2 ), 0), (fromIntegral x/2,0)]
+linhas' :: Int -> Picture
+linhas' y =  Color black $ Line [(0, fromIntegral y / 2), (0, -(fromIntegral y / 2))]
 
 
 
@@ -28,32 +26,28 @@ desenhaColunas numColunas alturaTotal larguraTotal
     | numColunas < 0 = Blank 
     | otherwise = Pictures (map desenhaLinhaColuna [0 .. numColunas]) 
   where
-
-    distanciaColuna = larguraTotal / fromIntegral numColunas 
+    distanciaColuna = larguraTotal / fromIntegral numColunas
     posicaoInicial = -(larguraTotal / 2)
-
     desenhaLinhaColuna :: Int -> Picture
     desenhaLinhaColuna k = 
         let 
             posX = posicaoInicial + (fromIntegral k * distanciaColuna)
         in
-            translate posX 0 (linhabase (round alturaTotal)) 
+            translate posX 0 (linhas' (round larguraTotal)) 
 
 desenhaLinhas :: Int -> Float -> Float -> Picture
 desenhaLinhas numLinhas alturaTotal larguraTotal 
     | numLinhas < 0 = Blank 
     | otherwise = Pictures (map desenhaLinhaLinha [0 .. numLinhas])
   where
-
-    distanciaLinha = alturaTotal / fromIntegral numLinhas 
+    distanciaLinha = alturaTotal / fromIntegral numLinhas
     posicaoInicial = -(alturaTotal / 2)
-
     desenhaLinhaLinha :: Int -> Picture
     desenhaLinhaLinha k = 
         let 
             posY = posicaoInicial + (fromIntegral k * distanciaLinha)
         in
-            translate 0 posY (linhahorizontalbase (round larguraTotal))
+            translate 0 posY (colunas' (round larguraTotal))
 
 
 --  HUD 
@@ -69,20 +63,19 @@ desenhaHUD larguraTotal alturaTotal =
         translate posicaoCentroX 0 hudBackground
 
 desenha :: Worms -> Picture
+desenha (Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado = _, objetosEstado = _}, resolucao = FullScreen}) = 
+    pictures[]
 desenha (Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado = _, objetosEstado = _}, resolucao = InWindow _ (x,y) _ }) =
-  pictures [
+  pictures  [
       desenhaHUD larguraTotal alturaTotal, 
       mapaVisual                       
-  ]
+            ]
   where
     (linhas, colunas) = dimensaoMatriz mapa
-    
     larguraTotal :: Float
     larguraTotal = fromIntegral x
-    
     alturaTotal :: Float
     alturaTotal = fromIntegral y
-    
     -- Largura real ocupada pelo mapa
     larguraMapa :: Float
     larguraMapa = larguraTotal - margemDireita

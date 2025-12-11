@@ -38,7 +38,6 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                             Nothing -> 60
                             
           let initialState = Worms {estadoWorms = estado8, resolucao = janela, framerate = fps, gravidade = 9.8}
-          
           play janela 
                fundo
                fps
