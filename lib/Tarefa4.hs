@@ -90,51 +90,20 @@ destruirTerrenos :: [(Minhoca,NumMinhoca)] -> Estado -> Ticks -> (NumMinhoca,Jog
 destruirTerrenos [] e@Estado{minhocasEstado=l} t = funcaoAvancaMinhocas l e t 0
 destruirTerrenos ((Minhoca{posicaoMinhoca=Nothing},_):t) estado ticks = destruirTerrenos t estado ticks
 destruirTerrenos ((Minhoca{vidaMinhoca= Morta},_):t) estado ticks = destruirTerrenos t estado ticks
-destruirTerrenos l@((m1@Minhoca{posicaoMinhoca=Just posicao,dinamiteMinhoca=mD,bazucaMinhoca=mB,vidaMinhoca= Viva _},numMinhoca):t) 
+destruirTerrenos l@((Minhoca{posicaoMinhoca=Just posicao,dinamiteMinhoca=mD,bazucaMinhoca=mB,vidaMinhoca= Viva _},numMinhoca):t) 
     estado@(Estado{mapaEstado=mapa,minhocasEstado=lista}) ticks
         | ticks<=30 = funcaoAvancaMinhocas lista estado ticks 0
-        | null terraAcima = if mD>0 || mB>0 then
-                                if consegueDestruirSemCair then 
-                                    comparaListaDeDanos l estado ticks novaLista Lados
-                                else if null listaDanosLados then -- nao e um "rebundant if , pois depende da lista"
-                                        if null listaDanosBaixo then 
-                                            destruirTerrenos t estado ticks
-                                        else comparaListaDeDanos l estado ticks listaDanosBaixo Baixo
-                                     else comparaListaDeDanos l estado ticks listaDanosLados Lados
+        | null terraAcima  = if mD>0 || mB>0 then
+                                if null terraLados then 
+                                    comparaListaDeDanos l estado ticks listaDanosLados Baixo
+                                else comparaListaDeDanos l estado ticks listaDanosBaixo Lados
                             else destruirTerrenos t estado ticks
         | otherwise = comparaListaDeDanos l estado ticks listaDanosCima Cima
-                    where terraAcima = existeTerraAcima posicao (procuraTerrenos mapa Terra)
-                          (consegueDestruirSemCair,novaLista) = calculaDestruicaoSemCair listaDanosLados
+                    where terraAcima = existeTerra posicao (procuraTerrenos mapa Terra) Cima
+                          terraLados = existeTerra posicao (procuraTerrenos mapa Terra) Lados
                           listaDanosLados = calculaEstragos estado numMinhoca Lados
                           listaDanosBaixo = calculaEstragos estado numMinhoca Baixo
                           listaDanosCima = calculaEstragos estado numMinhoca Cima
-                          (_,listaAlgoritmo1,bool1) = saiDoMapaOuAgua m1 numMinhoca estado ForaDoMapa
-                          (_,listaAlgoritmo2,bool2) = saiDoMapaOuAgua m1 numMinhoca estado ParaAgua
-                          (_,jogada1,_) = calculaJogada (numMinhoca,listaAlgoritmo1,True) estado
-                          (_,jogada2,_) =  calculaJogada (numMinhoca,listaAlgoritmo2,True) estado
-
-
-calculaDestruicaoSemCair :: [([([(Danos,Jogada)],Posicao)],NumMinhoca)] -> (Bool,[([([(Danos,Jogada)],Posicao)],NumMinhoca)])
-calculaDestruicaoSemCair l1 = (not(null l2),l2)
-            where l2 = map naoCaiMinhoca l1
-naoCaiMinhoca :: ([([(Danos,Jogada)],Posicao)],NumMinhoca) -> ([([(Danos,Jogada)],Posicao)],NumMinhoca)
-naoCaiMinhoca (([],_):t,n) = naoCaiMinhoca (t,n)
-naoCaiMinhoca (lista,n)= filtraLista (lista2,n)
-        where lista2 = map naoCaiMinhoca2 lista
-naoCaiMinhoca2 :: ([(Danos,Jogada)],Posicao) -> ([(Danos,Jogada)],Posicao)
-naoCaiMinhoca2 ([],p) = ([],p)
-naoCaiMinhoca2 (h:t,p) | elem (movePosicao Sul p) (converteDanos h) = naoCaiMinhoca2 (t,p)
-                       | otherwise = (h:m,ms)
-        where (m,ms) = naoCaiMinhoca2 (t,p)
-converteDanos :: (Danos,Jogada) -> [Posicao]
-converteDanos ([],_) = []
-converteDanos ((p,_):t,j) = p:converteDanos (t,j)
-filtraLista :: ([([(Danos,Jogada)],Posicao)],NumMinhoca) -> ([([(Danos,Jogada)],Posicao)],NumMinhoca)
-filtraLista ([],n) = ([],n)
-filtraLista (([],_):t,n) = filtraLista (t,n)
-filtraLista ((lista,pos):t,n) = ((lista,pos):m ,ms)
-    where (m,ms) = filtraLista (t,n)
-
 
 comparaListaDeDanos :: [(Minhoca,NumMinhoca)] -> Estado -> Ticks -> [([([(Danos,Jogada)],Posicao)],NumMinhoca)] -> DirecaoDestruicao -> (NumMinhoca,Jogada)
 comparaListaDeDanos (_:xs) e t [] _= destruirTerrenos xs e t
@@ -153,16 +122,12 @@ comparaListaDeDanos l@((m,i):_) e@Estado{mapaEstado=mapa} t ((((_,jogada):_,pos)
           (_,u) = dimensaoMatriz mapa
           existeCaminho = not(null listaAlgoritmo) && length listaAlgoritmo < t
 
-funcaoDevolveDanosFinais2 :: Either Objeto Danos -> Estado -> Int-> (Danos,Int)
-funcaoDevolveDanosFinais2 (Left ob) estado n = funcaoDevolveDanosFinais2 (avancaObjeto estado 0 ob) estado (n+1)
-funcaoDevolveDanosFinais2 (Right d) _ n = (d,n)
-
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------Pondera Qual a melhor minhoca para Avancar------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 funcaoAvancaMinhocas :: [Minhoca] -> Estado -> Ticks -> NumMinhoca -> (NumMinhoca,Jogada)
-funcaoAvancaMinhocas [] estado@Estado{mapaEstado=mapa} _ _ = (0,Move Norte) --ondeAvanca estado 0 (procuraTerrenos mapa Terra)
+funcaoAvancaMinhocas [] estado@Estado{mapaEstado=mapa} _ _ = ondeAvanca estado 0 (procuraTerrenos mapa Terra) --(0.Move Norte)
 funcaoAvancaMinhocas (Minhoca{vidaMinhoca=Morta}:t) estado ticks n = funcaoAvancaMinhocas t estado ticks (n+1)
 funcaoAvancaMinhocas (Minhoca{posicaoMinhoca=Nothing}:t) estado ticks n = funcaoAvancaMinhocas t estado ticks (n+1)
 funcaoAvancaMinhocas (h@Minhoca{vidaMinhoca=Viva _ ,posicaoMinhoca=Just pos@(x,y)}:t) estado@Estado{mapaEstado = mapa} ticks nMinhoca
@@ -251,14 +216,16 @@ encontraSeEmCima :: Minhoca -> Posicao -> Bool
 encontraSeEmCima Minhoca{posicaoMinhoca=Nothing} _ = False
 encontraSeEmCima Minhoca{vidaMinhoca=Morta} _ = False
 encontraSeEmCima Minhoca{posicaoMinhoca=Just (i,_)} (x,_) = i<x
-existeTerraAcima :: Posicao -> [Posicao] -> [Posicao]
-existeTerraAcima _ [] = []
-existeTerraAcima (x,_) lista = filter (\(i,_) -> x>i) lista
+existeTerra :: Posicao -> [Posicao] -> DirecaoDestruicao -> [Posicao]
+existeTerra _ [] _ = []
+existeTerra (x,_) lista Cima = filter (\(i,_) -> x>i) lista
+existeTerra (x,_) lista Lados = filter (\(i,_) -> abs(x-i)<3) lista
+existeTerra (x,_) lista Baixo = filter (\(i,_) -> x<i) lista
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------Calcula a Jogada da Minhoca tendo em conta a movimentacao da mesma-----------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 calculaJogada :: (NumMinhoca,[Posicao],Bool) -> Estado -> (NumMinhoca,Jogada,Bool)
-calculaJogada (_,_,False) e@Estado{mapaEstado=mapa} = (-1,Move Norte,False)
+calculaJogada (_,_,False) e@Estado{mapaEstado=mapa} = (a,b,True)
             where (a,b) = ondeAvanca e 0 (procuraTerrenos mapa Terra)
 calculaJogada(i,l,True) estado@Estado{mapaEstado=mapa,minhocasEstado=mE,objetosEstado=ob}= jogadaAux (reverse l)
     where (_,coluna) = dimensaoMatriz mapa
@@ -267,7 +234,7 @@ calculaJogada(i,l,True) estado@Estado{mapaEstado=mapa,minhocasEstado=mE,objetosE
                                             (i,Dispara Jetpack Norte,True)
                                        else(i,Move Norte,True)
                             | not (ePosicaoEstadoLivre (x+1,y) estado') = (i,testaColuna y coluna,True)
-                            | otherwise = (-1,Move Norte,False) --(a,b,True)
+                            | otherwise = (a,b,True) 
                                 where (a,b) = ondeAvanca estado i (procuraTerrenos mapa Terra)
                                       estado' = Estado{mapaEstado=mapa,minhocasEstado=removeDaLista mE i,objetosEstado=ob}
           jogadaAux ((x,y):(e,r):_) = (i,moveMinhoca (x,y) (e,r) estado,True)
@@ -352,7 +319,7 @@ funcaoChegaNaPosicao nMinhoca estimativa estado (h:t) pD
 -------------------------------------------Verifica se uma Minhoca chega numa Posicao e retorna o Caminho mais proximo para tal----------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 chegaNaPosicao :: NumMinhoca -> Posicao -> Estado -> Estimativa -> PosicaoDestino -> (NumMinhoca,[Posicao])
-chegaNaPosicao numM posDesejada estado@Estado{minhocasEstado = lMe ,mapaEstado = m,objetosEstado=ob} estimativa pD
+chegaNaPosicao numM posDesejada Estado{minhocasEstado = lMe ,mapaEstado = m,objetosEstado=ob} estimativa pD
     | x<0 || y <0 = (-1,[])
     | otherwise = (numM,filtraCaminho listaPosicoes)
         where minhocaSelecionada@Minhoca{posicaoMinhoca= Just (x,y)} = auxEncontraMinhoca (encontraIndiceLista numM lMe)
@@ -757,10 +724,10 @@ todosOsDisparosPossiveis Disparo{posicaoDisparo = (x,y),direcaoDisparo = _,tipoD
       ,Disparo{posicaoDisparo = (x,y),direcaoDisparo = Norte,tipoDisparo = Bazuca,tempoDisparo = Nothing,donoDisparo = n}]
 todosOsDisparosPossiveis Disparo{posicaoDisparo = (x,y),direcaoDisparo = _,tipoDisparo = arma,tempoDisparo = tempo,donoDisparo = n} Lados 
     = case arma of
-        Dinamite -> [Disparo{posicaoDisparo = (x,y),direcaoDisparo = Noroeste,tipoDisparo = arma,tempoDisparo = tempo,donoDisparo = n}
-                    ,Disparo{posicaoDisparo = (x,y),direcaoDisparo = Nordeste,tipoDisparo = arma,tempoDisparo = tempo,donoDisparo = n}]
-        _ -> [Disparo{posicaoDisparo = (x,y),direcaoDisparo = Oeste,tipoDisparo = arma,tempoDisparo = tempo,donoDisparo = n}
-            ,Disparo{posicaoDisparo = (x,y),direcaoDisparo = Este,tipoDisparo = arma,tempoDisparo = tempo,donoDisparo = n}]
+        Bazuca -> [Disparo{posicaoDisparo = (x,y),direcaoDisparo = Oeste,tipoDisparo = arma,tempoDisparo = tempo,donoDisparo = n}
+                ,Disparo{posicaoDisparo = (x,y),direcaoDisparo = Este,tipoDisparo = arma,tempoDisparo = tempo,donoDisparo = n}]
+        _ ->      [Disparo{posicaoDisparo = (x,y),direcaoDisparo = Noroeste,tipoDisparo = arma,tempoDisparo = tempo,donoDisparo = n}
+                ,Disparo{posicaoDisparo = (x,y),direcaoDisparo = Nordeste,tipoDisparo = arma,tempoDisparo = tempo,donoDisparo = n}]
 todosOsDisparosPossiveis Disparo{posicaoDisparo = (x,y),direcaoDisparo = _,tipoDisparo = arma,tempoDisparo = tempo,donoDisparo = n} Baixo 
     = [Disparo{posicaoDisparo = (x,y),direcaoDisparo = Sudoeste,tipoDisparo = arma,tempoDisparo = tempo,donoDisparo = n}
         ,Disparo{posicaoDisparo = (x,y),direcaoDisparo = Sudeste,tipoDisparo = arma,tempoDisparo = tempo,donoDisparo = n}]
@@ -800,8 +767,8 @@ devolveTodosOsDanos n l Estado{mapaEstado=mapa,minhocasEstado=mE,objetosEstado=o
                 fAux _ Nothing = []
                 fAux _ (Just Minhoca{posicaoMinhoca=Nothing}) = []
                 fAux _ (Just Minhoca{vidaMinhoca=Morta})  = []
-                fAux lpos (Just Minhoca{posicaoMinhoca=Just (x,_)})  = case dD of
-                                                                Cima -> filter(\(u,_) -> x>=u) lpos
+                fAux lpos (Just Minhoca{posicaoMinhoca=Just (x,y)})  = case dD of
+                                                                Cima -> filter(\(u,j) -> x>=u && abs(x-u)<20 && abs(y-j)<20) lpos
                                                                 _ -> lpos
 ordenaDanos :: [(Danos,Jogada)] -> [Posicao] -> ([(Danos,Jogada)],Int)
 ordenaDanos lD lP = (newSort listaNova , maxDanos)
@@ -845,15 +812,10 @@ novoSort (((lD,n),pos):t) = novoSort[x | x@((_,i),_) <- t , i>n] ++ [(lD,pos)] +
 todosObjetos :: DirecaoDestruicao -> Estado -> NumMinhoca -> [Posicao] -> [(([([(Danos,Jogada)],Posicao)],Int),NumMinhoca)]
 todosObjetos dD estado@(Estado{minhocasEstado=lMe,mapaEstado=m,objetosEstado=ob}) n posLivres
     = case dD of 
-        Cima -> ([calculaDanosPossiveisObjeto posicoesLivresFinal n estado Bazuca dD | temDisparoBazuca])
-        _ -> if temDisparoDinamite || temDisparoBazuca then
-                    if temDisparoDinamite && temDisparoBazuca then
-                        calculaDanosPossiveisObjeto posicoesLivresFinal n estado Dinamite dD
-                            :[calculaDanosPossiveisObjeto posicoesLivresFinal n estado Bazuca dD]
-                    else if temDisparoDinamite then 
-                             [calculaDanosPossiveisObjeto posicoesLivresFinal n estado Dinamite dD]
-                         else [calculaDanosPossiveisObjeto posicoesLivresFinal n estado Bazuca dD]
-             else []
+        Lados -> if temDisparoBazuca then
+                    [calculaDanosPossiveisObjeto posicoesLivresFinal n estado Bazuca dD]
+                 else  [calculaDanosPossiveisObjeto posicoesLivresFinal n estado Dinamite dD | temDisparoDinamite]
+        _ -> ([calculaDanosPossiveisObjeto posicoesLivresFinal n estado Bazuca dD | temDisparoBazuca])
     where temDisparoBazuca = temMunicao minhoca Bazuca 
           temDisparoDinamite = temMunicao minhoca Dinamite
           (_,u) = dimensaoMatriz m
@@ -867,7 +829,7 @@ posLivresMinhoca :: Minhoca -> [Posicao] -> Float -> DirecaoDestruicao -> [Posic
 posLivresMinhoca Minhoca{posicaoMinhoca=Just (x,y),vidaMinhoca= Viva _} lista maxDist dD
     = case dD of
         Cima -> filter (\(p1,p2) -> fromIntegral(x-p1)<maxDist && fromIntegral(abs(y-p2))<maxDist && x>=p1 ) lista
-        _ -> filter (\(p1,p2) -> fromIntegral(abs(x-p1))<maxDist && fromIntegral(abs(y-p2))<maxDist) lista
+        _ -> filter (\(p1,p2) -> fromIntegral(x-p1)<maxDist && fromIntegral(abs(y-p2))<maxDist) lista
 posLivresMinhoca _ _ _ _= []
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------

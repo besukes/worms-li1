@@ -238,6 +238,33 @@ ondeAvanca Estado{minhocasEstado=Minhoca{vidaMinhoca=Morta}:t,mapaEstado=mapa} n
     = ondeAvanca novoEstado (numM+1) lista
         where novoEstado = Estado{minhocasEstado=t,mapaEstado=mapa,objetosEstado=[]}
 ondeAvanca _ _ _ = (0,Move Norte)
+
+
+calculaDestruicaoSemCair :: [([([(Danos,Jogada)],Posicao)],NumMinhoca)] -> (Bool,[([([(Danos,Jogada)],Posicao)],NumMinhoca)])
+calculaDestruicaoSemCair l1 = (not(null l2),l2)
+            where l2 = map naoCaiMinhoca l1
+naoCaiMinhoca :: ([([(Danos,Jogada)],Posicao)],NumMinhoca) -> ([([(Danos,Jogada)],Posicao)],NumMinhoca)
+naoCaiMinhoca (([],_):t,n) = naoCaiMinhoca (t,n)
+naoCaiMinhoca (lista,n)= filtraLista (lista2,n)
+        where lista2 = map naoCaiMinhoca2 lista
+naoCaiMinhoca2 :: ([(Danos,Jogada)],Posicao) -> ([(Danos,Jogada)],Posicao)
+naoCaiMinhoca2 ([],p) = ([],p)
+naoCaiMinhoca2 (h:t,p) | elem (movePosicao Sul p) (converteDanos h) = naoCaiMinhoca2 (t,p)
+                       | otherwise = (h:m,ms)
+        where (m,ms) = naoCaiMinhoca2 (t,p)
+converteDanos :: (Danos,Jogada) -> [Posicao]
+converteDanos ([],_) = []
+converteDanos ((p,_):t,j) = p:converteDanos (t,j)
+filtraLista :: ([([(Danos,Jogada)],Posicao)],NumMinhoca) -> ([([(Danos,Jogada)],Posicao)],NumMinhoca)
+filtraLista ([],n) = ([],n)
+filtraLista (([],_):t,n) = filtraLista (t,n)
+filtraLista ((lista,pos):t,n) = ((lista,pos):m ,ms)
+    where (m,ms) = filtraLista (t,n)
+(consegueDestruirSemCair,novaLista) = calculaDestruicaoSemCair listaDanosLados
+
+funcaoDevolveDanosFinais2 :: Either Objeto Danos -> Estado -> Int-> (Danos,Int)
+funcaoDevolveDanosFinais2 (Left ob) estado n = funcaoDevolveDanosFinais2 (avancaObjeto estado 0 ob) estado (n+1)
+funcaoDevolveDanosFinais2 (Right d) _ n = (d,n)
 {-destruirTerrenos2 :: [([([Danos],Posicao)],NumMinhoca)] -> Ticks -> Estado -> (NumMinhoca,Jogada)
 destruirTerrenos2 [] _ estado@(Estado{mapaEstado=mapa}) = ondeAvanca estado 0 $ procuraTerrenos mapa Terra
 destruirTerrenos2 (([],_):t) ticks e = destruirTerrenos t ticks e
