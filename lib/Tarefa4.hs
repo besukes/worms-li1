@@ -39,9 +39,11 @@ import Tarefa0_2025(estaNoAr,ePosicaoEstadoLivre,removeDaLista)
 data PosicaoDestino = ForaDoMapa 
                     | ParaAgua 
                     | Outra
+        deriving (Show,Eq)
 data DirecaoDestruicao = Baixo 
                     | Lados 
                     | Cima 
+        deriving (Show,Eq)
 type Estimativa = Float
 
 -- | Função principal da Tarefa 4. Dado um estado retorna uma lista de jogadas, com exatamente 100 jogadas.
@@ -219,7 +221,7 @@ encontraSeEmCima Minhoca{posicaoMinhoca=Just (i,_)} (x,_) = i<x
 existeTerra :: Posicao -> [Posicao] -> DirecaoDestruicao -> [Posicao]
 existeTerra _ [] _ = []
 existeTerra (x,_) lista Cima = filter (\(i,_) -> x>i) lista
-existeTerra (x,_) lista Lados = filter (\(i,_) -> abs(x-i)<3) lista
+existeTerra (x,_) lista Lados = filter (\(i,_) -> x==i) lista
 existeTerra (x,_) lista Baixo = filter (\(i,_) -> x<i) lista
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------Calcula a Jogada da Minhoca tendo em conta a movimentacao da mesma-----------------------------------------------------
@@ -769,7 +771,7 @@ devolveTodosOsDanos n l Estado{mapaEstado=mapa,minhocasEstado=mE,objetosEstado=o
                 fAux _ (Just Minhoca{vidaMinhoca=Morta})  = []
                 fAux lpos (Just Minhoca{posicaoMinhoca=Just (x,y)})  = case dD of
                                                                 Cima -> filter(\(u,j) -> x>=u && abs(x-u)<20 && abs(y-j)<20) lpos
-                                                                _ -> lpos
+                                                                _ -> filter(\(u,j) -> x<=u && abs(x-u)<20 && abs(y-j)<20) lpos
 ordenaDanos :: [(Danos,Jogada)] -> [Posicao] -> ([(Danos,Jogada)],Int)
 ordenaDanos lD lP = (newSort listaNova , maxDanos)
         where maxDanos = calculaMaxDanos listaNova 0 
@@ -819,17 +821,19 @@ todosObjetos dD estado@(Estado{minhocasEstado=lMe,mapaEstado=m,objetosEstado=ob}
     where temDisparoBazuca = temMunicao minhoca Bazuca 
           temDisparoDinamite = temMunicao minhoca Dinamite
           (_,u) = dimensaoMatriz m
-          maxDist = 6*log(fromIntegral(div u 2))
+          maxDist = case dD of 
+                        Cima -> 6*log(fromIntegral(div u 2))
+                        _ -> 4*log(fromIntegral(div u 2))
           novoPosLivres = filter(\c -> ePosicaoEstadoLivre c estado' ) posLivres
           posicoesLivresFinal = sortMaisProxima(posLivresMinhoca minhoca novoPosLivres maxDist dD) posminhoca
           minhoca = encontraIndiceLista1 n lMe
           estado' = Estado{mapaEstado=m,objetosEstado=ob,minhocasEstado=removeDaLista lMe n}
-          posminhoca = calculaPosicaoMinhoca (encontraIndiceLista1 n lMe)
+          posminhoca = calculaPosicaoMinhoca minhoca
 posLivresMinhoca :: Minhoca -> [Posicao] -> Float -> DirecaoDestruicao -> [Posicao]
 posLivresMinhoca Minhoca{posicaoMinhoca=Just (x,y),vidaMinhoca= Viva _} lista maxDist dD
     = case dD of
         Cima -> filter (\(p1,p2) -> fromIntegral(x-p1)<maxDist && fromIntegral(abs(y-p2))<maxDist && x>=p1 ) lista
-        _ -> filter (\(p1,p2) -> fromIntegral(x-p1)<maxDist && fromIntegral(abs(y-p2))<maxDist) lista
+        _ -> filter (\(p1,p2) -> fromIntegral(x-p1)<maxDist && fromIntegral(abs(y-p2))<maxDist && x<=p1) lista
 posLivresMinhoca _ _ _ _= []
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
