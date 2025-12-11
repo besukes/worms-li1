@@ -7,8 +7,9 @@ import Eventos
 import Worms
 import Tempo
 
+
 janela :: Display
-janela = InWindow "Worms" (1920, 1080) (0, 0)
+janela = InWindow "Worms" (1920, 880) (0, 0)
 
 fundo :: Color
 fundo = white
@@ -18,9 +19,12 @@ fr = 60
 
 -- | Função principal que invoca o Gloss para correr o jogo.
 main :: IO ()
-main = do
-  putStrLn "Hello from Worms!"
-
-  play janela fundo fr it desenha reageEventos reageTempo
+main = do play janela 
+               fundo 
+               fr 
+               it 
+               desenha 
+               reageEventos 
+               reageTempo
   where
-    it = Worms {}
+    it = Worms {estadoWorms = estado8}
