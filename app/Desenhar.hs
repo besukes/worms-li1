@@ -1,3 +1,4 @@
+{-# OPTIONS_GHC -Wno-incomplete-patterns #-}
 module Desenhar where
 
 import Graphics.Gloss
@@ -6,20 +7,95 @@ import Worms
 import Labs2025 (Estado (mapaEstado, minhocasEstado, objetosEstado, Estado))
 import Tarefa0_geral ( dimensaoMatriz ) 
 
-desenhalinhas :: Int  -> Float  -> Float  -> Picture
-desenhalinhas n largura altura 
-  | n <= 0    = Blank
-  | otherwise = Pictures $ map mkLine [1 .. n]
+margemDireita :: Float
+margemDireita = 200.0
+
+
+
+
+linhabase :: Int -> Picture
+linhabase y = Color black $ Line [(0, fromIntegral y / 2), (0, -(fromIntegral y / 2))]
+
+
+linhahorizontalbase :: Int -> Picture
+linhahorizontalbase x = Color black $ Line [(-(fromIntegral x / 2), 0), (fromIntegral x / 2, 0)]
+
+
+
+
+desenhaColunas :: Int -> Float -> Float -> Picture
+desenhaColunas numColunas alturaTotal larguraTotal 
+    | numColunas < 0 = Blank 
+    | otherwise = Pictures (map desenhaLinhaColuna [0 .. numColunas]) 
   where
-    mkLine k = Color black $ Line [(x, altura), (x, -altura)]
-      where x = (largura * (fromIntegral k / fromIntegral n)) - (largura / 2)
 
--- para definir a width e height da janela
-desenhacolunas :: Int -> Picture
-desenhacolunas n = desenhalinhas n 1620 1080
+    distanciaColuna = larguraTotal / fromIntegral numColunas 
+    posicaoInicial = -(larguraTotal / 2)
 
--- | Função que desenha o estado do jogo no Gloss.
+    desenhaLinhaColuna :: Int -> Picture
+    desenhaLinhaColuna k = 
+        let 
+            posX = posicaoInicial + (fromIntegral k * distanciaColuna)
+        in
+            translate posX 0 (linhabase (round alturaTotal)) 
+
+desenhaLinhas :: Int -> Float -> Float -> Picture
+desenhaLinhas numLinhas alturaTotal larguraTotal 
+    | numLinhas < 0 = Blank 
+    | otherwise = Pictures (map desenhaLinhaLinha [0 .. numLinhas])
+  where
+
+    distanciaLinha = alturaTotal / fromIntegral numLinhas 
+    posicaoInicial = -(alturaTotal / 2)
+
+    desenhaLinhaLinha :: Int -> Picture
+    desenhaLinhaLinha k = 
+        let 
+            posY = posicaoInicial + (fromIntegral k * distanciaLinha)
+        in
+            translate 0 posY (linhahorizontalbase (round larguraTotal))
+
+
+--  HUD 
+
+desenhaHUD :: Float -> Float -> Picture
+desenhaHUD larguraTotal alturaTotal = 
+    let
+       -- pega na metade positiva do ecra e sutrai os pixeis que queremos 
+        posicaoCentroX = (larguraTotal / 2) - (margemDireita / 2) 
+        -- background do hud , cor e rtngulo
+        hudBackground = Color (light (light blue)) (rectangleSolid margemDireita alturaTotal)
+    in
+        translate posicaoCentroX 0 hudBackground
+
 desenha :: Worms -> Picture
-desenha (Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado = _, objetosEstado = _}}) = desenhacolunas colunas
+desenha (Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado = _, objetosEstado = _}, resolucao = InWindow _ (x,y) _ }) =
+  pictures [
+      desenhaHUD larguraTotal alturaTotal, 
+      mapaVisual                       
+  ]
   where
-    (_, colunas) = dimensaoMatriz mapa
+    (linhas, colunas) = dimensaoMatriz mapa
+    
+    larguraTotal :: Float
+    larguraTotal = fromIntegral x
+    
+    alturaTotal :: Float
+    alturaTotal = fromIntegral y
+    
+    -- Largura real ocupada pelo mapa
+    larguraMapa :: Float
+    larguraMapa = larguraTotal - margemDireita
+    deslocamentoXMapa :: Float
+    deslocamentoXMapa = -(margemDireita / 2)
+    -- mapa com linhas e colunas , futuramente imagens de terrenos :)
+    mapaVisual :: Picture
+    mapaVisual = 
+        translate deslocamentoXMapa 0 
+            (pictures [
+                -- Desenha N+1 colunas dentro da larguraMapa para fazer ilusão de ter todas as colunas , old habits die hard
+                desenhaColunas (colunas + 1) alturaTotal larguraMapa, 
+                
+                -- Desenha N+1 linhas dentro da larguraMapa para fazer ilusão de ter todas as linhas
+                desenhaLinhas (linhas + 1) alturaTotal larguraMapa
+            ])
