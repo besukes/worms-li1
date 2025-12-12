@@ -548,7 +548,7 @@ posLivresMinhoca :: Minhoca -> [Posicao] -> Float -> Float -> DirecaoDestruicao 
 posLivresMinhoca Minhoca{posicaoMinhoca=Just (x,y),vidaMinhoca= Viva _} lista maxDistX maxDistY dD
     = case dD of
         Cima -> filter (\(p1,p2) -> fromIntegral(x-p1)<maxDistX && fromIntegral(abs(y-p2))<maxDistY && x>=p1 ) lista
-        _ -> filter (\(p1,p2) -> abs(x-p1)<3 && fromIntegral(abs(y-p2))<maxDistY ) lista
+        _ -> filter (\(p1,p2) -> fromIntegral(abs(x-p1))<maxDistX && fromIntegral(abs(y-p2))<maxDistY ) lista
 posLivresMinhoca _ _ _ _ _= []
 
 
@@ -703,7 +703,11 @@ algoritmoPosicao posPretendida@(p1,p2) posInicial@(i1,i2)
                     else algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca = Just (x-1,y) ,jetpackMinhoca = mJ
                                         ,bazucaMinhoca=mB,minaMinhoca = mM,dinamiteMinhoca=mD
                                         ,escavadoraMinhoca=mE,vidaMinhoca = k} movEsquerda movDireita dir (ticksEsperados-1) estado (((x-1,y):h):t) pD               
-    | p1==x && p2==y = l                   
+    | p1==x && p2==y = case pD of
+                        ForaDoMapa -> if not(ePosicaoEstadoLivre (x+1,y) estado) || mJ>0 then
+                                        l
+                                      else []
+                        _ ->  l                   
     | ePosicaoEstadoLivre (x+1,y) estado =
         if (x,y)==posInicial then 
             algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca = Just (x+1,y) ,jetpackMinhoca = mJ
