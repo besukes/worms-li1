@@ -268,8 +268,8 @@ todosObjetos dD estado@(Estado{minhocasEstado=lMe,mapaEstado=m,objetosEstado=ob}
                         Cima -> 5*log(fromIntegral(div u 2))
                         _ -> 3*log(fromIntegral(div u 2))
           maxDistY =  case dD of 
-                        Cima -> 3*log(fromIntegral(div j 2))
-                        _ -> 2*log(fromIntegral(div j 2))
+                        Cima -> 5*log(fromIntegral(div j 2))
+                        _ -> 3*log(fromIntegral(div j 2))
           novoPosLivres = filter(\c -> ePosicaoEstadoLivre c estado' ) posLivres
           posicoesLivresFinal = sortMaisProxima(posLivresMinhoca minhoca novoPosLivres maxDistX maxDistY dD) posminhoca
           minhoca = encontraIndiceLista1 n lMe
