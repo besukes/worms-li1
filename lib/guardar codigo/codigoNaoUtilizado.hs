@@ -265,6 +265,26 @@ filtraLista ((lista,pos):t,n) = ((lista,pos):m ,ms)
 funcaoDevolveDanosFinais2 :: Either Objeto Danos -> Estado -> Int-> (Danos,Int)
 funcaoDevolveDanosFinais2 (Left ob) estado n = funcaoDevolveDanosFinais2 (avancaObjeto estado 0 ob) estado (n+1)
 funcaoDevolveDanosFinais2 (Right d) _ n = (d,n)
+
+calculaLista :: Posicao -> Posicao -> [[Posicao]] -> [[Posicao]]
+calculaLista pA pI (h:t)
+    | pA==pI = [[pI]]
+    | otherwise = (pA:h):t
+-- condicao algoritmoPosicao posEncontrada
+case pD of ForaDoMapa -> if not(ePosicaoEstadoLivre (x+1,y) estado) || mJ>0 then
+                                        l
+                                      else []
+                        _ -> if ePosicaoEstadoLivre (i1+1,i2) estado -- || not(testaMinhoca posInicial lMe)
+                                    then l
+                                else case dir of
+                                        Esquerda _ -> l ++ algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca = Just posInicial ,jetpackMinhoca = mJ
+                                                            ,bazucaMinhoca=mB,minaMinhoca = mM,dinamiteMinhoca=mD
+                                                            ,escavadoraMinhoca=mE,vidaMinhoca = k} False True dir (fromIntegral(length l)) 
+                                                            estado [[posInicial]] pD
+                                        _ -> l ++ algoritmoPosicao posPretendida posInicial Minhoca{posicaoMinhoca = Just posInicial ,jetpackMinhoca = mJ
+                                                            ,bazucaMinhoca=mB,minaMinhoca = mM,dinamiteMinhoca=mD
+                                                            ,escavadoraMinhoca=mE,vidaMinhoca = k} True False dir (fromIntegral(length l)) 
+                                                            estado [[posInicial]] pD
 {-destruirTerrenos2 :: [([([Danos],Posicao)],NumMinhoca)] -> Ticks -> Estado -> (NumMinhoca,Jogada)
 destruirTerrenos2 [] _ estado@(Estado{mapaEstado=mapa}) = ondeAvanca estado 0 $ procuraTerrenos mapa Terra
 destruirTerrenos2 (([],_):t) ticks e = destruirTerrenos t ticks e
