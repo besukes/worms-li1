@@ -35,4 +35,18 @@ estado8 =Estado
         []
     , minhocasEstado =
         []
-    }                                                                                 
+    }
+estado9 :: Estado
+estado9 =  Estado
+    { mapaEstado =
+        [[Terra,Terra,Terra,Terra,Terra]
+        ,[Terra,Ar,Ar,Ar,Terra]
+        ,[Terra,Terra,Ar,Ar,Terra]
+        ,[Terra,Terra,Terra,Terra,Terra]
+        ,[Terra,Terra,Terra,Terra,Terra]
+        ]
+    , objetosEstado =
+        []
+    , minhocasEstado =
+        []
+    }                                    
