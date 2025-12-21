@@ -9,18 +9,16 @@ import Tarefa0_geral ( dimensaoMatriz )
 import Tarefa4(procuraTerrenos)
 
 
-margemDireita :: Float
-margemDireita = 200
 margemHUD :: Int
 margemHUD = 200
-
-
 {-desenha as linhas do mapa -}
 linhas' :: Int -> Picture
 linhas' x = Color black $ Line [(-(fromIntegral x / 2 ), 0), (fromIntegral(x - margemHUD)/2,0)]
 {-desenha as colunas do mapa -}
 colunas' :: Int -> Picture
 colunas' y =  Color black $ Line [(0, fromIntegral y / 2), (0, -(fromIntegral y / 2))]
+
+
 
 desenha :: Worms -> Picture
 desenha (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado = _, 
@@ -40,6 +38,8 @@ desenha (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado = _
           distX = (fromIntegral x-fromIntegral margemHUD) / fromIntegral(u2+1)
           (u1,u2) = dimensaoMatriz mapa
 desenha _ = Blank
+
+
 desenhaEstado :: (Int,Int) -> (Float,Float) -> Estado -> (Float,Float) -> [Picture] -> Picture
 desenhaEstado (resX,resY) (posX,posY) estado@Estado{mapaEstado=mapa} (distY,distX) l
     = Pictures [desenhaLinhas resX posY [0..fromIntegral (linhas+1)] distY,
@@ -52,27 +52,8 @@ desenhaLinhas x posInicial l dist
 desenhaColunas :: Int-> Float -> [Float] -> Float  -> Picture
 desenhaColunas y posInicial l dist
     = Pictures (map (\h -> translate (posInicial + (h*dist)) 0 (colunas' y)) l ) 
-desenhaHUD :: Float -> Float -> Picture
-desenhaHUD larguraTotal alturaTotal = 
-    let
-       -- pega na metade positiva do ecra e sutrai os pixeis que queremos 
-        posicaoCentroX = (larguraTotal-margemDireita) / 2
-        -- background do hud , cor e rtngulo
-        hudBackground = Color (light (light blue)) (rectangleSolid margemDireita alturaTotal)
-    in
-        translate posicaoCentroX 0 hudBackground
 
 
-desenhaTerreno :: Posicao -> (Float,Float) -> Dimensao -> Picture -> Picture
-desenhaTerreno (p1,p2) (dLinhas,dColunas) (l,c) imagem
-    | p1>l || p2>c = Blank
-    | otherwise = translate (fromIntegral difX*dColunas - k1) 
-                            (fromIntegral difY*dLinhas + k2) 
-                            (Scale (dColunas/80) (dLinhas/80) imagem)
-        where k1 = if even c then 0 else dColunas/2
-              k2 = if even l then 0 else dLinhas/2
-              difX = p2 - div c 2
-              difY = div l 2 - p1
 desenhaEstado' :: Estado -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaEstado' (Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa}) dist dime l
     = Pictures [desenhaMinhocas lMe dist dime l , 
@@ -85,3 +66,25 @@ desenhaObjetos :: [Objeto] -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaObjetos _ _ _ _ = Blank
 desenhaMapa :: Mapa -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaMapa _ _ _ _ = Blank
+desenhaPretendido :: Posicao -> (Float,Float) -> Dimensao -> Picture -> Picture
+desenhaPretendido (p1,p2) (dLinhas,dColunas) (l,c) imagem
+    | p1>l || p2>c = Blank
+    | otherwise = translate (fromIntegral difX*dColunas - k1) 
+                            (fromIntegral difY*dLinhas + k2) 
+                            (Scale (dColunas/80) (dLinhas/80) imagem)
+        where k1 = if even c then 0 else dColunas/2
+              k2 = if even l then 0 else dLinhas/2
+              difX = p2 - div c 2
+              difY = div l 2 - p1
+
+
+desenhaHUD :: Float -> Float -> Picture
+desenhaHUD larguraTotal alturaTotal = 
+    let
+       -- pega na metade positiva do ecra e sutrai os pixeis que queremos 
+        posicaoCentroX = (larguraTotal-margemDireita) / 2
+        -- background do hud , cor e rtngulo
+        hudBackground = Color (light (light blue)) (rectangleSolid margemDireita alturaTotal)
+    in
+        translate posicaoCentroX 0 hudBackground
+            where margemDireita = fromIntegral margemHUD
