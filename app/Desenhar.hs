@@ -3,8 +3,10 @@ module Desenhar where
 import Graphics.Gloss
 import Graphics.Gloss.Juicy(loadJuicy)
 import Worms
-import Labs2025 (Estado (mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,Terreno,Dimensao)
+import Labs2025 (Estado (mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
+    Dimensao,Mapa,Terreno(Terra,Agua,Pedra),Minhoca,Objeto)
 import Tarefa0_geral ( dimensaoMatriz ) 
+import Tarefa4(procuraTerrenos)
 
 
 margemDireita :: Float
@@ -21,15 +23,14 @@ colunas' :: Int -> Picture
 colunas' y =  Color black $ Line [(0, fromIntegral y / 2), (0, -(fromIntegral y / 2))]
 
 desenha :: Worms -> Picture
-desenha (Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado = _, 
-               objetosEstado = _}, resolucao = InWindow _ (x,y) _ 
+desenha (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado = _, 
+               objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l
                }
-        ) 
+        )
         = Pictures [desenhaHUD (fromIntegral x) (fromIntegral y), 
-                    translate (-100) 0 (desenhaMapa (x,y) (posX,posY) (u1,u2) (distY,distX))
+                    translate (-100) 0 (desenhaEstado (x,y) (posX,posY) estado (distY,distX) l)
                    ]
-    where (u1,u2) = dimensaoMatriz mapa
-          posX :: Float
+    where posX :: Float
           posX = -(fromIntegral (x-margemHUD)/2)
           posY :: Float
           posY = -(fromIntegral y/2)
@@ -37,12 +38,14 @@ desenha (Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado = _,
           distY = fromIntegral y / fromIntegral(u1+1)
           distX :: Float
           distX = (fromIntegral x-fromIntegral margemHUD) / fromIntegral(u2+1)
+          (u1,u2) = dimensaoMatriz mapa
 desenha _ = Blank
-desenhaMapa :: (Int,Int) -> (Float,Float) -> (Int,Int) -> (Float,Float) -> Picture
-desenhaMapa (resX,resY) (posX,posY) (linhas,colunas) (distY,distX)
+desenhaEstado :: (Int,Int) -> (Float,Float) -> Estado -> (Float,Float) -> [Picture] -> Picture
+desenhaEstado (resX,resY) (posX,posY) estado@Estado{mapaEstado=mapa} (distY,distX) l
     = Pictures [desenhaLinhas resX posY [0..fromIntegral (linhas+1)] distY,
                 desenhaColunas resY posX [0..fromIntegral (colunas+1)] distX,
-                desenhaTerreno (6,9) (distY,distX) (linhas,colunas)]
+                desenhaEstado' estado (distY,distX) (linhas,colunas) l]
+        where (linhas,colunas) = dimensaoMatriz mapa
 desenhaLinhas :: Int -> Float -> [Float] -> Float  -> Picture
 desenhaLinhas x posInicial l dist
     = Pictures (map (\h -> translate 0 (posInicial + (h*dist)) (linhas' x)) l ) 
@@ -59,14 +62,26 @@ desenhaHUD larguraTotal alturaTotal =
     in
         translate posicaoCentroX 0 hudBackground
 
-desenhaTerreno :: Posicao -> (Float,Float) -> Dimensao -> Picture
-desenhaTerreno (p1,p2) (dLinhas,dColunas) (l,c) 
+
+desenhaTerreno :: Posicao -> (Float,Float) -> Dimensao -> Picture -> Picture
+desenhaTerreno (p1,p2) (dLinhas,dColunas) (l,c) imagem
     | p1>l || p2>c = Blank
-    | otherwise =  translate (fromIntegral difX*dColunas + k1*sinalX) 
-                             (fromIntegral difY*dLinhas + k2) 
-                             (Color black (rectangleSolid dColunas dLinhas))
+    | otherwise = translate (fromIntegral difX*dColunas - k1) 
+                            (fromIntegral difY*dLinhas + k2) 
+                            (Scale (dColunas/80) (dLinhas/80) imagem)
         where k1 = if even c then 0 else dColunas/2
               k2 = if even l then 0 else dLinhas/2
               difX = p2 - div c 2
               difY = div l 2 - p1
-              sinalX = if difX > 0 then 1 else -1
+desenhaEstado' :: Estado -> (Float,Float) -> Dimensao -> [Picture] -> Picture
+desenhaEstado' (Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa}) dist dime l
+    = Pictures [desenhaMinhocas lMe dist dime l , 
+                desenhaObjetos lOb dist dime l , 
+                desenhaMapa mapa dist dime l
+               ]
+desenhaMinhocas :: [Minhoca] -> (Float,Float) -> Dimensao -> [Picture] -> Picture
+desenhaMinhocas _ _ _ _ = Blank
+desenhaObjetos :: [Objeto] -> (Float,Float) -> Dimensao -> [Picture] -> Picture
+desenhaObjetos _ _ _ _ = Blank
+desenhaMapa :: Mapa -> (Float,Float) -> Dimensao -> [Picture] -> Picture
+desenhaMapa _ _ _ _ = Blank

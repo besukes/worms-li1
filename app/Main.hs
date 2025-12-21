@@ -1,6 +1,7 @@
 module Main where
 
 import Graphics.Gloss
+import Graphics.Gloss.Juicy(loadJuicy)
 
 import Desenhar
 import Eventos
@@ -34,12 +35,36 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           let fps :: Int = case readMaybe opcao of
                             Just n -> n
                             Nothing -> 60
-                            
-          let initialState = Worms {estadoWorms = estado8, resolucao = janela, framerate = fps, gravidade = 9.8}
+          l <- todasAsImagens
+          let listaImagens = maybeToPicture l
+          let initialState = Worms {estadoWorms = estado8, resolucao = janela, framerate = fps, 
+                                   gravidade = 9.8,imagens = listaImagens
+                                   }
           play janela 
                fundo
                fps
                initialState 
-               desenha 
+               desenha
                reageEventos 
                reageTempo
+
+maybeToPicture :: [Maybe Picture] -> [Picture]
+maybeToPicture [] = []
+maybeToPicture (h:t) = case h of
+                         Just im -> im:maybeToPicture t
+                         _ -> Blank:maybeToPicture t
+todasAsImagens :: IO [Maybe Picture]
+todasAsImagens = do iTerra <- loadJuicy "/home/beto/2025l1g057/app/imagens/Terra.png"
+                    iRelva <- loadJuicy "/home/beto/2025l1g057/app/imagens/Relva.png"
+                    iAgua <- loadJuicy "/home/beto/2025l1g057/app/imagens/Agua.png"
+                    iPedra <- loadJuicy "/home/beto/2025l1g057/app/imagens/Pedra.png"
+                    iAr <- loadJuicy "/home/beto/2025l1g057/app/imagens/Ar.png"
+                    iBazuca <- loadJuicy "/home/beto/2025l1g057/app/imagens/Bazuca.png"
+                    iDinamite <- loadJuicy "/home/beto/2025l1g057/app/imagens/Dinamite.png"
+                    iMina <- loadJuicy "/home/beto/2025l1g057/app/imagens/Mina.png"
+                    iBarril <- loadJuicy "/home/beto/2025l1g057/app/imagens/Barril.png"
+                    iMinhoca <- loadJuicy "/home/beto/2025l1g057/app/imagens/Minhoca.png"
+                    iJetpack <- loadJuicy "/home/beto/2025l1g057/app/imagens/Jetpack.png"
+                    iEscavadora <- loadJuicy "/home/beto/2025l1g057/app/imagens/Escavadora.png"
+                    return [iTerra,iRelva,iAgua,iPedra,iAr,iBazuca,iDinamite,iMina,
+                            iBarril,iMinhoca,iJetpack,iEscavadora]
