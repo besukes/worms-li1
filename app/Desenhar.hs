@@ -1,11 +1,11 @@
-{-# OPTIONS_GHC -Wno-incomplete-patterns #-}
 module Desenhar where
 
 import Graphics.Gloss
-
+import Graphics.Gloss.Juicy(loadJuicy)
 import Worms
-import Labs2025 (Estado (mapaEstado, minhocasEstado, objetosEstado, Estado))
+import Labs2025 (Estado (mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,Terreno,Dimensao)
 import Tarefa0_geral ( dimensaoMatriz ) 
+
 
 margemDireita :: Float
 margemDireita = 200
@@ -27,7 +27,7 @@ desenha (Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado = _,
         ) 
         = Pictures [desenhaHUD (fromIntegral x) (fromIntegral y), 
                     translate (-100) 0 (desenhaMapa (x,y) (posX,posY) (u1,u2) (distY,distX))
-                     ]
+                   ]
     where (u1,u2) = dimensaoMatriz mapa
           posX :: Float
           posX = -(fromIntegral (x-margemHUD)/2)
@@ -37,10 +37,12 @@ desenha (Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado = _,
           distY = fromIntegral y / fromIntegral(u1+1)
           distX :: Float
           distX = (fromIntegral x-fromIntegral margemHUD) / fromIntegral(u2+1)
+desenha _ = Blank
 desenhaMapa :: (Int,Int) -> (Float,Float) -> (Int,Int) -> (Float,Float) -> Picture
 desenhaMapa (resX,resY) (posX,posY) (linhas,colunas) (distY,distX)
     = Pictures [desenhaLinhas resX posY [0..fromIntegral (linhas+1)] distY,
-                desenhaColunas resY posX [0..fromIntegral (colunas+1)] distX]
+                desenhaColunas resY posX [0..fromIntegral (colunas+1)] distX,
+                desenhaTerreno (6,9) (distY,distX) (linhas,colunas)]
 desenhaLinhas :: Int -> Float -> [Float] -> Float  -> Picture
 desenhaLinhas x posInicial l dist
     = Pictures (map (\h -> translate 0 (posInicial + (h*dist)) (linhas' x)) l ) 
@@ -56,3 +58,15 @@ desenhaHUD larguraTotal alturaTotal =
         hudBackground = Color (light (light blue)) (rectangleSolid margemDireita alturaTotal)
     in
         translate posicaoCentroX 0 hudBackground
+
+desenhaTerreno :: Posicao -> (Float,Float) -> Dimensao -> Picture
+desenhaTerreno (p1,p2) (dLinhas,dColunas) (l,c) 
+    | p1>l || p2>c = Blank
+    | otherwise =  translate (fromIntegral difX*dColunas + k1*sinalX) 
+                             (fromIntegral difY*dLinhas + k2) 
+                             (Color black (rectangleSolid dColunas dLinhas))
+        where k1 = if even c then 0 else dColunas/2
+              k2 = if even l then 0 else dLinhas/2
+              difX = p2 - div c 2
+              difY = div l 2 - p1
+              sinalX = if difX > 0 then 1 else -1
