@@ -4,7 +4,7 @@ module Tempo where
 
 import Worms
 import Labs2025 
-import Tarefa3 (avancaEstado)
+import Tarefa3Nova (avancaEstado)
 
 -- | Tempo em segundos.
 type Segundos = Float

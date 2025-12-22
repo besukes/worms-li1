@@ -3,10 +3,10 @@ module Desenhar where
 import Graphics.Gloss
 import Graphics.Gloss.Juicy(loadJuicy)
 import Worms
-import Labs2025 (Estado (mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
-    Dimensao,Mapa,Terreno(Terra,Agua,Pedra,Ar),Minhoca(Minhoca,vidaMinhoca,posicaoMinhoca),Objeto,VidaMinhoca(Viva,Morta))
+import Labs2025_1 (EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
+    Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar),Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca),Objetos(Barril,posicaoBarril),VidaMinhocas(Viva,Morta))
 import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida)
-import Tarefa4(procuraTerrenos)
+import Auxiliares(procuraTerrenos)
 
 
 margemHUD :: Int
@@ -21,7 +21,7 @@ colunas' y =  Color black $ Line [(0, fromIntegral y / 2), (0, -(fromIntegral y 
 
 
 desenha :: Worms -> Picture
-desenha (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado = _, 
+desenha (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado= _, 
                objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l
                }
         )
@@ -40,7 +40,7 @@ desenha (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado = _
 desenha _ = Blank
 
 
-desenhaEstado :: (Int,Int) -> (Float,Float) -> Estado -> (Float,Float) -> [Picture] -> Picture
+desenhaEstado :: (Int,Int) -> (Float,Float) -> EstadoJogo -> (Float,Float) -> [Picture] -> Picture
 desenhaEstado (resX,resY) (posX,posY) estado@Estado{mapaEstado=mapa} (distY,distX) l
     = Pictures [desenhaEstado' estado (distY,distX) (linhas,colunas) l,
                 desenhaLinhas resX posY [0..fromIntegral (linhas+1)] distY,
@@ -55,48 +55,49 @@ desenhaColunas y posInicial l dist
     = Pictures (map (\h -> translate (posInicial + (h*dist)) 0 (colunas' y)) l ) 
 
 
-desenhaEstado' :: Estado -> (Float,Float) -> Dimensao -> [Picture] -> Picture
+desenhaEstado' :: EstadoJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaEstado' (Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa}) dist dime l
     = Pictures [desenhaMapa mapa dist dime l,
                 desenhaMinhocas lMe 0 dist dime l , 
                 desenhaObjetos lOb dist dime l
                ]
-desenhaMinhocas :: [Minhoca] -> Int -> (Float,Float) -> Dimensao -> [Picture] -> Picture
+desenhaMinhocas :: [Minhocas] -> Int -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Viva _}:t) n distancias dimensao l 
-    = Pictures [desenhaPretendido pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias dimensao l]
+    = Pictures [desenhaPosicao pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias dimensao l]
         where imagem = encontraIndiceLista1 (10+n) l
 desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Morta}:t) n distancias dimensao l 
-    = Pictures [desenhaPretendido pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias dimensao l]
+    = Pictures [desenhaPosicao pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias dimensao l]
         where imagem = encontraIndiceLista1 7 l
 desenhaMinhocas (Minhoca{posicaoMinhoca=Nothing}:t) n dis d l = desenhaMinhocas t (n+1) dis d l
 desenhaMinhocas _ _ _ _  _= Blank
 
-desenhaObjetos :: [Objeto] -> (Float,Float) -> Dimensao -> [Picture] -> Picture
+desenhaObjetos :: [Objetos] -> (Float,Float) -> Dimensao -> [Picture] -> Picture
+desenhaObjetos (Barril{posicaoBarril=pos}:t) dist dime l = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 9 l),desenhaObjetos t dist dime l]
 desenhaObjetos _ _ _ _ = Blank
 
-desenhaMapa :: Mapa -> (Float,Float) -> Dimensao -> [Picture] -> Picture
+desenhaMapa :: MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaMapa m dis dime l = Pictures [desenhaTerrenos Ar m dis dime l , desenhaTerrenos Agua m dis dime l,
                                     desenhaTerrenos Pedra m dis dime l , desenhaTerrenos Terra m dis dime  l]
 
-desenhaTerrenos :: Terreno -> Mapa -> (Float,Float) -> Dimensao -> [Picture] -> Picture
+desenhaTerrenos :: Terrenos -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaTerrenos terreno mapa dist dime l 
     = case terreno of
-        Ar -> Pictures (map (\h -> desenhaPretendido h dist dime (encontraIndiceLista1 5 l)) (procuraTerrenos mapa Ar))
+        Ar -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 5 l)) (procuraTerrenos mapa Ar))
         Terra -> Pictures (map (\h -> desenhaTerras h mapa dist dime l) (procuraTerrenos mapa Terra))
         Agua ->  Pictures (map (\h -> desenhaAguas h mapa dist dime l) (procuraTerrenos mapa Agua))
-        Pedra -> Pictures (map (\h -> desenhaPretendido h dist dime (encontraIndiceLista1 4 l)) (procuraTerrenos mapa Pedra))
+        Pedra -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 4 l)) (procuraTerrenos mapa Pedra))
 
-desenhaTerras :: Posicao -> Mapa -> (Float,Float) -> Dimensao -> [Picture] -> Picture
+desenhaTerras :: Posicao -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaTerras (x,y) m dist dime l | ePosicaoValida (x-1,y) dime && encontraPosicaoMatriz1 (x-1,y) m == Ar 
-                                        = desenhaPretendido (x,y) dist dime (encontraIndiceLista1 1 l)
+                                        = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 1 l)
                                   | otherwise
-                                        = desenhaPretendido (x,y) dist dime (encontraIndiceLista1 0 l)
-desenhaAguas :: Posicao -> Mapa -> (Float,Float) -> Dimensao -> [Picture] -> Picture
-desenhaAguas (x,y) m dist dime l | ePosicaoValida (x-1,y) dime && encontraPosicaoMatriz1 (x-1,y) m == Agua = desenhaPretendido (x,y) dist dime (encontraIndiceLista1 2 l)
-                                 | otherwise = desenhaPretendido (x,y) dist dime (encontraIndiceLista1 3 l)
+                                        = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 0 l)
+desenhaAguas :: Posicao -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
+desenhaAguas (x,y) m dist dime l | ePosicaoValida (x-1,y) dime && encontraPosicaoMatriz1 (x-1,y) m == Agua = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 2 l)
+                                 | otherwise = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 3 l)
 
-desenhaPretendido :: Posicao -> (Float,Float) -> Dimensao -> Picture -> Picture
-desenhaPretendido (p1,p2) (dLinhas,dColunas) (l,c) imagem
+desenhaPosicao :: Posicao -> (Float,Float) -> Dimensao -> Picture -> Picture
+desenhaPosicao (p1,p2) (dLinhas,dColunas) (l,c) imagem
     | p1>l || p2>c || p1<0 || p2<0 = Blank
     | otherwise = translate (fromIntegral difX*dColunas - k1) 
                             (fromIntegral difY*dLinhas + k2) 

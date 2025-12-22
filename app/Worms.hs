@@ -1,24 +1,24 @@
 module Worms where
-import Labs2025
+import Labs2025_1
 import Tarefa3
 import Graphics.Gloss (Display,Picture)
 
 -- | Estado do jogo no Gloss.
 data Worms = Worms {
-     estadoWorms :: Estado,
+     estadoWorms :: EstadoJogo,
      resolucao :: Display,
      framerate :: Int,
      gravidade :: Float,
      imagens :: [Picture]
     } 
 
-testado :: Worms -> Estado
+testado :: Worms -> EstadoJogo
 testado (Worms {estadoWorms = estado}) = estado
 
-tworms :: Estado -> Worms
+tworms :: EstadoJogo -> Worms
 tworms est = Worms {estadoWorms = est}
 
-estadoTeste :: Estado
+estadoTeste :: EstadoJogo
 estadoTeste = Estado
     { mapaEstado =
         [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
@@ -33,7 +33,7 @@ estadoTeste = Estado
         ,[Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Agua,Agua,Agua,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Pedra,Pedra,Pedra,Pedra]
         ]
     , objetosEstado =
-        []
+        [Barril{posicaoBarril=(4,13),explodeBarril=False}]
     , minhocasEstado =
         [Minhoca {posicaoMinhoca = Just (4,5), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, 
                     bazucaMinhoca = 10, minaMinhoca = 1, dinamiteMinhoca = 10
@@ -45,7 +45,7 @@ estadoTeste = Estado
     }
 
 
-estado8 :: Estado
+estado8 :: EstadoJogo
 estado8 =Estado
     { mapaEstado =
         [[Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar]
@@ -64,7 +64,7 @@ estado8 =Estado
     , minhocasEstado =
         []
     }
-estado9 :: Estado
+estado9 :: EstadoJogo
 estado9 =  Estado
     { mapaEstado =
         [[Terra,Terra,Terra,Terra,Terra]
