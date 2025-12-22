@@ -682,7 +682,7 @@ posicoesExtremos (i,j) = calculaLinhas (i,j) (i,j) ++ calculaColunas (i,j) (i,j)
     -> Para casos que em que não se pode mover , ou casos inválidos devolve a lista vazia
 -}
 algoritmoPosicao :: Posicao -> Posicao -> Minhoca -> Bool -> Bool -> DirecaoMovimento -> Estimativa -> Estado -> [[Posicao]] -> PosicaoDestino -> [[Posicao]]
-algoritmoPosicao posPretendida@(p1,p2) posInicial@(i1,i2)
+algoritmoPosicao posPretendida@(p1,p2) posInicial
         minhoca@Minhoca{posicaoMinhoca = Just posAtual@(x,y) ,jetpackMinhoca = mJ
                         ,bazucaMinhoca=mB,minaMinhoca = mM,dinamiteMinhoca=mD
                         ,escavadoraMinhoca=mE,vidaMinhoca = k} movEsquerda movDireita dir ticksEsperados estado@Estado{mapaEstado=mapa} l@(h:t) pD

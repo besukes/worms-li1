@@ -34,6 +34,7 @@ library
         Tarefa1
         Tarefa2
         Tarefa3
+        Labs2025_1
 
     -- Modules included in this library but not exported.
     -- other-modules:
