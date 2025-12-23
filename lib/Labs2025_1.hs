@@ -23,6 +23,9 @@ data Terrenos =  Ar
                 | Agua
                 | Terra
                 | Pedra
+                | Musgo
+                | Lava
+                | Neve 
             deriving (Eq,Ord,Show,Read,Enum) 
 data Minhocas = Minhoca {posicaoMinhoca :: Maybe Posicao
                              -- | O estado de saúde da minhoca.
@@ -37,13 +40,19 @@ data Minhocas = Minhoca {posicaoMinhoca :: Maybe Posicao
                         , minaMinhoca :: Int
                             -- | Munições de @Dinamite@.
                         , dinamiteMinhoca :: Int
+                            -- | Munições de @Laser@.
+                        , laserMinhoca :: Int
+                            -- | Quantidade de @Poções de Vida@.
+                        , pocaoMinhoca :: Int
+                            -- | Munições de @NUKE@.
+                        , nuke :: Int
                         }
                 deriving (Eq,Ord,Show,Read)
 data VidaMinhocas = Viva Int | Morta
                 deriving (Eq,Ord,Show,Read)
 data Objetos = Barril {posicaoBarril :: Posicao
-                          ,explodeBarril :: Bool
-                          }
+                        ,explodeBarril :: Bool
+                      }
                | Disparo
                     -- | A posição do disparo no mapa.
                 { posicaoDisparo :: Posicao
@@ -58,7 +67,7 @@ data Objetos = Barril {posicaoBarril :: Posicao
                 }
                     deriving (Eq,Ord,Show,Read)
 type Ticks = Int
-data TipoArma = Jetpack | Escavadora | Bazuca | Mina | Dinamite
+data TipoArma = Jetpack | Escavadora | Bazuca | Mina | Dinamite | Laser | Nuke | Pocao
              deriving (Eq,Ord,Show,Read,Enum)
 type NumMinhoca = Int
 type NumObjeto = Int

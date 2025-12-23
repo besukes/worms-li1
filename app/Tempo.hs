@@ -3,7 +3,6 @@
 module Tempo where
 
 import Worms
-import Labs2025 
 import Tarefa3Nova (avancaEstado)
 
 -- | Tempo em segundos.

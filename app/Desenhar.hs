@@ -86,6 +86,7 @@ desenhaTerrenos terreno mapa dist dime l
         Terra -> Pictures (map (\h -> desenhaTerras h mapa dist dime l) (procuraTerrenos mapa Terra))
         Agua ->  Pictures (map (\h -> desenhaAguas h mapa dist dime l) (procuraTerrenos mapa Agua))
         Pedra -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 4 l)) (procuraTerrenos mapa Pedra))
+        _ -> Blank
 
 desenhaTerras :: Posicao -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaTerras (x,y) m dist dime l | ePosicaoValida (x-1,y) dime && encontraPosicaoMatriz1 (x-1,y) m == Ar 
@@ -93,8 +94,9 @@ desenhaTerras (x,y) m dist dime l | ePosicaoValida (x-1,y) dime && encontraPosic
                                   | otherwise
                                         = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 0 l)
 desenhaAguas :: Posicao -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
-desenhaAguas (x,y) m dist dime l | ePosicaoValida (x-1,y) dime && encontraPosicaoMatriz1 (x-1,y) m == Agua = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 2 l)
-                                 | otherwise = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 3 l)
+desenhaAguas (x,y) m dist dime l | ePosicaoValida (x-1,y) dime && encontraPosicaoMatriz1 (x-1,y) m == Agua 
+                                             = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 2 l)
+                                 | otherwise = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 2 l)
 
 desenhaPosicao :: Posicao -> (Float,Float) -> Dimensao -> Picture -> Picture
 desenhaPosicao (p1,p2) (dLinhas,dColunas) (l,c) imagem
