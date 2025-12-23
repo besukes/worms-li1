@@ -38,7 +38,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           l <- todasAsImagens
           let listaImagens = maybeToPicture l
           let initialState = Worms {estadoWorms = estadoTeste, resolucao = janela, framerate = fps, 
-                                   gravidade = 9.8,imagens = listaImagens
+                                   gravidade = 9.8,imagens = listaImagens ,jogador = 0
                                    }
           play janela 
                fundo

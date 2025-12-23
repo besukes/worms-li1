@@ -1,7 +1,6 @@
 module Desenhar where
 
 import Graphics.Gloss
-import Graphics.Gloss.Juicy(loadJuicy)
 import Worms
 import Labs2025_1 (EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
     Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar),Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca),Objetos(Barril,posicaoBarril),VidaMinhocas(Viva,Morta))

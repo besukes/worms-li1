@@ -1,16 +1,17 @@
 module Worms where
 import Labs2025_1
-import Tarefa3
 import Graphics.Gloss (Display,Picture)
 
 -- | Estado do jogo no Gloss.
-data Worms = Worms {
-     estadoWorms :: EstadoJogo,
-     resolucao :: Display,
-     framerate :: Int,
-     gravidade :: Float,
-     imagens :: [Picture]
-    } 
+data Worms = Worms {estadoWorms :: EstadoJogo,
+                    resolucao :: Display,
+                    framerate :: Int,
+                    gravidade :: Float,
+                    imagens :: [Picture],
+                    jogador :: Int
+                    } 
+        deriving (Eq,Show)
+
 
 testado :: Worms -> EstadoJogo
 testado (Worms {estadoWorms = estado}) = estado

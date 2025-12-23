@@ -123,3 +123,6 @@ removeDaLista (_:t) 0 = t
 removeDaLista (h:t) n = h:removeDaLista t (n-1)
 removeDaLista [] _ = []
 
+encontraPosicao :: Minhocas -> Posicao
+encontraPosicao Minhoca{posicaoMinhoca=Nothing} = (-1,-1)
+encontraPosicao Minhoca{posicaoMinhoca=Just pos} = pos
