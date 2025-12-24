@@ -59,12 +59,11 @@ reageEventos (EventKey (Char d) Down _ _)
             framerate = fr,imagens = l,jogador = n , tempo = temp,turno=t , tela=te , 
             posrato = (x,y),jogadasNoTurno = jogadas }) 
                 | notElem d lChar = w
-                | podeJogarMinhoca  = 
-                    if ePosicaoEstadoLivre novaPos estado && not(ePosicaoEstadoLivre (movePosicao Sul pos) estado) then
+                | podeJogarMinhoca && ePosicaoEstadoLivre novaPos estado 
+                 && not(ePosicaoEstadoLivre (movePosicao Sul pos) estado) = 
                         Worms {estadoWorms = Estado{minhocasEstado=novaLista,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                             framerate = fr,imagens = l,jogador = n , tempo = temp,turno=t , 
                             tela=te , posrato = (x,y),jogadasNoTurno = Move dir:jogadas}
-                    else w
                | otherwise = w
                         where novaPos = movePosicao dir (encontraPosicao minhoca)
                               pos = encontraPosicao minhoca
