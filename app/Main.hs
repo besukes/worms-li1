@@ -38,7 +38,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           l <- todasAsImagens
           let listaImagens = maybeToPicture l
           let initialState = Worms {estadoWorms = estadoTeste, resolucao = janela, framerate = fps, 
-                                   gravidade = 1,imagens = listaImagens ,jogador = 0 , tempo = 0,turno=0 , tela = Menu , posrato = (0,0)
+                                   gravidade = 1,imagens = listaImagens ,jogador = 0 , tempo = 0,turno=0 , tela = MenuInicial , posrato = (0,0)
                                    }
           play janela 
                fundo
@@ -77,6 +77,15 @@ todasAsImagens = do iTerra <- loadJuicy "app/imagens/Terra.png"
                     iFontEscolha <- loadJuicy "app/imagens/fontes/ESCOLHA.png"
                     -- o fundo menu é um placeholder , vamos trocar pls--
                     iFundoMenu <- loadJuicy "app/imagens/fontes/peakwoken_placeholder.png"
+<<<<<<< HEAD
                     return [iTerra,iRelva,iAgua,iAguaSuperficie,iPedra,iAr,iBazuca,iDinamite,iMina,
                             iBarril,iMinhoca0,iMinhoca1,iMinhoca2,iMinhoca3,iMinhoca4,iJetpack,
                             iEscavadora,iNuke,iFontPvP,iFontBots,iFontEscolha,iFundoMenu]
+=======
+                    iFontMenuInicial <- loadJuicy "app/imagens/fontes/wormsteste.png"
+                    iFontJogar <- loadJuicy "app/imagens/fontes/JOGAR.png"
+                    iFontControlos <- loadJuicy "app/imagens/fontes/CONTROLOS.png"
+                    iFontCreditos <- loadJuicy "app/imagens/fontes/CREDITOS.png"
+                    iFontBackarrow <- loadJuicy "app/imagens/fontes/backarrow.png"
+                    return [iTerra,iRelva,iAgua,iAguaSuperficie,iPedra,iAr,iBazuca,iDinamite,iMina, iBarril,iMinhoca0,iMinhoca1,iMinhoca2,iMinhoca3,iMinhoca4,iJetpack ,iEscavadora,iNuke,iFontPvP,iFontBots,iFontEscolha,iFundoMenu,iFontMenuInicial,iFontJogar,iFontControlos,iFontCreditos,iFontBackarrow]
+>>>>>>> 8e96dbce9723b3ce77811bf91b3f90c5f2c6b81d

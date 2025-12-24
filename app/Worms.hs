@@ -18,7 +18,7 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     } 
         deriving (Eq,Show)
 
-data EstadoTela = Menu | PVP | Bots deriving (Eq,Show)
+data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots deriving (Eq,Show)
 
 
 testado :: Worms -> EstadoJogo
