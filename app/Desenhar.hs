@@ -3,9 +3,12 @@ module Desenhar where
 import Graphics.Gloss
 import Worms
 import Labs2025_1 (EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
-    Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar),Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca),Objetos(Barril,posicaoBarril, Disparo, posicaoDisparo, direcaoDisparo, tipoDisparo, tempoDisparo, donoDisparo),VidaMinhocas(Viva,Morta),TipoArma(Mina))
+    Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar),Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
+    Objetos(Barril,posicaoBarril, Disparo, posicaoDisparo, direcaoDisparo, 
+                tipoDisparo, tempoDisparo, donoDisparo),
+    VidaMinhocas(Viva,Morta),TipoArma(Mina),movePosicao,Direcao(Sul,Nordeste,Norte,Sul,Este,Oeste,Sudoeste,Sudeste))
 import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida)
-import Auxiliares(procuraTerrenos)
+import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
 
 
 
@@ -66,20 +69,30 @@ desenhaColunas y posInicial l dist
 
 
 desenhaEstado' :: EstadoJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
-desenhaEstado' (Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa}) dist dime l
+desenhaEstado' (estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa}) dist dime l
     = Pictures [desenhaMapa mapa dist dime l,
-                desenhaMinhocas lMe 0 dist dime l , 
+                desenhaMinhocas lMe 0 dist dime l estado, 
                 desenhaObjetos lOb dist dime l
                ]
-desenhaMinhocas :: [Minhocas] -> Int -> (Float,Float) -> Dimensao -> [Picture] -> Picture
-desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Viva _}:t) n distancias dimensao l 
-    = Pictures [desenhaPosicao pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias dimensao l]
-        where imagem = encontraIndiceLista1 (10+n) l
-desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Morta}:t) n distancias dimensao l 
-    = Pictures [desenhaPosicao pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias dimensao l]
+desenhaMinhocas :: [Minhocas] -> Int -> (Float,Float) -> Dimensao -> [Picture] -> EstadoJogo -> Picture
+desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Viva _,direcaoMinhoca=dir}:t) 
+    n distancias dimensao l estado
+        = Pictures [desenhaPosicao pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias 
+                    dimensao l estado]
+            where imagem = if ePosicaoEstadoLivre (movePosicao Sul pos) estado then 
+                                encontraIndiceLista1 (27+n) l
+                           else imagemDireitaOuEsquerda
+                  imagemDireitaOuEsquerda = case dir of
+                                                Nordeste -> encontraIndiceLista1 (10+n) l
+                                                Este -> encontraIndiceLista1 (10+n) l
+                                                Sudeste -> encontraIndiceLista1 (10+n) l
+                                                _ -> encontraIndiceLista1 (32+n) l
+desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Morta}:t) n distancias dimensao l estado
+    = Pictures [desenhaPosicao pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias dimensao 
+                l estado]
         where imagem = encontraIndiceLista1 7 l
-desenhaMinhocas (Minhoca{posicaoMinhoca=Nothing}:t) n dis d l = desenhaMinhocas t (n+1) dis d l
-desenhaMinhocas _ _ _ _  _= Blank
+desenhaMinhocas (Minhoca{posicaoMinhoca=Nothing}:t) n dis d l estado = desenhaMinhocas t (n+1) dis d l estado
+desenhaMinhocas _ _ _ _  _ _= Blank
 
 desenhaObjetos :: [Objetos] -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaObjetos (Barril{posicaoBarril=pos}:t) dist dime l = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 9 l),desenhaObjetos t dist dime l]

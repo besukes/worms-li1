@@ -46,18 +46,23 @@ avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado
                 funcaoAvanca minhoca1@Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _= minhoca1
                 funcaoAvanca Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca = k
                             ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
-                            dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5} m
+                            dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5,
+                            laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,direcaoMinhoca=dir} m
                     | testaBarril (i+1,j) ob && testaMinhoca (i+1,j) me && (estaNoAr mapa (i,j) || not(ePosicaoValida (i+1,j) dim))
                         = case terreno of
                             Nothing -> Minhoca{posicaoMinhoca= Nothing,vidaMinhoca = Morta
                                                                 ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
-                                                                dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
+                                                                dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5,
+                                                                laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,direcaoMinhoca=dir}
                             _ -> Minhoca{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida terreno k
                                                                 ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
-                                                                dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
+                                                                dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5,
+                                                                laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,
+                                                                direcaoMinhoca=dir}
                     | otherwise = Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca = calculaVida terreno k
                                         ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
-                                        dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}
+                                        dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5,
+                                        laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,direcaoMinhoca=dir}
                                 where   terreno = encontraPosicaoMatriz (i+1,j) m
                                         calculaVida :: Maybe Terrenos -> VidaMinhocas -> VidaMinhocas
                                         calculaVida _ (Viva 0) = Morta
@@ -283,14 +288,16 @@ aplicaMinhocas danos (morta@Minhoca{vidaMinhoca = Morta ,posicaoMinhoca = _
                                         ,minaMinhoca = _,bazucaMinhoca = _}:ms) = morta:aplicaMinhocas danos ms
 aplicaMinhocas danos (viva@Minhoca{vidaMinhoca = Viva k  ,posicaoMinhoca = Just pos 
                                   ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
-                                  ,minaMinhoca = m4,bazucaMinhoca = m5}:ms)
+                                  ,minaMinhoca = m4,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,
+                                    direcaoMinhoca=dir}:ms)
  = fAuxiliar danos viva : aplicaMinhocas danos ms
     where fAuxiliar :: Danos -> Minhocas -> Minhocas
           fAuxiliar [] m = m
           fAuxiliar (d:ds) m
            | pos == fst d = Minhoca{vidaMinhoca = funcaocv k (snd d) ,posicaoMinhoca = Just pos 
                                     ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
-                                    ,minaMinhoca = m4,bazucaMinhoca = m5}
+                                    ,minaMinhoca = m4,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,
+                                    direcaoMinhoca=dir}
            | otherwise = fAuxiliar ds m
 aplicaMinhocas _ _ = error "impossivel"
 {- | aplicaMapa | Função responsável por destruir todos os terrenos 'Terra' que estejam dentro da área de explosão , previamente definida em 'Danos' -} 

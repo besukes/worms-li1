@@ -40,7 +40,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           l <- todasAsImagens
           let listaImagens = maybeToPicture l
           let initialState = Worms {estadoWorms = estadoTeste, resolucao = janela, framerate = fps, 
-                                   gravidade = 1,imagens = listaImagens ,jogador = 0 , tempo = 0,turno=2,
+                                   imagens = listaImagens ,jogador = 0 , tempo = 0,turno=2,
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = []}
           play janela 
                fundo
@@ -66,11 +66,11 @@ todasAsImagens = do iTerra <- loadJuicy "app/imagens/Terra.png"
                     iDinamite <- loadJuicy "app/imagens/Dinamite.png"
                     iMina <- loadJuicy "app/imagens/Mina.png"
                     iBarril <- loadJuicy "app/imagens/Barril.png"
-                    iMinhoca0 <- loadJuicy "app/imagens/minhocas/Minhoca0.png"
-                    iMinhoca1 <- loadJuicy "app/imagens/minhocas/Minhoca1.png"
-                    iMinhoca2 <- loadJuicy "app/imagens/minhocas/Minhoca2.png"
-                    iMinhoca3 <- loadJuicy "app/imagens/minhocas/Minhoca3.png"
-                    iMinhoca4 <- loadJuicy "app/imagens/minhocas/Minhoca4.png"
+                    iMinhoca0 <- loadJuicy "app/imagens/minhocas/Minhoca0R.png"
+                    iMinhoca1 <- loadJuicy "app/imagens/minhocas/Minhoca1R.png"
+                    iMinhoca2 <- loadJuicy "app/imagens/minhocas/Minhoca2R.png"
+                    iMinhoca3 <- loadJuicy "app/imagens/minhocas/Minhoca3R.png"
+                    iMinhoca4 <- loadJuicy "app/imagens/minhocas/Minhoca4R.png"
                     iJetpack <- loadJuicy "app/imagens/Jetpack.png"
                     iEscavadora <- loadJuicy "app/imagens/Escavadora.png"
                     iNuke <- loadJuicy "app/imagens/NUKE.png"
@@ -84,7 +84,19 @@ todasAsImagens = do iTerra <- loadJuicy "app/imagens/Terra.png"
                     iFontControlos <- loadJuicy "app/imagens/fontes/CONTROLOS.png"
                     iFontCreditos <- loadJuicy "app/imagens/fontes/CREDITOS.png"
                     iFontBackarrow <- loadJuicy "app/imagens/fontes/backarrow.png"
+                    iMinhoca0Ar <- loadJuicy "app/imagens/minhocas/Minhoca0Ar.png"
+                    iMinhoca1Ar <- loadJuicy "app/imagens/minhocas/Minhoca1Ar.png"
+                    iMinhoca2Ar <- loadJuicy "app/imagens/minhocas/Minhoca2Ar.png"
+                    iMinhoca3Ar <- loadJuicy "app/imagens/minhocas/Minhoca3Ar.png"
+                    iMinhoca4Ar <- loadJuicy "app/imagens/minhocas/Minhoca4Ar.png"
+                    iMinhoca0E <- loadJuicy "app/imagens/minhocas/Minhoca0L.png"
+                    iMinhoca1E <- loadJuicy "app/imagens/minhocas/Minhoca1L.png"
+                    iMinhoca2E <- loadJuicy "app/imagens/minhocas/Minhoca2L.png"
+                    iMinhoca3E <- loadJuicy "app/imagens/minhocas/Minhoca3L.png"
+                    iMinhoca4E <- loadJuicy "app/imagens/minhocas/Minhoca4L.png"
                     return [iTerra,iRelva,iAgua,iAguaSuperficie,iPedra,iAr,iBazuca,iDinamite,
                             iMina, iBarril,iMinhoca0,iMinhoca1,iMinhoca2,iMinhoca3,iMinhoca4,
                             iJetpack ,iEscavadora,iNuke,iFontPvP,iFontBots,iFontEscolha,iFundoMenu,
-                            iFontMenuInicial,iFontJogar,iFontControlos,iFontCreditos,iFontBackarrow]
+                            iFontMenuInicial,iFontJogar,iFontControlos,iFontCreditos,iFontBackarrow,
+                            iMinhoca0Ar,iMinhoca1Ar,iMinhoca2Ar,iMinhoca3Ar,iMinhoca4Ar,
+                            iMinhoca0E,iMinhoca1E,iMinhoca2E,iMinhoca3E,iMinhoca4E]

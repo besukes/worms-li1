@@ -223,7 +223,11 @@ efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = 
     escavadoraMinhoca = m2,
     dinamiteMinhoca = m3,
     minaMinhoca = m4,
-    bazucaMinhoca = m5} minhocas}
+    bazucaMinhoca = m5,
+    laserMinhoca=m6,
+    nuke=m7,
+    pocaoMinhoca=m8,
+    direcaoMinhoca=direcao} minhocas}
  | encontraPosicaoMatriz1 chegada mapa == Agua  && verificaPos
   = Estado{objetosEstado = obj , mapaEstado = mapa , minhocasEstado = atualizaIndiceLista n 
     Minhoca{vidaMinhoca = Morta,
@@ -232,7 +236,11 @@ efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = 
     escavadoraMinhoca = m2,
     dinamiteMinhoca = m3,
     minaMinhoca = m4,
-    bazucaMinhoca = m5} minhocas}
+    bazucaMinhoca = m5,
+    laserMinhoca=m6,
+    nuke=m7,
+    pocaoMinhoca=m8,
+    direcaoMinhoca=direcao} minhocas}
  | otherwise = if not verificaPos then estadomover
                else Estado{objetosEstado = obj , minhocasEstado = atualizaIndiceLista n 
                             Minhoca{vidaMinhoca = Viva k ,
@@ -241,16 +249,20 @@ efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = 
                             escavadoraMinhoca = m2,
                             dinamiteMinhoca = m3,
                             minaMinhoca = m4,
-                            bazucaMinhoca = m5} minhocas , 
+                            bazucaMinhoca = m5,
+                            laserMinhoca=m6,
+                            nuke=m7,
+                            pocaoMinhoca=m8,
+                            direcaoMinhoca=direcao} minhocas , 
                           mapaEstado = mapa}
   where chegada = movePosicao dir (i,j) 
         dim = dimensaoMatriz mapa
         inmapa = ePosicaoValida chegada  dim
         verificaPos = ePosicaoEstadoLivre chegada estadomover
         Just Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j) 
-                                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
-                                        ,minaMinhoca = m4,bazucaMinhoca = m5} 
-                                        = encontraIndiceLista n minhocas
+            ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
+            ,minaMinhoca = m4,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,
+            direcaoMinhoca=direcao} = encontraIndiceLista n minhocas
 efetuarmove _ _ _ = error "impossivel"
 -- | Função principal da Tarefa 2. Recebe o índice de uma minhoca na lista de minhocas, uma jogada, um estado e retorna um novo estado em que essa minhoca efetuou essa jogada.
 efetuaJogada :: NumMinhoca -> Jogadas -> EstadoJogo -> EstadoJogo

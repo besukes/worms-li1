@@ -9,17 +9,22 @@ import Desenhar
 
 podeJogar :: Maybe Minhocas -> (Minhocas,Bool)
 podeJogar Nothing = (Minhoca{posicaoMinhoca= Just (-1,-1),vidaMinhoca=Morta,dinamiteMinhoca=0,bazucaMinhoca=0,
-                     jetpackMinhoca=0,escavadoraMinhoca=0,minaMinhoca=0,laserMinhoca=0,pocaoMinhoca=0,nuke=0},False)
+                     jetpackMinhoca=0,escavadoraMinhoca=0,minaMinhoca=0,laserMinhoca=0,pocaoMinhoca=0,nuke=0,
+                     direcaoMinhoca=Este},False)
 podeJogar (Just minhoca@Minhoca{posicaoMinhoca= pos,vidaMinhoca= vida,dinamiteMinhoca=m1,bazucaMinhoca=m2,
-            jetpackMinhoca=m3,escavadoraMinhoca=m4,minaMinhoca=m5,laserMinhoca=m6,pocaoMinhoca=m7,nuke=m8})
+            jetpackMinhoca=m3,escavadoraMinhoca=m4,minaMinhoca=m5,laserMinhoca=m6,pocaoMinhoca=m7,nuke=m8,
+            direcaoMinhoca=dir})
     | pos == Nothing || vida == Morta = (minhoca,False)
     | otherwise = (Minhoca{posicaoMinhoca= pos,vidaMinhoca=vida,dinamiteMinhoca=m1,
-                      bazucaMinhoca=m2,jetpackMinhoca=m3,escavadoraMinhoca=m4,minaMinhoca=m5,laserMinhoca=m6,pocaoMinhoca=m7,nuke=m8},True)
-alteraPosMinhoca :: Posicao -> Minhocas -> Minhocas
-alteraPosMinhoca pos Minhoca{posicaoMinhoca= _,vidaMinhoca= vida,dinamiteMinhoca=m1,bazucaMinhoca=m2,
-            jetpackMinhoca=m3,escavadoraMinhoca=m4,minaMinhoca=m5,laserMinhoca=m6,pocaoMinhoca=m7,nuke=m8}
-        =  Minhoca{posicaoMinhoca= Just pos,vidaMinhoca= vida,dinamiteMinhoca=m1,bazucaMinhoca=m2,
-            jetpackMinhoca=m3,escavadoraMinhoca=m4,minaMinhoca=m5,laserMinhoca=m6,pocaoMinhoca=m7,nuke=m8}
+                      bazucaMinhoca=m2,jetpackMinhoca=m3,escavadoraMinhoca=m4,minaMinhoca=m5,laserMinhoca=m6,
+                      pocaoMinhoca=m7,nuke=m8,direcaoMinhoca=dir},True)
+atualizaDirecaoMinhoca :: Direcao -> Minhocas -> Minhocas
+atualizaDirecaoMinhoca dir Minhoca{posicaoMinhoca= pos,vidaMinhoca=vida,dinamiteMinhoca=m1,
+                      bazucaMinhoca=m2,jetpackMinhoca=m3,escavadoraMinhoca=m4,minaMinhoca=m5,
+                      laserMinhoca=m6,pocaoMinhoca=m7,nuke=m8,direcaoMinhoca=_}
+    = Minhoca{posicaoMinhoca= pos,vidaMinhoca=vida,dinamiteMinhoca=m1,
+              bazucaMinhoca=m2,jetpackMinhoca=m3,escavadoraMinhoca=m4,minaMinhoca=m5,
+              laserMinhoca=m6,pocaoMinhoca=m7,nuke=m8,direcaoMinhoca=dir}
 
 reageEventos :: Event -> Worms -> Worms
 -- Este eventMotion é para saber a posição do rato na tela , mais uma vez , é para ficar bonito , podemos tirar
@@ -51,13 +56,13 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
        escalaY = fromIntegral y / 1080
 reageEventos (EventKey (Char d) Down _ _) 
     w@(Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-            framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = temp,turno=t , tela=te , 
+            framerate = fr,imagens = l,jogador = n , tempo = temp,turno=t , tela=te , 
             posrato = (x,y),jogadasNoTurno = jogadas }) 
                 | notElem d lChar = w
                 | podeJogarMinhoca  = 
                     if ePosicaoEstadoLivre novaPos estado && not(ePosicaoEstadoLivre (movePosicao Sul pos) estado) then
-                        Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                            framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = temp,turno=t , 
+                        Worms {estadoWorms = Estado{minhocasEstado=novaLista,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
+                            framerate = fr,imagens = l,jogador = n , tempo = temp,turno=t , 
                             tela=te , posrato = (x,y),jogadasNoTurno = Move dir:jogadas}
                     else w
                | otherwise = w
@@ -72,9 +77,9 @@ reageEventos (EventKey (Char d) Down _ _)
                                                   'e' -> Nordeste
                                                   'z' -> Sudoeste
                                                   _ -> Sudeste
-                              lChar = ['w','a','d','q','e','z']
-
-
+                              lChar = ['w','a','d','q','e','z','c']
+                              novaLista = atualizaIndiceLista n novaMinhoca lMe
+                              novaMinhoca = atualizaDirecaoMinhoca dir minhoca
 reageEventos _ e = e
 
 

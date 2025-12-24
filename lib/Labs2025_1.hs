@@ -46,6 +46,7 @@ data Minhocas = Minhoca {posicaoMinhoca :: Maybe Posicao
                         , pocaoMinhoca :: Int
                             -- | Munições de @NUKE@.
                         , nuke :: Int
+                        ,direcaoMinhoca :: Direcao
                         }
                 deriving (Eq,Ord,Show,Read)
 data VidaMinhocas = Viva Int | Morta
