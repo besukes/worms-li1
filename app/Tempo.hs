@@ -8,12 +8,18 @@ import Tarefa3Nova (avancaEstado)
 -- | Tempo em segundos.
 type Segundos = Float
 
+tqueda :: Float
+tqueda = 1.5
+
 -- | Função que avança o tempo no estado do jogo no Gloss.
 reageTempo :: Segundos -> Worms -> Worms
-reageTempo n it = aplicaAvanca it
+reageTempo n it = let t = tempo it + n
+  in if t >= tqueda
+     then aplicaAvanca it {tempo = 0}
+     else it {tempo = t}
 
 aplicaAvanca :: Worms -> Worms
-aplicaAvanca Worms {estadoWorms = estado ,resolucao = res,framerate = fr, gravidade = g ,imagens = l,jogador = n}  
-    = Worms {estadoWorms = avancaEstado estado ,resolucao = res,framerate = fr, gravidade = g ,imagens = l,jogador = n} 
+aplicaAvanca Worms {estadoWorms = estado ,resolucao = res,framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = t}  
+    = Worms {estadoWorms = avancaEstado estado ,resolucao = res,framerate = fr, gravidade = g ,imagens = l,jogador = n, tempo = t} 
 
                                   

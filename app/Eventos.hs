@@ -25,46 +25,46 @@ alteraPosMinhoca pos Minhoca{posicaoMinhoca= _,vidaMinhoca= vida,dinamiteMinhoca
 -- | Função que altera o estado do jogo no Gloss.
 reageEventos :: Event -> Worms -> Worms
 reageEventos (EventKey (Char 'w') Down _ _) (Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                                            framerate = fr, gravidade = g ,imagens = l,jogador = n
+                                                            framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = t
                                                            } 
              ) | podeJogarMinhoca = 
                     if ePosicaoEstadoLivre novaPos estado then
                             Worms {estadoWorms = Estado{minhocasEstado= atualizaIndiceLista n novaMinhoca lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                    framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador }
+                                    framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0}
                     else Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                                            framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador}
+                                                            framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0}
                | otherwise = Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                        framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador} 
+                                        framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0} 
                         where novaPos = movePosicao Norte (encontraPosicao minhoca)
                               novoJogador = if n+1 == length lMe then 0 else n+1
                               novaMinhoca = alteraPosMinhoca novaPos minhoca
                               (minhoca,podeJogarMinhoca) = podeJogar (encontraIndiceLista n lMe)
 reageEventos (EventKey (Char 'a') Down _ _) (Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                                            framerate = fr, gravidade = g ,imagens = l,jogador = n
+                                                            framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = 0
                                                            } 
              ) | podeJogarMinhoca = 
                     if ePosicaoEstadoLivre novaPos estado then
                             Worms {estadoWorms = Estado{minhocasEstado= atualizaIndiceLista n novaMinhoca lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                    framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador }
+                                    framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0        }
                     else Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                                            framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador}
+                                                            framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador, tempo = 0}
                | otherwise = Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                        framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador} 
+                                        framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador, tempo = 0} 
                         where novaPos = movePosicao Oeste (encontraPosicao minhoca)
                               novoJogador = if n+1 == length lMe then 0 else n+1
                               novaMinhoca = alteraPosMinhoca novaPos minhoca
                               (minhoca,podeJogarMinhoca) = podeJogar (encontraIndiceLista n lMe)
 reageEventos (EventKey (Char 'd') Down _ _) (Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                                            framerate = fr, gravidade = g ,imagens = l,jogador = n
+                                                            framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = 0
                                                            } 
              ) | podeJogarMinhoca = 
                     if ePosicaoEstadoLivre novaPos estado then
                             Worms {estadoWorms = Estado{minhocasEstado= atualizaIndiceLista n novaMinhoca lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                    framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador }
+                                    framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0}
                     else Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                                            framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador}
+                                                            framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0}
                | otherwise = Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                        framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador} 
+                                        framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador,tempo = 0} 
                         where novaPos = movePosicao Este (encontraPosicao minhoca)
                               novoJogador = if n+1 == length lMe then 0 else n+1
                               novaMinhoca = alteraPosMinhoca novaPos minhoca

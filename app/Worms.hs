@@ -8,7 +8,8 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     framerate :: Int,
                     gravidade :: Float,
                     imagens :: [Picture],
-                    jogador :: Int
+                    jogador :: Int,
+                    tempo :: Float
                     } 
         deriving (Eq,Show)
 
