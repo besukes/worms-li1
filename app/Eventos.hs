@@ -25,7 +25,7 @@ alteraPosMinhoca pos Minhoca{posicaoMinhoca= _,vidaMinhoca= vida,dinamiteMinhoca
 -- | Função que altera o estado do jogo no Gloss.
 reageEventos :: Event -> Worms -> Worms
 reageEventos (EventKey (Char 'w') Down _ _) (Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                                            framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = t
+                                                            framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = _
                                                            } 
              ) | podeJogarMinhoca = 
                     if ePosicaoEstadoLivre novaPos estado then
@@ -40,7 +40,7 @@ reageEventos (EventKey (Char 'w') Down _ _) (Worms {estadoWorms = estado@Estado{
                               novaMinhoca = alteraPosMinhoca novaPos minhoca
                               (minhoca,podeJogarMinhoca) = podeJogar (encontraIndiceLista n lMe)
 reageEventos (EventKey (Char 'a') Down _ _) (Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                                            framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = 0
+                                                            framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = _
                                                            } 
              ) | podeJogarMinhoca = 
                     if ePosicaoEstadoLivre novaPos estado then
@@ -55,7 +55,7 @@ reageEventos (EventKey (Char 'a') Down _ _) (Worms {estadoWorms = estado@Estado{
                               novaMinhoca = alteraPosMinhoca novaPos minhoca
                               (minhoca,podeJogarMinhoca) = podeJogar (encontraIndiceLista n lMe)
 reageEventos (EventKey (Char 'd') Down _ _) (Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                                            framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = 0
+                                                            framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = _
                                                            } 
              ) | podeJogarMinhoca = 
                     if ePosicaoEstadoLivre novaPos estado then

@@ -3,9 +3,10 @@ module Desenhar where
 import Graphics.Gloss
 import Worms
 import Labs2025_1 (EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
-    Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar),Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca),Objetos(Barril,posicaoBarril),VidaMinhocas(Viva,Morta))
+    Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar),Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca),Objetos(Barril,posicaoBarril, Disparo, posicaoDisparo, direcaoDisparo, tipoDisparo, tempoDisparo, donoDisparo),VidaMinhocas(Viva,Morta),TipoArma(Mina))
 import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida)
 import Auxiliares(procuraTerrenos)
+
 
 
 margemHUD :: Int
@@ -72,6 +73,8 @@ desenhaMinhocas _ _ _ _  _= Blank
 
 desenhaObjetos :: [Objetos] -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaObjetos (Barril{posicaoBarril=pos}:t) dist dime l = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 9 l),desenhaObjetos t dist dime l]
+desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = _ , tipoDisparo = Mina , tempoDisparo = _ , donoDisparo = _}:t) dist dime l 
+     = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 8 l),desenhaObjetos t dist dime l]
 desenhaObjetos _ _ _ _ = Blank
 
 desenhaMapa :: MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture

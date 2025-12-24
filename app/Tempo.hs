@@ -9,7 +9,7 @@ import Tarefa3Nova (avancaEstado)
 type Segundos = Float
 
 tqueda :: Float
-tqueda = 1.5
+tqueda = 1.0
 
 -- | Função que avança o tempo no estado do jogo no Gloss.
 reageTempo :: Segundos -> Worms -> Worms
