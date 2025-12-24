@@ -28,14 +28,15 @@ reageEventos (EventKey (Char 'w') Down _ _) (Worms {estadoWorms = estado@Estado{
                                                             framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = _
                                                            } 
              ) | podeJogarMinhoca = 
-                    if ePosicaoEstadoLivre novaPos estado then
+                    if ePosicaoEstadoLivre novaPos estado && not(ePosicaoEstadoLivre (movePosicao Sul pos) estado) then
                             Worms {estadoWorms = Estado{minhocasEstado= atualizaIndiceLista n novaMinhoca lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                                     framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0}
                     else Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                                                             framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0}
                | otherwise = Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                                         framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0} 
-                        where novaPos = movePosicao Norte (encontraPosicao minhoca)
+                        where novaPos = movePosicao Norte pos
+                              pos = encontraPosicao minhoca
                               novoJogador = if n+1 == length lMe then 0 else n+1
                               novaMinhoca = alteraPosMinhoca novaPos minhoca
                               (minhoca,podeJogarMinhoca) = podeJogar (encontraIndiceLista n lMe)
@@ -43,7 +44,7 @@ reageEventos (EventKey (Char 'a') Down _ _) (Worms {estadoWorms = estado@Estado{
                                                             framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = _
                                                            } 
              ) | podeJogarMinhoca = 
-                    if ePosicaoEstadoLivre novaPos estado then
+                    if ePosicaoEstadoLivre novaPos estado && not(ePosicaoEstadoLivre (movePosicao Sul pos) estado) then
                             Worms {estadoWorms = Estado{minhocasEstado= atualizaIndiceLista n novaMinhoca lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                                     framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0        }
                     else Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
@@ -51,6 +52,7 @@ reageEventos (EventKey (Char 'a') Down _ _) (Worms {estadoWorms = estado@Estado{
                | otherwise = Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                                         framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador, tempo = 0} 
                         where novaPos = movePosicao Oeste (encontraPosicao minhoca)
+                              pos = encontraPosicao minhoca
                               novoJogador = if n+1 == length lMe then 0 else n+1
                               novaMinhoca = alteraPosMinhoca novaPos minhoca
                               (minhoca,podeJogarMinhoca) = podeJogar (encontraIndiceLista n lMe)
@@ -58,14 +60,15 @@ reageEventos (EventKey (Char 'd') Down _ _) (Worms {estadoWorms = estado@Estado{
                                                             framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = _
                                                            } 
              ) | podeJogarMinhoca = 
-                    if ePosicaoEstadoLivre novaPos estado then
+                    if ePosicaoEstadoLivre novaPos estado && not(ePosicaoEstadoLivre (movePosicao Sul pos) estado) then
                             Worms {estadoWorms = Estado{minhocasEstado= atualizaIndiceLista n novaMinhoca lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                                     framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0}
                     else Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                                                             framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0}
                | otherwise = Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                                         framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador,tempo = 0} 
-                        where novaPos = movePosicao Este (encontraPosicao minhoca)
+                        where novaPos = movePosicao Este pos
+                              pos = encontraPosicao minhoca
                               novoJogador = if n+1 == length lMe then 0 else n+1
                               novaMinhoca = alteraPosMinhoca novaPos minhoca
                               (minhoca,podeJogarMinhoca) = podeJogar (encontraIndiceLista n lMe)
