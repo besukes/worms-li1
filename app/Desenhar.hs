@@ -153,7 +153,7 @@ fundoMenu (altura,largura) pic = Scale escalaX escalaY pic
 -- auto explicativo ?? desenha o rectangulo do titulo -- 
 rectitulo :: Picture -> (Float, Float)  -> Picture
 rectitulo pic (bx,by)  =
-    Translate bx by $  pic 
+    Translate bx by  pic 
 
 -- botoes , com imagens --                                          
 botaoImagem :: Picture -> (Float, Float) -> (Float, Float) -> Float -> Float -> Picture

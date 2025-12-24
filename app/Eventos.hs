@@ -38,11 +38,7 @@ reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{
                 | podeJogarMinhoca && t == 0 = 
                     if ePosicaoEstadoLivre novaPos estado && not(ePosicaoEstadoLivre (movePosicao Sul pos) estado) then
                             Worms {estadoWorms = Estado{minhocasEstado= atualizaIndiceLista n novaMinhoca lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-<<<<<<< HEAD
                                     framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0 ,turno=2, tela=te, posrato = (x,y)}
-=======
-                                    framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0 ,turno=2}
->>>>>>> refs/remotes/origin/main
                     else Worms {estadoWorms = avancaEstado Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                                                             framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador, tempo = 0,turno=0, tela=te, posrato = (x,y)}
                | t==0 = Worms {estadoWorms = avancaEstado Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
@@ -63,11 +59,8 @@ reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{
                                                   'z' -> Sudoeste
                                                   _ -> Sudeste
                               lChar = ['w','a','d','q','e','z']
-<<<<<<< HEAD
 
 
-=======
->>>>>>> refs/remotes/origin/main
 reageEventos _ e = e
 
 
