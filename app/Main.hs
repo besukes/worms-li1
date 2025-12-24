@@ -11,7 +11,7 @@ import Text.Read
 
 
 fundo :: Color
-fundo = white
+fundo = dark (dark blue)
 
 -- | Função principal que invoca o Gloss para correr o jogo.
 main :: IO ()
@@ -38,11 +38,11 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           l <- todasAsImagens
           let listaImagens = maybeToPicture l
           let initialState = Worms {estadoWorms = estadoTeste, resolucao = janela, framerate = fps, 
-                                   gravidade = 9.8,imagens = listaImagens ,jogador = 0
+                                   gravidade = 1,imagens = listaImagens ,jogador = 0
                                    }
           play janela 
                fundo
-               fps
+               1
                initialState 
                desenha
                reageEventos 

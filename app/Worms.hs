@@ -39,7 +39,7 @@ estadoTeste = Estado
         [Minhoca {posicaoMinhoca = Just (4,5), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, 
                     bazucaMinhoca = 10, minaMinhoca = 1, dinamiteMinhoca = 10
                  },
-        Minhoca {posicaoMinhoca = Just (2,17), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, 
+        Minhoca {posicaoMinhoca = Just (4,7), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, 
                     bazucaMinhoca = 10, minaMinhoca = 1, dinamiteMinhoca = 10
                 }
         ]

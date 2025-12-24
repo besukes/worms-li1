@@ -10,10 +10,10 @@ type Segundos = Float
 
 -- | Função que avança o tempo no estado do jogo no Gloss.
 reageTempo :: Segundos -> Worms -> Worms
-reageTempo 1.5 it = aplicaAvanca it
-reageTempo _ it = it
+reageTempo n it = aplicaAvanca it
 
 aplicaAvanca :: Worms -> Worms
-aplicaAvanca t = tworms (avancaEstado (testado t))
+aplicaAvanca Worms {estadoWorms = estado ,resolucao = res,framerate = fr, gravidade = g ,imagens = l,jogador = n}  
+    = Worms {estadoWorms = avancaEstado estado ,resolucao = res,framerate = fr, gravidade = g ,imagens = l,jogador = n} 
 
                                   
