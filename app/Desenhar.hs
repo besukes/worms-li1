@@ -20,8 +20,15 @@ colunas' y =  Color black $ Line [(0, fromIntegral y / 2), (0, -(fromIntegral y 
 
 
 
+
 desenha :: Worms -> Picture
-desenha (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado= _, 
+desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
+    Menu -> desenhaMenu ws
+    PVP -> desenhaJogo ws
+    Bots -> desenhaJogo ws
+
+desenhaJogo :: Worms -> Picture
+desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado= _, 
                objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l
                }
         )
@@ -37,7 +44,7 @@ desenha (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado= _,
           distX :: Float
           distX = (fromIntegral x-fromIntegral margemHUD) / fromIntegral(u2+1)
           (u1,u2) = dimensaoMatriz mapa
-desenha _ = Blank
+desenhaJogo _ = Blank
 
 
 desenhaEstado :: (Int,Int) -> (Float,Float) -> EstadoJogo -> (Float,Float) -> [Picture] -> Picture
@@ -122,3 +129,49 @@ desenhaHUD larguraTotal alturaTotal =
     in
         translate posicaoCentroX 0 hudBackground
             where margemDireita = fromIntegral margemHUD
+
+
+
+-- isto desenha TUDO do menu --
+desenhaMenu :: Worms -> Picture
+desenhaMenu (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
+    Pictures 
+      [fundoMenu (fromIntegral y, fromIntegral x) (encontraIndiceLista1 21 imgs), botaoImagem (encontraIndiceLista1 18 imgs) (-350,0) (mx,my) 400 132
+      , botaoImagem (encontraIndiceLista1 19 imgs) (350,0) (mx,my) 400 132
+      , rectitulo (encontraIndiceLista1 20 imgs) (0,300)
+      
+      ]
+desenhaMenu _ = Blank
+-- alberto , isto desenha o fundo--
+fundoMenu :: (Float , Float) -> Picture -> Picture
+fundoMenu (altura,largura) pic = Scale escalaX escalaY pic
+  where
+    escalaX = largura / larguraImagem
+    escalaY = altura / alturaImagem
+    larguraImagem = 1920    
+    alturaImagem  = 1080
+-- auto explicativo ?? desenha o rectangulo do titulo -- 
+rectitulo :: Picture -> (Float, Float)  -> Picture
+rectitulo pic (bx,by)  =
+    Translate bx by $  pic 
+
+-- botoes , com imagens --                                          
+botaoImagem :: Picture -> (Float, Float) -> (Float, Float) -> Float -> Float -> Picture
+botaoImagem pic (bx,by) (mx,my) w h =
+    Translate bx by $ Pictures
+        [ Color corEmhover $ rectangleSolid w h  
+        , pic                                            
+        ]
+  where
+    -- esta cena é bue importante , é o code RGB e alpha do hover do rato  bué top --
+    corEmhover = if dentrodoBotao (bx,by) (mx,my) w h
+                 then makeColor 0.7 0.7 1 0.3
+                 else makeColor 1 1 1 0        
+
+
+--  verifica se o rato está dentro da area do botao --
+dentrodoBotao :: (Float, Float) -> (Float, Float) -> Float -> Float -> Bool
+dentrodoBotao (bx,by) (mx,my) w h =
+  let hw = w / 2
+      hh = h / 2
+  in mx >= (bx - hw) && mx <= (bx + hw) && my >= (by - hh) && my <= (by + hh)

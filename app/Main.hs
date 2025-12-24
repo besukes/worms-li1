@@ -38,7 +38,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           l <- todasAsImagens
           let listaImagens = maybeToPicture l
           let initialState = Worms {estadoWorms = estadoTeste, resolucao = janela, framerate = fps, 
-                                   gravidade = 1,imagens = listaImagens ,jogador = 0 , tempo = 0,turno=0
+                                   gravidade = 1,imagens = listaImagens ,jogador = 0 , tempo = 0,turno=0 , tela = Menu , posrato = (0,0)
                                    }
           play janela 
                fundo
@@ -72,5 +72,10 @@ todasAsImagens = do iTerra <- loadJuicy "app/imagens/Terra.png"
                     iJetpack <- loadJuicy "app/imagens/Jetpack.png"
                     iEscavadora <- loadJuicy "app/imagens/Escavadora.png"
                     iNuke <- loadJuicy "app/imagens/NUKE.png"
+                    iFontPvP <- loadJuicy "app/imagens/fontes/PVP.png"
+                    iFontBots <- loadJuicy "app/imagens/fontes/BOTS.png"
+                    iFontEscolha <- loadJuicy "app/imagens/fontes/ESCOLHA.png"
+                    -- o fundo menu é um placeholder , vamos trocar pls--
+                    iFundoMenu <- loadJuicy "app/imagens/fontes/peakwoken_placeholder.png"
                     return [iTerra,iRelva,iAgua,iAguaSuperficie,iPedra,iAr,iBazuca,iDinamite,iMina,
-                            iBarril,iMinhoca0,iMinhoca1,iMinhoca2,iMinhoca3,iMinhoca4,iJetpack,iEscavadora,iNuke]
+                            iBarril,iMinhoca0,iMinhoca1,iMinhoca2,iMinhoca3,iMinhoca4,iJetpack,iEscavadora,iNuke,iFontPvP,iFontBots,iFontEscolha,iFundoMenu]

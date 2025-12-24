@@ -10,9 +10,15 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     imagens :: [Picture],
                     jogador :: Int,
                     tempo :: Float,
-                    turno :: Int
+                    turno :: Int,
+                    -- a tela é para saber se estamos no menu , PVP ou Bots , temos de implementar os bots ASAP --
+                    tela :: EstadoTela,
+                    -- para saberes a posição do mouse no ecrâ , acho q só uso no hover , para ficar bonito -- (Podemos tirar? se quiseres)
+                    posrato :: (Float,Float)    
                     } 
         deriving (Eq,Show)
+
+data EstadoTela = Menu | PVP | Bots deriving (Eq,Show)
 
 
 testado :: Worms -> EstadoJogo
