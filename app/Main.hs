@@ -11,7 +11,7 @@ import Text.Read
 
 
 fundo :: Color
-fundo = dark (dark blue)
+fundo = black
 
 -- | Função principal que invoca o Gloss para correr o jogo.
 main :: IO ()
