@@ -23,7 +23,10 @@ colunas' y =  Color black $ Line [(0, fromIntegral y / 2), (0, -(fromIntegral y 
 
 desenha :: Worms -> Picture
 desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
-    Menu -> desenhaMenu ws
+    MenuInicial -> desenhaMenuInicial ws
+    MenuJogo -> desenhaMenuJogo ws
+    MenuControlos -> desenhaMenuControlos ws
+    MenuCreditos -> desenhaMenuCreditos ws
     PVP -> desenhaJogo ws
     Bots -> desenhaJogo ws
 
@@ -130,18 +133,50 @@ desenhaHUD larguraTotal alturaTotal =
         translate posicaoCentroX 0 hudBackground
             where margemDireita = fromIntegral margemHUD
 
+desenhaMenuInicial :: Worms -> Picture
+desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
+    Pictures 
+      [fundoMenu (fromIntegral y, fromIntegral x) (encontraIndiceLista1 21 imgs)
+      , botaoImagem (encontraIndiceLista1 23 imgs) (0,0) (mx,my) 400 132
+      , botaoImagem (encontraIndiceLista1 24 imgs) (0,-132) (mx,my) 420 132
+      , botaoImagem (encontraIndiceLista1 25 imgs) (0,-264) (mx,my) 400 132
+      , rectitulo (encontraIndiceLista1 22 imgs) (0,300)
+      
+      ]
+desenhaMenuInicial _ = Blank
 
 
 -- isto desenha TUDO do menu --
-desenhaMenu :: Worms -> Picture
-desenhaMenu (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
+desenhaMenuJogo :: Worms -> Picture
+desenhaMenuJogo (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
     Pictures 
       [fundoMenu (fromIntegral y, fromIntegral x) (encontraIndiceLista1 21 imgs), botaoImagem (encontraIndiceLista1 18 imgs) (-350,0) (mx,my) 400 132
       , botaoImagem (encontraIndiceLista1 19 imgs) (350,0) (mx,my) 400 132
       , rectitulo (encontraIndiceLista1 20 imgs) (0,300)
+      , botaoImagem (encontraIndiceLista1 26 imgs) (880,-450) (mx,my) 160 132
       
       ]
-desenhaMenu _ = Blank
+desenhaMenuJogo _ = Blank
+
+desenhaMenuControlos :: Worms -> Picture
+desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
+    Pictures 
+      [fundoMenu (fromIntegral y, fromIntegral x) (encontraIndiceLista1 21 imgs)
+      , rectitulo (encontraIndiceLista1 2 imgs) (0,300)
+      , botaoImagem (encontraIndiceLista1 26 imgs) (880,-450) (mx,my) 160 132
+      
+      ]
+desenhaMenuControlos _ = Blank
+
+desenhaMenuCreditos :: Worms -> Picture
+desenhaMenuCreditos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
+    Pictures 
+      [fundoMenu (fromIntegral y, fromIntegral x) (encontraIndiceLista1 21 imgs)
+      , rectitulo (encontraIndiceLista1 3 imgs) (0,300)
+      , botaoImagem (encontraIndiceLista1 26 imgs) (880,-450) (mx,my) 160 132
+      ]
+desenhaMenuCreditos _ = Blank
+
 -- alberto , isto desenha o fundo--
 fundoMenu :: (Float , Float) -> Picture -> Picture
 fundoMenu (altura,largura) pic = Scale escalaX escalaY pic
@@ -165,7 +200,7 @@ botaoImagem pic (bx,by) (mx,my) w h =
   where
     -- esta cena é bue importante , é o code RGB e alpha do hover do rato  bué top --
     corEmhover = if dentrodoBotao (bx,by) (mx,my) w h
-                 then makeColor 0.7 0.7 1 0.3
+                 then makeColor 0 50 0 0.1
                  else makeColor 1 1 1 0        
 
 
