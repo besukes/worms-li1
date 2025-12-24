@@ -24,24 +24,31 @@ alteraPosMinhoca pos Minhoca{posicaoMinhoca= _,vidaMinhoca= vida,dinamiteMinhoca
 reageEventos :: Event -> Worms -> Worms
 -- Este eventMotion é para saber a posição do rato na tela , mais uma vez , é para ficar bonito , podemos tirar
 reageEventos (EventMotion (mx,my)) ws = ws { posrato = (mx,my) }
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuInicial}) 
-    | dentrodoBotao (0,0) (mx,my) 400 132 = ws { tela = MenuJogo }       
-    | dentrodoBotao (0,-132)  (mx,my) 420 132 = ws { tela = MenuControlos }  
-    | dentrodoBotao (0,-264)  (mx,my) 400 132 = ws { tela = MenuCreditos }  
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuInicial , resolucao = InWindow _ (x,y) _}) 
+    | dentrodoBotao (0,0) (mx,my) (400*escalaX) (132*escalaY) = ws { tela = MenuJogo }       
+    | dentrodoBotao (0,-132*escalaY)  (mx,my) (420*escalaX) (132*escalaY) = ws { tela = MenuControlos }  
+    | dentrodoBotao (0,-264*escalaY)  (mx,my) (400*escalaX) (132*escalaY) = ws { tela = MenuCreditos }  
     | otherwise = ws
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuControlos}) 
-    | dentrodoBotao (880,-450) (mx,my) 160 132 = ws { tela = MenuInicial }       
+ where escalaX = fromIntegral x / 1920
+       escalaY = fromIntegral y / 1080
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuControlos , resolucao = InWindow _ (x,y) _}) 
+    | dentrodoBotao (880*escalaX,-450*escalaY) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }       
     | otherwise = ws
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuCreditos}) 
-    | dentrodoBotao (880,-450) (mx,my) 160 132 = ws { tela = MenuInicial }       
+ where escalaX = fromIntegral x / 1920
+       escalaY = fromIntegral y / 1080
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuCreditos , resolucao = InWindow _ (x,y) _}) 
+    | dentrodoBotao (880*escalaX,-450*escalaY) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }       
     | otherwise = ws
+ where escalaX = fromIntegral x / 1920
+       escalaY = fromIntegral y / 1080
 --Esta função Eventkey M2 up é para quando clicas , se estiveres com o rato no botão , abres o modo de jogo--
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuJogo}) 
-    | dentrodoBotao (-350,0) (mx,my) 400 132 = ws { tela = PVP }       
-    | dentrodoBotao (350,0)  (mx,my) 400 132 = ws { tela = Bots }  
-    | dentrodoBotao (880,-450) (mx,my) 160 132 = ws { tela = MenuInicial }
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuJogo , resolucao = InWindow _ (x,y) _}) 
+    | dentrodoBotao (-350*escalaX,0) (mx,my) (400*escalaX) (132*escalaY) = ws { tela = PVP }       
+    | dentrodoBotao (350*escalaX,0)  (mx,my) (400*escalaX) (132*escalaY) = ws { tela = Bots }  
+    | dentrodoBotao (880*escalaX,-450*escalaY) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
     | otherwise = ws
-
+ where escalaX = fromIntegral x / 1920
+       escalaY = fromIntegral y / 1080
 reageEventos (EventKey (Char d) Down _ _) 
     w@(Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
             framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = temp,turno=t , tela=te , 
