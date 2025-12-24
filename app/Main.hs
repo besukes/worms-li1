@@ -78,4 +78,5 @@ todasAsImagens = do iTerra <- loadJuicy "app/imagens/Terra.png"
                     -- o fundo menu é um placeholder , vamos trocar pls--
                     iFundoMenu <- loadJuicy "app/imagens/fontes/peakwoken_placeholder.png"
                     return [iTerra,iRelva,iAgua,iAguaSuperficie,iPedra,iAr,iBazuca,iDinamite,iMina,
-                            iBarril,iMinhoca0,iMinhoca1,iMinhoca2,iMinhoca3,iMinhoca4,iJetpack,iEscavadora,iNuke,iFontPvP,iFontBots,iFontEscolha,iFundoMenu]
+                            iBarril,iMinhoca0,iMinhoca1,iMinhoca2,iMinhoca3,iMinhoca4,iJetpack,
+                            iEscavadora,iNuke,iFontPvP,iFontBots,iFontEscolha,iFundoMenu]

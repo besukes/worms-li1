@@ -136,11 +136,13 @@ desenhaHUD larguraTotal alturaTotal =
 desenhaMenu :: Worms -> Picture
 desenhaMenu (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
     Pictures 
-      [fundoMenu (fromIntegral y, fromIntegral x) (encontraIndiceLista1 21 imgs), botaoImagem (encontraIndiceLista1 18 imgs) (-350,0) (mx,my) 400 132
+      [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
+      , botaoImagem (encontraIndiceLista1 18 imgs) (-350,0) (mx,my) 400 132
       , botaoImagem (encontraIndiceLista1 19 imgs) (350,0) (mx,my) 400 132
-      , rectitulo (encontraIndiceLista1 20 imgs) (0,300)
-      
+      , rectitulo (encontraIndiceLista1 20 imgs) (0,300) (floatX,floatY)
       ]
+        where floatX = fromIntegral x
+              floatY = fromIntegral y
 desenhaMenu _ = Blank
 -- alberto , isto desenha o fundo--
 fundoMenu :: (Float , Float) -> Picture -> Picture
@@ -151,9 +153,11 @@ fundoMenu (altura,largura) pic = Scale escalaX escalaY pic
     larguraImagem = 1920    
     alturaImagem  = 1080
 -- auto explicativo ?? desenha o rectangulo do titulo -- 
-rectitulo :: Picture -> (Float, Float)  -> Picture
-rectitulo pic (bx,by)  =
-    Translate bx by  pic 
+rectitulo :: Picture -> (Float, Float) -> (Float,Float) -> Picture
+rectitulo pic (bx,by) (resX,resY) 
+    = let scaleX = resX/1920
+          scaleY = resY/1080
+      in Scale scaleX scaleY (Translate bx by  pic) 
 
 -- botoes , com imagens --                                          
 botaoImagem :: Picture -> (Float, Float) -> (Float, Float) -> Float -> Float -> Picture
