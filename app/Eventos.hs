@@ -53,10 +53,10 @@ reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{
                                     framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0 ,turno=2, tela=te, posrato = (x,y)}
                     else Worms {estadoWorms = avancaEstado Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                                                             framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador, tempo = 0,turno=0, tela=te, posrato = (x,y)}
-               | t==0 = Worms {estadoWorms = avancaEstado Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
+               | t ==0 = Worms {estadoWorms = avancaEstado Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                                                             framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador, tempo = 0,turno=0, tela=te, posrato = (x,y)}
                | otherwise = Worms {estadoWorms = Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                                        framerate = fr, gravidade = g ,imagens = l,jogador = n, tempo = 0,turno=t-1 , tela=te, posrato = (x,y)} 
+                                        framerate = fr, gravidade = g ,imagens = l,jogador = n, tempo = 0,turno=t , tela=te, posrato = (x,y)} 
                         where novaPos = movePosicao dir (encontraPosicao minhoca)
                               pos = encontraPosicao minhoca
                               novoJogador = if n+1 == length lMe then 0 else n+1
