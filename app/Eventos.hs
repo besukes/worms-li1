@@ -47,7 +47,7 @@ reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{
                                                     framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = _,turno=t , tela=te , posrato = (x,y)
                                                    }) 
                 | notElem d lChar = w
-                | podeJogarMinhoca && t == 0 = 
+                | podeJogarMinhoca && t <= 0 = 
                     if ePosicaoEstadoLivre novaPos estado && not(ePosicaoEstadoLivre (movePosicao Sul pos) estado) then
                             Worms {estadoWorms = Estado{minhocasEstado= atualizaIndiceLista n novaMinhoca lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                                     framerate = fr, gravidade = g ,imagens = l,jogador = novoJogador , tempo = 0 ,turno=2, tela=te, posrato = (x,y)}
