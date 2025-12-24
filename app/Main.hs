@@ -16,7 +16,7 @@ fundo = dark (dark blue)
 -- | Função principal que invoca o Gloss para correr o jogo.
 main :: IO ()
 main = do putStrLn "Escolhe a resolução desejada para jogar:"
-          putStrLn "1) 1024x768 (480p)"
+          putStrLn "1) 720x480 (480p)"
           putStrLn "2) 1280x720 (720p)"
           putStrLn "3) 1600x900 (HD)"
           putStrLn "4) 2560x1440 (QHD)"
@@ -26,7 +26,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           putStr "> "
           res <- getLine
           let janela = case res of
-                        "1" -> InWindow "Worms" (1024,768) (0,0)
+                        "1" -> InWindow "Worms" (720,480) (0,0)
                         "2" -> InWindow "Worms" (1280,720) (0,0)
                         "3" -> InWindow "Worms" (1600,900) (0,0)
                         "4" -> InWindow "Worms" (2560,1440) (0,0)
