@@ -14,7 +14,8 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     -- a tela é para saber se estamos no menu , PVP ou Bots , temos de implementar os bots ASAP --
                     tela :: EstadoTela,
                     -- para saberes a posição do mouse no ecrâ , acho q só uso no hover , para ficar bonito -- (Podemos tirar? se quiseres)
-                    posrato :: (Float,Float)    
+                    posrato :: (Float,Float),
+                    jogadasNoTurno :: [Jogadas]   
                     } 
         deriving (Eq,Show)
 
@@ -24,8 +25,6 @@ data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | 
 testado :: Worms -> EstadoJogo
 testado (Worms {estadoWorms = estado}) = estado
 
-tworms :: EstadoJogo -> Worms
-tworms est = Worms {estadoWorms = est}
 
 estadoTeste :: EstadoJogo
 estadoTeste = Estado
@@ -45,10 +44,10 @@ estadoTeste = Estado
         [Barril{posicaoBarril=(4,13),explodeBarril=False} , Disparo{posicaoDisparo = (3,12), direcaoDisparo = Norte, tipoDisparo = Mina, tempoDisparo = Nothing, donoDisparo = 1}]
     , minhocasEstado =
         [Minhoca {posicaoMinhoca = Just (4,5), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, 
-                    bazucaMinhoca = 10, minaMinhoca = 1, dinamiteMinhoca = 10
+                    bazucaMinhoca = 10, minaMinhoca = 1, dinamiteMinhoca = 10,laserMinhoca=5,pocaoMinhoca=3,nuke=1
                  },
         Minhoca {posicaoMinhoca = Just (4,7), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, 
-                    bazucaMinhoca = 10, minaMinhoca = 1, dinamiteMinhoca = 10
+                    bazucaMinhoca = 10, minaMinhoca = 1, dinamiteMinhoca = 10,nuke=0,laserMinhoca=7,pocaoMinhoca=2
                 }
         ]
     }
