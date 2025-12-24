@@ -19,7 +19,7 @@ reageTempo n it = let t = tempo it + n
      else it {tempo = t}
 
 aplicaAvanca :: Worms -> Worms
-aplicaAvanca Worms {estadoWorms = estado ,resolucao = res,framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = t}  
-    = Worms {estadoWorms = avancaEstado estado ,resolucao = res,framerate = fr, gravidade = g ,imagens = l,jogador = n, tempo = t} 
+aplicaAvanca Worms {estadoWorms = estado ,resolucao = res,framerate = fr, gravidade = g ,imagens = l,jogador = n , tempo = t,turno=tur}  
+    = Worms {estadoWorms = avancaEstado estado ,resolucao = res,framerate = fr, gravidade = g ,imagens = l,jogador = n, tempo = t,turno=tur} 
 
                                   
