@@ -136,13 +136,15 @@ desenhaHUD larguraTotal alturaTotal =
 desenhaMenuInicial :: Worms -> Picture
 desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
     Pictures 
-      [fundoMenu (fromIntegral y, fromIntegral x) (encontraIndiceLista1 21 imgs)
+      [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , botaoImagem (encontraIndiceLista1 23 imgs) (0,0) (mx,my) 400 132
       , botaoImagem (encontraIndiceLista1 24 imgs) (0,-132) (mx,my) 420 132
       , botaoImagem (encontraIndiceLista1 25 imgs) (0,-264) (mx,my) 400 132
-      , rectitulo (encontraIndiceLista1 22 imgs) (0,300)
+      , rectitulo (encontraIndiceLista1 22 imgs) (0,300) (floatX,floatY)
       
       ]
+        where floatX = fromIntegral x
+              floatY = fromIntegral y
 desenhaMenuInicial _ = Blank
 
 
@@ -153,39 +155,36 @@ desenhaMenuJogo (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , botaoImagem (encontraIndiceLista1 18 imgs) (-350,0) (mx,my) 400 132
       , botaoImagem (encontraIndiceLista1 19 imgs) (350,0) (mx,my) 400 132
-<<<<<<< HEAD
       , rectitulo (encontraIndiceLista1 20 imgs) (0,300) (floatX,floatY)
-      ]
-        where floatX = fromIntegral x
-              floatY = fromIntegral y
-desenhaMenu _ = Blank
-=======
-      , rectitulo (encontraIndiceLista1 20 imgs) (0,300)
       , botaoImagem (encontraIndiceLista1 26 imgs) (880,-450) (mx,my) 160 132
       
       ]
+    where floatX = fromIntegral x
+          floatY = fromIntegral y
 desenhaMenuJogo _ = Blank
 
 desenhaMenuControlos :: Worms -> Picture
 desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
     Pictures 
-      [fundoMenu (fromIntegral y, fromIntegral x) (encontraIndiceLista1 21 imgs)
-      , rectitulo (encontraIndiceLista1 2 imgs) (0,300)
+      [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
+      , rectitulo (encontraIndiceLista1 2 imgs) (0,300) (floatX,floatY)
       , botaoImagem (encontraIndiceLista1 26 imgs) (880,-450) (mx,my) 160 132
-      
       ]
+    where floatX = fromIntegral x
+          floatY = fromIntegral y
 desenhaMenuControlos _ = Blank
 
 desenhaMenuCreditos :: Worms -> Picture
 desenhaMenuCreditos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
     Pictures 
-      [fundoMenu (fromIntegral y, fromIntegral x) (encontraIndiceLista1 21 imgs)
-      , rectitulo (encontraIndiceLista1 3 imgs) (0,300)
+      [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
+      , rectitulo (encontraIndiceLista1 3 imgs) (0,300) (floatX,floatY)
       , botaoImagem (encontraIndiceLista1 26 imgs) (880,-450) (mx,my) 160 132
       ]
+        where floatX = fromIntegral x
+              floatY = fromIntegral y
 desenhaMenuCreditos _ = Blank
 
->>>>>>> 8e96dbce9723b3ce77811bf91b3f90c5f2c6b81d
 -- alberto , isto desenha o fundo--
 fundoMenu :: (Float , Float) -> Picture -> Picture
 fundoMenu (altura,largura) pic = Scale escalaX escalaY pic
