@@ -42,7 +42,8 @@ desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado
                     translate (-fromIntegral(div margemHUD 2)) 0 
                               (desenhaEstado (x,y) (posX,posY) estado (distY,distX) l),
                 -- desenha no HUD qual minhoca é que está no turno de jogar
-                    translate (fromIntegral(x-margemHUD)) 20 (Text ("Turno da Minhoca"++show n)) --turnoJogador
+                    translate (-posX-135) (-100-posY) $ Scale 0.20 0.20 $ Color black $ Text 
+                        $ "Turno da Minhoca "++show n --turnoJogador
                    ]
     where posX :: Float
           posX = -(fromIntegral (x-margemHUD)/2)
