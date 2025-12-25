@@ -123,8 +123,9 @@ desenhaTerrenos terreno mapa dist dime l lDanos
         Agua ->  Pictures (map (\h -> desenhaAguas h mapa dist dime l) (procuraTerrenos mapa Agua))
         Pedra -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 4 l)) (procuraTerrenos mapa Pedra))
         Lava ->  Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 3 l)) (procuraTerrenos mapa Lava))
-        Explosao -> Pictures ((map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 37 l)) (procuraTerrenos mapa Explosao))
-            ++ map (\(pos,danos) -> desenhaPosicao pos dist dime (Color black (Text (show danos)))) lDanos )
+        Explosao -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 37 l)) (procuraTerrenos mapa Explosao)
+            ++ map (\(pos,danos) -> desenhaPosicao pos dist dime (Color black 
+                    (Scale 0.25 0.25 (Text (show danos)) ) ) ) lDanos )
         _ -> Blank
 
 

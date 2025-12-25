@@ -41,7 +41,11 @@ estadoTeste = Estado
         ,[Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Agua,Agua,Agua,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Pedra,Pedra,Pedra,Pedra]
         ]
     , objetosEstado =
-        [Barril{posicaoBarril=(4,13),explodeBarril=False} , Disparo{posicaoDisparo = (3,12), direcaoDisparo = Norte, tipoDisparo = Mina, tempoDisparo = Nothing, donoDisparo = 1}]
+        [Barril{posicaoBarril=(4,13),explodeBarril=False} , 
+        Disparo{posicaoDisparo = (3,12), direcaoDisparo = Norte, tipoDisparo = Mina, 
+                tempoDisparo = Nothing, donoDisparo = 1},
+        Disparo{posicaoDisparo= (2,12),direcaoDisparo=Norte,tipoDisparo=Bazuca,tempoDisparo=Nothing,
+                donoDisparo=0}]
     , minhocasEstado =
         [Minhoca {posicaoMinhoca = Just (4,5), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, 
                     bazucaMinhoca = 10, minaMinhoca = 1, dinamiteMinhoca = 10,laserMinhoca=5,pocaoMinhoca=3,nuke=1,

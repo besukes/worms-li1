@@ -56,16 +56,17 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
        escalaY = fromIntegral y / 1080
 reageEventos (EventKey (Char d) Down _ _) 
     w@(Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-            framerate = fr,imagens = l,jogador = n , tempo = temp,turno=t , tela=te , 
-            posrato = (x,y),jogadasNoTurno = jogadas }) 
-                | notElem d lChar = w
-                | podeJogarMinhoca && ePosicaoEstadoLivre novaPos estado 
-                 && not(ePosicaoEstadoLivre (movePosicao Sul pos) estado) = 
+        framerate = fr,imagens = l,jogador = n , tempo = temp,turno=t , tela=te , 
+        posrato = (x,y),jogadasNoTurno = jogadas ,listaDanos=lDanos}) 
+            | elem d lChar && podeJogarMinhoca && ePosicaoEstadoLivre novaPos estado
+                && not(ePosicaoEstadoLivre posAbaixo estado) && ePosicaoValida posAbaixo (dimensaoMatriz mapa) = 
                         Worms {estadoWorms = Estado{minhocasEstado=novaLista,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
                             framerate = fr,imagens = l,jogador = n , tempo = temp,turno=t , 
-                            tela=te , posrato = (x,y),jogadasNoTurno = Move dir:jogadas}
-               | otherwise = w
+                            tela=te , posrato = (x,y),jogadasNoTurno = Move dir:jogadas,
+                            listaDanos=lDanos}
+            | otherwise = w
                         where novaPos = movePosicao dir (encontraPosicao minhoca)
+                              posAbaixo = movePosicao Sul pos
                               pos = encontraPosicao minhoca
                               (minhoca,podeJogarMinhoca) = podeJogar (encontraIndiceLista n lMe)
                               dir :: Direcao = case d of

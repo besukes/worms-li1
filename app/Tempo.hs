@@ -17,11 +17,17 @@ reageTempo :: Segundos -> Worms -> Worms
 reageTempo n it@Worms{tela=Bots} = let t = tempo it+n
     in if t >= 0.5 then avancaBot it {tempo = 0}
        else it {tempo = t}
-reageTempo n it@Worms{tela=PVP} = let t = tempo it + n
-  in if t >= 0.5
-     then aplicaAvanca it {tempo = 0}
-     else it {tempo = t}
+reageTempo n it@Worms{tela=PVP,estadoWorms = Estado{mapaEstado= m,objetosEstado=o,minhocasEstado=e}} 
+    = let t = tempo it + n
+      in if t >= 0.5 then 
+            aplicaAvanca w {tempo = 0}
+         else it {tempo = t}
+    where w = it{estadoWorms = Estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)
+                ,objetosEstado=o,minhocasEstado=e}}
 reageTempo n it = it
+
+atualizaMapaComExplosao :: MapaJogo -> [Posicao] -> MapaJogo
+atualizaMapaComExplosao m l = foldl (\ mapa h -> atualizaPosicaoMatriz h Ar mapa) m l
  
 avancaBot :: Worms -> Worms
 avancaBot w@Worms {jogador = 0} = aplicaAvanca w
@@ -47,18 +53,18 @@ aplicaAvanca Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado
                    framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur, tela=te, posrato = (x,y),
                    jogadasNoTurno = (h:t),listaDanos = lDanos}
 -------------------------------------------------------------------------------------------------------------------
-    | tur == 0 = Worms {estadoWorms = novoEstado ,resolucao = res,framerate = fr,imagens = l
+    | tur == 0 = Worms {estadoWorms = efetuaJogada n h novoEstado ,resolucao = res,framerate = fr,imagens = l
                   ,jogador = novoJogador , tempo = temp,turno=2, tela=te, posrato = (x,y),jogadasNoTurno = [],
                   listaDanos= listaDanosCausados} 
 ------------------------------------------------------------------------------------------------------------------- 
-    | otherwise = Worms {estadoWorms = efetuaJogada n h estado ,resolucao = res,framerate = fr, 
+    | otherwise = Worms {estadoWorms = efetuaJogada n h novoEstado ,resolucao = res,framerate = fr, 
                         imagens = l,jogador = n, tempo = temp,turno=tur - 1, tela=te, 
-                        posrato = (x,y),jogadasNoTurno = t,listaDanos = lDanos}
+                        posrato = (x,y),jogadasNoTurno = t,listaDanos = listaDanosCausados}
 -------------------------------------------------------------------------------------------------------------------
           where novoJogador = if n+1 == length lMe then 0 else n+1
                 novoEstado = if not(null listaDanosCausados) then
-                            atualizaMapaExplosao listaDanosCausados proxEstado
-                           else proxEstado
+                                atualizaMapaExplosao listaDanosCausados proxEstado
+                             else proxEstado
                 proxEstado = avancaEstado estado
                 listaDanosCausados = juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 
                                                                 Right danos' -> danos'
@@ -72,24 +78,31 @@ aplicaAvanca Worms {estadoWorms = estado@Estado{objetosEstado=ob} ,resolucao = r
     = Worms {estadoWorms = novoEstado ,resolucao = res,framerate = fr,
               imagens = l,jogador = n, tempo = t,turno=tur, tela=te, posrato = (x,y),jogadasNoTurno = [],
               listaDanos = listaDanosCausados} 
-        where novoEstado = if not(null listaDanosCausados) then
-                            atualizaMapaExplosao listaDanosCausados proxEstado
-                           else proxEstado
+        where novoEstado = --if not(null listaDanosCausados) then
+                                atualizaMapaExplosao listaDanosCausados proxEstado
+                           --else proxEstado
               proxEstado = avancaEstado estado
               listaDanosCausados = juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 
                                                                 Right danos' -> danos'
                                                                 _-> []) 
                                                     ob)
 juntaListaDanos :: [Danos] -> Danos
-juntaListaDanos= foldr juntaDanos [] 
+juntaListaDanos = foldr juntaDanos [] 
 juntaDanos :: Danos -> Danos -> Danos
-juntaDanos lista1 l = map (\h -> juntaAux h l) lista1
-juntaAux :: (Posicao,Dano) -> Danos -> (Posicao,Dano)
-juntaAux (pos,danos) [] = (pos,danos)
-juntaAux (pos,danos) ((p1,d1):t) | pos==p1 = juntaAux (pos,danos+d1) t
-                                 | otherwise= juntaAux (pos,danos) t
+juntaDanos [] l = l
+juntaDanos (h:t) l = let (danos1,novaLista) = juntaAux h l []
+                     in danos1 : juntaDanos t novaLista
+juntaAux :: (Posicao,Dano) -> Danos  -> Danos -> ((Posicao,Dano),Danos)
+juntaAux (pos,danos) [] l = ((pos,danos),l)
+juntaAux (pos,danos) ((p1,d1):t) l | pos==p1 = juntaAux (pos,danos+d1) t l
+                                   | otherwise= juntaAux (pos,danos) t ((p1,d1):l)
 atualizaMapaExplosao :: Danos -> EstadoJogo -> EstadoJogo
 atualizaMapaExplosao l Estado{mapaEstado=m,objetosEstado=ob,minhocasEstado=mE}
     = Estado{minhocasEstado=mE,objetosEstado=ob,mapaEstado = mapaExplosao l m}
 mapaExplosao :: Danos -> MapaJogo -> MapaJogo
-mapaExplosao ((pos,danos):t) m = mapaExplosao t (atualizaPosicaoMatriz pos Explosao m)
+mapaExplosao [] m = m
+mapaExplosao ((pos,danos):t) m = let novoMapa = if ePosicaoValida pos (dimensaoMatriz m) then 
+                                                    atualizaPosicaoMatriz pos Explosao m
+                                                else m
+                                 in mapaExplosao t novoMapa
+

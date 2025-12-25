@@ -149,12 +149,12 @@ encontraPosicaoMatriz1 (x,y) (h:t) | length t >=x && length h > y = fAux (x,y)(h
 atualizaPosicaoMatriz :: Posicao -> a -> Matriz a -> Matriz a
 atualizaPosicaoMatriz _ a [] = [[a]]
 atualizaPosicaoMatriz (x,y) a (h:t) | length t >=x && length h > y = fAux (x,y) a (h:t)
-                                     | otherwise = undefined
+                                    | otherwise = undefined
             where fAux :: Posicao -> a -> Matriz a -> Matriz a
                   fAux (0,0) a1 [] = [[a1]]
                   fAux (0,0) a1 [_:t1] = [a1:t1]
-                  fAux(i,j) a1 ((h1:t1):t2) |i==0 = (h1:toList(fAux(i,j-1) a1 [t1])):t2
-                                            |otherwise = (h1:t1):fAux(i-1,j) a1 t2
+                  fAux(i,j) a1 ((h1:t1):t2) | i==0 = (h1:toList(fAux(i,j-1) a1 [t1])):t2
+                                            | otherwise = (h1:t1):fAux(i-1,j) a1 t2
                   fAux _ _ _= error "deu erro"
                   toList :: Matriz a -> [a]
                   toList [] = []

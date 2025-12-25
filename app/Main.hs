@@ -41,7 +41,8 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           let listaImagens = maybeToPicture l
           let initialState = Worms {estadoWorms = estadoTeste, resolucao = janela, framerate = fps, 
                                    imagens = listaImagens ,jogador = 0 , tempo = 0,turno=2,
-                                   tela = MenuInicial , posrato = (0,0),jogadasNoTurno = []}
+                                   tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
+                                   listaDanos=[]}
           play janela 
                fundo
                fps
@@ -94,9 +95,10 @@ todasAsImagens = do iTerra <- loadJuicy "app/imagens/Terra.png"
                     iMinhoca2E <- loadJuicy "app/imagens/minhocas/Minhoca2L.png"
                     iMinhoca3E <- loadJuicy "app/imagens/minhocas/Minhoca3L.png"
                     iMinhoca4E <- loadJuicy "app/imagens/minhocas/Minhoca4L.png"
+                    iExplosao <- loadJuicy "app/imagens/Explosao.png"
                     return [iTerra,iRelva,iAgua,iLava,iPedra,iAr,iBazuca,iDinamite,
                             iMina, iBarril,iMinhoca0,iMinhoca1,iMinhoca2,iMinhoca3,iMinhoca4,
                             iJetpack ,iEscavadora,iNuke,iFontPvP,iFontBots,iFontEscolha,iFundoMenu,
                             iFontMenuInicial,iFontJogar,iFontControlos,iFontCreditos,iFontBackarrow,
                             iMinhoca0Ar,iMinhoca1Ar,iMinhoca2Ar,iMinhoca3Ar,iMinhoca4Ar,
-                            iMinhoca0E,iMinhoca1E,iMinhoca2E,iMinhoca3E,iMinhoca4E]
+                            iMinhoca0E,iMinhoca1E,iMinhoca2E,iMinhoca3E,iMinhoca4E,iExplosao]
