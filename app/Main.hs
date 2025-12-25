@@ -59,7 +59,7 @@ todasAsImagens :: IO [Maybe Picture]
 todasAsImagens = do iTerra <- loadJuicy "app/imagens/Terra.png"
                     iRelva <- loadJuicy "app/imagens/Relva.png"
                     iAgua <- loadJuicy "app/imagens/Agua.png"
-                    iAguaSuperficie <- loadJuicy "app/imagens/AguaS.png"
+                    iLava <- loadJuicy "app/imagens/Lava.png"
                     iPedra <- loadJuicy "app/imagens/Pedra.png"
                     iAr <- loadJuicy "app/imagens/Ar1.png"
                     iBazuca <- loadJuicy "app/imagens/Bazuca.png"
@@ -94,7 +94,7 @@ todasAsImagens = do iTerra <- loadJuicy "app/imagens/Terra.png"
                     iMinhoca2E <- loadJuicy "app/imagens/minhocas/Minhoca2L.png"
                     iMinhoca3E <- loadJuicy "app/imagens/minhocas/Minhoca3L.png"
                     iMinhoca4E <- loadJuicy "app/imagens/minhocas/Minhoca4L.png"
-                    return [iTerra,iRelva,iAgua,iAguaSuperficie,iPedra,iAr,iBazuca,iDinamite,
+                    return [iTerra,iRelva,iAgua,iLava,iPedra,iAr,iBazuca,iDinamite,
                             iMina, iBarril,iMinhoca0,iMinhoca1,iMinhoca2,iMinhoca3,iMinhoca4,
                             iJetpack ,iEscavadora,iNuke,iFontPvP,iFontBots,iFontEscolha,iFundoMenu,
                             iFontMenuInicial,iFontJogar,iFontControlos,iFontCreditos,iFontBackarrow,

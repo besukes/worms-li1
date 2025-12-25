@@ -3,7 +3,7 @@ module Desenhar where
 import Graphics.Gloss
 import Worms
 import Labs2025_1 (EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
-    Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar),Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
+    Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar,Lava),Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
     Objetos(Barril,posicaoBarril, Disparo, posicaoDisparo, direcaoDisparo, 
                 tipoDisparo, tempoDisparo, donoDisparo),
     VidaMinhocas(Viva,Morta),TipoArma(Mina),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste))
@@ -41,6 +41,7 @@ desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado
         = Pictures [desenhaHUD (fromIntegral x) (fromIntegral y), 
                     translate (-fromIntegral(div margemHUD 2)) 0 
                               (desenhaEstado (x,y) (posX,posY) estado (distY,distX) l),
+                -- desenha no HUD qual minhoca é que está no turno de jogar
                     translate (fromIntegral(x-margemHUD)) 0 turnoJogador
                    ]
     where posX :: Float
@@ -114,6 +115,7 @@ desenhaTerrenos terreno mapa dist dime l
         Terra -> Pictures (map (\h -> desenhaTerras h mapa dist dime l) (procuraTerrenos mapa Terra))
         Agua ->  Pictures (map (\h -> desenhaAguas h mapa dist dime l) (procuraTerrenos mapa Agua))
         Pedra -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 4 l)) (procuraTerrenos mapa Pedra))
+        Lava ->  Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 3 l)) (procuraTerrenos mapa Lava))
         _ -> Blank
 
 desenhaTerras :: Posicao -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
