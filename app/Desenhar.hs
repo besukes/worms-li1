@@ -13,7 +13,7 @@ import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
 
 
 margemHUD :: Int
-margemHUD = 400
+margemHUD = 300
 {-desenha as linhas do mapa -}
 linhas' :: Int -> Picture
 linhas' x = Color black $ Line [(-(fromIntegral (x-margemHUD) / 2 ), 0), (fromIntegral(x - margemHUD)/2,0)]
@@ -42,7 +42,7 @@ desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado
                     translate (-fromIntegral(div margemHUD 2)) 0 
                               (desenhaEstado (x,y) (posX,posY) estado (distY,distX) l),
                 -- desenha no HUD qual minhoca é que está no turno de jogar
-                    translate (fromIntegral(x-margemHUD)) 0 turnoJogador
+                    translate (fromIntegral(x-margemHUD)) 20 (Text ("Turno da Minhoca"++show n)) --turnoJogador
                    ]
     where posX :: Float
           posX = -(fromIntegral (x-margemHUD)/2)
@@ -124,9 +124,7 @@ desenhaTerras (x,y) m dist dime l | ePosicaoValida (x-1,y) dime && encontraPosic
                                   | otherwise
                                         = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 0 l)
 desenhaAguas :: Posicao -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
-desenhaAguas (x,y) m dist dime l | ePosicaoValida (x-1,y) dime && encontraPosicaoMatriz1 (x-1,y) m == Agua 
-                                             = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 2 l)
-                                 | otherwise = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 2 l)
+desenhaAguas (x,y) _ dist dime l = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 2 l)
 
 desenhaPosicao :: Posicao -> (Float,Float) -> Dimensao -> Picture -> Picture
 desenhaPosicao (p1,p2) (dLinhas,dColunas) (l,c) imagem
