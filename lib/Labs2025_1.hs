@@ -26,7 +26,7 @@ data Terrenos =  Ar
                 | Musgo
                 | Lava
                 | Neve 
-                | Explosao70 | Explosao50 | Explosao30 | Explosao10
+                | Explosao
             deriving (Eq,Ord,Show,Read,Enum) 
 data Minhocas = Minhoca {posicaoMinhoca :: Maybe Posicao
                              -- | O estado de saúde da minhoca.

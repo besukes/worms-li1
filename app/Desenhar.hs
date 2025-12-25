@@ -3,13 +3,14 @@ module Desenhar where
 import Graphics.Gloss
 import Worms
 import Labs2025_1 (EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
-    Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar,Lava,Explosao70,Explosao50,Explosao30,Explosao10),
+    Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar,Lava,Explosao),
     Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
     Objetos(Barril,posicaoBarril, Disparo, posicaoDisparo, direcaoDisparo, 
                 tipoDisparo, tempoDisparo, donoDisparo),
     VidaMinhocas(Viva,Morta),TipoArma(Mina),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste))
 import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida)
 import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
+import Tarefa3Nova(Danos)
 
 
 
@@ -38,12 +39,13 @@ desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
 
 desenhaJogo :: Worms -> Picture
 desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado= _, 
-               objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n
+               objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n,
+               listaDanos = lDanos
                }
         )
         = Pictures [desenhaHUD x (fromIntegral y), 
                     translate (-(margemHUD x/2)) 0 
-                              (desenhaEstado (x,y) (posX,posY) estado (distY,distX) l),
+                              (desenhaEstado (x,y) (posX,posY) estado (distY,distX) l lDanos),
                 -- desenha no HUD qual minhoca é que está no turno de jogar
                     translate (-posX-135) (-100-posY) $ Scale 0.20 0.20 $ Color black $ Text 
                         $ "Turno da Minhoca "++show n --turnoJogador
@@ -61,9 +63,9 @@ desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado
 desenhaJogo _ = Blank
 
 
-desenhaEstado :: (Int,Int) -> (Float,Float) -> EstadoJogo -> (Float,Float) -> [Picture] -> Picture
-desenhaEstado (resX,resY) (posX,posY) estado@Estado{mapaEstado=mapa} (distY,distX) l
-    = Pictures [desenhaEstado' estado (distY,distX) (linhas,colunas) l,
+desenhaEstado :: (Int,Int) -> (Float,Float) -> EstadoJogo -> (Float,Float) -> [Picture] -> Danos -> Picture
+desenhaEstado (resX,resY) (posX,posY) estado@Estado{mapaEstado=mapa} (distY,distX) l l1
+    = Pictures [desenhaEstado' estado (distY,distX) (linhas,colunas) l l1,
                 desenhaLinhas resX posY [0..fromIntegral (linhas+1)] distY,
                 desenhaColunas resY posX [0..fromIntegral (colunas+1)] distX
                ]
@@ -76,9 +78,9 @@ desenhaColunas y posInicial l dist
     = Pictures (map (\h -> translate (posInicial + (h*dist)) 0 (colunas' y)) l ) 
 
 
-desenhaEstado' :: EstadoJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
-desenhaEstado' estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} dist dime l
-    = Pictures [desenhaMapa mapa dist dime l,
+desenhaEstado' :: EstadoJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
+desenhaEstado' estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} dist dime l l1
+    = Pictures [desenhaMapa mapa dist dime l l1,
                 desenhaMinhocas lMe 0 dist dime l estado, 
                 desenhaObjetos lOb dist dime l
                ]
@@ -108,20 +110,21 @@ desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = _ , tipoDisparo 
      = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 8 l),desenhaObjetos t dist dime l]
 desenhaObjetos _ _ _ _ = Blank
 
-desenhaMapa :: MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
-desenhaMapa m dis dime l = Pictures [desenhaTerrenos Ar m dis dime l , desenhaTerrenos Agua m dis dime l,
-                                    desenhaTerrenos Pedra m dis dime l , desenhaTerrenos Terra m dis dime  l,
-                                    desenhaTerrenos Explosao m dis dime l]
+desenhaMapa :: MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
+desenhaMapa m dis dime l l1 = Pictures [desenhaTerrenos Ar m dis dime l l1, desenhaTerrenos Agua m dis dime l l1,
+                                    desenhaTerrenos Pedra m dis dime l l1, desenhaTerrenos Terra m dis dime l l1,
+                                    desenhaTerrenos Explosao m dis dime l l1]
 
-desenhaTerrenos :: Terrenos -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
-desenhaTerrenos terreno mapa dist dime l 
+desenhaTerrenos :: Terrenos -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
+desenhaTerrenos terreno mapa dist dime l lDanos
     = case terreno of
         Ar -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 5 l)) (procuraTerrenos mapa Ar))
         Terra -> Pictures (map (\h -> desenhaTerras h mapa dist dime l) (procuraTerrenos mapa Terra))
         Agua ->  Pictures (map (\h -> desenhaAguas h mapa dist dime l) (procuraTerrenos mapa Agua))
         Pedra -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 4 l)) (procuraTerrenos mapa Pedra))
         Lava ->  Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 3 l)) (procuraTerrenos mapa Lava))
-        Explosao70 -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 37 l)) (procuraTerrenos mapa Explosao70))
+        Explosao -> Pictures ((map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 37 l)) (procuraTerrenos mapa Explosao))
+            ++ map (\(pos,danos) -> desenhaPosicao pos dist dime (Color black (Text (show danos)))) lDanos )
         _ -> Blank
 
 

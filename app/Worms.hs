@@ -1,7 +1,7 @@
 module Worms where
 import Labs2025_1
 import Graphics.Gloss (Display,Picture)
-
+import Tarefa3Nova(Danos)
 -- | Estado do jogo no Gloss.
 data Worms = Worms {estadoWorms :: EstadoJogo,
                     resolucao :: Display,
@@ -14,7 +14,8 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     tela :: EstadoTela,
                     -- para saberes a posição do mouse no ecrâ , acho q só uso no hover , para ficar bonito -- (Podemos tirar? se quiseres)
                     posrato :: (Float,Float),
-                    jogadasNoTurno :: [Jogadas]   
+                    jogadasNoTurno :: [Jogadas],
+                    listaDanos :: Danos 
                     } 
         deriving (Eq,Show)
 
