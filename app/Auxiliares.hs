@@ -126,3 +126,4 @@ removeDaLista [] _ = []
 encontraPosicao :: Minhocas -> Posicao
 encontraPosicao Minhoca{posicaoMinhoca=Nothing} = (-1,-1)
 encontraPosicao Minhoca{posicaoMinhoca=Just pos} = pos
+

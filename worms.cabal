@@ -105,6 +105,7 @@ executable worms-game
         Tarefa1Nova
         Tarefa2Nova
         Tarefa3Nova
+        Tarefa4Nova
 
     -- LANGUAGE extensions used by modules in this package.
     -- other-extensions:
