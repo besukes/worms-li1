@@ -12,11 +12,13 @@ import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
 
 
 
-margemHUD :: Int
-margemHUD = 300
+margemHUD :: Int -> Float
+margemHUD resX = 300*scaleX -- base 1280x720
+    where scaleX = fromIntegral resX/1280 
 {-desenha as linhas do mapa -}
 linhas' :: Int -> Picture
-linhas' x = Color black $ Line [(-(fromIntegral (x-margemHUD) / 2 ), 0), (fromIntegral(x - margemHUD)/2,0)]
+linhas' x = Color black $ Line [(-((fromIntegral x - margemHUD x)/2), 0), 
+                                ((fromIntegral x - margemHUD x)/2, 0)]
 {-desenha as colunas do mapa -}
 colunas' :: Int -> Picture
 colunas' y =  Color black $ Line [(0, fromIntegral y / 2), (0, -(fromIntegral y / 2))]
@@ -38,21 +40,21 @@ desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado
                objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n
                }
         )
-        = Pictures [desenhaHUD (fromIntegral x) (fromIntegral y), 
-                    translate (-fromIntegral(div margemHUD 2)) 0 
+        = Pictures [desenhaHUD x (fromIntegral y), 
+                    translate (-(margemHUD x/2)) 0 
                               (desenhaEstado (x,y) (posX,posY) estado (distY,distX) l),
                 -- desenha no HUD qual minhoca é que está no turno de jogar
                     translate (-posX-135) (-100-posY) $ Scale 0.20 0.20 $ Color black $ Text 
                         $ "Turno da Minhoca "++show n --turnoJogador
                    ]
     where posX :: Float
-          posX = -(fromIntegral (x-margemHUD)/2)
+          posX = -((fromIntegral x - margemHUD x)/2)
           posY :: Float
           posY = -(fromIntegral y/2)
           distY :: Float
           distY = fromIntegral y / fromIntegral(u1+1)
           distX :: Float
-          distX = (fromIntegral x-fromIntegral margemHUD) / fromIntegral(u2+1)
+          distX = (fromIntegral x - margemHUD x) / fromIntegral(u2+1)
           (u1,u2) = dimensaoMatriz mapa
           turnoJogador = encontraIndiceLista1 (36+n) l
 desenhaJogo _ = Blank
@@ -139,16 +141,16 @@ desenhaPosicao (p1,p2) (dLinhas,dColunas) (l,c) imagem
               difY = div l 2 - p1
 
 
-desenhaHUD :: Float -> Float -> Picture
+desenhaHUD :: Int -> Float -> Picture
 desenhaHUD larguraTotal alturaTotal = 
     let
        -- pega na metade positiva do ecra e sutrai os pixeis que queremos 
-        posicaoCentroX = (larguraTotal-margemDireita) / 2
+        posicaoCentroX = (fromIntegral larguraTotal - margemDireita) / 2
         -- background do hud , cor e rtngulo
         hudBackground = Color (light (light blue)) (rectangleSolid margemDireita alturaTotal)
     in
         translate posicaoCentroX 0 hudBackground
-            where margemDireita = fromIntegral margemHUD
+            where margemDireita = margemHUD larguraTotal
 
 desenhaMenuInicial :: Worms -> Picture
 desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
