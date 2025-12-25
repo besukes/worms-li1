@@ -6,14 +6,14 @@ import Labs2025_1 (EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado)
     Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar),Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
     Objetos(Barril,posicaoBarril, Disparo, posicaoDisparo, direcaoDisparo, 
                 tipoDisparo, tempoDisparo, donoDisparo),
-    VidaMinhocas(Viva,Morta),TipoArma(Mina),movePosicao,Direcao(Sul,Nordeste,Norte,Sul,Este,Oeste,Sudoeste,Sudeste))
+    VidaMinhocas(Viva,Morta),TipoArma(Mina),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste))
 import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida)
 import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
 
 
 
 margemHUD :: Int
-margemHUD = 200
+margemHUD = 400
 {-desenha as linhas do mapa -}
 linhas' :: Int -> Picture
 linhas' x = Color black $ Line [(-(fromIntegral (x-margemHUD) / 2 ), 0), (fromIntegral(x - margemHUD)/2,0)]
@@ -35,11 +35,13 @@ desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
 
 desenhaJogo :: Worms -> Picture
 desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado= _, 
-               objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l
+               objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n
                }
         )
         = Pictures [desenhaHUD (fromIntegral x) (fromIntegral y), 
-                    translate (-100) 0 (desenhaEstado (x,y) (posX,posY) estado (distY,distX) l)
+                    translate (-fromIntegral(div margemHUD 2)) 0 
+                              (desenhaEstado (x,y) (posX,posY) estado (distY,distX) l),
+                    translate (fromIntegral(x-margemHUD)) 0 turnoJogador
                    ]
     where posX :: Float
           posX = -(fromIntegral (x-margemHUD)/2)
@@ -50,6 +52,7 @@ desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado
           distX :: Float
           distX = (fromIntegral x-fromIntegral margemHUD) / fromIntegral(u2+1)
           (u1,u2) = dimensaoMatriz mapa
+          turnoJogador = encontraIndiceLista1 (36+n) l
 desenhaJogo _ = Blank
 
 
@@ -69,7 +72,7 @@ desenhaColunas y posInicial l dist
 
 
 desenhaEstado' :: EstadoJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
-desenhaEstado' (estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa}) dist dime l
+desenhaEstado' estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} dist dime l
     = Pictures [desenhaMapa mapa dist dime l,
                 desenhaMinhocas lMe 0 dist dime l estado, 
                 desenhaObjetos lOb dist dime l
@@ -151,8 +154,8 @@ desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWind
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 23 imgs)) (0,0) (mx,my) (400*escalaX) (132*escalaY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 24 imgs)) (0,-132*escalaY) (mx,my) (420*escalaX) (132*escalaY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 25 imgs)) (0,-264*escalaY) (mx,my) (400*escalaX) (132*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 24 imgs)) (0,-(132*escalaY)) (mx,my) (420*escalaX) (132*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 25 imgs)) (0,-(264*escalaY)) (mx,my) (400*escalaX) (132*escalaY)
       , rectitulo (encontraIndiceLista1 22 imgs) (0,300) (floatX,floatY)
       
       ]
@@ -168,10 +171,10 @@ desenhaMenuJogo :: Worms -> Picture
 desenhaMenuJogo (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 18 imgs)) (-350*escalaX,0) (mx,my) (400*escalaX) (132*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 18 imgs)) (-(350*escalaX),0) (mx,my) (400*escalaX) (132*escalaY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 19 imgs)) (350*escalaX,0) (mx,my) (400*escalaX) (132*escalaY)
       , rectitulo (encontraIndiceLista1 20 imgs) (0,300) (floatX,floatY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-450*escalaY) (mx,my) (160*escalaX) (132*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
       
       ]
     where floatX = fromIntegral x
@@ -185,7 +188,7 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , rectitulo (encontraIndiceLista1 2 imgs) (0,300) (floatX,floatY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-450*escalaY) (mx,my) (160*escalaX) (132*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y
@@ -198,7 +201,7 @@ desenhaMenuCreditos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWin
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , rectitulo (encontraIndiceLista1 3 imgs) (0,300) (floatX,floatY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-450*escalaY) (mx,my) (160*escalaX) (132*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
       ]
         where floatX = fromIntegral x
               floatY = fromIntegral y
