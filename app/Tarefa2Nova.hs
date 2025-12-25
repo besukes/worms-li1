@@ -46,119 +46,135 @@ Apesar do haskell considerar a "Just Minhoca" (que se encontra no where desta fu
 aplicaJogada :: NumMinhoca -> Jogadas -> EstadoJogo -> EstadoJogo
 aplicaJogada iM jogada@(Dispara  arma  dir) estado@Estado{objetosEstado = objetos,minhocasEstado = minhocas , mapaEstado = mapa}
     | verificacao = case arma of
-        Jetpack -> Estado{objetosEstado = objetos ,minhocasEstado = funcaoJetpack iM minhocas, mapaEstado = mapa}
+        Jetpack -> Estado{objetosEstado = objetos ,minhocasEstado = funcaoJetpack iM minhocas, 
+                          mapaEstado = mapa}
 ---------------------------------------------------------------------------------------------------------------------------------------------
         Escavadora -> funcaoEscavadora iM minhocas
 ---------------------------------------------------------------------------------------------------------------------------------
-        Dinamite -> if not eposvalida then Estado{objetosEstado =objetos
-                                            ,minhocasEstado = atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j)
-                                    ,jetpackMinhoca = m1,escavadoraMinhoca =m2, dinamiteMinhoca =m3-1 ,minaMinhoca = m4,bazucaMinhoca = m5}) minhocas
-                                            ,mapaEstado = mapa}
+        Dinamite -> if not eposvalida then 
+                    Estado{objetosEstado =objetos,minhocasEstado 
+                        = atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j)
+                            ,jetpackMinhoca = m1,escavadoraMinhoca =m2, dinamiteMinhoca =m3-1
+                            ,minaMinhoca = m4,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7
+                            ,pocaoMinhoca=m8,direcaoMinhoca=direction}) minhocas
+                        ,mapaEstado = mapa}
                     else adicionaObjeto (Disparo{posicaoDisparo = calculaPosObjeto poslivre (i,j) moverPos,tempoDisparo = Just 4
                                                 ,tipoDisparo = Dinamite,direcaoDisparo = dir , donoDisparo =iM}) 
                                         (Estado{objetosEstado =objetos
-                                                ,minhocasEstado = atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j)
-                                                                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
-                                                                        dinamiteMinhoca =m3-1 ,minaMinhoca = m4,bazucaMinhoca = m5}) minhocas
+                                                ,minhocasEstado = 
+                            atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j)
+                                ,jetpackMinhoca = m1,escavadoraMinhoca =m2
+                                ,dinamiteMinhoca =m3-1 ,minaMinhoca = m4,bazucaMinhoca = m5
+                                ,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,direcaoMinhoca=direction}) minhocas
                                                 , mapaEstado = mapa})
 ------------------------------------------------------------------------------------------------------------------------------------
-        Mina -> if not eposvalida then Estado{objetosEstado =objetos
-                                        ,minhocasEstado = atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just(i,j)
-                                 ,jetpackMinhoca = m1,escavadoraMinhoca =m2, dinamiteMinhoca =m3 ,minaMinhoca = m4-1,bazucaMinhoca = m5}) minhocas
-                                        ,mapaEstado = mapa}
-                            else adicionaObjeto (Disparo{posicaoDisparo = calculaPosObjeto poslivre (i,j) moverPos,tempoDisparo = Nothing
-                                                            ,tipoDisparo = Mina,direcaoDisparo = dir , donoDisparo =iM}) 
-                                                    (Estado{objetosEstado =objetos
-                                                    ,minhocasEstado = atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just(i,j)
-                                                                                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
-                                                                                    dinamiteMinhoca =m3 ,minaMinhoca = m4-1,bazucaMinhoca = m5}) minhocas
-                                                    , mapaEstado = mapa})
+        Mina -> if not eposvalida then 
+                Estado{objetosEstado =objetos,minhocasEstado = 
+                        atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just(i,j)
+                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2, dinamiteMinhoca =m3 ,minaMinhoca = m4-1
+                        ,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8
+                        ,direcaoMinhoca=direction}) minhocas
+                    ,mapaEstado = mapa}
+                else adicionaObjeto (Disparo{posicaoDisparo = calculaPosObjeto poslivre (i,j) moverPos
+                        ,tempoDisparo = Nothing,tipoDisparo = Mina,direcaoDisparo = dir , donoDisparo =iM}) 
+                                    (Estado{objetosEstado =objetos,minhocasEstado = atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just(i,j)
+                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 ,minaMinhoca = m4-1
+                        ,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8
+                        ,direcaoMinhoca=direction}) minhocas
+                    , mapaEstado = mapa})
 -----------------------------------------------------------------------------------------------------------------------------------------------
-        Bazuca ->   if eposvalida then
-                            adicionaObjeto (Disparo{posicaoDisparo = movePosicao dir (i,j),tempoDisparo = Nothing
-                                                    ,tipoDisparo = Bazuca,direcaoDisparo = dir , donoDisparo =iM}) 
-                                        (Estado{objetosEstado =objetos
-                                            ,minhocasEstado = atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j)
-                                                            ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
-                                                            dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5-1}) minhocas
-                                                    , mapaEstado = mapa})
-                    else Estado{objetosEstado =objetos
-                                ,minhocasEstado = atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j)
-                            ,jetpackMinhoca = m1,escavadoraMinhoca =m2, dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5-1}) minhocas
-                                , mapaEstado = mapa}
+        Bazuca -> if eposvalida then
+                    adicionaObjeto (Disparo{posicaoDisparo = movePosicao dir (i,j),tempoDisparo = Nothing
+                        ,tipoDisparo = Bazuca,direcaoDisparo = dir , donoDisparo =iM}) 
+                                    (Estado{objetosEstado =objetos,minhocasEstado = 
+                    atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j)
+                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 ,minaMinhoca = m4
+                        ,bazucaMinhoca = m5-1,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8
+                        ,direcaoMinhoca=direction}) minhocas
+                    , mapaEstado = mapa})
+                  else Estado{objetosEstado =objetos,minhocasEstado = 
+                        atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j)
+                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2, dinamiteMinhoca =m3 ,minaMinhoca = m4
+                        ,bazucaMinhoca = m5-1,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8
+                        ,direcaoMinhoca=direction}) minhocas
+                            ,mapaEstado = mapa}
+        _ -> estado
 -------------------------------------------------------------------------------------------------------------------------------
     | otherwise = estado
-            where verificacao = testaMinhocasObjetos iM jogada (encontraIndiceLista iM minhocas) objetos
-                  Just Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j) 
-                                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 
-                                        ,minaMinhoca = m4,bazucaMinhoca = m5} 
+    where verificacao = testaMinhocasObjetos iM jogada (encontraIndiceLista iM minhocas) objetos
+          Just Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j) 
+                    ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 ,minaMinhoca = m4,
+                    bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,direcaoMinhoca=direction} 
                                         = encontraIndiceLista iM minhocas
                 
-                  dimensao = dimensaoMatriz mapa
-                  moverPos = movePosicao dir (i,j)
-                  eposvalida = ePosicaoValida moverPos dimensao
-                  poslivre = ePosicaoEstadoLivre moverPos estado
-                  naoNaAgua = encontraPosicaoMatriz1 moverPos mapa /= Agua
-                  funcaoJetpack :: NumMinhoca->[Minhocas] -> [Minhocas]
-                  funcaoJetpack n l
-                    | not eposvalida
-                        = atualizaIndiceLista n (Minhoca{vidaMinhoca = Morta ,posicaoMinhoca = Nothing
-                                                ,jetpackMinhoca = m1-1,escavadoraMinhoca =m2,
-                                                dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}) l
-                    | otherwise =  atualizaIndiceLista n (Minhoca{vidaMinhoca = calculaVida naoNaAgua (Viva k)
-                                                                ,posicaoMinhoca = Just (calculaPosObjeto poslivre (i,j) moverPos)
-                                                                ,jetpackMinhoca = m1-1,escavadoraMinhoca =m2
-                                                                ,dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}) l
-                  funcaoEscavadora :: NumMinhoca -> [Minhocas] -> EstadoJogo
-                  funcaoEscavadora n minhocasLista
-                        | eposvalida
-                            = if not(ePosicaoEstadoLivre (i+1,j) estado)
-                                then if eTerrenoDestrutivel(encontraPosicaoMatriz1 moverPos mapa)
-                                     then Estado{objetosEstado = objetos 
-                                            ,minhocasEstado = 
-                                            atualizaIndiceLista n (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just moverPos
-                                            ,jetpackMinhoca = m1,escavadoraMinhoca =m2-1
-                                            ,dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}) minhocasLista
+          dimensao = dimensaoMatriz mapa
+          moverPos = movePosicao dir (i,j)
+          eposvalida = ePosicaoValida moverPos dimensao
+          poslivre = ePosicaoEstadoLivre moverPos estado
+          naoNaAgua = encontraPosicaoMatriz1 moverPos mapa /= Agua
+          funcaoJetpack :: NumMinhoca->[Minhocas] -> [Minhocas]
+          funcaoJetpack n l
+            | not eposvalida
+                = atualizaIndiceLista n (Minhoca{vidaMinhoca = Morta ,posicaoMinhoca = Nothing
+                            ,jetpackMinhoca = m1-1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 ,minaMinhoca = m4
+                            ,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8
+                            ,direcaoMinhoca=direction}) l
+            | otherwise =  atualizaIndiceLista n (Minhoca{vidaMinhoca = calculaVida naoNaAgua (Viva k)
+                        ,posicaoMinhoca = Just (calculaPosObjeto poslivre (i,j) moverPos)
+                        ,jetpackMinhoca = m1-1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 ,minaMinhoca = m4
+                        ,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,direcaoMinhoca=direction}) l
+          funcaoEscavadora :: NumMinhoca -> [Minhocas] -> EstadoJogo
+          funcaoEscavadora n minhocasLista
+                | eposvalida
+                    = if not(ePosicaoEstadoLivre (i+1,j) estado)
+                        then if eTerrenoDestrutivel(encontraPosicaoMatriz1 moverPos mapa) then
+                            Estado{objetosEstado = objetos ,minhocasEstado = 
+                                atualizaIndiceLista n (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just moverPos
+                                ,jetpackMinhoca = m1,escavadoraMinhoca =m2-1,dinamiteMinhoca =m3 
+                                ,minaMinhoca = m4,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8
+                                ,direcaoMinhoca=direction}) minhocasLista
                                     , mapaEstado = destroiPosicao moverPos mapa}
-                                    else if poslivre then 
-                                            if naoNaAgua then
-                                                Estado{objetosEstado = objetos 
-                                                    ,minhocasEstado = 
-                                                atualizaIndiceLista n (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just moverPos
+                            else if poslivre then 
+                                    if naoNaAgua then
+                                        Estado{objetosEstado = objetos ,minhocasEstado = 
+                                            atualizaIndiceLista n (Minhoca{vidaMinhoca = Viva k 
+                                            ,posicaoMinhoca = Just moverPos,jetpackMinhoca = m1
+                                            ,escavadoraMinhoca =m2-1,dinamiteMinhoca =m3 ,minaMinhoca = m4
+                                            ,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8
+                                            ,direcaoMinhoca=direction}) minhocasLista
+                                                , mapaEstado = mapa}
+                                    else Estado{objetosEstado = objetos ,minhocasEstado = 
+                                            atualizaIndiceLista n (Minhoca{vidaMinhoca = Morta ,posicaoMinhoca = Just moverPos
                                                 ,jetpackMinhoca = m1,escavadoraMinhoca =m2-1
-                                                ,dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}) minhocasLista
+                                                ,dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5
+                                                ,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8
+                                                ,direcaoMinhoca=direction}) minhocasLista
                                                     , mapaEstado = mapa}
-                                            else
-                                                 Estado{objetosEstado = objetos 
-                                                    ,minhocasEstado = 
-                                                atualizaIndiceLista n (Minhoca{vidaMinhoca = Morta ,posicaoMinhoca = Just moverPos
-                                                ,jetpackMinhoca = m1,escavadoraMinhoca =m2-1
-                                                ,dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}) minhocasLista
-                                                    , mapaEstado = mapa}
-                                        else Estado{objetosEstado = objetos 
-                                        ,minhocasEstado = 
+                                else Estado{objetosEstado = objetos ,minhocasEstado = 
                                      atualizaIndiceLista n (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j)
                                     ,jetpackMinhoca = m1,escavadoraMinhoca =m2-1
-                                    ,dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}) minhocasLista
+                                    ,dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5
+                                    ,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8
+                                    ,direcaoMinhoca=direction}) minhocasLista
                                         , mapaEstado = mapa}
-                            else  Estado{objetosEstado = objetos 
-                                        ,minhocasEstado = 
-                                     atualizaIndiceLista n (Minhoca{vidaMinhoca = Viva k,posicaoMinhoca = Just (i,j)
-                                    ,jetpackMinhoca = m1,escavadoraMinhoca =m2-1
-                                    ,dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}) minhocasLista
+                     else Estado{objetosEstado = objetos ,minhocasEstado = 
+                            atualizaIndiceLista n (Minhoca{vidaMinhoca = Viva k,posicaoMinhoca = Just (i,j)
+                            ,jetpackMinhoca = m1,escavadoraMinhoca =m2-1,dinamiteMinhoca =m3 ,minaMinhoca = m4
+                            ,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,direcaoMinhoca=direction}) minhocasLista
                                         , mapaEstado = mapa}
-                        | otherwise =   if not(estaNoAr mapa (i,j)) || not(testaBarril (i+1,j) objetos)
-                                            then Estado{objetosEstado = objetos 
-                                                        ,minhocasEstado = atualizaIndiceLista n (Minhoca{vidaMinhoca = Morta,posicaoMinhoca = Nothing
-                                                    ,jetpackMinhoca = m1,escavadoraMinhoca =m2-1
-                                                    ,dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}) minhocasLista
-                                                        , mapaEstado = mapa}
-                                        else Estado{objetosEstado = objetos 
-                                                    ,minhocasEstado = 
-                                                atualizaIndiceLista n (Minhoca{vidaMinhoca = Viva k,posicaoMinhoca = Just (i,j)
-                                                ,jetpackMinhoca = m1,escavadoraMinhoca =m2-1
-                                                ,dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5}) minhocasLista
-                                                    , mapaEstado = mapa}
+                | otherwise = if not(estaNoAr mapa (i,j)) || not(testaBarril (i+1,j) objetos) then 
+                                Estado{objetosEstado = objetos ,minhocasEstado = 
+                        atualizaIndiceLista n (Minhoca{vidaMinhoca = Morta,posicaoMinhoca = Nothing
+                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2-1,dinamiteMinhoca =m3 ,minaMinhoca = m4
+                        ,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8
+                        ,direcaoMinhoca=direction}) minhocasLista
+                                        , mapaEstado = mapa}
+                              else Estado{objetosEstado = objetos ,minhocasEstado = 
+                        atualizaIndiceLista n (Minhoca{vidaMinhoca = Viva k,posicaoMinhoca = Just (i,j)
+                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2-1,dinamiteMinhoca =m3 ,minaMinhoca = m4
+                        ,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8
+                        ,direcaoMinhoca=direction}) minhocasLista
+                                            , mapaEstado = mapa}
 aplicaJogada _ _ _ = error "impossivel"
 {- |calculaPosObjeto| Função que verifica se é possível fazer a movimentação de um objeto para a sua próxima posição, caso contrário permanece na mesma-}
 calculaPosObjeto :: Bool -> Posicao -> Posicao -> Posicao

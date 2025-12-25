@@ -3,7 +3,8 @@ module Desenhar where
 import Graphics.Gloss
 import Worms
 import Labs2025_1 (EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
-    Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar,Lava),Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
+    Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar,Lava,Explosao70,Explosao50,Explosao30,Explosao10),
+    Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
     Objetos(Barril,posicaoBarril, Disparo, posicaoDisparo, direcaoDisparo, 
                 tipoDisparo, tempoDisparo, donoDisparo),
     VidaMinhocas(Viva,Morta),TipoArma(Mina),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste))
@@ -109,7 +110,8 @@ desenhaObjetos _ _ _ _ = Blank
 
 desenhaMapa :: MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaMapa m dis dime l = Pictures [desenhaTerrenos Ar m dis dime l , desenhaTerrenos Agua m dis dime l,
-                                    desenhaTerrenos Pedra m dis dime l , desenhaTerrenos Terra m dis dime  l]
+                                    desenhaTerrenos Pedra m dis dime l , desenhaTerrenos Terra m dis dime  l,
+                                    desenhaTerrenos Explosao m dis dime l]
 
 desenhaTerrenos :: Terrenos -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaTerrenos terreno mapa dist dime l 
@@ -119,7 +121,9 @@ desenhaTerrenos terreno mapa dist dime l
         Agua ->  Pictures (map (\h -> desenhaAguas h mapa dist dime l) (procuraTerrenos mapa Agua))
         Pedra -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 4 l)) (procuraTerrenos mapa Pedra))
         Lava ->  Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 3 l)) (procuraTerrenos mapa Lava))
+        Explosao70 -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 37 l)) (procuraTerrenos mapa Explosao70))
         _ -> Blank
+
 
 desenhaTerras :: Posicao -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaTerras (x,y) m dist dime l | ePosicaoValida (x-1,y) dime && encontraPosicaoMatriz1 (x-1,y) m == Ar 
