@@ -19,6 +19,7 @@ reageTempo n it@Worms{tela=PVP} = let t = tempo it + n
   in if t >= 0.5
      then aplicaAvanca it {tempo = 0}
      else it {tempo = t}
+reageTempo n it = it
  
 avancaBot :: Worms -> Worms
 avancaBot w@Worms {jogador = 0} = aplicaAvanca w
