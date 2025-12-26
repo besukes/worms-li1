@@ -27,12 +27,20 @@ atualizaDirecaoMinhoca dir Minhoca{posicaoMinhoca= pos,vidaMinhoca=vida,dinamite
               laserMinhoca=m6,pocaoMinhoca=m7,nuke=m8,direcaoMinhoca=dir}
 
 reageEventos :: Event -> Worms -> Worms
-reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = Bots , arma = AndarJ } = w { tela = Bots , arma = BazucaJ }
-reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = Bots , arma = BazucaJ } = w { tela = Bots , arma = DinamiteJ }
-reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = Bots , arma = DinamiteJ } = w { tela = Bots , arma = MinaJ }
-reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = Bots , arma = MinaJ } = w { tela = Bots , arma = JetpackJ }
-reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = Bots , arma = JetpackJ } = w { tela = Bots , arma = EscavadoraJ }
-reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = Bots , arma = EscavadoraJ } = w { tela = Bots , arma = AndarJ }
+reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = Bots , arma = armaAtual ,jogador=n} 
+    = novoWorms 
+        where novoWorms = if n==0 then w {tela=Bots,arma=trocaArma,jogador=n} else w
+              trocaArma = case armaAtual of 
+                            AndarJ -> BazucaJ
+                            BazucaJ -> DinamiteJ
+                            DinamiteJ -> MinaJ
+                            MinaJ -> LaserJ 
+                            LaserJ -> NukeJ
+                            NukeJ -> JetpackJ
+                            JetpackJ -> EscavadoraJ
+                            EscavadoraJ -> PocaoCura
+                            PocaoCura -> AndarJ
+      
 
 
 -- Este eventMotion é para saber a posição do rato na tela , mais uma vez , é para ficar bonito , podemos tirar

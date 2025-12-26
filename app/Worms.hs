@@ -22,7 +22,9 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
 
 data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots deriving (Eq,Show)
 
-data TipoJogada = AndarJ | BazucaJ | DinamiteJ | MinaJ | JetpackJ | EscavadoraJ deriving (Eq,Show)
+data TipoJogada = AndarJ | BazucaJ | DinamiteJ | MinaJ | LaserJ | NukeJ 
+                | JetpackJ | EscavadoraJ | PocaoCura 
+        deriving (Eq,Show)
 
 
 testado :: Worms -> EstadoJogo
