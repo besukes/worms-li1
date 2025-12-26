@@ -6,6 +6,7 @@ import Worms
 import Labs2025_1
 import Auxiliares
 import Desenhar 
+import Tarefa4Nova(temMunicao)
 
 podeJogar :: Maybe Minhocas -> (Minhocas,Bool)
 podeJogar Nothing = (Minhoca{posicaoMinhoca= Just (-1,-1),vidaMinhoca=Morta,dinamiteMinhoca=0,bazucaMinhoca=0,
@@ -27,9 +28,12 @@ atualizaDirecaoMinhoca dir Minhoca{posicaoMinhoca= pos,vidaMinhoca=vida,dinamite
               laserMinhoca=m6,pocaoMinhoca=m7,nuke=m8,direcaoMinhoca=dir}
 
 reageEventos :: Event -> Worms -> Worms
-reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = Bots , arma = armaAtual ,jogador=n} 
-    = novoWorms 
-        where novoWorms = if n==0 then w {tela=Bots,arma=trocaArma,jogador=n} else w
+reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = armaAtual ,jogador=n} 
+    = case tl of 
+        Bots ->  novoWorms
+        PVP -> w {tela=tl,tipoJogada=trocaArma,jogador=n}
+        _ -> w
+        where novoWorms = if n==0 then w {tela=Bots,tipoJogada=trocaArma,jogador=n} else w
               trocaArma = case armaAtual of 
                             AndarJ -> BazucaJ
                             BazucaJ -> DinamiteJ
@@ -63,40 +67,55 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
 --Esta função Eventkey M2 up é para quando clicas , se estiveres com o rato no botão , abres o modo de jogo--
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuJogo , resolucao = InWindow _ (x,y) _ , arma = _}) 
-    | dentrodoBotao (-(350*escalaX),0) (mx,my) (400*escalaX) (132*escalaY) = ws { tela = PVP , arma = AndarJ }       
-    | dentrodoBotao (350*escalaX,0)  (mx,my) (400*escalaX) (132*escalaY) = ws { tela = Bots , arma = AndarJ }  
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuJogo , resolucao = InWindow _ (x,y) _ , tipoJogada = _}) 
+    | dentrodoBotao (-(350*escalaX),0) (mx,my) (400*escalaX) (132*escalaY) = ws { tela = PVP , tipoJogada = AndarJ }       
+    | dentrodoBotao (350*escalaX,0)  (mx,my) (400*escalaX) (132*escalaY) = ws { tela = Bots , tipoJogada = AndarJ }  
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
+
 reageEventos (EventKey (Char d) Down _ _) 
-    w@(Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-        framerate = fr,imagens = l,jogador = n , tempo = temp,turno=t , tela=te , 
-        posrato = (x,y),jogadasNoTurno = jogadas ,listaDanos=lDanos , arma = AndarJ}) 
-            | elem d lChar && podeJogarMinhoca && ePosicaoEstadoLivre novaPos estado
-                && not(ePosicaoEstadoLivre posAbaixo estado) && ePosicaoValida posAbaixo (dimensaoMatriz mapa) = 
-                        Worms {estadoWorms = Estado{minhocasEstado=novaLista,objetosEstado=lOb,mapaEstado=mapa} ,resolucao = res,
-                            framerate = fr,imagens = l,jogador = n , tempo = temp,turno=t , 
-                            tela=te , posrato = (x,y),jogadasNoTurno = Move dir:jogadas,
-                            listaDanos=lDanos, arma = AndarJ}
-            | otherwise = w
-                        where novaPos = movePosicao dir (encontraPosicao minhoca)
-                              posAbaixo = movePosicao Sul pos
-                              pos = encontraPosicao minhoca
-                              (minhoca,podeJogarMinhoca) = podeJogar (encontraIndiceLista n lMe)
-                              dir :: Direcao = case d of
-                                                  'w' -> Norte
-                                                  'a' -> Oeste
-                                                  'd' -> Este
-                                                  'q' -> Noroeste
-                                                  'e' -> Nordeste
-                                                  'z' -> Sudoeste
-                                                  _ -> Sudeste
-                              lChar = ['w','a','d','q','e','z','c',
-                                       'W','A','D','Q','E','Z','C']
-                              novaLista = atualizaIndiceLista n novaMinhoca lMe
-                              novaMinhoca = atualizaDirecaoMinhoca dir minhoca
+    w@(Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa},
+    jogador = n ,jogadasNoTurno = jogadas, tipoJogada = funcao}) 
+        | not podeJogarMinhoca = w {jogador = if n+1== length lMe then 0 else n+1}
+        | elem d lChar && podeJogarMinhoca && ePosicaoEstadoLivre novaPos estado && funcao==AndarJ
+        && not(ePosicaoEstadoLivre posAbaixo estado) && ePosicaoValida posAbaixo (dimensaoMatriz mapa) 
+            = w {estadoWorms = Estado{minhocasEstado=novaLista,objetosEstado=lOb,mapaEstado=mapa} ,
+                  jogadasNoTurno = Move dir:jogadas,tipoJogada = funcao}
+        | elem d lChar && temDisparo = 
+            w {estadoWorms = Estado{minhocasEstado=novaLista,objetosEstado=lOb,
+                mapaEstado=mapa} ,jogadasNoTurno = Dispara armaAtual dir:jogadas,tipoJogada = funcao}
+        | otherwise = w
+            where novaPos = movePosicao dir pos
+                  posAbaixo = movePosicao Sul pos
+                  pos = encontraPosicao minhoca
+                  (temDisparo,armaAtual) 
+                    = case funcao of
+                        AndarJ -> (False,Bazuca)
+                        BazucaJ -> (temMunicao minhoca Bazuca,Bazuca)
+                        MinaJ -> (temMunicao minhoca Mina,Mina)
+                        JetpackJ -> (temMunicao minhoca Jetpack && ePosicaoEstadoLivre novaPos estado
+                                    ,Jetpack)
+                        EscavadoraJ -> (temMunicao minhoca Escavadora
+                            && not(ePosicaoEstadoLivre posAbaixo estado) ,Escavadora)
+                        DinamiteJ -> (temMunicao minhoca Dinamite,Dinamite)
+                        LaserJ -> (temMunicao minhoca Laser,Laser)
+                        PocaoCura -> (temMunicao minhoca Pocao,Pocao)
+                        NukeJ -> (temMunicao minhoca Nuke,Nuke)
+                  (minhoca,podeJogarMinhoca) = podeJogar (encontraIndiceLista n lMe)
+                  dir :: Direcao = case d of
+                                    'w' -> Norte
+                                    'a' -> Oeste
+                                    'd' -> Este
+                                    'q' -> Noroeste
+                                    'e' -> Nordeste
+                                    'z' -> Sudoeste
+                                    _ -> Sudeste
+                  lChar = ['w','a','d','q','e','z','c',
+                            'W','A','D','Q','E','Z','C']
+                  novaLista = atualizaIndiceLista n novaMinhoca lMe
+                  novaMinhoca = atualizaDirecaoMinhoca dir minhoca
 reageEventos _ e = e
 
 

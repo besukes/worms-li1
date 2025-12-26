@@ -6,7 +6,7 @@ import Labs2025_1 (EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado)
     Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar,Lava,Explosao),
     Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
     Objetos(Barril,posicaoBarril, Disparo, posicaoDisparo, direcaoDisparo, 
-                tipoDisparo, tempoDisparo, donoDisparo),
+                tipoDisparo),
     VidaMinhocas(Viva,Morta),TipoArma(Mina,Bazuca),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste,Oeste,Noroeste,Sudoeste,Norte))
 import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida)
 import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
@@ -40,7 +40,7 @@ desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
 desenhaJogo :: Worms -> Picture
 desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado= _, 
                objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n,
-               listaDanos = lDanos , arma = armaEscolhida
+               listaDanos = lDanos , tipoJogada = armaEscolhida
                }
         )
         = Pictures [desenhaHUD x (fromIntegral y), 
@@ -129,8 +129,8 @@ calculaRotacao Sudoeste = -225 --(-225)
 
 desenhaObjetos :: [Objetos] -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaObjetos (Barril{posicaoBarril=pos}:t) dist dime l = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 9 l),desenhaObjetos t dist dime l]
-desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = dir , tipoDisparo = Mina}:t) dist dime l 
-    = Pictures [desenhaPosicao pos dist dime (Rotate (calculaRotacao dir) (encontraIndiceLista1 8 l))
+desenhaObjetos (Disparo{posicaoDisparo = pos , tipoDisparo = Mina}:t) dist dime l 
+    = Pictures [desenhaPosicao pos dist dime  (encontraIndiceLista1 8 l)
                 ,desenhaObjetos t dist dime l]
 desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = dir , tipoDisparo = Bazuca}:t) dist dime l
     = Pictures [desenhaPosicao pos dist dime (Rotate (calculaRotacao dir) (encontraIndiceLista1 38 l))

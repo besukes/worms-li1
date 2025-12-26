@@ -31,19 +31,20 @@ reageTempo n it@Worms{tela=PVP,estadoWorms = Estado{mapaEstado= m,objetosEstado=
 reageTempo n it = it
 
 atualizaMapaComExplosao :: MapaJogo -> [Posicao] -> MapaJogo
-atualizaMapaComExplosao m l = foldl (\ mapa h -> atualizaPosicaoMatriz1 h Ar mapa) m l
+atualizaMapaComExplosao = foldl (\ mapa h -> atualizaPosicaoMatriz1 h Ar mapa)
  
 avancaBot :: Worms -> Worms
 avancaBot w@Worms {jogador = 0} = aplicaAvanca w
 avancaBot w@Worms{estadoWorms = estado@Estado{mapaEstado=m,minhocasEstado=lMe,objetosEstado=o} ,resolucao = res
                 ,framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur, tela=te, posrato = (x,y)
-                ,jogadasNoTurno = lista,listaDanos = lDanos , arma = armaEscolhida}
-        | tur == 0 = Worms {estadoWorms = efetuaJogada n jogada novoEstado ,resolucao = res,framerate = fr,imagens = l
-                  ,jogador = novoJogador , tempo = temp,turno=2, tela=te, posrato = (x,y),jogadasNoTurno = [],
-                  listaDanos= listaDanosCausados , arma = armaEscolhida} 
+                ,jogadasNoTurno = lista,listaDanos = lDanos , tipoJogada = armaEscolhida}
+        | tur == 0 = Worms {estadoWorms = efetuaJogada n jogada novoEstado ,resolucao = res,framerate = fr
+                    ,imagens = l,jogador = novoJogador , tempo = temp,turno=2, tela=te, posrato = (x,y)
+                    ,jogadasNoTurno = [],listaDanos= listaDanosCausados , tipoJogada = armaEscolhida} 
         | otherwise = Worms{estadoWorms = efetuaJogada n jogada novoEstado ,resolucao = res,
                           framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur-1, tela=te, 
-                          posrato = (x,y),jogadasNoTurno = [],listaDanos = listaDanosCausados, arma = armaEscolhida}
+                          posrato = (x,y),jogadasNoTurno = [jogada],listaDanos = listaDanosCausados, 
+                          tipoJogada = armaEscolhida}
     where (_,jogada) = jogadaTatica 0 novoEstado1
           novoEstado1 = Estado{mapaEstado=novoMapa,objetosEstado=[],minhocasEstado= [encontraIndiceLista1 n lMe]}
           novoMapa = atualizaMapa (removeDaLista lMe n) m
@@ -66,15 +67,16 @@ atualizaMapa (Minhoca{posicaoMinhoca=Just pos}:t) m
 aplicaAvanca :: Worms -> Worms
 aplicaAvanca Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=ob} ,resolucao = res,
                    framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur, tela=te, posrato = (x,y),
-                   jogadasNoTurno = (h:t),listaDanos = lDanos, arma = armaEscolhida}
+                   jogadasNoTurno = (h:t),listaDanos = lDanos, tipoJogada = armaEscolhida}
 -------------------------------------------------------------------------------------------------------------------
     | tur == 0 = Worms {estadoWorms = efetuaJogada n h novoEstado ,resolucao = res,framerate = fr,imagens = l
                   ,jogador = novoJogador , tempo = temp,turno=2, tela=te, posrato = (x,y),jogadasNoTurno = [],
-                  listaDanos= listaDanosCausados, arma = armaEscolhida} 
+                  listaDanos= listaDanosCausados, tipoJogada = armaEscolhida} 
 ------------------------------------------------------------------------------------------------------------------- 
     | otherwise = Worms {estadoWorms = efetuaJogada n h novoEstado ,resolucao = res,framerate = fr, 
                         imagens = l,jogador = n, tempo = temp,turno=tur - 1, tela=te, 
-                        posrato = (x,y),jogadasNoTurno = t,listaDanos = listaDanosCausados, arma = armaEscolhida}
+                        posrato = (x,y),jogadasNoTurno = t,listaDanos = listaDanosCausados, 
+                        tipoJogada = armaEscolhida}
 -------------------------------------------------------------------------------------------------------------------
           where novoJogador = if n+1 == length lMe then 0 else n+1
                 novoEstado = atualizaMapaExplosao listaDanosCausados proxEstado
@@ -85,12 +87,12 @@ aplicaAvanca Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado
                                                      ob)
 aplicaAvanca Worms {estadoWorms = estado@Estado{objetosEstado=ob} ,resolucao = res,framerate = fr,imagens = l
                   ,jogador = n , tempo = t,turno=tur, tela=te, posrato = (x,y),jogadasNoTurno = [],
-                  listaDanos= lDanos , arma = armaEscolhida
+                  listaDanos= lDanos , tipoJogada = armaEscolhida
                    } 
 -------------------------------------------------------------------------------------------------------------------
     = Worms {estadoWorms = novoEstado ,resolucao = res,framerate = fr,
               imagens = l,jogador = n, tempo = t,turno=tur, tela=te, posrato = (x,y),jogadasNoTurno = [],
-              listaDanos = listaDanosCausados, arma = armaEscolhida} 
+              listaDanos = listaDanosCausados, tipoJogada = armaEscolhida} 
         where novoEstado = atualizaMapaExplosao listaDanosCausados proxEstado
               proxEstado = avancaEstado estado
               listaDanosCausados = juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 

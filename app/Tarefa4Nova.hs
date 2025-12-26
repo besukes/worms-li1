@@ -526,13 +526,17 @@ municaoUmaMinhoca Minhoca{bazucaMinhoca = mun2,escavadoraMinhoca=_,minaMinhoca=_
 temMunicao :: Minhocas -> TipoArma -> Bool
 temMunicao Minhoca{posicaoMinhoca=Nothing} _= False
 temMunicao Minhoca{vidaMinhoca=Morta} _= False
-temMunicao Minhoca{jetpackMinhoca = m1,minaMinhoca=m2,bazucaMinhoca=m3,dinamiteMinhoca=m4,escavadoraMinhoca=m5} arma
+temMunicao Minhoca{jetpackMinhoca = m1,minaMinhoca=m2,bazucaMinhoca=m3,dinamiteMinhoca=m4,
+                escavadoraMinhoca=m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8} arma
     = case arma of
         Jetpack -> m1>0
         Mina -> m2>0
         Bazuca -> m3>0
         Dinamite -> m4>0
-        _ -> m5>0
+        Escavadora-> m5>0
+        Laser -> m6>0
+        Nuke -> m7>0
+        Pocao -> m8>0
 {-|calculaPosicaoMinhoca|
     -> Função que obrigatoriamente devolve uma posição de uma minhoca (mesmo sendo inválida) , de modo a resolver casos de incomplete patterns 
 -}

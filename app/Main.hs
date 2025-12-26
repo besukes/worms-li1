@@ -42,7 +42,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           let initialState = Worms {estadoWorms = estadoTeste, resolucao = janela, framerate = fps, 
                                    imagens = listaImagens ,jogador = 0 , tempo = 0,turno=2,
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
-                                   listaDanos=[]}
+                                   listaDanos=[],tipoJogada=AndarJ}
           play janela 
                fundo
                fps

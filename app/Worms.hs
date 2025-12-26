@@ -16,7 +16,7 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     posrato :: (Float,Float),
                     jogadasNoTurno :: [Jogadas],
                     listaDanos :: Danos,
-                    arma :: TipoJogada
+                    tipoJogada :: TipoJogada
                     } 
         deriving (Eq,Show)
 
