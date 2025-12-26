@@ -7,7 +7,7 @@ import Labs2025_1 (EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado)
     Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
     Objetos(Barril,posicaoBarril, Disparo, posicaoDisparo, direcaoDisparo, 
                 tipoDisparo),
-    VidaMinhocas(Viva,Morta),TipoArma(Mina,Bazuca),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste,Oeste,Noroeste,Sudoeste,Norte))
+    VidaMinhocas(Viva,Morta),TipoArma(..),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste,Oeste,Noroeste,Sudoeste,Norte))
 import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida)
 import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
 import Tarefa3Nova(Danos)
@@ -40,12 +40,12 @@ desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
 desenhaJogo :: Worms -> Picture
 desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado= _, 
                objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n,
-               listaDanos = lDanos , tipoJogada = armaEscolhida
+               listaDanos = lDanos , tipoJogada = armaEscolhida,gifMinhoca=gif
                }
         )
         = Pictures [desenhaHUD x (fromIntegral y), 
                     translate (-(margemHUD x/2)) 0 
-                              (desenhaEstado (x,y) (posX,posY) estado (distY,distX) l lDanos),
+                              (desenhaEstado (x,y) (posX,posY) estado (distY,distX) l lDanos (gif,n)),
                 -- desenha no HUD qual minhoca é que está no turno de jogar
                     translate (-posX-135) (-100-posY) $ Scale 0.20 0.20 $ Color black $ Text 
                         $ "Turno da Minhoca "++show n, --turnoJogador
@@ -74,9 +74,9 @@ desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado
 desenhaJogo _ = Blank
 
 
-desenhaEstado :: (Int,Int) -> (Float,Float) -> EstadoJogo -> (Float,Float) -> [Picture] -> Danos -> Picture
-desenhaEstado (resX,resY) (posX,posY) estado@Estado{mapaEstado=mapa} (distY,distX) l l1
-    = Pictures [desenhaEstado' estado (distY,distX) (linhas,colunas) l l1,
+desenhaEstado :: (Int,Int) -> (Float,Float) -> EstadoJogo -> (Float,Float) -> [Picture] -> Danos -> (Int,Int) -> Picture
+desenhaEstado (resX,resY) (posX,posY) estado@Estado{mapaEstado=mapa} (distY,distX) l l1 u
+    = Pictures [desenhaEstado' estado (distY,distX) (linhas,colunas) l l1 u,
                 desenhaLinhas resX posY [0..fromIntegral (linhas+1)] distY,
                 desenhaColunas resY posX [0..fromIntegral (colunas+1)] distX
                ]
@@ -89,31 +89,34 @@ desenhaColunas y posInicial l dist
     = Pictures (map (\h -> translate (posInicial + (h*dist)) 0 (colunas' y)) l ) 
 
 
-desenhaEstado' :: EstadoJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
-desenhaEstado' estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} dist dime l l1
+desenhaEstado' :: EstadoJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> (Int,Int) -> Picture
+desenhaEstado' estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa} dist dime l l1 u
     = Pictures [desenhaMapa mapa dist dime l l1,
-                desenhaMinhocas lMe 0 dist dime l estado, 
+                desenhaMinhocas lMe 0 dist dime l estado u, 
                 desenhaObjetos lOb dist dime l
                ]
-desenhaMinhocas :: [Minhocas] -> Int -> (Float,Float) -> Dimensao -> [Picture] -> EstadoJogo -> Picture
+desenhaMinhocas :: [Minhocas] -> Int -> (Float,Float) -> Dimensao -> [Picture] -> EstadoJogo -> (Int,Int) -> Picture
 desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Viva _,direcaoMinhoca=dir}:t) 
-    n distancias dimensao l estado
+    n distancias dimensao l estado u@(gif,jogador)
         = Pictures [desenhaPosicao pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias 
-                    dimensao l estado]
+                    dimensao l estado u]
             where imagem = if ePosicaoEstadoLivre (movePosicao Sul pos) estado then 
                                 encontraIndiceLista1 (27+n) l
                            else imagemDireitaOuEsquerda
-                  imagemDireitaOuEsquerda = case dir of
-                                                Nordeste -> encontraIndiceLista1 (10+n) l
-                                                Este -> encontraIndiceLista1 (10+n) l
-                                                Sudeste -> encontraIndiceLista1 (10+n) l
-                                                _ -> encontraIndiceLista1 (32+n) l
-desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Morta}:t) n distancias dimensao l estado
+                  imagemDireitaOuEsquerda = 
+                    if gif ==1 && n==jogador then encontraIndiceLista1 38 l 
+                    else case dir of
+                            Nordeste -> encontraIndiceLista1 (10+n) l
+                            Este -> encontraIndiceLista1 (10+n) l
+                            Sudeste -> encontraIndiceLista1 (10+n) l
+                            _ -> encontraIndiceLista1 (32+n) l
+desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Morta}:t) n distancias dimensao l estado u
     = Pictures [desenhaPosicao pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias dimensao 
-                l estado]
+                l estado u]
         where imagem = encontraIndiceLista1 7 l
-desenhaMinhocas (Minhoca{posicaoMinhoca=Nothing}:t) n dis d l estado = desenhaMinhocas t (n+1) dis d l estado
-desenhaMinhocas _ _ _ _  _ _= Blank
+desenhaMinhocas (Minhoca{posicaoMinhoca=Nothing}:t) n dis d l estado u
+    = desenhaMinhocas t (n+1) dis d l estado u
+desenhaMinhocas _ _ _ _  _ _ _= Blank
 
 calculaRotacao :: Direcao -> Float
 calculaRotacao Oeste = -180 --(-180)
@@ -124,8 +127,15 @@ calculaRotacao Nordeste = -45 --(-45)
 calculaRotacao Sudeste = -315 --(-315)
 calculaRotacao Noroeste = -135 --(-135)
 calculaRotacao Sudoeste = -225 --(-225)
-
-
+calculaRotacaoDinamite :: Direcao -> Float
+calculaRotacaoDinamite Oeste = -90 --(-180)
+calculaRotacaoDinamite Norte = 0 --(-90)
+calculaRotacaoDinamite Sul = -180 --(-270)
+calculaRotacaoDinamite Este = 90 --(0)
+calculaRotacaoDinamite Nordeste = 45 --(-45)
+calculaRotacaoDinamite Sudeste = 135 --(-315)
+calculaRotacaoDinamite Noroeste = -45 --(-135)
+calculaRotacaoDinamite Sudoeste = -135 --(-225)
 
 desenhaObjetos :: [Objetos] -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaObjetos (Barril{posicaoBarril=pos}:t) dist dime l = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 9 l),desenhaObjetos t dist dime l]
@@ -134,6 +144,9 @@ desenhaObjetos (Disparo{posicaoDisparo = pos , tipoDisparo = Mina}:t) dist dime 
                 ,desenhaObjetos t dist dime l]
 desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = dir , tipoDisparo = Bazuca}:t) dist dime l
     = Pictures [desenhaPosicao pos dist dime (Rotate (calculaRotacao dir) (encontraIndiceLista1 38 l))
+                ,desenhaObjetos t dist dime l]
+desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = dir , tipoDisparo = Dinamite}:t) dist dime l
+    = Pictures [desenhaPosicao pos dist dime (Rotate (calculaRotacaoDinamite dir) (encontraIndiceLista1 7 l))
                 ,desenhaObjetos t dist dime l]
 desenhaObjetos _ _ _ _ = Blank
 

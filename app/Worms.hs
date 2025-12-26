@@ -16,11 +16,13 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     posrato :: (Float,Float),
                     jogadasNoTurno :: [Jogadas],
                     listaDanos :: Danos,
-                    tipoJogada :: TipoJogada
+                    tipoJogada :: TipoJogada,
+                    gifMinhoca :: Int
                     } 
         deriving (Eq,Show)
 
-data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots deriving (Eq,Show)
+data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots 
+        deriving (Eq,Show)
 
 data TipoJogada = AndarJ | BazucaJ | DinamiteJ | MinaJ | LaserJ | NukeJ 
                 | JetpackJ | EscavadoraJ | PocaoCura 

@@ -209,7 +209,7 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = 
                                                             ,tempoDisparo=Just (k-1)
                                                             ,donoDisparo=n}
                                                 else Left Disparo{direcaoDisparo= Norte
-                                                            ,posicaoDisparo=proxPos
+                                                            ,posicaoDisparo= calculaPos pos estado
                                                             ,tipoDisparo=arma
                                                             ,tempoDisparo=Just (k-1)
                                                             ,donoDisparo=n}

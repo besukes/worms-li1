@@ -85,8 +85,10 @@ minhocaTemDisparo arma indice (_:t) = minhocaTemDisparo arma indice t
 destroiPosicao :: Posicao -> MapaJogo -> MapaJogo
 destroiPosicao _ []  = []
 destroiPosicao (x,y) mapa  = case terreno of 
-                                Nothing -> mapa
-                                _ -> atualizaPosicaoMatriz1 (x,y) Ar mapa
+                                Just Terra -> atualizaPosicaoMatriz1 (x,y) Ar mapa
+                                Just Pedra -> atualizaPosicaoMatriz1 (x,y) Terra mapa
+                                _ -> mapa
+
             where terreno = encontraPosicaoMatriz (x,y) mapa
 -- Adiciona um novo objeto a um estado.
 

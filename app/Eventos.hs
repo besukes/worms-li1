@@ -75,9 +75,8 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
 
-reageEventos (EventKey (Char d) Down _ _) 
-    w@(Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa},
-    jogador = n ,jogadasNoTurno = jogadas, tipoJogada = funcao}) 
+reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,
+    objetosEstado=lOb,mapaEstado=mapa},jogador = n ,jogadasNoTurno = jogadas, tipoJogada = funcao}) 
         | not podeJogarMinhoca = w {jogador = if n+1== length lMe then 0 else n+1}
         | elem d lChar && podeJogarMinhoca && ePosicaoEstadoLivre novaPos estado && funcao==AndarJ
         && not(ePosicaoEstadoLivre posAbaixo estado) && ePosicaoValida posAbaixo (dimensaoMatriz mapa) 
