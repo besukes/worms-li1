@@ -14,9 +14,13 @@ type Segundos = Float
 
 -- | Função que avança o tempo no estado do jogo no Gloss.
 reageTempo :: Segundos -> Worms -> Worms
-reageTempo n it@Worms{tela=Bots} = let t = tempo it+n
-    in if t >= 0.5 then avancaBot it {tempo = 0}
-       else it {tempo = t}
+reageTempo n it@Worms{tela=Bots,estadoWorms = Estado{mapaEstado= m,objetosEstado=o,minhocasEstado=e}}  
+  = let t = tempo it + n
+      in if t >= 0.5 then 
+            avancaBot w {tempo = 0}
+         else it {tempo = t}
+    where w = it{estadoWorms = Estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)
+                ,objetosEstado=o,minhocasEstado=e}}
 reageTempo n it@Worms{tela=PVP,estadoWorms = Estado{mapaEstado= m,objetosEstado=o,minhocasEstado=e}} 
     = let t = tempo it + n
       in if t >= 0.5 then 
@@ -35,18 +39,25 @@ avancaBot w@Worms{estadoWorms = estado@Estado{mapaEstado=m,minhocasEstado=lMe,ob
                 ,framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur, tela=te, posrato = (x,y)
                 ,jogadasNoTurno = lista,listaDanos = lDanos}
         | tur == 0 = aplicaAvanca w
-        | otherwise = Worms{estadoWorms = efetuaJogada n jogada estado ,resolucao = res,
+        | otherwise = Worms{estadoWorms = efetuaJogada n jogada novoEstado ,resolucao = res,
                           framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur-1, tela=te, 
                           posrato = (x,y),jogadasNoTurno = [],listaDanos = lDanos}
     where (_,jogada) = jogadaTatica 0 novoEstado1
           novoEstado1 = Estado{mapaEstado=novoMapa,objetosEstado=[],minhocasEstado= [encontraIndiceLista1 n lMe]}
           novoMapa = atualizaMapa (removeDaLista lMe n) m
+          novoEstado = atualizaMapaExplosao listaDanosCausados proxEstado
+          proxEstado = avancaEstado estado
+          listaDanosCausados = juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 
+                                                                Right danos' -> danos'
+                                                                _-> []) 
+                                                o)
+
 atualizaMapa :: [Minhocas] -> MapaJogo -> MapaJogo
 atualizaMapa [] m = m
 atualizaMapa (Minhoca{posicaoMinhoca=Nothing}:t) m = atualizaMapa t m
 atualizaMapa (Minhoca{posicaoMinhoca=Just pos}:t) m 
     |ePosicaoValida pos (dimensaoMatriz m) = atualizaMapa t $ atualizaPosicaoMatriz pos Pedra m
-    | otherwise= atualizaMapa t m
+    | otherwise = atualizaMapa t m
 
 
 aplicaAvanca :: Worms -> Worms
