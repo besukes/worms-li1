@@ -104,12 +104,14 @@ desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Viva _,direcaoMinh
                                 encontraIndiceLista1 (27+n) l
                            else imagemDireitaOuEsquerda
                   imagemDireitaOuEsquerda = 
-                    if gif ==1 && n==jogador then encontraIndiceLista1 38 l 
-                    else case dir of
-                            Nordeste -> encontraIndiceLista1 (10+n) l
-                            Este -> encontraIndiceLista1 (10+n) l
-                            Sudeste -> encontraIndiceLista1 (10+n) l
-                            _ -> encontraIndiceLista1 (32+n) l
+                     case dir of
+                        Nordeste -> encontraIndiceLista1 im1 l
+                        Este -> encontraIndiceLista1 im1 l
+                        Sudeste -> encontraIndiceLista1 im1 l
+                        _ -> encontraIndiceLista1 im2 l
+                  im1 = if bool then 39 else 10+n
+                  im2 = if bool then 40 else 32+n
+                  bool = gif==1 && n==jogador
 desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Morta}:t) n distancias dimensao l estado u
     = Pictures [desenhaPosicao pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias dimensao 
                 l estado u]
