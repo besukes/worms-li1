@@ -7,7 +7,7 @@ import Labs2025_1 (EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado)
     Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
     Objetos(Barril,posicaoBarril, Disparo, posicaoDisparo, direcaoDisparo, 
                 tipoDisparo, tempoDisparo, donoDisparo),
-    VidaMinhocas(Viva,Morta),TipoArma(Mina),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste))
+    VidaMinhocas(Viva,Morta),TipoArma(Mina,Bazuca),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste,Oeste,Noroeste,Sudoeste,Norte))
 import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida)
 import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
 import Tarefa3Nova(Danos)
@@ -108,6 +108,22 @@ desenhaObjetos :: [Objetos] -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaObjetos (Barril{posicaoBarril=pos}:t) dist dime l = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 9 l),desenhaObjetos t dist dime l]
 desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = _ , tipoDisparo = Mina , tempoDisparo = _ , donoDisparo = _}:t) dist dime l 
      = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 8 l),desenhaObjetos t dist dime l]
+desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = Este , tipoDisparo = Bazuca , tempoDisparo = _ , donoDisparo = _}:t) dist dime l
+        = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 38 l),desenhaObjetos t dist dime l]
+desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = Oeste , tipoDisparo = Bazuca , tempoDisparo = _ , donoDisparo = _}:t) dist dime l
+        = Pictures [desenhaPosicao pos dist dime (Rotate (-180) $ encontraIndiceLista1 38 l),desenhaObjetos t dist dime l]
+desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = Norte , tipoDisparo = Bazuca , tempoDisparo = _ , donoDisparo = _}:t) dist dime l
+        = Pictures [desenhaPosicao pos dist dime (Rotate (-90) $ encontraIndiceLista1 38 l),desenhaObjetos t dist dime l]
+desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = Sul , tipoDisparo = Bazuca , tempoDisparo = _ , donoDisparo = _}:t) dist dime l
+        = Pictures [desenhaPosicao pos dist dime (Rotate (-270) $ encontraIndiceLista1 38 l),desenhaObjetos t dist dime l]
+desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = Nordeste , tipoDisparo = Bazuca , tempoDisparo = _ , donoDisparo = _}:t) dist dime l
+        = Pictures [desenhaPosicao pos dist dime (Rotate (-45) $ encontraIndiceLista1 38 l),desenhaObjetos t dist dime l]
+desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = Sudeste , tipoDisparo = Bazuca , tempoDisparo = _ , donoDisparo = _}:t) dist dime l
+        = Pictures [desenhaPosicao pos dist dime (Rotate (-315) $ encontraIndiceLista1 38 l),desenhaObjetos t dist dime l]
+desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = Noroeste , tipoDisparo = Bazuca , tempoDisparo = _ , donoDisparo = _}:t) dist dime l
+        = Pictures [desenhaPosicao pos dist dime (Rotate (-135) $ encontraIndiceLista1 38 l),desenhaObjetos t dist dime l]
+desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = _ , tipoDisparo = Bazuca , tempoDisparo = _ , donoDisparo = _}:t) dist dime l
+        = Pictures [desenhaPosicao pos dist dime (Rotate (-225) $ encontraIndiceLista1 38 l),desenhaObjetos t dist dime l]
 desenhaObjetos _ _ _ _ = Blank
 
 desenhaMapa :: MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
