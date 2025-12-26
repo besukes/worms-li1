@@ -38,8 +38,8 @@ avancaBot w@Worms{estadoWorms = estado@Estado{mapaEstado=m,minhocasEstado=lMe,ob
         | otherwise = Worms{estadoWorms = efetuaJogada n jogada estado ,resolucao = res,
                           framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur-1, tela=te, 
                           posrato = (x,y),jogadasNoTurno = [],listaDanos = lDanos}
-    where (_,jogada) = jogadaTatica 0 novoEstado
-          novoEstado = Estado{mapaEstado=novoMapa,objetosEstado=[],minhocasEstado= [encontraIndiceLista1 n lMe]}
+    where (_,jogada) = jogadaTatica 0 novoEstado1
+          novoEstado1 = Estado{mapaEstado=novoMapa,objetosEstado=[],minhocasEstado= [encontraIndiceLista1 n lMe]}
           novoMapa = atualizaMapa (removeDaLista lMe n) m
 atualizaMapa :: [Minhocas] -> MapaJogo -> MapaJogo
 atualizaMapa [] m = m
@@ -62,9 +62,7 @@ aplicaAvanca Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado
                         posrato = (x,y),jogadasNoTurno = t,listaDanos = listaDanosCausados}
 -------------------------------------------------------------------------------------------------------------------
           where novoJogador = if n+1 == length lMe then 0 else n+1
-                novoEstado = if not(null listaDanosCausados) then
-                                atualizaMapaExplosao listaDanosCausados proxEstado
-                             else proxEstado
+                novoEstado = atualizaMapaExplosao listaDanosCausados proxEstado
                 proxEstado = avancaEstado estado
                 listaDanosCausados = juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 
                                                                 Right danos' -> danos'
@@ -78,9 +76,7 @@ aplicaAvanca Worms {estadoWorms = estado@Estado{objetosEstado=ob} ,resolucao = r
     = Worms {estadoWorms = novoEstado ,resolucao = res,framerate = fr,
               imagens = l,jogador = n, tempo = t,turno=tur, tela=te, posrato = (x,y),jogadasNoTurno = [],
               listaDanos = listaDanosCausados} 
-        where novoEstado = --if not(null listaDanosCausados) then
-                                atualizaMapaExplosao listaDanosCausados proxEstado
-                           --else proxEstado
+        where novoEstado = atualizaMapaExplosao listaDanosCausados proxEstado
               proxEstado = avancaEstado estado
               listaDanosCausados = juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 
                                                                 Right danos' -> danos'
