@@ -31,7 +31,7 @@ reageTempo n it@Worms{tela=PVP,estadoWorms = Estado{mapaEstado= m,objetosEstado=
 reageTempo n it = it
 
 atualizaMapaComExplosao :: MapaJogo -> [Posicao] -> MapaJogo
-atualizaMapaComExplosao m l = foldl (\ mapa h -> atualizaPosicaoMatriz h Ar mapa) m l
+atualizaMapaComExplosao m l = foldl (\ mapa h -> atualizaPosicaoMatriz1 h Ar mapa) m l
  
 avancaBot :: Worms -> Worms
 avancaBot w@Worms {jogador = 0} = aplicaAvanca w
@@ -41,7 +41,7 @@ avancaBot w@Worms{estadoWorms = estado@Estado{mapaEstado=m,minhocasEstado=lMe,ob
         | tur == 0 = aplicaAvanca w
         | otherwise = Worms{estadoWorms = efetuaJogada n jogada novoEstado ,resolucao = res,
                           framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur-1, tela=te, 
-                          posrato = (x,y),jogadasNoTurno = [],listaDanos = lDanos}
+                          posrato = (x,y),jogadasNoTurno = [],listaDanos = listaDanosCausados}
     where (_,jogada) = jogadaTatica 0 novoEstado1
           novoEstado1 = Estado{mapaEstado=novoMapa,objetosEstado=[],minhocasEstado= [encontraIndiceLista1 n lMe]}
           novoMapa = atualizaMapa (removeDaLista lMe n) m
@@ -56,7 +56,7 @@ atualizaMapa :: [Minhocas] -> MapaJogo -> MapaJogo
 atualizaMapa [] m = m
 atualizaMapa (Minhoca{posicaoMinhoca=Nothing}:t) m = atualizaMapa t m
 atualizaMapa (Minhoca{posicaoMinhoca=Just pos}:t) m 
-    |ePosicaoValida pos (dimensaoMatriz m) = atualizaMapa t $ atualizaPosicaoMatriz pos Pedra m
+    | ePosicaoValida pos (dimensaoMatriz m) = atualizaMapa t $ atualizaPosicaoMatriz1 pos Pedra m
     | otherwise = atualizaMapa t m
 
 
@@ -104,13 +104,14 @@ juntaAux :: (Posicao,Dano) -> Danos  -> Danos -> ((Posicao,Dano),Danos)
 juntaAux (pos,danos) [] l = ((pos,danos),l)
 juntaAux (pos,danos) ((p1,d1):t) l | pos==p1 = juntaAux (pos,danos+d1) t l
                                    | otherwise= juntaAux (pos,danos) t ((p1,d1):l)
+
 atualizaMapaExplosao :: Danos -> EstadoJogo -> EstadoJogo
 atualizaMapaExplosao l Estado{mapaEstado=m,objetosEstado=ob,minhocasEstado=mE}
     = Estado{minhocasEstado=mE,objetosEstado=ob,mapaEstado = mapaExplosao l m}
 mapaExplosao :: Danos -> MapaJogo -> MapaJogo
 mapaExplosao [] m = m
 mapaExplosao ((pos,danos):t) m = let novoMapa = if ePosicaoValida pos (dimensaoMatriz m) then 
-                                                    atualizaPosicaoMatriz pos Explosao m
+                                                    atualizaPosicaoMatriz1 pos Explosao m
                                                 else m
                                  in mapaExplosao t novoMapa
 

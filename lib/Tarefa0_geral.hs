@@ -153,12 +153,24 @@ atualizaPosicaoMatriz (x,y) a (h:t) | length t >=x && length h > y = fAux (x,y) 
             where fAux :: Posicao -> a -> Matriz a -> Matriz a
                   fAux (0,0) a1 [] = [[a1]]
                   fAux (0,0) a1 [_:t1] = [a1:t1]
-                  fAux(i,j) a1 ((h1:t1):t2) | i==0 = (h1:toList(fAux(i,j-1) a1 [t1])):t2
-                                            | otherwise = (h1:t1):fAux(i-1,j) a1 t2
+                  fAux (i,j) a1 ((h1:t1):t2) | i==0 = (h1:toList(fAux(i,j-1) a1 [t1])):t2
+                                             | otherwise = (h1:t1):fAux(i-1,j) a1 t2
                   fAux _ _ _= error "deu erro"
                   toList :: Matriz a -> [a]
                   toList [] = []
                   toList (k:l) = k ++ toList l
+
+atualizaPosicaoMatriz1 :: Posicao -> a -> Matriz a -> Matriz a
+atualizaPosicaoMatriz1 _ _ [] = []
+atualizaPosicaoMatriz1 (x,y) a (h:t) | length t >= x && length h > y = atualizaAux (x,y) a (h:t)
+                                     | otherwise = h:t
+      where atualizaAux :: Posicao -> a -> Matriz a -> Matriz a
+            atualizaAux (0,0) a1 [] = [[a1]]
+            atualizaAux (0,0) a1 ([]:t1) = [a1]:t1
+            atualizaAux (0,0) a1 ((_:t1):t2) = (a1:t1):t2
+            atualizaAux (i,j) a1 (h1:t1) | i==0 = atualizaIndiceLista j a1 h1 :t1 
+                                         | otherwise = atualizaAux (i-1,j) a1 t1
+            atualizaAux _ _ m = error "nao esta a fazer oque devia"
 
 -- | Aplica uma sequência de movimentações a uma posição, pela ordem em que ocorrem na lista.
 moveDirecoesPosicao :: [Direcao] -> Posicao -> Posicao
