@@ -27,6 +27,9 @@ encontraQuantidadeArmaMinhoca Escavadora Minhoca{escavadoraMinhoca = a} = a
 encontraQuantidadeArmaMinhoca Bazuca Minhoca{bazucaMinhoca = a} = a
 encontraQuantidadeArmaMinhoca Mina Minhoca{minaMinhoca = a} = a
 encontraQuantidadeArmaMinhoca Dinamite Minhoca{dinamiteMinhoca = a} = a
+encontraQuantidadeArmaMinhoca Pocao Minhoca{pocaoMinhoca = a} = a
+encontraQuantidadeArmaMinhoca Nuke Minhoca{nuke = a} = a
+encontraQuantidadeArmaMinhoca Laser Minhoca{laserMinhoca = a} = a
 -------------------------------------------------------------------------------------------------
 {- | atualizaQuantidadeArmaMinhoca | Função responsável por atualizar a quantidade de munição de um 'TipoArma' de uma 'Minhoca' -}
 atualizaQuantidadeArmaMinhoca :: TipoArma -> Minhocas -> Int -> Minhocas
@@ -35,6 +38,10 @@ atualizaQuantidadeArmaMinhoca   Escavadora minhoca novaM    = minhoca {escavador
 atualizaQuantidadeArmaMinhoca   Bazuca minhoca novaM        = minhoca{bazucaMinhoca = novaM}
 atualizaQuantidadeArmaMinhoca   Mina minhoca novaM          = minhoca {minaMinhoca = novaM}
 atualizaQuantidadeArmaMinhoca   Dinamite minhoca novaM      = minhoca {dinamiteMinhoca = novaM}
+atualizaQuantidadeArmaMinhoca   Nuke minhoca novaM      = minhoca {nuke = novaM}
+atualizaQuantidadeArmaMinhoca   Laser minhoca novaM      = minhoca {laserMinhoca = novaM}
+atualizaQuantidadeArmaMinhoca   Pocao minhoca novaM      = minhoca {pocaoMinhoca = novaM}
+
 -- | Verifica se um tipo de terreno é opaco, i.e., não permite que objetos ou minhocas se encontrem por cima dele.
 -----------------------------------------------------------------------------------------------------------------
 -- __NB:__ Apenas @Terra@ ou @Pedra@ são opacos.
