@@ -105,14 +105,22 @@ reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{
                   (minhoca,podeJogarMinhoca) = podeJogar (encontraIndiceLista n lMe)
                   dir :: Direcao = case d of
                                     'w' -> Norte
+                                    'W' -> Norte
+                                    'S' -> Sul
+                                    's' -> Sul
                                     'a' -> Oeste
+                                    'A' -> Oeste
                                     'd' -> Este
+                                    'D' -> Este
                                     'q' -> Noroeste
+                                    'Q' -> Noroeste
                                     'e' -> Nordeste
+                                    'E' -> Nordeste
                                     'z' -> Sudoeste
+                                    'Z' -> Sudoeste
                                     _ -> Sudeste
-                  lChar = ['w','a','d','q','e','z','c',
-                            'W','A','D','Q','E','Z','C']
+                  lChar = ['w','a','d','q','e','z','c','s',
+                            'W','A','D','Q','E','Z','C','S']
                   novaLista = atualizaIndiceLista n novaMinhoca lMe
                   novaMinhoca = atualizaDirecaoMinhoca dir minhoca
 reageEventos _ e = e

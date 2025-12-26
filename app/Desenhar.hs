@@ -99,21 +99,44 @@ desenhaEstado' w@Worms{estadoWorms= Estado{minhocasEstado=lMe,objetosEstado=lOb,
 encontraImagemMinhoca :: Posicao -> Direcao -> Worms -> Int -> Picture
 encontraImagemMinhoca pos dir Worms{estadoWorms=estado,gifMinhoca=gif,jogador=jogador,imagens=l,
     tipoJogada=tipo,jogadasNoTurno=lj} i
-    | ePosicaoEstadoLivre (movePosicao Sul pos) estado 
+    | ePosicaoEstadoLivre (movePosicao Sul pos) estado && null(lj)
         = if gif==1 && jogador==i then encontraIndiceLista1 41 l else encontraIndiceLista1 (27+i) l 
     | otherwise = 
         case tipo of
-            BazucaJ -> desenhaBazuca lj
-            NukeJ -> encontraIndiceLista1 41 l
-            PocaoCura -> encontraIndiceLista1 (43+i) l
+            BazucaJ -> if i==jogador then desenhaBazuca lj else encontraIndiceLista1 imagemAndar l
+            NukeJ -> if i==jogador then encontraIndiceLista1 41 l else encontraIndiceLista1 imagemAndar l
+            PocaoCura -> if i==jogador then encontraIndiceLista1 (43+i) l else encontraIndiceLista1 imagemAndar l
             _ -> encontraIndiceLista1 imagemAndar l
-            where imagemAndar = if dir==Nordeste || dir==Sudeste || dir==Este then ngif else ngif1
+            where imagemAndar = if direcaoDir dir then ngif else ngif1
                   ngif = if gif==1 && i==jogador then 39 else 10+i
                   ngif1 = if gif==1 && i==jogador then 40 else 32+i
+                  indiceBazuca d = if direcaoDir d then 10+i else 32+i
+                  direcaoDir :: Direcao -> Bool 
+                  direcaoDir k = k==Nordeste || k==Sudeste || k==Este
                   desenhaBazuca :: [Jogadas] -> Picture
-                  desenhaBazuca ((Dispara Bazuca d):_) = Rotate (calculaRotacao d) (encontraIndiceLista1 6 l)
-                  desenhaBazuca _ = Pictures [encontraIndiceLista1 imagemAndar l,encontraIndiceLista1 42 l]
-                  
+                  desenhaBazuca ((Dispara Bazuca d):_) = 
+                    Rotate (rotacaoImagem d (direcaoDir d)) $ Pictures 
+                            [encontraIndiceLista1 (indiceBazuca d) l,
+                            Rotate (rotacaoBazuca (direcaoDir d)) (encontraIndiceLista1 42 l)
+                            ]
+                  desenhaBazuca _ = Pictures [encontraIndiceLista1 imagemAndar l,
+                                    encontraIndiceLista1 y l]
+                  y = if direcaoDir dir then 42 else 56
+rotacaoBazuca :: Bool -> Float
+rotacaoBazuca bool | bool = 0
+                   | otherwise= -180
+rotacaoImagem :: Direcao -> Bool -> Float
+rotacaoImagem d b = case d of
+                    Este -> 0
+                    Oeste -> 0
+                    Nordeste -> -45
+                    Noroeste -> 45
+                    Norte -> if b then -90 else 90
+                    Sul -> if b then 90 else -90
+                    Sudeste -> 45
+                    Sudoeste -> -45
+
+
 desenhaMinhocas :: [Minhocas] -> Int -> (Float,Float) -> Dimensao -> Worms -> Picture
 desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Viva _,direcaoMinhoca=dir}:t) 
     n distancias dimensao w

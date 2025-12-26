@@ -56,11 +56,11 @@ estadoTeste = Estado
     , minhocasEstado =
         [Minhoca {posicaoMinhoca = Just (4,5), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, 
                     bazucaMinhoca = 10, minaMinhoca = 1, dinamiteMinhoca = 10,laserMinhoca=5,pocaoMinhoca=3,nuke=1,
-                    direcaoMinhoca=Oeste
+                    direcaoMinhoca=Noroeste
                  },
         Minhoca {posicaoMinhoca = Just (4,7), vidaMinhoca = Viva 100, jetpackMinhoca = 100, escavadoraMinhoca = 1, 
                     bazucaMinhoca = 10, minaMinhoca = 1, dinamiteMinhoca = 10,nuke=0,laserMinhoca=7,pocaoMinhoca=2,
-                    direcaoMinhoca=Este
+                    direcaoMinhoca=Sudeste
                 }
         ]
     }

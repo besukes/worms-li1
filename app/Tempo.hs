@@ -74,7 +74,7 @@ aplicaAvanca Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado
                   ,jogador = novoJogador , tempo = temp,turno=2, tela=te, posrato = (x,y),jogadasNoTurno = [],
                   listaDanos= listaDanosCausados, tipoJogada = armaEscolhida,gifMinhoca=0} 
 ------------------------------------------------------------------------------------------------------------------- 
-    | otherwise = Worms {estadoWorms = efetuaJogada n h novoEstado ,resolucao = res,framerate = fr, 
+    | otherwise = Worms {estadoWorms = efetuarJogada ,resolucao = res,framerate = fr, 
                         imagens = l,jogador = n, tempo = temp,turno=tur - 1, tela=te, 
                         posrato = (x,y),jogadasNoTurno = t,listaDanos = listaDanosCausados, 
                         tipoJogada = armaEscolhida,gifMinhoca=0}
@@ -86,6 +86,8 @@ aplicaAvanca Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado
                                                                 Right danos' -> danos'
                                                                 _-> []) 
                                                      ob)
+                efetuarJogada = if jogadaJetpack h then efetuaJogada n h estado 
+                                else efetuaJogada n h novoEstado
 aplicaAvanca Worms {estadoWorms = estado@Estado{objetosEstado=ob} ,resolucao = res,framerate = fr,imagens = l
                   ,jogador = n , tempo = t,turno=tur, tela=te, posrato = (x,y),jogadasNoTurno = [],
                   listaDanos= lDanos , tipoJogada = armaEscolhida,gifMinhoca= gif
@@ -101,6 +103,9 @@ aplicaAvanca Worms {estadoWorms = estado@Estado{objetosEstado=ob} ,resolucao = r
                                                                 Right danos' -> danos'
                                                                 _-> []) 
                                                     ob)
+jogadaJetpack :: Jogadas -> Bool
+jogadaJetpack (Dispara Jetpack _) = True
+jogadaJetpack _ = False
 juntaListaDanos :: [Danos] -> Danos
 juntaListaDanos = foldr juntaDanos [] 
 juntaDanos :: Danos -> Danos -> Danos
