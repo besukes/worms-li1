@@ -1,3 +1,5 @@
+{-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
+{-# HLINT ignore "Use tuple-section" #-}
 {-|
 Module      : Tarefa3Nova
 Description : Avançar tempo do jogo.
@@ -11,7 +13,8 @@ import Data.Either
 
 import Labs2025_1
 import Tarefa1Nova(validaEstado)
-import Auxiliares(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,testaMinhoca,removeDaLista,destroiPosicao)
+import Auxiliares(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,testaMinhoca,removeDaLista,destroiPosicao,
+                    calculaPosicoes)
 -------------------------------------------------------------------------------------------------------------------------------------
 --cabal clean && rm -rf t3-feedback.tix
 --cabal run --enable-coverage t3-feedback
@@ -73,6 +76,9 @@ avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado
                 funcaoAvanca _ _ = error "impossivel"
 ---------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------------
+explodeNuke :: MapaJogo -> Danos
+explodeNuke m = let lposicoes = calculaPosicoes (dimensaoMatriz m)
+                in map (,1000) lposicoes
 {- | explode | Função responsavel por definir os 'Danos'(par de ('Posicao','Dano') ,define os espaços da matriz onde existem danos) -}
 explode :: Posicao  -> Int -> Int -> Int -> Danos
 explode (x,y) n lim diametro
@@ -222,6 +228,14 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = 
                                                                       ,tempoDisparo=Just (k-1)
                                                                       ,donoDisparo=n}
                                             else Right []
+                            Nuke -> if k==0 then Right (explodeNuke mapa)
+                                    else if ePosicaoEstadoLivre proxPos estado then 
+                                            Left Disparo{direcaoDisparo= Sul
+                                                        ,posicaoDisparo=proxPos
+                                                        ,tipoDisparo=arma
+                                                        ,tempoDisparo=Just (k-1)
+                                                        ,donoDisparo=n}
+                                         else Right (explodeNuke mapa)
                             _ -> error "impossivel"                 
     | otherwise = Left ob
                 where (posNova,dirNova) = roda45(pos,dir)

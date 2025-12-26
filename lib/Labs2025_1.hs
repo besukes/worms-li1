@@ -27,6 +27,7 @@ data Terrenos =  Ar
                 | Lava
                 | Neve 
                 | Explosao
+                | ExplosaoNuke
             deriving (Eq,Ord,Show,Read,Enum) 
 data Minhocas = Minhoca {posicaoMinhoca :: Maybe Posicao
                              -- | O estado de saúde da minhoca.
