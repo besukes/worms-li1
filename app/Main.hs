@@ -106,6 +106,15 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iPocao2_45 <-loadJuicy "app/imagens/Vida2R.png"
                     iPocao3_46 <-loadJuicy "app/imagens/Vida3R.png"
                     iPocao4_47 <-loadJuicy "app/imagens/Vida4R.png"
+                    iBazuca0R_48 <-loadJuicy "app/imagens/Bazuca0.png"
+                    iBazuca1R_49 <-loadJuicy "app/imagens/Bazuca1.png"
+                    iBazuca2R_50 <-loadJuicy "app/imagens/Bazuca2.png"
+                    iBazuca3R_51 <-loadJuicy "app/imagens/Bazuca3.png"
+                    iEscavadora0R_52 <-loadJuicy "app/imagens/Minhoca0_escavadora.png"
+                    iEscavadora1R_53 <-loadJuicy "app/imagens/Minhoca1_escavadora.png"
+                    iEscavadora2R_54 <-loadJuicy "app/imagens/Minhoca2_escavadora.png"
+                    iEscavadora3R_55 <-loadJuicy "app/imagens/Minhoca3_escavadora.png"
+                    
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -113,4 +122,6 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             iMinhoca0Ar27,iMinhoca1Ar28,iMinhoca2Ar29,iMinhoca3Ar30,iMinhoca4Ar31,
                             iMinhoca0E32,iMinhoca1E33,iMinhoca2E34,iMinhoca3E35,iMinhoca4E36,iExplosao37,
                             iTiroBazuca38,iMinhocaGifR39,iMinhocaGifL40,iMinhocaGifAr41,iBazuca42,
-                            iPocao0_43,iPocao1_44,iPocao2_45,iPocao3_46,iPocao4_47]
+                            iPocao0_43,iPocao1_44,iPocao2_45,iPocao3_46,iPocao4_47,iBazuca0R_48,
+                            iBazuca1R_49,iBazuca2R_50,iBazuca3R_51,iEscavadora0R_52,iEscavadora1R_53,
+                            iEscavadora2R_54,iEscavadora3R_55]
