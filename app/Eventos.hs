@@ -77,7 +77,8 @@ reageEventos (EventKey (Char d) Down _ _)
                                                   'e' -> Nordeste
                                                   'z' -> Sudoeste
                                                   _ -> Sudeste
-                              lChar = ['w','a','d','q','e','z','c']
+                              lChar = ['w','a','d','q','e','z','c',
+                                       'W','A','D','Q','E','Z','C']
                               novaLista = atualizaIndiceLista n novaMinhoca lMe
                               novaMinhoca = atualizaDirecaoMinhoca dir minhoca
 reageEventos _ e = e
