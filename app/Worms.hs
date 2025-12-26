@@ -15,11 +15,14 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     -- para saberes a posição do mouse no ecrâ , acho q só uso no hover , para ficar bonito -- (Podemos tirar? se quiseres)
                     posrato :: (Float,Float),
                     jogadasNoTurno :: [Jogadas],
-                    listaDanos :: Danos 
+                    listaDanos :: Danos,
+                    arma :: TipoJogada
                     } 
         deriving (Eq,Show)
 
 data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots deriving (Eq,Show)
+
+data TipoJogada = AndarJ | BazucaJ | DinamiteJ | MinaJ | JetpackJ | EscavadoraJ deriving (Eq,Show)
 
 
 testado :: Worms -> EstadoJogo

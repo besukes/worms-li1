@@ -40,7 +40,7 @@ desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
 desenhaJogo :: Worms -> Picture
 desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado= _, 
                objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n,
-               listaDanos = lDanos
+               listaDanos = lDanos , arma = armaEscolhida
                }
         )
         = Pictures [desenhaHUD x (fromIntegral y), 
@@ -48,7 +48,15 @@ desenhaJogo (Worms{estadoWorms = estado@Estado{mapaEstado = mapa, minhocasEstado
                               (desenhaEstado (x,y) (posX,posY) estado (distY,distX) l lDanos),
                 -- desenha no HUD qual minhoca é que está no turno de jogar
                     translate (-posX-135) (-100-posY) $ Scale 0.20 0.20 $ Color black $ Text 
-                        $ "Turno da Minhoca "++show n --turnoJogador
+                        $ "Turno da Minhoca "++show n, --turnoJogador
+                    translate (-posX-135) (-130-posY) $ Scale 0.15 0.15 $ Color black $ Text 
+                        $ "Arma: " ++ case armaEscolhida of
+                                        AndarJ -> "Andar"
+                                        BazucaJ -> "Bazuca"
+                                        DinamiteJ -> "Dinamite"
+                                        MinaJ -> "Mina"
+                                        JetpackJ -> "Jetpack"
+                                        EscavadoraJ -> "Escavadora"
                    ]
     where posX :: Float
           posX = -((fromIntegral x - margemHUD x)/2)
