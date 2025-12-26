@@ -2,7 +2,7 @@ module Desenhar where
 
 import Graphics.Gloss
 import Worms
-import Labs2025_1 (EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
+import Labs2025_1 (Jogadas(Dispara),EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
     Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar,Lava,Explosao),
     Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
     Objetos(Barril,posicaoBarril, Disparo, posicaoDisparo, direcaoDisparo, 
@@ -95,23 +95,31 @@ desenhaEstado' w@Worms{estadoWorms= Estado{minhocasEstado=lMe,objetosEstado=lOb,
                 desenhaMinhocas lMe 0 dist dime w, 
                 desenhaObjetos lOb dist dime l
                ]
+
+encontraImagemMinhoca :: Posicao -> Direcao -> Worms -> Int -> Picture
+encontraImagemMinhoca pos dir Worms{estadoWorms=estado,gifMinhoca=gif,jogador=jogador,imagens=l,
+    tipoJogada=tipo,jogadasNoTurno=lj} i
+    | ePosicaoEstadoLivre (movePosicao Sul pos) estado 
+        = if gif==1 && jogador==i then encontraIndiceLista1 41 l else encontraIndiceLista1 (27+i) l 
+    | otherwise = 
+        case tipo of
+            BazucaJ -> desenhaBazuca lj
+            NukeJ -> encontraIndiceLista1 41 l
+            PocaoCura -> encontraIndiceLista1 (43+i) l
+            _ -> encontraIndiceLista1 imagemAndar l
+            where imagemAndar = if dir==Nordeste || dir==Sudeste || dir==Este then ngif else ngif1
+                  ngif = if gif==1 && i==jogador then 39 else 10+i
+                  ngif1 = if gif==1 && i==jogador then 40 else 32+i
+                  desenhaBazuca :: [Jogadas] -> Picture
+                  desenhaBazuca ((Dispara Bazuca d):_) = Rotate (calculaRotacao d) (encontraIndiceLista1 6 l)
+                  desenhaBazuca _ = Pictures [encontraIndiceLista1 imagemAndar l,encontraIndiceLista1 42 l]
+                  
 desenhaMinhocas :: [Minhocas] -> Int -> (Float,Float) -> Dimensao -> Worms -> Picture
 desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Viva _,direcaoMinhoca=dir}:t) 
-    n distancias dimensao w@Worms{estadoWorms=estado,gifMinhoca=gif,jogador=jogador,imagens=l}
-        = Pictures [desenhaPosicao pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias 
+    n distancias dimensao w
+        = Pictures [desenhaPosicao pos distancias dimensao imagemF,desenhaMinhocas t (n+1) distancias 
                     dimensao w]
-            where imagem = if ePosicaoEstadoLivre (movePosicao Sul pos) estado then 
-                                encontraIndiceLista1 (27+n) l
-                           else imagemDireitaOuEsquerda
-                  imagemDireitaOuEsquerda = 
-                     case dir of
-                        Nordeste -> encontraIndiceLista1 im1 l
-                        Este -> encontraIndiceLista1 im1 l
-                        Sudeste -> encontraIndiceLista1 im1 l
-                        _ -> encontraIndiceLista1 im2 l
-                  im1 = if bool then 39 else 10+n
-                  im2 = if bool then 40 else 32+n
-                  bool = gif==1 && n==jogador
+            where imagemF = encontraImagemMinhoca pos dir w n
 desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Morta}:t) n distancias dimensao w@Worms{imagens=l}
     = Pictures [desenhaPosicao pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias dimensao 
                 w]
