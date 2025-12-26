@@ -5,8 +5,7 @@ import Worms
 import Labs2025_1 (Jogadas(Dispara),EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
     Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar,Lava,Explosao),
     Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
-    Objetos(Barril,posicaoBarril, Disparo, posicaoDisparo, direcaoDisparo, 
-                tipoDisparo),
+    Objetos(..),
     VidaMinhocas(Viva,Morta),TipoArma(..),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste,Oeste,Noroeste,Sudoeste,Norte))
 import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida)
 import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
@@ -99,7 +98,7 @@ desenhaEstado' w@Worms{estadoWorms= Estado{minhocasEstado=lMe,objetosEstado=lOb,
 encontraImagemMinhoca :: Posicao -> Direcao -> Worms -> Int -> Picture
 encontraImagemMinhoca pos dir Worms{estadoWorms=estado,gifMinhoca=gif,jogador=jogador,imagens=l,
     tipoJogada=tipo,jogadasNoTurno=lj} i
-    | ePosicaoEstadoLivre (movePosicao Sul pos) estado && null(lj)
+    | ePosicaoEstadoLivre (movePosicao Sul pos) estado && null lj
         = if gif==1 && jogador==i then encontraIndiceLista1 41 l else encontraIndiceLista1 (27+i) l 
     | otherwise = 
         case tipo of
@@ -172,15 +171,32 @@ calculaRotacaoDinamite Sudoeste = -135 --(-225)
 
 desenhaObjetos :: [Objetos] -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaObjetos (Barril{posicaoBarril=pos}:t) dist dime l = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 9 l),desenhaObjetos t dist dime l]
-desenhaObjetos (Disparo{posicaoDisparo = pos , tipoDisparo = Mina}:t) dist dime l 
+desenhaObjetos (Disparo{posicaoDisparo = pos , tipoDisparo = Mina,tempoDisparo=u}:t) dist@(dy,dx) dime@(i,j) l 
     = Pictures [desenhaPosicao pos dist dime  (encontraIndiceLista1 8 l)
+                ,desenhaPosicao pos dist dime p
                 ,desenhaObjetos t dist dime l]
+        where p =case u of
+                 Just b -> translate (-(7*scaleX)) (-(20*scaleY)) (Color white $ Scale 0.25 0.25 $ Text $ show b)
+                 _ -> Blank
+              resX = dx*fromIntegral j
+              resY = dy*fromIntegral i
+              scaleX = resX/1280
+              scaleY = resY/720
 desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = dir , tipoDisparo = Bazuca}:t) dist dime l
     = Pictures [desenhaPosicao pos dist dime (Rotate (calculaRotacao dir) (encontraIndiceLista1 38 l))
                 ,desenhaObjetos t dist dime l]
-desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = dir , tipoDisparo = Dinamite}:t) dist dime l
-    = Pictures [desenhaPosicao pos dist dime (Rotate (calculaRotacaoDinamite dir) (encontraIndiceLista1 7 l))
-                ,desenhaObjetos t dist dime l]
+desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = dir , tipoDisparo = Dinamite,tempoDisparo=u}:t) 
+    dist@(dy,dx) dime@(i,j) l
+        = Pictures [desenhaPosicao pos dist dime (Rotate (calculaRotacaoDinamite dir) (encontraIndiceLista1 7 l))
+                    ,desenhaPosicao pos dist dime p
+                    ,desenhaObjetos t dist dime l]
+    where p = case u of
+                Just b -> translate (-(7*scaleX)) (-(20*scaleY)) (Color white $ Scale 0.25 0.25 $ Text $ show b)
+                _ -> Blank
+          resX = dx*fromIntegral j
+          resY = dy*fromIntegral i
+          scaleX = resX/1280
+          scaleY = resY/720
 desenhaObjetos _ _ _ _ = Blank
 
 desenhaMapa :: MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
@@ -189,7 +205,7 @@ desenhaMapa m dis dime l l1 = Pictures [desenhaTerrenos Ar m dis dime l l1, dese
                                     desenhaTerrenos Explosao m dis dime l l1]
 
 desenhaTerrenos :: Terrenos -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
-desenhaTerrenos terreno mapa dist dime l lDanos
+desenhaTerrenos terreno mapa dist@(dy,dx) dime@(i,j) l lDanos
     = case terreno of
         Ar -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 5 l)) (procuraTerrenos mapa Ar))
         Terra -> Pictures (map (\h -> desenhaTerras h mapa dist dime l) (procuraTerrenos mapa Terra))
@@ -198,9 +214,13 @@ desenhaTerrenos terreno mapa dist dime l lDanos
         Lava ->  Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 3 l)) (procuraTerrenos mapa Lava))
         Explosao -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 37 l)) (procuraTerrenos mapa Explosao)
             ++ map (\(pos,danos) -> desenhaPosicao pos dist dime 
-                    (translate (-10) 0 (Color black (Scale 0.25 0.25 (Text (show danos))) ) )
+                    (translate (-(25*scaleX)) (-(10*scaleY)) (Color black (Scale 0.25 0.25 (Text (show danos))) ) )
                     ) lDanos )
         _ -> Blank
+    where resX = dx*fromIntegral j
+          resY = dy*fromIntegral i 
+          scaleX = resX/1280
+          scaleY = resY/720
 
 
 desenhaTerras :: Posicao -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
