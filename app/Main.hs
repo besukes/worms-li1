@@ -97,12 +97,13 @@ todasAsImagens = do iTerra <- loadJuicy "app/imagens/Terra.png"
                     iMinhoca4E <- loadJuicy "app/imagens/minhocas/Minhoca4L.png"
                     iExplosao <- loadJuicy "app/imagens/Explosao.png"
                     iTiroBazuca <- loadJuicy "app/imagens/tiro_bazuca.png"
-                    iMinhocaGifR <- loadJuicy "app/imagens/minhocas/MinhocaBrancaR.png"
-                    iMinhocaGifL <- loadJuicy "app/imagens/minhocas/MinhocaBrancaL.png"
+                    iMinhocaGifR <- loadJuicy "app/imagens/minhocas/MinhocabaseR.png"
+                    iMinhocaGifL <- loadJuicy "app/imagens/minhocas/MinhocabaseL.png"
+                    iMinhocaGifAr <- loadJuicy "app/imagens/minhocas/MinhocabaseAr.png"
                     return [iTerra,iRelva,iAgua,iLava,iPedra,iAr,iBazuca,iDinamite,
                             iMina, iBarril,iMinhoca0,iMinhoca1,iMinhoca2,iMinhoca3,iMinhoca4,
                             iJetpack ,iEscavadora,iNuke,iFontPvP,iFontBots,iFontEscolha,iFundoMenu,
                             iFontMenuInicial,iFontJogar,iFontControlos,iFontCreditos,iFontBackarrow,
                             iMinhoca0Ar,iMinhoca1Ar,iMinhoca2Ar,iMinhoca3Ar,iMinhoca4Ar,
                             iMinhoca0E,iMinhoca1E,iMinhoca2E,iMinhoca3E,iMinhoca4E,iExplosao,iTiroBazuca,
-                            iMinhocaGifR,iMinhocaGifL]
+                            iMinhocaGifR,iMinhocaGifL,iMinhocaGifAr]
