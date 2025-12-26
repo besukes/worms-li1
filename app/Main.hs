@@ -2,16 +2,26 @@ module Main where
 
 import Graphics.Gloss
 import Graphics.Gloss.Juicy(loadJuicy)
+import SDL
 
 import Desenhar
 import Eventos
 import Worms
 import Tempo
 import Text.Read
+import Graphics.Gloss.Interface.IO.Game (playIO)
+import qualified SDL.Mixer as Mix 
+import qualified SDL 
 
 
 fundo :: Color
 fundo = black
+
+carregaMusicaFundo :: IO Mix.Music
+carregaMusicaFundo = Mix.load "app/sons/fundo.wav" :: IO Mix.Music
+
+
+
 
 -- | Função principal que invoca o Gloss para correr o jogo.
 main :: IO ()
@@ -43,13 +53,23 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    imagens = listaImagens ,jogador = 0 , tempo = 0,turno=2,
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
                                    listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0}
-          play janela 
-               fundo
-               fps
-               initialState 
-               desenha
-               reageEventos 
-               reageTempo
+
+                        -- inicializa SDL audio
+          SDL.initialize [SDL.InitAudio]
+          Mix.openAudio Mix.defaultAudio 256
+
+  -- carrega música de fundo
+          musicaFundo <- carregaMusicaFundo
+          Mix.playMusic Mix.Forever musicaFundo
+
+          playIO janela
+                 fundo
+                 fps
+                 initialState
+                 (return . desenha)
+                 (\e w -> return (reageEventos e w))
+                 (\t w -> return (reageTempo t w))
+
 
 maybeToPicture :: [Maybe Picture] -> [Picture]
 maybeToPicture [] = []

@@ -113,7 +113,7 @@ executable worms-game
     main-is:          Main.hs
 
     build-depends:
-        base, gloss, worms , gloss-juicy
+        base, gloss, worms , gloss-juicy , sdl2 , sdl2-mixer
 
     hs-source-dirs:   app
 
