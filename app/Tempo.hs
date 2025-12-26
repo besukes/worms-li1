@@ -45,7 +45,8 @@ atualizaMapa :: [Minhocas] -> MapaJogo -> MapaJogo
 atualizaMapa [] m = m
 atualizaMapa (Minhoca{posicaoMinhoca=Nothing}:t) m = atualizaMapa t m
 atualizaMapa (Minhoca{posicaoMinhoca=Just pos}:t) m 
-    = atualizaMapa t $ atualizaPosicaoMatriz pos Pedra m
+    |ePosicaoValida pos (dimensaoMatriz m) = atualizaMapa t $ atualizaPosicaoMatriz pos Pedra m
+    | otherwise= atualizaMapa t m
 
 
 aplicaAvanca :: Worms -> Worms
