@@ -38,7 +38,9 @@ avancaBot w@Worms {jogador = 0} = aplicaAvanca w
 avancaBot w@Worms{estadoWorms = estado@Estado{mapaEstado=m,minhocasEstado=lMe,objetosEstado=o} ,resolucao = res
                 ,framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur, tela=te, posrato = (x,y)
                 ,jogadasNoTurno = lista,listaDanos = lDanos}
-        | tur == 0 = aplicaAvanca w
+        | tur == 0 = Worms {estadoWorms = efetuaJogada n jogada novoEstado ,resolucao = res,framerate = fr,imagens = l
+                  ,jogador = novoJogador , tempo = temp,turno=2, tela=te, posrato = (x,y),jogadasNoTurno = [],
+                  listaDanos= listaDanosCausados} 
         | otherwise = Worms{estadoWorms = efetuaJogada n jogada novoEstado ,resolucao = res,
                           framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur-1, tela=te, 
                           posrato = (x,y),jogadasNoTurno = [],listaDanos = listaDanosCausados}
@@ -51,6 +53,7 @@ avancaBot w@Worms{estadoWorms = estado@Estado{mapaEstado=m,minhocasEstado=lMe,ob
                                                                 Right danos' -> danos'
                                                                 _-> []) 
                                                 o)
+          novoJogador = if n+1 == length lMe then 0 else n+1
 
 atualizaMapa :: [Minhocas] -> MapaJogo -> MapaJogo
 atualizaMapa [] m = m

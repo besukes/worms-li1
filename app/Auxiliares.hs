@@ -86,7 +86,7 @@ destroiPosicao :: Posicao -> MapaJogo -> MapaJogo
 destroiPosicao _ []  = []
 destroiPosicao (x,y) mapa  = case terreno of 
                                 Nothing -> mapa
-                                _ -> atualizaPosicaoMatriz (x,y) Ar mapa
+                                _ -> atualizaPosicaoMatriz1 (x,y) Ar mapa
             where terreno = encontraPosicaoMatriz (x,y) mapa
 -- Adiciona um novo objeto a um estado.
 

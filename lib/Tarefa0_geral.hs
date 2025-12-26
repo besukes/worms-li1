@@ -165,12 +165,9 @@ atualizaPosicaoMatriz1 _ _ [] = []
 atualizaPosicaoMatriz1 (x,y) a (h:t) | length t >= x && length h > y = atualizaAux (x,y) a (h:t)
                                      | otherwise = h:t
       where atualizaAux :: Posicao -> a -> Matriz a -> Matriz a
-            atualizaAux (0,0) a1 [] = [[a1]]
-            atualizaAux (0,0) a1 ([]:t1) = [a1]:t1
-            atualizaAux (0,0) a1 ((_:t1):t2) = (a1:t1):t2
+            atualizaAux _ _ [] = []
             atualizaAux (i,j) a1 (h1:t1) | i==0 = atualizaIndiceLista j a1 h1 :t1 
-                                         | otherwise = atualizaAux (i-1,j) a1 t1
-            atualizaAux _ _ m = error "nao esta a fazer oque devia"
+                                         | otherwise = h1:atualizaAux (i-1,j) a1 t1
 
 -- | Aplica uma sequência de movimentações a uma posição, pela ordem em que ocorrem na lista.
 moveDirecoesPosicao :: [Direcao] -> Posicao -> Posicao
