@@ -127,7 +127,7 @@ atualizaMapaExplosao l Estado{mapaEstado=m,objetosEstado=ob,minhocasEstado=mE}
 mapaExplosao :: Danos -> MapaJogo -> MapaJogo
 mapaExplosao [] m = m
 mapaExplosao ((pos,danos):t) m 
-    = let novoMapa = if ePosicaoValida pos (dimensaoMatriz m) && sitioExplosao == Ar
+    = let novoMapa = if ePosicaoValida pos (dimensaoMatriz m) && (sitioExplosao == Ar || danos>=1000)
                         then atualizaPosicaoMatriz1 pos Explosao m
                      else m
       in mapaExplosao t novoMapa

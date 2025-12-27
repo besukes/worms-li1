@@ -117,15 +117,21 @@ desenhaEstado' w@Worms{estadoWorms= Estado{minhocasEstado=lMe,objetosEstado=lOb,
                 desenhaObjetos lOb dist dime l
                ]
 
+nukePertence :: [Objetos] -> Int -> Int -> Bool
+nukePertence [] i n = i==n
+nukePertence (Disparo{tipoDisparo=Nuke,donoDisparo=n}:t) i k = i==n || nukePertence t i k
+nukePertence (_:t) i k = nukePertence t i k
+
 encontraImagemMinhoca :: Posicao -> Direcao -> Worms -> Int -> Picture
-encontraImagemMinhoca pos dir Worms{estadoWorms=estado,gifMinhoca=gif,jogador=jogador,imagens=l,
-    tipoJogada=tipo,jogadasNoTurno=lj} i
+encontraImagemMinhoca pos dir Worms{estadoWorms=estado@Estado{objetosEstado=ob},gifMinhoca=gif,jogador=jogador
+    ,imagens=l,tipoJogada=tipo,jogadasNoTurno=lj} i
     | ePosicaoEstadoLivre (movePosicao Sul pos) estado && null lj
         = if gif==1 && jogador==i then encontraIndiceLista1 41 l else encontraIndiceLista1 (27+i) l 
     | otherwise = 
         case tipo of
             BazucaJ -> if i==jogador then desenhaBazuca lj else encontraIndiceLista1 imagemAndar l
-            NukeJ -> if i==jogador then encontraIndiceLista1 41 l else encontraIndiceLista1 imagemAndar l
+            NukeJ -> if nukePertence ob i jogador then encontraIndiceLista1 (57+i) l 
+                    else encontraIndiceLista1 imagemAndar l
             PocaoCura -> if i==jogador then encontraIndiceLista1 (43+i) l else encontraIndiceLista1 imagemAndar l
             _ -> encontraIndiceLista1 imagemAndar l
             where imagemAndar = if direcaoDir dir then ngif else ngif1
@@ -219,12 +225,26 @@ desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = dir , tipoDispar
           resY = dy*fromIntegral i
           scaleX = resX/1280
           scaleY = resY/720
+desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = dir , tipoDisparo = Nuke,tempoDisparo=u}:t) 
+    dist@(dy,dx) dime@(i,j) l 
+        = Pictures[desenhaPosicao pos dist dime (Rotate (if dir == Norte then 180 else 0) 
+                                                (encontraIndiceLista1 17 l))
+                    ,desenhaPosicao pos dist dime p
+                    ,desenhaObjetos t dist dime l] 
+    where p = case u of
+                Just b -> translate (-(7*scaleX)) (-(20*scaleY)) (Color white $ Scale 0.25 0.25 $ Text $ show b)
+                _ -> Blank
+          resX = dx*fromIntegral j
+          resY = dy*fromIntegral i
+          scaleX = resX/1280
+          scaleY = resY/720
 desenhaObjetos _ _ _ _ = Blank
 
 desenhaMapa :: MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
-desenhaMapa m dis dime l l1 = Pictures [desenhaTerrenos Ar m dis dime l l1, desenhaTerrenos Agua m dis dime l l1,
-                                    desenhaTerrenos Pedra m dis dime l l1, desenhaTerrenos Terra m dis dime l l1,
-                                    desenhaTerrenos Explosao m dis dime l l1]
+desenhaMapa m dis dime l l1 = Pictures [desenhaTerrenos Ar m dis dime l l1, 
+            desenhaTerrenos Agua m dis dime l l1,desenhaTerrenos Pedra m dis dime l l1, 
+            desenhaTerrenos Terra m dis dime l l1,desenhaTerrenos Explosao m dis dime l l1,
+            desenhaTerrenos Lava m dis dime l l1]
 
 desenhaTerrenos :: Terrenos -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
 desenhaTerrenos terreno mapa dist@(dy,dx) dime@(i,j) l lDanos
@@ -329,8 +349,8 @@ desenhaMenuCreditos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWin
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , rectitulo (encontraIndiceLista1 3 imgs) (0,300) (floatX,floatY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
-      , rectitulo (encontraIndiceLista1 57 imgs) (-(75*escalaX),-(0*escalaY)) (floatX,floatY)
-      , rectitulo (encontraIndiceLista1 58 imgs) (0,-(50*escalaY)) (floatX,floatY)
+      , rectitulo (encontraIndiceLista1 62 imgs) (-(75*escalaX),-(0*escalaY)) (floatX,floatY)
+      , rectitulo (encontraIndiceLista1 63 imgs) (0,-(50*escalaY)) (floatX,floatY)
       ]
         where floatX = fromIntegral x
               floatY = fromIntegral y

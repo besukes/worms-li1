@@ -15,7 +15,6 @@ são todos definidos caso-a-caso pelo que é mais fácil detetar o erro (observa
 module Tarefa2Nova where
 
 import Labs2025_1
-import Tarefa1Nova(validaEstado)
 import Auxiliares(eTerrenoDestrutivel,destroiPosicao,encontraQuantidadeArmaMinhoca,
                     ePosicaoEstadoLivre,adicionaObjeto,estaNoAr,testaBarril,testaMinhoca)
 
@@ -33,6 +32,14 @@ testaMinhocasObjetos n (Dispara  arma  _) (Just minhoca@(Minhoca{vidaMinhoca=Viv
                     | n1==indice && arma1 == tipo = False
                     | otherwise = ftestaObjeto n1 arma1 t
 testaMinhocasObjetos _ _ _ _ = error "impossivel"
+
+nukeArmaPoderosa :: Posicao -> MapaJogo -> MapaJogo
+nukeArmaPoderosa (i,j) m 
+    = atualizaPosicaoMatriz1 pos1 Ar (atualizaPosicaoMatriz1 pos2 Ar (atualizaPosicaoMatriz1 pos3 Ar m))
+    where pos1 = if ePosicaoValida (i,j+1) dim then (i,j+1) else (i,j)
+          pos2 = if ePosicaoValida (i,j-1) dim then (i,j-1) else (i,j)
+          pos3 = if ePosicaoValida(i+1,j) dim then (i+1,j) else (i,j)
+          dim = dimensaoMatriz m
 
 {- | aplicaJogada | é uma funcao que para uma dada minhoca , um tipo de arma e numero de minhoca (anteriormente verificados),
 segue uma serie de condições e aplica a devida jogada
@@ -98,11 +105,27 @@ aplicaJogada iM jogada@(Dispara  arma  dir) estado@Estado{objetosEstado = objeto
                         ,bazucaMinhoca = m5-1,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8
                         ,direcaoMinhoca=direction}) minhocas
                             ,mapaEstado = mapa}
-        _ -> estado
+        Nuke -> adicionaObjeto (Disparo{posicaoDisparo = (0,j),tempoDisparo = Just 5
+                        ,tipoDisparo = Nuke,direcaoDisparo = Sul , donoDisparo =iM}) 
+                                    (Estado{objetosEstado =objetos,minhocasEstado = 
+                    atualizaIndiceLista iM (Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j)
+                        ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 ,minaMinhoca = m4
+                        ,bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7-1,pocaoMinhoca=m8
+                        ,direcaoMinhoca=direction}) minhocas
+                    , mapaEstado = nukeArmaPoderosa (0,j) mapa})
+        Pocao -> if k>=100 then 
+                    estado {minhocasEstado = atualizaIndiceLista iM (m {pocaoMinhoca=m8 -1}) minhocas
+                            ,mapaEstado = mapa}
+                    else  estado {minhocasEstado = atualizaIndiceLista iM (m {pocaoMinhoca=m8 -1
+                                ,vidaMinhoca= Viva (min (k+50) 100)}) minhocas
+                            ,mapaEstado = mapa}
+        Laser -> if encontraPosicaoMatriz1 moverPos mapa == Pedra then 
+                    estado {mapaEstado=atualizaPosicaoMatriz moverPos Lava mapa}
+                 else estado {mapaEstado=atualizaPosicaoMatriz moverPos Ar mapa}
 -------------------------------------------------------------------------------------------------------------------------------
     | otherwise = estado
     where verificacao = testaMinhocasObjetos iM jogada (encontraIndiceLista iM minhocas) objetos
-          Just Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j) 
+          Just m@Minhoca{vidaMinhoca = Viva k ,posicaoMinhoca = Just (i,j) 
                     ,jetpackMinhoca = m1,escavadoraMinhoca =m2,dinamiteMinhoca =m3 ,minaMinhoca = m4,
                     bazucaMinhoca = m5,laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,direcaoMinhoca=direction} 
                                         = encontraIndiceLista iM minhocas
@@ -284,8 +307,8 @@ efetuarmove _ _ _ = error "impossivel"
 efetuaJogada :: NumMinhoca -> Jogadas -> EstadoJogo -> EstadoJogo
 efetuaJogada _ _ estado@Estado{objetosEstado = _ ,minhocasEstado = [], mapaEstado = _} = estado
 efetuaJogada n jogada@(Dispara _ _) estado@Estado{objetosEstado = _ ,minhocasEstado = _, mapaEstado = _}
-    |  n>=0 && validaEstado estado = aplicaJogada n jogada estado
+    |  n>=0 = aplicaJogada n jogada estado
     | otherwise = estado
 efetuaJogada n move@(Move _) estadomover@Estado{objetosEstado = _ ,minhocasEstado = me, mapaEstado = _}
-    | n >= 0 && existeminhoca (encontraIndiceLista n me) && validaEstado estadomover = efetuarmove n move estadomover
+    | n >= 0 && existeminhoca (encontraIndiceLista n me) = efetuarmove n move estadomover
     | otherwise = estadomover
