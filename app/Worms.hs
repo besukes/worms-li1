@@ -21,7 +21,8 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     minhocaJ :: Minhocas,
                     supplyDrop :: Posicao,
                     randomN :: Int,
-                    armaDrop :: Int
+                    armaDrop :: Int,
+                    volume :: Int
                     } 
 
 data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots 

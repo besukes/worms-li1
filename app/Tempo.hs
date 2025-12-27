@@ -41,17 +41,17 @@ avancaBot w@Worms {jogador = 0} = aplicaAvanca w
 avancaBot w@Worms{estadoWorms = estado@Estado{mapaEstado=m,minhocasEstado=lMe,objetosEstado=o} ,resolucao = res
                 ,framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur, tela=te, posrato = (x,y)
                 ,jogadasNoTurno = lista,listaDanos = lDanos , tipoJogada = armaEscolhida,gifMinhoca=gif,
-                supplyDrop = posDrop , randomN = i,armaDrop=aD}
+                supplyDrop = posDrop , randomN = i,armaDrop=aD, volume=vol}
         | tur == 0 = w {estadoWorms = efetuaJogada n jogada estadoDrop,jogador = novoJogador,turno=2, 
                     jogadasNoTurno = [],listaDanos= listaDanosCausados,gifMinhoca=0, 
                     minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado),
                     supplyDrop= if chave>=0 && chave<length posLivres-3 then novaPosDrop else posDrop
-                    ,randomN = chave,armaDrop = if boolC then novaArma else aD} 
+                    ,randomN = chave,armaDrop = if boolC then novaArma else aD, volume=vol} 
         | otherwise = w {estadoWorms = efetuaJogada n jogada estadoDrop,turno=tur-1,
                         jogadasNoTurno = [jogada],listaDanos = listaDanosCausados,gifMinhoca=0, 
                         randomN = chave,minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado),
                         supplyDrop = if boolC then novaPosDrop else posDrop,
-                        armaDrop=if boolC then novaArma else aD}
+                        armaDrop=if boolC then novaArma else aD, volume=vol}
     where (_,jogada) = jogadaTatica 0 novoEstado1
           novoEstado1 = Estado{mapaEstado=novoMapa,objetosEstado=[],minhocasEstado= [encontraIndiceLista1 n lMe]}
           novoMapa = atualizaMapa (removeDaLista lMe n) m
@@ -104,7 +104,7 @@ aplicaAvanca worms@Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetos
     | tur == 0 = Worms {estadoWorms = efetuaJogada n h novoEstado ,resolucao = res,framerate = fr,imagens = l
                   ,jogador = novoJogador , tempo = temp,turno=2, tela=te, posrato = (x,y),jogadasNoTurno = [],
                   listaDanos= listaDanosCausados, tipoJogada = armaEscolhida,gifMinhoca=0, 
-                  minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado)} 
+                  minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado), volume=vol} 
 ------------------------------------------------------------------------------------------------------------------- 
     | otherwise = Worms {estadoWorms = efetuarJogada ,resolucao = res,framerate = fr, 
                         imagens = l,jogador = n, tempo = temp,turno=tur - 1, tela=te, 

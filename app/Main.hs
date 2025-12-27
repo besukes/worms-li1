@@ -67,7 +67,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    imagens = listaImagens ,jogador = 0 , tempo = 0,turno=2,
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
                                    listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,minhocaJ= encontraIndiceLista1 0 me,
-                                   supplyDrop = (0,0) , randomN = 10,armaDrop = 0}
+                                   supplyDrop = (0,0) , randomN = 10,armaDrop = 0, volume = 40}
 
           -- este aqui é obrigatório já que não sei usar withAudio do SDL
           SDL.initialize [SDL.InitAudio]
