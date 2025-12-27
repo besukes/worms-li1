@@ -237,6 +237,8 @@ desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = dir , tipoDispar
           resY = dy*fromIntegral i
           scaleX = resX/1280
           scaleY = resY/720
+desenhaObjetos (Drop{posicaoDrop=pos}:t) dist dime l 
+    = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 66 l),desenhaObjetos t dist dime l]
 desenhaObjetos _ _ _ _ = Blank
 
 desenhaMapa :: MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
@@ -305,7 +307,7 @@ desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWind
       , rectitulo (encontraIndiceLista1 22 imgs) (0,300) (floatX,floatY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 64 imgs)) (860*escalaX,-(450*escalaY)) (mx,my) (80*escalaX) (80*escalaY)
       , translate (650*escalaX) (-(450*escalaY)) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color white $ Text 
-          $ "Volume: " ++ show (round (volumeescala * 100)) ++ "%"
+          $ "Volume: " ++ show novoVolume ++ "%"
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 65 imgs)) (600*escalaX,-(450*escalaY)) (mx,my) (80*escalaX) (80*escalaY)
 
       ]
@@ -313,7 +315,8 @@ desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWind
               floatY = fromIntegral y
               escalaX = floatX / 1920
               escalaY = floatY / 1080
-              volumeescala = fromIntegral vol / 128
+              volumeescala :: Double = fromIntegral vol / 128
+              novoVolume :: Int = round(volumeescala*100)
 desenhaMenuInicial _ = Blank
 
 

@@ -180,6 +180,7 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iSE63 <- loadJuicy "app/imagens/fontes/SE.png"
                     iMais64 <- loadJuicy "app/imagens/fontes/mais.png"
                     iMenos65 <- loadJuicy "app/imagens/fontes/menos.png"
+                    iDrop66 <- loadJuicy "app/imagens/Drop.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -190,4 +191,5 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             iPocao0_43,iPocao1_44,iPocao2_45,iPocao3_46,iPocao4_47,iBazuca0R_48,
                             iBazuca1R_49,iBazuca2R_50,iBazuca3R_51,iEscavadora0R_52,iEscavadora1R_53,
                             iEscavadora2R_54,iEscavadora3R_55,iBazucaL56,iMinhocaTux0_57,iMinhocaTux1_58,
-                            iMinhocaTux2_59,iMinhocaTux3_60,iMinhocaTux4_61,imusica62,iSE63,iMais64,iMenos65]
+                            iMinhocaTux2_59,iMinhocaTux3_60,iMinhocaTux4_61,imusica62,iSE63,iMais64,iMenos65,
+                            iDrop66]
