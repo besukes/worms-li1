@@ -225,7 +225,7 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = 
                         if even k then 
                             Left Disparo{direcaoDisparo= Sul,posicaoDisparo=proxPos,tipoDisparo=arma
                                     ,tempoDisparo=Just (k-1),donoDisparo=n}
-                        else Left ob
+                        else Left ob {tempoDisparo= Just (k-1)}
                      else Right (explodeNuke mapa)
         _ -> error "impossivel"                 
     where (posNova,dirNova) = roda45(pos,dir)
