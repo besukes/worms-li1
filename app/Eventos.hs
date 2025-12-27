@@ -7,6 +7,9 @@ import Labs2025_1
 import Auxiliares
 import Desenhar 
 import Tarefa4Nova(temMunicao)
+import SDL.Mixer as Mix
+
+
 
 podeJogar :: Maybe Minhocas -> (Minhocas,Bool)
 podeJogar Nothing = (Minhoca{posicaoMinhoca= Just (-1,-1),vidaMinhoca=Morta,dinamiteMinhoca=0,bazucaMinhoca=0,
@@ -49,10 +52,14 @@ reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = a
 
 -- Este eventMotion é para saber a posição do rato na tela , mais uma vez , é para ficar bonito , podemos tirar
 reageEventos (EventMotion (mx,my)) ws = ws { posrato = (mx,my) }
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuInicial , resolucao = InWindow _ (x,y) _}) 
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuInicial , resolucao = InWindow _ (x,y) _, volume = vol}) 
     | dentrodoBotao (0,0) (mx,my) (400*escalaX) (132*escalaY) = ws { tela = MenuJogo }       
     | dentrodoBotao (0,-(132*escalaY))  (mx,my) (420*escalaX) (132*escalaY) = ws { tela = MenuControlos }  
     | dentrodoBotao (0,-(264*escalaY))  (mx,my) (400*escalaX) (132*escalaY) = ws { tela = MenuCreditos }  
+    | dentrodoBotao (860*escalaX,-(450*escalaY)) (mx,my) (80*escalaX) (80*escalaY) && vol < 128 
+        = ws { volume = min 128 (vol + 8) }    
+    | dentrodoBotao (600*escalaX,-(450*escalaY)) (mx,my) (80*escalaX) (80*escalaY) && vol > 0 
+        = ws { volume = max 0 (vol - 8) }  
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
@@ -74,7 +81,6 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
-
 reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,
     objetosEstado=lOb,mapaEstado=mapa},jogador = n ,jogadasNoTurno = jogadas, tipoJogada = funcao}) 
         | not podeJogarMinhoca = w {jogador = if n+1== length lMe then 0 else n+1}

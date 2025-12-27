@@ -297,19 +297,24 @@ desenhaHUD larguraTotal alturaTotal =
             where margemDireita = margemHUD larguraTotal
 
 desenhaMenuInicial :: Worms -> Picture
-desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
+desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _, volume = vol}) =
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 23 imgs)) (0,0) (mx,my) (400*escalaX) (132*escalaY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 24 imgs)) (0,-(132*escalaY)) (mx,my) (420*escalaX) (132*escalaY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 25 imgs)) (0,-(264*escalaY)) (mx,my) (400*escalaX) (132*escalaY)
       , rectitulo (encontraIndiceLista1 22 imgs) (0,300) (floatX,floatY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 64 imgs)) (860*escalaX,-(450*escalaY)) (mx,my) (80*escalaX) (80*escalaY)
+      , translate (650*escalaX) (-(450*escalaY)) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color white $ Text 
+          $ "Volume: " ++ show (round (volumeescala * 100)) ++ "%"
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 65 imgs)) (600*escalaX,-(450*escalaY)) (mx,my) (80*escalaX) (80*escalaY)
 
       ]
         where floatX = fromIntegral x
               floatY = fromIntegral y
               escalaX = floatX / 1920
               escalaY = floatY / 1080
+              volumeescala = fromIntegral vol / 128
 desenhaMenuInicial _ = Blank
 
 
