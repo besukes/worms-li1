@@ -136,3 +136,7 @@ encontraPosicao :: Minhocas -> Posicao
 encontraPosicao Minhoca{posicaoMinhoca=Nothing} = (-1,-1)
 encontraPosicao Minhoca{posicaoMinhoca=Just pos} = pos
 
+testaDrop :: Posicao -> [Objetos] -> Bool
+testaDrop _ [] = True
+testaDrop pos (Drop{posicaoDrop=pos1}:t) = pos/=pos1 && testaDrop pos t
+testaDrop pos (_:t) = testaDrop pos t

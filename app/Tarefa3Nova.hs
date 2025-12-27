@@ -12,7 +12,6 @@ module Tarefa3Nova where
 import Data.Either
 
 import Labs2025_1
-import Tarefa1Nova(validaEstado)
 import Auxiliares(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,testaMinhoca,removeDaLista,destroiPosicao,
                     calculaPosicoes)
 -------------------------------------------------------------------------------------------------------------------------------------
@@ -41,9 +40,8 @@ oque implica que tivemos de verificar uma condição muito especifica , quando d
 ou fazemos com que elas caiam juntas ao mesmo tempo , ou teremos de fazer com que apenas a de baixo caia , e a de cima se mantenha na mesma posição , para 
 um avanço de tick . Decidimos que seria melhor ambas cairem juntas. -}
 avancaMinhoca :: EstadoJogo -> NumMinhoca -> Minhocas -> Minhocas
-avancaMinhoca estado@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = mapa} _ minhoca
-    | validaEstado estado = funcaoAvanca minhoca mapa
-    | otherwise  = minhoca
+avancaMinhoca Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = mapa} _ minhoca
+    = funcaoAvanca minhoca mapa
          where  dim = dimensaoMatriz mapa
                 funcaoAvanca :: Minhocas -> MapaJogo -> Minhocas
                 funcaoAvanca minhoca1@Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _= minhoca1
@@ -186,7 +184,7 @@ Se a posição for válida fazemos a 'calculaPos'
 avancaObjeto :: EstadoJogo -> NumObjeto -> Objetos -> Either Objetos Danos
 avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo = Nothing,donoDisparo=n}
-    | validaEstado estado || True  = case arma of
+    = case arma of
         Bazuca->    if ePosicaoEstadoLivre pos estado then 
                                         if ePosicaoValida proxPos dim then 
                                             Left (Disparo{direcaoDisparo=dir,posicaoDisparo=proxPos,tipoDisparo=arma,tempoDisparo=Nothing,donoDisparo=n})
@@ -197,56 +195,49 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado 
                                 tempoDisparo=calculaTempo testaPos novaLista,donoDisparo=n}
                 else Right []
         _ -> error "impossivel"                
-    | otherwise = Left ob
-                    where proxPos = movePosicao dir pos
-                          dim = dimensaoMatriz mapa
-                          moveMina = movePosicao Sul pos
-                          novaLista = removeDaLista lme n
-                          testaPos = calculaPos pos estado
+    where proxPos = movePosicao dir pos
+          dim = dimensaoMatriz mapa
+          moveMina = movePosicao Sul pos
+          novaLista = removeDaLista lme n
+          testaPos = calculaPos pos estado
 avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo=Just k,donoDisparo=n}
-    | validaEstado estado || True = case arma of
-                            Dinamite-> if k==0 then Right(explode pos 1 3 7)
-                                       else if ePosicaoValida posNova dim then
-                                                if ePosicaoEstadoLivre posNova estado then
-                                                    Left Disparo{direcaoDisparo=calculaDir estaEmParabola dirNova
-                                                            ,posicaoDisparo=calculaProxPosicao estaEmParabola pos posNova estado
-                                                            ,tipoDisparo=arma
-                                                            ,tempoDisparo=Just (k-1)
-                                                            ,donoDisparo=n}
-                                                else Left Disparo{direcaoDisparo= Norte
-                                                            ,posicaoDisparo= calculaPos pos estado
-                                                            ,tipoDisparo=arma
-                                                            ,tempoDisparo=Just (k-1)
-                                                            ,donoDisparo=n}
+    = case arma of
+        Dinamite-> if k==0 then Right(explode pos 1 3 7)
+                    else if ePosicaoValida posNova dim then
+                            if ePosicaoEstadoLivre posNova estado then
+                                Left Disparo{direcaoDisparo=calculaDir estaEmParabola dirNova
+                                    ,posicaoDisparo=calculaProxPosicao estaEmParabola pos posNova estado
+                                    ,tipoDisparo=arma,tempoDisparo=Just (k-1),donoDisparo=n}
+                            else Left Disparo{direcaoDisparo= Norte,posicaoDisparo= calculaPos pos estado
+                                            ,tipoDisparo=arma,tempoDisparo=Just (k-1),donoDisparo=n}
                                             else Right []
-                            Mina->  if k==0 then Right(explode pos 1 1 3)
-                                     else   if ePosicaoValida proxPos dim then
-                                                Left Disparo{direcaoDisparo= Norte
-                                                                      ,posicaoDisparo=calculaPos pos estado
-                                                                      ,tipoDisparo=arma
-                                                                      ,tempoDisparo=Just (k-1)
-                                                                      ,donoDisparo=n}
+        Mina->  if k==0 then Right(explode pos 1 1 3)
+                else   if ePosicaoValida proxPos dim then
+                        Left Disparo{direcaoDisparo= Norte,posicaoDisparo=calculaPos pos estado,tipoDisparo=arma
+                                    ,tempoDisparo=Just (k-1),donoDisparo=n}
                                             else Right []
-                            Nuke -> if k==0 then Right (explodeNuke mapa)
-                                    else if ePosicaoEstadoLivre proxPos estado then 
-                                            Left Disparo{direcaoDisparo= Sul
-                                                        ,posicaoDisparo=proxPos
-                                                        ,tipoDisparo=arma
-                                                        ,tempoDisparo=Just (k-1)
-                                                        ,donoDisparo=n}
-                                         else Right (explodeNuke mapa)
-                            _ -> error "impossivel"                 
-    | otherwise = Left ob
-                where (posNova,dirNova) = roda45(pos,dir)
-                      proxPos = movePosicao Sul pos
-                      dim = dimensaoMatriz mapa
-                      estaEmParabola = dir /= Norte && dir /= Sul
+        Nuke -> if k==0 then Right (explodeNuke mapa)
+                else if ePosicaoEstadoLivre proxPos estado then 
+                        Left Disparo{direcaoDisparo= Sul,posicaoDisparo=proxPos,tipoDisparo=arma
+                                    ,tempoDisparo=Just (k-1),donoDisparo=n}
+                     else Right (explodeNuke mapa)
+        _ -> error "impossivel"                 
+    where (posNova,dirNova) = roda45(pos,dir)
+          proxPos = movePosicao Sul pos
+          dim = dimensaoMatriz mapa
+          estaEmParabola = dir /= Norte && dir /= Sul
 avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = _ ,mapaEstado = _} _
     ob@Barril {posicaoBarril=(i,j),explodeBarril = bool}
-    | validaEstado estado = if bool then Right (explode (i,j) 1 2 5)
+    = if bool then Right (explode (i,j) 1 2 5)
                             else Left Barril{posicaoBarril=(i,j),explodeBarril=ePosicaoEstadoLivre (i+1,j) estado}
-    | otherwise = Left ob
+avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = lMe ,mapaEstado = _} _
+    ob@Drop {posicaoDrop=pos}
+    | testaMinhoca pos lMe = if ePosicaoEstadoLivre posAbaixo estado then
+                                Left ob {posicaoDrop = posAbaixo}
+                             else Left ob
+    | otherwise = Right []
+        where posAbaixo = movePosicao Sul pos
 ---------------------------------------------------------------------------------------------------
 -- | Para uma lista de posições afetadas por uma explosão, recebe um estado e calcula o novo estado em que esses danos são aplicados.
 aplicaDanos :: Danos -> EstadoJogo -> EstadoJogo

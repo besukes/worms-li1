@@ -61,8 +61,9 @@ avancaBot w@Worms{estadoWorms = estado@Estado{mapaEstado=m,minhocasEstado=lMe,ob
                                                                 Right danos' -> danos'
                                                                 _-> []) 
                                                 o)
-          estadoDrop | boolC =  adicionaObjeto (Drop {posicaoDrop=posDrop,armaDrop1= arma1,armaDrop2=arma2,
-                                municaoDrop1=mun1,municaoDrop2=mun2}) novoEstado
+          estadoDrop | boolC && testaDrop posDrop o =  
+                        adicionaObjeto (Drop {posicaoDrop=posDrop,armaDrop1= arma1,armaDrop2=arma2,
+                        municaoDrop1=mun1,municaoDrop2=mun2}) novoEstado
                      | otherwise = if jogadaJetpack jogada then efetuaJogada n jogada estado 
                                   else efetuaJogada n jogada novoEstado
           (arma1,mun1) = procuraArma aD 
@@ -126,7 +127,8 @@ aplicaAvanca worms@Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetos
                                                      ob)
                 efetuarJogada = if jogadaJetpack h then efetuaJogada n h estado 
                                 else efetuaJogada n h novoEstado
-                estadoDrop | boolC =  adicionaObjeto (Drop {posicaoDrop=posDrop,armaDrop1= arma1,armaDrop2=arma2,
+                estadoDrop | boolC && testaDrop posDrop ob =  
+                                adicionaObjeto (Drop {posicaoDrop=posDrop,armaDrop1= arma1,armaDrop2=arma2,
                                 municaoDrop1=mun1,municaoDrop2=mun2}) efetuarJogada
                            | otherwise = efetuarJogada
                 (arma1,mun1) = procuraArma aD 
@@ -137,6 +139,10 @@ aplicaAvanca worms@Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetos
                 chaveGerada = geraChave worms
                 boolC = chave>=0 && chave<length posLivres-3
                 novaArma = if aD+1 == 7 then 0 else aD+1
+
+
+
+
 aplicaAvanca worms@Worms {estadoWorms = estado@Estado{objetosEstado=ob,mapaEstado=mapa} ,resolucao = res,
                 framerate = fr,imagens = l
                   ,jogador = n , tempo = t,turno=tur, tela=te, posrato = (x,y),jogadasNoTurno = [],
@@ -156,8 +162,9 @@ aplicaAvanca worms@Worms {estadoWorms = estado@Estado{objetosEstado=ob,mapaEstad
                                                                 Right danos' -> danos'
                                                                 _-> []) 
                                                     ob)
-              estadoDrop | boolC =  adicionaObjeto (Drop {posicaoDrop=posDrop,armaDrop1= arma1,armaDrop2=arma2,
-                                municaoDrop1=mun1,municaoDrop2=mun2}) novoEstado
+              estadoDrop | boolC && testaDrop posDrop ob = 
+                            adicionaObjeto (Drop {posicaoDrop=posDrop,armaDrop1= arma1,armaDrop2=arma2,
+                            municaoDrop1=mun1,municaoDrop2=mun2}) novoEstado
                          | otherwise = novoEstado
               (arma1,mun1) = procuraArma aD 
               (arma2,mun2) = procuraArma (if aD+1 == 7 then 0 else aD+1) 
