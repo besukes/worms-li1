@@ -2,23 +2,35 @@ module Main where
 
 import Graphics.Gloss
 import Graphics.Gloss.Juicy(loadJuicy)
-import SDL
+
 
 import Desenhar
 import Eventos
 import Worms
 import Tempo
+import Control.Monad (when)
 import Text.Read
 import Graphics.Gloss.Interface.IO.Game (playIO)
 import qualified SDL.Mixer as Mix 
-import qualified SDL 
+import qualified SDL  
+import Labs2025_1 (EstadoJogo(minhocasEstado), encontraIndiceLista1)
+
 
 
 fundo :: Color
 fundo = black
 
-carregaMusicaFundo :: IO Mix.Music
-carregaMusicaFundo = Mix.load "app/sons/fundo.wav" :: IO Mix.Music
+carregaSomFundo :: IO Mix.Chunk
+carregaSomFundo = Mix.load "app/sons/fundo.wav" :: IO Mix.Chunk
+
+carregaSomSelecao :: IO Mix.Chunk
+carregaSomSelecao = Mix.load "app/sons/selecao.wav" :: IO Mix.Chunk
+
+carregaSomInicio :: IO Mix.Chunk
+carregaSomInicio = Mix.load "app/sons/Inicio.wav" :: IO Mix.Chunk
+
+carregaSomBazuca :: IO Mix.Chunk
+carregaSomBazuca = Mix.load "app/sons/bazuca.wav" :: IO Mix.Chunk
 
 
 
@@ -48,26 +60,43 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                             Just n -> n
                             Nothing -> 60
           l <- todasAsImagens
+          let me = minhocasEstado estadoTeste
           let listaImagens = maybeToPicture l
           let initialState = Worms {estadoWorms = estadoTeste, resolucao = janela, framerate = fps, 
                                    imagens = listaImagens ,jogador = 0 , tempo = 0,turno=2,
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
-                                   listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0}
+                                   listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,minhocaJ= encontraIndiceLista1 0 me}
 
-                        -- inicializa SDL audio
+          -- este aqui é obrigatório já que não sei usar withAudio do SDL
           SDL.initialize [SDL.InitAudio]
           Mix.openAudio Mix.defaultAudio 256
 
-  -- carrega música de fundo
-          musicaFundo <- carregaMusicaFundo
-          Mix.playMusic Mix.Forever musicaFundo
 
+          chunkFundo <- carregaSomFundo
+          somSelecao <- carregaSomSelecao
+          somInicio <- carregaSomInicio
+          -- pensei que fosse usar , e irei usar mais tarde , mas por agora fica aqui
+          somBazuca <- carregaSomBazuca
+
+          -- Existe uma cena em SDL que eu acho bué top pq parece AE2 ( aquele mod do mine sobre storage e pattern automations)
+          -- , o SDL acessa channels para tocar sons. 
+          -- Então já que me dão 8 channels predefinidos , eu uso o 1 para efeitos sonoros e o 2 para o fundo , assim não se sobrepõem 
+          -- em termos de channel ( ficava bué eerie ) , o 2 é o channel , o -1 é o loop infinito , já que ele nunca chega a 0 com
+          -- subtrações.
+          Mix.playOn 2 (-1) chunkFundo >> return ()
+        -- faço uso do import when , primeiro porque é recomendado na documentação do SDL , segundo , é melhor para definir casos , 
+        -- tmb dá com ifs , mas prefiro dizer que quando as telas diferem , se for PVP toca a inicio , senão toca a seleção (peakwoken)
           playIO janela
                  fundo
                  fps
                  initialState
                  (return . desenha)
-                 (\e w -> return (reageEventos e w))
+                 (\e w -> do let w' = reageEventos e w
+                             when (tela w /= tela w') $ 
+                               if tela w' == PVP 
+                                 then Mix.play somInicio
+                                 else Mix.play somSelecao
+                             return w')
                  (\t w -> return (reageTempo t w))
 
 
@@ -135,6 +164,8 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iEscavadora2R_54 <-loadJuicy "app/imagens/Minhoca2_escavadora.png"
                     iEscavadora3R_55 <-loadJuicy "app/imagens/Minhoca3_escavadora.png"
                     iBazucaL56 <- loadJuicy "app/imagens/BazucaL.png"
+                    iMusica57 <- loadJuicy "app/imagens/fontes/musica.png"
+                    iSE58 <- loadJuicy "app/imagens/fontes/SE.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -144,4 +175,4 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             iTiroBazuca38,iMinhocaGifR39,iMinhocaGifL40,iMinhocaGifAr41,iBazuca42,
                             iPocao0_43,iPocao1_44,iPocao2_45,iPocao3_46,iPocao4_47,iBazuca0R_48,
                             iBazuca1R_49,iBazuca2R_50,iBazuca3R_51,iEscavadora0R_52,iEscavadora1R_53,
-                            iEscavadora2R_54,iEscavadora3R_55,iBazucaL56]
+                            iEscavadora2R_54,iEscavadora3R_55,iBazucaL56,iMusica57,iSE58]

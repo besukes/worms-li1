@@ -4,9 +4,9 @@ import Graphics.Gloss
 import Worms
 import Labs2025_1 (Jogadas(Dispara),EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
     Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar,Lava,Explosao),
-    Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca),
+    Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca, jetpackMinhoca, bazucaMinhoca, dinamiteMinhoca, pocaoMinhoca),
     Objetos(..),
-    VidaMinhocas(Viva,Morta),TipoArma(..),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste,Oeste,Noroeste,Sudoeste,Norte))
+    VidaMinhocas(Viva,Morta),TipoArma(..),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste,Oeste,Noroeste,Sudoeste,Norte), minaMinhoca, escavadoraMinhoca, laserMinhoca, nuke)
 import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida)
 import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
 import Tarefa3Nova(Danos)
@@ -37,17 +37,19 @@ desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
     Bots -> desenhaJogo ws
 
 desenhaJogo :: Worms -> Picture
-desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _, 
+desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= me, 
                objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n,
-               tipoJogada = armaEscolhida
-               }
+               tipoJogada = armaEscolhida , minhocaJ = Minhoca{vidaMinhoca=vidaMinhoca, posicaoMinhoca=posMinhoca , bazucaMinhoca= bazuca
+               , dinamiteMinhoca=dinamite, minaMinhoca=mina,jetpackMinhoca=jetpack, escavadoraMinhoca=escavadora, laserMinhoca=laser,
+               pocaoMinhoca=pocao,nuke=nuke}}
+               
         = Pictures [desenhaHUD x (fromIntegral y), 
                     translate (-(margemHUD x/2)) 0 
                               (desenhaEstado (x,y) (posX,posY) w (distY,distX) ),
                 -- desenha no HUD qual minhoca é que está no turno de jogar
-                    translate (-posX-135) (-100-posY) $ Scale 0.20 0.20 $ Color black $ Text 
+                    translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
                         $ "Turno da Minhoca "++show n, --turnoJogador
-                    translate (-posX-135) (-130-posY) $ Scale 0.15 0.15 $ Color black $ Text 
+                    translate (-posX-(200*escalaX)) (-(130*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
                         $ "Arma: " ++ case armaEscolhida of
                                         AndarJ -> "Andar"
                                         BazucaJ -> "Bazuca"
@@ -57,7 +59,25 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _,
                                         EscavadoraJ -> "Escavadora"
                                         LaserJ -> "Laser"
                                         PocaoCura -> "Pocao de Cura"
-                                        NukeJ -> "Arma Destruidora de Mundos"
+                                        NukeJ -> "Arma Destruidora de Mundos",
+                    translate (-posX-(200*escalaX)) (-(160*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
+                        $ "Vida: " ++ case vidaMinhoca of
+                                        Viva v -> show v
+                                        Morta -> "Morta"
+                    , translate (-posX-(200*escalaX)) (-(190*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
+                        $ "Municoes:"
+                    , translate (-posX-(200*escalaX)) (-(250*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
+                        $ "Bazuca: " ++ show bazuca ++
+                          " | Dinamite: " ++ show dinamite ++
+                          " | Mina: " ++ show mina
+                    , translate (-posX-(200*escalaX)) (-(300*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
+                        $ "Laser: " ++ show jetpack ++
+                          " | Nuke: " ++ show escavadora ++
+                          " | Jetpack: " ++ show laser
+                    , translate (-posX-(200*escalaX)) (-(350*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
+                        $ "Escavadora: " ++ show pocao ++
+                          " | Pocao de Vida: " ++ show nuke  
+                            
                    ]
     where posX :: Float
           posX = -((fromIntegral x - margemHUD x)/2)
@@ -69,6 +89,8 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _,
           distX = (fromIntegral x - margemHUD x) / fromIntegral(u2+1)
           (u1,u2) = dimensaoMatriz mapa
           turnoJogador = encontraIndiceLista1 (36+n) l
+          escalaX = fromIntegral x / 1920
+          escalaY = fromIntegral y / 1080
 desenhaJogo _ = Blank
 
 
@@ -262,7 +284,7 @@ desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWind
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 24 imgs)) (0,-(132*escalaY)) (mx,my) (420*escalaX) (132*escalaY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 25 imgs)) (0,-(264*escalaY)) (mx,my) (400*escalaX) (132*escalaY)
       , rectitulo (encontraIndiceLista1 22 imgs) (0,300) (floatX,floatY)
-      
+
       ]
         where floatX = fromIntegral x
               floatY = fromIntegral y
@@ -307,6 +329,8 @@ desenhaMenuCreditos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWin
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , rectitulo (encontraIndiceLista1 3 imgs) (0,300) (floatX,floatY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
+      , rectitulo (encontraIndiceLista1 57 imgs) (-(75*escalaX),-(0*escalaY)) (floatX,floatY)
+      , rectitulo (encontraIndiceLista1 58 imgs) (0,-(50*escalaY)) (floatX,floatY)
       ]
         where floatX = fromIntegral x
               floatY = fromIntegral y

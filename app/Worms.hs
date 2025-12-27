@@ -17,7 +17,8 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     jogadasNoTurno :: [Jogadas],
                     listaDanos :: Danos,
                     tipoJogada :: TipoJogada,
-                    gifMinhoca :: Int
+                    gifMinhoca :: Int,
+                    minhocaJ :: Minhocas
                     } 
         deriving (Eq,Show)
 
