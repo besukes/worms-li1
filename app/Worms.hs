@@ -19,10 +19,11 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     tipoJogada :: TipoJogada,
                     gifMinhoca :: Int,
                     minhocaJ :: Minhocas,
-                    supplyDrop :: Posicao,
+                    supplyDrop :: Int,
                     randomN :: Int,
                     armaDrop :: Int,
-                    volume :: Int
+                    volume :: Int,
+                    tipoControlos :: TipoControlo
                     } 
 
 data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots 
@@ -31,6 +32,7 @@ data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | 
 data TipoJogada = AndarJ | BazucaJ | DinamiteJ | MinaJ | LaserJ | NukeJ 
                 | JetpackJ | EscavadoraJ | PocaoCura 
         deriving (Eq,Show)
+data TipoControlo = TrocarArma | TeclasParaArmas
 
 
 testado :: Worms -> EstadoJogo

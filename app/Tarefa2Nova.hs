@@ -27,10 +27,10 @@ testaMinhocasObjetos n (Dispara  arma  _) (Just minhoca@(Minhoca{vidaMinhoca=Viv
     = encontraQuantidadeArmaMinhoca arma minhoca > 0 && ftestaObjeto n arma listaObjetos
         where ftestaObjeto :: NumMinhoca -> TipoArma -> [Objetos] -> Bool
               ftestaObjeto _ _ [] = True
-              ftestaObjeto n1 arma1 (Barril{}:t) = ftestaObjeto n1 arma1 t
               ftestaObjeto n1 arma1 ((Disparo{tipoDisparo=tipo , donoDisparo=indice}):t)
                     | n1==indice && arma1 == tipo = False
                     | otherwise = ftestaObjeto n1 arma1 t
+              ftestaObjeto n1 arma1 (_:t) = ftestaObjeto n1 arma1 t
 testaMinhocasObjetos _ _ _ _ = error "impossivel"
 
 nukeArmaPoderosa :: Posicao -> MapaJogo -> MapaJogo

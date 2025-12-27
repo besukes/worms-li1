@@ -59,7 +59,8 @@ data Objetos = Barril {posicaoBarril :: Posicao
                        armaDrop1 :: TipoArma,
                        armaDrop2 :: TipoArma,
                        municaoDrop1 :: Int,
-                       municaoDrop2 :: Int}
+                       municaoDrop2 :: Int,
+                       explodeDrop :: Bool}
                | Disparo
                     -- | A posição do disparo no mapa.
                 { posicaoDisparo :: Posicao

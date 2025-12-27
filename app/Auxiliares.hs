@@ -140,3 +140,29 @@ testaDrop :: Posicao -> [Objetos] -> Bool
 testaDrop _ [] = True
 testaDrop pos (Drop{posicaoDrop=pos1}:t) = pos/=pos1 && testaDrop pos t
 testaDrop pos (_:t) = testaDrop pos t
+
+naoExisteObjeto :: Posicao -> [Objetos] -> Bool
+naoExisteObjeto _ [] = True
+naoExisteObjeto pos (Disparo{posicaoDisparo=pos1}:t) = pos/=pos1 && naoExisteObjeto pos t
+naoExisteObjeto pos (Drop{posicaoDrop = pos1}:t) = pos/= pos1 && naoExisteObjeto pos t
+naoExisteObjeto pos (_:t) = naoExisteObjeto pos t
+removeObjeto :: Objetos -> [Objetos] -> [Objetos]
+removeObjeto _ [] = []
+removeObjeto ob@Disparo{} (a@Disparo{donoDisparo=d,tipoDisparo=t}:xs) 
+      | donoDisparo ob == d && tipoDisparo ob == t = xs
+      | otherwise = a:removeObjeto ob xs
+removeObjeto ob@Disparo{} (_:xs) = removeObjeto ob xs
+removeObjeto ob@Drop{} (a@Drop{posicaoDrop=pos}:xs)
+      | posicaoDrop ob == pos = xs
+      | otherwise = a:removeObjeto ob xs
+removeObjeto ob@Drop{} (_:t) = removeObjeto ob t
+removeObjeto ob@Barril{} (a@Barril{posicaoBarril=pos}:xs)
+      | posicaoBarril ob == pos = xs
+      | otherwise = a:removeObjeto ob xs
+removeObjeto ob@Barril{} (_:t) = removeObjeto ob t
+
+
+
+sortMaisAlta :: [Posicao] -> [Posicao]
+sortMaisAlta [] = []
+sortMaisAlta ((x,y):t) = sortMaisAlta [u | u@(i,_)<-t , i<y] ++ [(x,y)] ++ sortMaisAlta [u | u@(i,_) <- t , i>=y]

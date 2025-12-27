@@ -13,7 +13,7 @@ import Data.Either
 
 import Labs2025_1
 import Auxiliares(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,testaMinhoca,removeDaLista,destroiPosicao,
-                    calculaPosicoes)
+                    calculaPosicoes,naoExisteObjeto,removeObjeto)
 -------------------------------------------------------------------------------------------------------------------------------------
 --cabal clean && rm -rf t3-feedback.tix
 --cabal run --enable-coverage t3-feedback
@@ -40,7 +40,7 @@ oque implica que tivemos de verificar uma condição muito especifica , quando d
 ou fazemos com que elas caiam juntas ao mesmo tempo , ou teremos de fazer com que apenas a de baixo caia , e a de cima se mantenha na mesma posição , para 
 um avanço de tick . Decidimos que seria melhor ambas cairem juntas. -}
 avancaMinhoca :: EstadoJogo -> NumMinhoca -> Minhocas -> Minhocas
-avancaMinhoca Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = mapa} _ minhoca
+avancaMinhoca e@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = mapa} _ minhoca
     = funcaoAvanca minhoca mapa
          where  dim = dimensaoMatriz mapa
                 funcaoAvanca :: Minhocas -> MapaJogo -> Minhocas
@@ -60,7 +60,7 @@ avancaMinhoca Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = mapa
                                                                 dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5,
                                                                 laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,
                                                                 direcaoMinhoca=dir}
-                    | otherwise = Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca = calculaVida terreno k
+                    | otherwise = Minhoca{posicaoMinhoca = Just novaPos,vidaMinhoca = calculaVida terreno k
                                         ,jetpackMinhoca = m1,escavadoraMinhoca =m2,
                                         dinamiteMinhoca =m3 ,minaMinhoca = m4,bazucaMinhoca = m5,
                                         laserMinhoca=m6,nuke=m7,pocaoMinhoca=m8,direcaoMinhoca=dir}
@@ -71,6 +71,9 @@ avancaMinhoca Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = mapa
                                                                     Nothing -> Morta
                                                                     Just Agua -> Morta
                                                                     _ -> vida
+                                        novaPos = if ePosicaoEstadoLivre (i+2,j) e
+                                                && not(testaMinhoca (i+1,j) me) then (i+1,j)
+                                                  else (i,j)
                 funcaoAvanca _ _ = error "impossivel"
 ---------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------------
@@ -182,13 +185,13 @@ Senão , verificamos se a próxima posição dela(Tendo em conta a direção) é
 Se a posição for válida fazemos a 'calculaPos'
 -}
 avancaObjeto :: EstadoJogo -> NumObjeto -> Objetos -> Either Objetos Danos
-avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = lme ,mapaEstado = mapa} _ 
+avancaObjeto estado@Estado{objetosEstado = lOb , minhocasEstado = lme ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo = Nothing,donoDisparo=n}
     = case arma of
-        Bazuca->    if ePosicaoEstadoLivre pos estado then 
-                                        if ePosicaoValida proxPos dim then 
-                                            Left (Disparo{direcaoDisparo=dir,posicaoDisparo=proxPos,tipoDisparo=arma,tempoDisparo=Nothing,donoDisparo=n})
-                                        else Right []
+        Bazuca->    if ePosicaoEstadoLivre pos estado && naoExisteObjeto pos (removeObjeto ob lOb) then 
+                        if ePosicaoValida proxPos dim then 
+                            Left (Disparo{direcaoDisparo=dir,posicaoDisparo=proxPos,tipoDisparo=arma,tempoDisparo=Nothing,donoDisparo=n})
+                        else Right []
                     else Right(explode pos 1 2 5)
         Mina->  if ePosicaoValida moveMina dim then
                     Left Disparo{direcaoDisparo=Norte,posicaoDisparo=testaPos,tipoDisparo=arma,
@@ -233,10 +236,11 @@ avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = _ ,mapaEstado = _
     ob@Barril {posicaoBarril=(i,j),explodeBarril = bool}
     = if bool then Right (explode (i,j) 1 2 5)
                             else Left Barril{posicaoBarril=(i,j),explodeBarril=ePosicaoEstadoLivre (i+1,j) estado}
-avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = lMe ,mapaEstado = m} _
-    ob@Drop {posicaoDrop=pos}
-    | testaMinhoca pos lMe && ePosicaoValida posAbaixo (dimensaoMatriz m)
-        = if ePosicaoEstadoLivre posAbaixo estado then
+avancaObjeto estado@Estado{objetosEstado = lOb, minhocasEstado = lMe ,mapaEstado = m} _
+    ob@Drop {posicaoDrop=pos,explodeDrop=bool}
+    | not bool && testaMinhoca pos lMe && ePosicaoValida posAbaixo (dimensaoMatriz m) 
+    && naoExisteObjeto pos lOb
+        = if ePosicaoEstadoLivre posAbaixo estado && naoExisteObjeto posAbaixo lOb then
             Left ob {posicaoDrop = posAbaixo}
           else Left ob
     | otherwise = Right []
@@ -269,7 +273,12 @@ aplicaObjetos lista (x:xs)
               funcAux ((pos,_):t) ob@Barril{posicaoBarril=pos1,explodeBarril = _}
                 | pos == pos1 = Barril{posicaoBarril=pos1,explodeBarril=True}
                 | otherwise = funcAux t ob
-              funcAux _ ob@Disparo{direcaoDisparo=_,posicaoDisparo=_,tipoDisparo=_,tempoDisparo=_,donoDisparo=_} = ob
+              funcAux ((pos,_):t) ob@Disparo{posicaoDisparo=pos1,tipoDisparo=Mina,tempoDisparo=_,donoDisparo=_} 
+                | pos == pos1 = ob {tempoDisparo= Just 2}
+                | otherwise = funcAux t ob
+              funcAux ((pos,_):t) ob@Drop{posicaoDrop=pos1,explodeDrop = _}
+                | pos == pos1 = ob {posicaoDrop=pos1,explodeDrop=True}
+                | otherwise = funcAux t ob
               funcAux _ ob = ob
 {- | funcaocv | Função Auxiliar usada para calcular a diferença de vida/dano quando uma minhoca está dentro da área de uma explosão (Usada na 'aplicaMinhocas')
 
