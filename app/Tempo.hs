@@ -98,7 +98,8 @@ atualizaMapa (Minhoca{posicaoMinhoca=Just pos}:t) m
 aplicaAvanca :: Worms -> Worms
 aplicaAvanca worms@Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=ob} ,resolucao = res,
                    framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur, tela=te, posrato = (x,y),
-                   jogadasNoTurno = (h:t),listaDanos = lDanos, tipoJogada = armaEscolhida,gifMinhoca=gif , minhocaJ = mh , volume = vol}
+                   jogadasNoTurno = (h:t),listaDanos = lDanos, tipoJogada = armaEscolhida,gifMinhoca=gif , 
+                   minhocaJ = mh , volume = vol}
 -------------------------------------------------------------------------------------------------------------------
     | tur == 0 = Worms {estadoWorms = efetuaJogada n h novoEstado ,resolucao = res,framerate = fr,imagens = l
                   ,jogador = novoJogador , tempo = temp,turno=2, tela=te, posrato = (x,y),jogadasNoTurno = [],
@@ -108,7 +109,8 @@ aplicaAvanca worms@Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetos
     | otherwise = Worms {estadoWorms = efetuarJogada ,resolucao = res,framerate = fr, 
                         imagens = l,jogador = n, tempo = temp,turno=tur - 1, tela=te, 
                         posrato = (x,y),jogadasNoTurno = t,listaDanos = listaDanosCausados, 
-                        tipoJogada = armaEscolhida,gifMinhoca=0, minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado), volume = vol
+                        tipoJogada = armaEscolhida,gifMinhoca=0, volume=vol,
+                        minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado)
                         }
 -------------------------------------------------------------------------------------------------------------------
           where novoJogador = if n+1 == length lMe then 0 else n+1
@@ -127,7 +129,8 @@ aplicaAvanca worms@Worms {estadoWorms = estado@Estado{objetosEstado=ob} ,resoluc
 -------------------------------------------------------------------------------------------------------------------
     = Worms {estadoWorms = novoEstado ,resolucao = res,framerate = fr,
               imagens = l,jogador = n, tempo = t,turno=tur, tela=te, posrato = (x,y),jogadasNoTurno = [],
-              listaDanos = listaDanosCausados, tipoJogada = armaEscolhida,gifMinhoca=sprite, minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado), volume = vol}
+              listaDanos = listaDanosCausados, tipoJogada = armaEscolhida,gifMinhoca=sprite, 
+              minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado), volume = vol}
 ------------------------------------------------------------------------------------------------------------------- 
         where novoEstado = atualizaMapaExplosao listaDanosCausados proxEstado
               proxEstado = avancaEstado estado
