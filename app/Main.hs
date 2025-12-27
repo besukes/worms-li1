@@ -65,7 +65,8 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           let initialState = Worms {estadoWorms = estadoTeste, resolucao = janela, framerate = fps, 
                                    imagens = listaImagens ,jogador = 0 , tempo = 0,turno=2,
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
-                                   listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,minhocaJ= encontraIndiceLista1 0 me}
+                                   listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,minhocaJ= encontraIndiceLista1 0 me,
+                                   supplyDrop = (0,0) , randomN = 10,armaDrop = 0}
 
           -- este aqui é obrigatório já que não sei usar withAudio do SDL
           SDL.initialize [SDL.InitAudio]

@@ -18,9 +18,11 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     listaDanos :: Danos,
                     tipoJogada :: TipoJogada,
                     gifMinhoca :: Int,
-                    minhocaJ :: Minhocas
+                    minhocaJ :: Minhocas,
+                    supplyDrop :: Posicao,
+                    randomN :: Int,
+                    armaDrop :: Int
                     } 
-        deriving (Eq,Show)
 
 data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots 
         deriving (Eq,Show)

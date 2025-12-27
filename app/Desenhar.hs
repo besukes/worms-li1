@@ -37,9 +37,9 @@ desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
     Bots -> desenhaJogo ws
 
 desenhaJogo :: Worms -> Picture
-desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= me, 
+desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _, 
                objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n,
-               tipoJogada = armaEscolhida , minhocaJ = Minhoca{vidaMinhoca=vidaMinhoca, posicaoMinhoca=posMinhoca , bazucaMinhoca= bazuca
+               tipoJogada = armaEscolhida , minhocaJ = Minhoca{vidaMinhoca=vidaMinhoca, posicaoMinhoca=_ , bazucaMinhoca= bazuca
                , dinamiteMinhoca=dinamite, minaMinhoca=mina,jetpackMinhoca=jetpack, escavadoraMinhoca=escavadora, laserMinhoca=laser,
                pocaoMinhoca=pocao,nuke=nuke}}
                
@@ -65,19 +65,18 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= me,
                                         Viva v -> show v
                                         Morta -> "Morta"
                     , translate (-posX-(200*escalaX)) (-(190*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
-                        $ "Municoes:"
+                         "Municoes:"
                     , translate (-posX-(200*escalaX)) (-(250*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
                         $ "Bazuca: " ++ show bazuca ++
                           " | Dinamite: " ++ show dinamite ++
                           " | Mina: " ++ show mina
                     , translate (-posX-(200*escalaX)) (-(300*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
-                        $ "Laser: " ++ show jetpack ++
-                          " | Nuke: " ++ show escavadora ++
-                          " | Jetpack: " ++ show laser
+                        $ "Laser: " ++ show laser ++
+                          " | Nuke: " ++ show nuke ++
+                          " | Jetpack: " ++ show jetpack
                     , translate (-posX-(200*escalaX)) (-(350*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
-                        $ "Escavadora: " ++ show pocao ++
-                          " | Pocao de Vida: " ++ show nuke  
-                            
+                        $ "Escavadora: " ++ show escavadora ++
+                          " | Pocao de Vida: " ++ show pocao  
                    ]
     where posX :: Float
           posX = -((fromIntegral x - margemHUD x)/2)

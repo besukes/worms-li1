@@ -55,6 +55,11 @@ data VidaMinhocas = Viva Int | Morta
 data Objetos = Barril {posicaoBarril :: Posicao
                         ,explodeBarril :: Bool
                       }
+               | Drop {posicaoDrop ::Posicao,
+                       armaDrop1 :: TipoArma,
+                       armaDrop2 :: TipoArma,
+                       municaoDrop1 :: Int,
+                       municaoDrop2 :: Int}
                | Disparo
                     -- | A posição do disparo no mapa.
                 { posicaoDisparo :: Posicao
