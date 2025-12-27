@@ -267,7 +267,7 @@ aplicaObjetos lista (x:xs)
                 | pos == pos1 = Barril{posicaoBarril=pos1,explodeBarril=True}
                 | otherwise = funcAux t ob
               funcAux _ ob@Disparo{direcaoDisparo=_,posicaoDisparo=_,tipoDisparo=_,tempoDisparo=_,donoDisparo=_} = ob
-
+              funcAux _ ob = ob
 {- | funcaocv | Função Auxiliar usada para calcular a diferença de vida/dano quando uma minhoca está dentro da área de uma explosão (Usada na 'aplicaMinhocas')
 
 
