@@ -219,9 +219,10 @@ desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = dir , tipoDispar
 desenhaObjetos _ _ _ _ = Blank
 
 desenhaMapa :: MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
-desenhaMapa m dis dime l l1 = Pictures [desenhaTerrenos Ar m dis dime l l1, desenhaTerrenos Agua m dis dime l l1,
-                                    desenhaTerrenos Pedra m dis dime l l1, desenhaTerrenos Terra m dis dime l l1,
-                                    desenhaTerrenos Explosao m dis dime l l1]
+desenhaMapa m dis dime l l1 = Pictures [desenhaTerrenos Ar m dis dime l l1, 
+            desenhaTerrenos Agua m dis dime l l1,desenhaTerrenos Pedra m dis dime l l1, 
+            desenhaTerrenos Terra m dis dime l l1,desenhaTerrenos Explosao m dis dime l l1,
+            desenhaTerrenos Lava m dis dime l l1]
 
 desenhaTerrenos :: Terrenos -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
 desenhaTerrenos terreno mapa dist@(dy,dx) dime@(i,j) l lDanos
