@@ -38,44 +38,52 @@ atualizaMapaComExplosao = foldl (\ mapa h -> atualizaPosicaoMatriz1 h Ar mapa)
  
 avancaBot :: Worms -> Worms
 avancaBot w@Worms {jogador = 0} = aplicaAvanca w
-avancaBot w@Worms{estadoWorms = estado@Estado{mapaEstado=m,minhocasEstado=lMe,objetosEstado=o} ,resolucao = res
-                ,framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur, tela=te, posrato = (x,y)
-                ,jogadasNoTurno = lista,listaDanos = lDanos , tipoJogada = armaEscolhida,gifMinhoca=gif,
-                supplyDrop = posDrop , randomN = i,armaDrop=aD, volume=vol}
-        | tur == 0 = w {estadoWorms = efetuaJogada n jogada estadoDrop,jogador = novoJogador,turno=2, 
-                    jogadasNoTurno = [],listaDanos= listaDanosCausados,gifMinhoca=0, 
-                    minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado),
-                    supplyDrop= if boolC then novaPosDrop else posDrop
-                    ,randomN = chave,armaDrop = if boolC then novaArma else aD, volume=vol} 
-        | otherwise = w {estadoWorms = efetuaJogada n jogada estadoDrop,turno=tur-1,
-                        jogadasNoTurno = [jogada],listaDanos = listaDanosCausados,gifMinhoca=0, 
-                        randomN = chave,minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado),
-                        supplyDrop = if boolC then novaPosDrop else posDrop,
-                        armaDrop=if boolC then novaArma else aD, volume=vol}
-    where (_,jogada) = jogadaTatica 0 novoEstado1
-          novoEstado1 = Estado{mapaEstado=novoMapa,objetosEstado=[],minhocasEstado= [encontraIndiceLista1 n lMe]}
-          novoMapa = atualizaMapa (removeDaLista lMe n) m
-          novoEstado = atualizaMapaExplosao listaDanosCausados proxEstado
-          proxEstado = avancaEstado estado
-          listaDanosCausados = juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 
-                                                                Right danos' -> danos'
-                                                                _-> []) 
-                                                o)
-          estadoDrop | boolC && testaDrop posDrop o =  
-                        adicionaObjeto (Drop {posicaoDrop=posDrop,armaDrop1= arma1,armaDrop2=arma2,
-                        municaoDrop1=mun1,municaoDrop2=mun2}) novoEstado
-                     | otherwise = if jogadaJetpack jogada then efetuaJogada n jogada estado 
-                                  else efetuaJogada n jogada novoEstado
-          (arma1,mun1) = procuraArma aD 
-          (arma2,mun2) = procuraArma (if aD+1 == 7 then 0 else aD+1) 
-          novoJogador = if n+1 == length lMe then 0 else n+1
-          novaPosDrop = randomPosGen posLivres chave
-          posLivres = filter(\c -> ePosicaoEstadoLivre c estado) (procuraTerrenos m Ar)
-          chave = randomNumGen chaveGerada (length posLivres)
-          chaveGerada = geraChave w
-          boolC = chave>=0 && chave<1
-          novaArma = if aD+1 == 7 then 0 else aD+1
+avancaBot w@Worms{estadoWorms = estado@Estado{minhocasEstado=lMe},jogador = n ,turno=tur,gifMinhoca=gif}
+        | tur == 0 = w {estadoWorms = novoEstado,jogador = novoJogador,turno=2, jogadasNoTurno = [],
+                        listaDanos= listaDanosCausados,gifMinhoca=0,supplyDrop= novaPos,randomN = novaChave,
+                        armaDrop = novaArma,minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado)}
+        | otherwise = w {estadoWorms = novoEstado,turno=tur-1,jogadasNoTurno = jogada,
+                        listaDanos = listaDanosCausados,gifMinhoca=sprite,randomN = novaChave,
+                        minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado),
+                        supplyDrop = novaPos, armaDrop =novaArma}
+    where (novoEstado,novaPos,novaChave,novaArma,jogada,listaDanosCausados) = atualizaEstado w
+          novoJogador = if n+1==length lMe then 0 else n+1
+          sprite = if gif == 0 then 1 else 0
 
+atualizaEstado :: Worms -> (EstadoJogo,Posicao,Int,Int,[Jogadas],Danos)
+atualizaEstado w@Worms{estadoWorms=estado@Estado{mapaEstado=m,objetosEstado=o,minhocasEstado=lMe},
+    jogador=n,armaDrop=aD,randomN=i,supplyDrop=posDrop,tela=te,jogadasNoTurno=l}
+---------------------------------------------------------------------------------------------------
+        | null l && (te/=Bots || n==0) = (novoEstado,posDrop,i,aD,[],listaDanosCausados)
+----------------------------------------------------------------------------------------------------
+        | boolC && testaDrop posDrop o = 
+            (adicionaObjeto (Drop {posicaoDrop=posDrop,armaDrop1= arma1,armaDrop2=arma2,
+                municaoDrop1=mun1,municaoDrop2=mun2}) efetuarJogada
+            ,novaPosDrop,chave,novaArma,novaLista,listaDanosCausados)
+------------------------------------------------------------------------------------------------------
+        | otherwise = (efetuarJogada,posDrop,i,aD,novaLista,listaDanosCausados)
+            where   efetuarJogada = if jogadaJetpack jogada then efetuaJogada n jogada estado
+                                    else efetuaJogada n jogada novoEstado
+                    novoEstado = atualizaMapaExplosao listaDanosCausados (avancaEstado estado)
+                    (_,jogada) = if te==Bots && n/=0 then 
+                                    jogadaTatica 0 novoEstado1
+                                 else (n,head l)
+                    novoEstado1 = Estado{mapaEstado=atualizaMapa (removeDaLista lMe n) m,objetosEstado=[],
+                                minhocasEstado= [encontraIndiceLista1 n lMe]}
+                    listaDanosCausados = 
+                        juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 
+                                                        Right danos' -> danos'
+                                                        _-> []) o)
+                    (arma1,mun1) = procuraArma aD 
+                    (arma2,mun2) = procuraArma (if aD+1 == 7 then 0 else aD+1) 
+                    novaPosDrop = randomPosGen posLivres chave
+                    posLivres = filter(\c -> ePosicaoEstadoLivre c estado) (procuraTerrenos m Ar)
+                    chave = randomNumGen chaveGerada (length posLivres)
+                    chaveGerada = geraChave w
+                    boolC = chave>=0 && chave<1
+                    novaArma = if aD+1 == 7 then 0 else aD+1
+                    novaLista | te==Bots = [jogada]
+                              | otherwise = if null l then [] else tail l
 procuraArma :: Int -> (TipoArma,Int)
 procuraArma n = case n of 
                     0 -> (Bazuca,4)
@@ -97,83 +105,29 @@ atualizaMapa (Minhoca{posicaoMinhoca=Just pos}:t) m
 
 
 aplicaAvanca :: Worms -> Worms
-aplicaAvanca worms@Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,objetosEstado=ob,mapaEstado=mapa} ,
-                    resolucao = res,
-                   framerate = fr, imagens = l,jogador = n , tempo = temp,turno=tur, tela=te, posrato = (x,y),
-                   jogadasNoTurno = (h:t),listaDanos = lDanos, tipoJogada = armaEscolhida,gifMinhoca=gif , 
-                   minhocaJ = mh , volume = vol,supplyDrop=posDrop,randomN = i,armaDrop=aD}
+aplicaAvanca worms@Worms {estadoWorms = Estado{minhocasEstado=lMe} ,
+                  jogador = n,turno=tur,jogadasNoTurno = lJogadas,gifMinhoca=gif}
 -------------------------------------------------------------------------------------------------------------------
-    | tur == 0 = Worms {estadoWorms = estadoDrop ,resolucao = res,framerate = fr,imagens = l
-                  ,jogador = novoJogador , tempo = temp,turno=2, tela=te, posrato = (x,y),jogadasNoTurno = [],
-                  listaDanos= listaDanosCausados, tipoJogada = armaEscolhida,gifMinhoca=0, 
-                  minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado), volume=vol,
-                  supplyDrop= if chave>=0 && chave<1 then novaPosDrop else posDrop
-                  ,randomN = chave,armaDrop = if boolC then novaArma else aD} 
+    | tur == 0 = worms {estadoWorms = novoEstado,jogador = novoJogador ,turno=alteraTurno,jogadasNoTurno = [],
+                  listaDanos= listaDanosCausados,gifMinhoca=0, 
+                  minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado),
+                  supplyDrop=novaPos,randomN = novaChave,armaDrop = novaArma} 
 ------------------------------------------------------------------------------------------------------------------- 
-    | otherwise = Worms {estadoWorms = estadoDrop ,resolucao = res,framerate = fr, 
-                        imagens = l,jogador = n, tempo = temp,turno=tur - 1, tela=te, 
-                        posrato = (x,y),jogadasNoTurno = t,listaDanos = listaDanosCausados, 
-                        tipoJogada = armaEscolhida,gifMinhoca=0, volume=vol,
+    | otherwise = worms {estadoWorms = novoEstado ,turno=novoTurno,jogadasNoTurno = jogada,
+                        listaDanos = listaDanosCausados,gifMinhoca=sprite,
                         minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado),
-                        supplyDrop = if chave>=0 && chave<1 then novaPosDrop else posDrop,
-                        randomN = chave,armaDrop = if boolC then novaArma else aD}
+                        supplyDrop =novaPos,randomN = novaChave,armaDrop = novaArma}
 -------------------------------------------------------------------------------------------------------------------
-          where novoJogador = if n+1 == length lMe then 0 else n+1
-                novoEstado = atualizaMapaExplosao listaDanosCausados proxEstado
-                proxEstado = avancaEstado estado
-                listaDanosCausados = juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 
-                                                                Right danos' -> danos'
-                                                                _-> []) 
-                                                     ob)
-                efetuarJogada = if jogadaJetpack h then efetuaJogada n h estado 
-                                else efetuaJogada n h novoEstado
-                estadoDrop | boolC && testaDrop posDrop ob =  
-                                adicionaObjeto (Drop {posicaoDrop=posDrop,armaDrop1= arma1,armaDrop2=arma2,
-                                municaoDrop1=mun1,municaoDrop2=mun2}) efetuarJogada
-                           | otherwise = efetuarJogada
-                (arma1,mun1) = procuraArma aD 
-                (arma2,mun2) = procuraArma (if aD+1 == 7 then 0 else aD+1) 
-                novaPosDrop = randomPosGen posLivres chave
-                posLivres = filter(\c -> ePosicaoEstadoLivre c estado) (procuraTerrenos mapa Ar)
-                chave = randomNumGen chaveGerada (length posLivres)
-                chaveGerada = geraChave worms
-                boolC = chave>=0 && chave<1
-                novaArma = if aD+1 == 7 then 0 else aD+1
+          where (novoEstado,novaPos,novaChave,novaArma,jogada,listaDanosCausados) = atualizaEstado worms
+                novoJogador | listaVazia = n
+                            | otherwise = if n+1==length lMe then 0 else n+1
+                novoTurno = if listaVazia then tur else tur-1
+                sprite = if listaVazia && gif==0 then 1 else 0
+                alteraTurno = if listaVazia then tur else 2
+                listaVazia = null lJogadas
 
 
 
-
-aplicaAvanca worms@Worms {estadoWorms = estado@Estado{objetosEstado=ob,mapaEstado=mapa} ,resolucao = res,
-                framerate = fr,imagens = l
-                  ,jogador = n , tempo = t,turno=tur, tela=te, posrato = (x,y),jogadasNoTurno = [],
-                  listaDanos= lDanos , tipoJogada = armaEscolhida,gifMinhoca= gif , minhocaJ = mh , volume = vol
-                   ,armaDrop=aD,supplyDrop = posDrop,randomN = i} 
--------------------------------------------------------------------------------------------------------------------
-    = Worms {estadoWorms = estadoDrop ,resolucao = res,framerate = fr,
-              imagens = l,jogador = n, tempo = t,turno=tur, tela=te, posrato = (x,y),jogadasNoTurno = [],
-              listaDanos = listaDanosCausados, tipoJogada = armaEscolhida,gifMinhoca=sprite, 
-              minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado), volume = vol,
-              supplyDrop = novaPosDrop,armaDrop = novaArma , randomN = chave}
-------------------------------------------------------------------------------------------------------------------- 
-        where novoEstado = atualizaMapaExplosao listaDanosCausados proxEstado
-              proxEstado = avancaEstado estado
-              sprite = if gif == 0 then 1 else 0
-              listaDanosCausados = juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 
-                                                                Right danos' -> danos'
-                                                                _-> []) 
-                                                    ob)
-              estadoDrop | boolC && testaDrop posDrop ob = 
-                            adicionaObjeto (Drop {posicaoDrop=posDrop,armaDrop1= arma1,armaDrop2=arma2,
-                            municaoDrop1=mun1,municaoDrop2=mun2}) novoEstado
-                         | otherwise = novoEstado
-              (arma1,mun1) = procuraArma aD 
-              (arma2,mun2) = procuraArma (if aD+1 == 7 then 0 else aD+1) 
-              novaPosDrop = randomPosGen posLivres chave
-              posLivres = filter(\c -> ePosicaoEstadoLivre c estado) (procuraTerrenos mapa Ar)
-              chave = randomNumGen chaveGerada (length posLivres)
-              chaveGerada = geraChave worms
-              boolC = chave>=0 && chave<1
-              novaArma = if aD+1 == 7 then 0 else aD+1
               
 jogadaJetpack :: Jogadas -> Bool
 jogadaJetpack (Dispara Jetpack _) = True

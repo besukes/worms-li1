@@ -219,8 +219,10 @@ avancaObjeto estado@Estado{objetosEstado = _ , minhocasEstado = _ ,mapaEstado = 
                                             else Right []
         Nuke -> if k==0 then Right (explodeNuke mapa)
                 else if ePosicaoEstadoLivre proxPos estado then 
-                        Left Disparo{direcaoDisparo= Sul,posicaoDisparo=proxPos,tipoDisparo=arma
+                        if even k then 
+                            Left Disparo{direcaoDisparo= Sul,posicaoDisparo=proxPos,tipoDisparo=arma
                                     ,tempoDisparo=Just (k-1),donoDisparo=n}
+                        else Left ob
                      else Right (explodeNuke mapa)
         _ -> error "impossivel"                 
     where (posNova,dirNova) = roda45(pos,dir)
@@ -231,11 +233,12 @@ avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = _ ,mapaEstado = _
     ob@Barril {posicaoBarril=(i,j),explodeBarril = bool}
     = if bool then Right (explode (i,j) 1 2 5)
                             else Left Barril{posicaoBarril=(i,j),explodeBarril=ePosicaoEstadoLivre (i+1,j) estado}
-avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = lMe ,mapaEstado = _} _
+avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = lMe ,mapaEstado = m} _
     ob@Drop {posicaoDrop=pos}
-    | testaMinhoca pos lMe = if ePosicaoEstadoLivre posAbaixo estado then
-                                Left ob {posicaoDrop = posAbaixo}
-                             else Left ob
+    | testaMinhoca pos lMe && ePosicaoValida posAbaixo (dimensaoMatriz m)
+        = if ePosicaoEstadoLivre posAbaixo estado then
+            Left ob {posicaoDrop = posAbaixo}
+          else Left ob
     | otherwise = Right []
         where posAbaixo = movePosicao Sul pos
 ---------------------------------------------------------------------------------------------------
