@@ -359,7 +359,7 @@ desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxM
                 Nothing -> []
           d@(i,j) = dimensaoMatriz u
           bloqueado = if n>maxMapa && modo==PvE then encontraIndiceLista1 81 im else Blank
-          dist@(dx,dy) = (resY/ fromIntegral i ,resX /fromIntegral j )
+          dist = (resY/ fromIntegral i ,resX /fromIntegral j )
           mapaDesenhado = if bloqueado == Blank then desenhaMapa u dist d im []
                           else Pictures [desenhaMapa u dist d im [],
                           color (makeColor 0 0 0 0.7 ) (rectangleSolid resX resY)]
