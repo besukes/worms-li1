@@ -47,11 +47,19 @@ data Minhocas = Minhoca {posicaoMinhoca :: Maybe Posicao
                         , pocaoMinhoca :: Int
                             -- | Munições de @NUKE@.
                         , nuke :: Int
+                            -- | Indica para qual direção (Esquerda ou Direita) a minhoca está a olhar
                         ,direcaoMinhoca :: Direcao
+                            -- | Indica se a minhoca está ou não a arder
+                        ,minhocaQueimada :: ArdeMinhoca
                         }
                 deriving (Eq,Ord,Show,Read)
+
+data ArdeMinhoca = NaoArde | Arde Int
+            deriving (Eq,Ord,Show,Read)
+
 data VidaMinhocas = Viva Int | Morta
                 deriving (Eq,Ord,Show,Read)
+                
 data Objetos = Barril {posicaoBarril :: Posicao
                         ,explodeBarril :: Bool
                       }

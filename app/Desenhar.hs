@@ -3,7 +3,7 @@ module Desenhar where
 import Graphics.Gloss
 import Worms
 import Labs2025_1 (Jogadas(Dispara),EstadoJogo(mapaEstado, minhocasEstado, objetosEstado, Estado),Posicao,
-    Dimensao,MapaJogo,Terrenos(Terra,Agua,Pedra,Ar,Lava,Explosao),
+    Dimensao,MapaJogo,Terrenos(..),
     Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca, jetpackMinhoca, bazucaMinhoca, dinamiteMinhoca, pocaoMinhoca),
     Objetos(..),
     VidaMinhocas(Viva,Morta),TipoArma(..),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste,Oeste,Noroeste,Sudoeste,Norte), minaMinhoca, escavadoraMinhoca, laserMinhoca, nuke)
@@ -245,7 +245,8 @@ desenhaMapa :: MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Pi
 desenhaMapa m dis dime l l1 = Pictures [desenhaTerrenos Ar m dis dime l l1, 
             desenhaTerrenos Agua m dis dime l l1,desenhaTerrenos Pedra m dis dime l l1, 
             desenhaTerrenos Terra m dis dime l l1,desenhaTerrenos Explosao m dis dime l l1,
-            desenhaTerrenos Lava m dis dime l l1]
+            desenhaTerrenos Lava m dis dime l l1,desenhaTerrenos Musgo m dis dime l l1,
+            desenhaTerrenos Neve m dis dime l l1]
 
 desenhaTerrenos :: Terrenos -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
 desenhaTerrenos terreno mapa dist@(dy,dx) dime@(i,j) l lDanos

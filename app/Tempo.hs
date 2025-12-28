@@ -14,20 +14,14 @@ type Segundos = Float
 
 -- | Função que avança o tempo no estado do jogo no Gloss.
 reageTempo :: Segundos -> Worms -> Worms
-reageTempo n it@Worms{tela=Bots,estadoWorms = Estado{mapaEstado= m,objetosEstado=o,minhocasEstado=e}} = 
-  let t = tempo it + n
-  in if t >= 0.5 then 
-        avancaBot w {tempo = 0}
-     else it {tempo = t}
-  where w = it{estadoWorms = Estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)
-                ,objetosEstado=o,minhocasEstado=e}}
-reageTempo n it@Worms{tela=PVP,estadoWorms = Estado{mapaEstado= m,objetosEstado=o,minhocasEstado=e}} = 
-    let t = tempo it + n
-    in if t >= 0.5 then 
-          aplicaAvanca w {tempo = 0}
-       else it {tempo = t}
-    where w = it{estadoWorms = Estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)
-                ,objetosEstado=o,minhocasEstado=e}}
+reageTempo n it@Worms{tela=Bots,estadoWorms = estado@Estado{mapaEstado= m}} 
+    = let t = tempo it + n
+          w = it{estadoWorms = estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)}}
+      in if t >= 0.5 then avancaBot w {tempo = 0}else it {tempo = t}
+reageTempo n it@Worms{tela=PVP,estadoWorms = estado@Estado{mapaEstado= m}} 
+    = let t = tempo it + n
+          w = it{estadoWorms = estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)}}
+      in if t >= 0.5 then aplicaAvanca w {tempo = 0}else it {tempo = t}
             
 reageTempo n it = it
 

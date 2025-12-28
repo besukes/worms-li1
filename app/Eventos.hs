@@ -14,21 +14,12 @@ import SDL.Mixer as Mix
 podeJogar :: Maybe Minhocas -> (Minhocas,Bool)
 podeJogar Nothing = (Minhoca{posicaoMinhoca= Just (-1,-1),vidaMinhoca=Morta,dinamiteMinhoca=0,bazucaMinhoca=0,
                      jetpackMinhoca=0,escavadoraMinhoca=0,minaMinhoca=0,laserMinhoca=0,pocaoMinhoca=0,nuke=0,
-                     direcaoMinhoca=Este},False)
-podeJogar (Just minhoca@Minhoca{posicaoMinhoca= pos,vidaMinhoca= vida,dinamiteMinhoca=m1,bazucaMinhoca=m2,
-            jetpackMinhoca=m3,escavadoraMinhoca=m4,minaMinhoca=m5,laserMinhoca=m6,pocaoMinhoca=m7,nuke=m8,
-            direcaoMinhoca=dir})
+                     direcaoMinhoca=Este,minhocaQueimada=NaoArde},False)
+podeJogar (Just minhoca@Minhoca{posicaoMinhoca= pos,vidaMinhoca= vida})
     | pos == Nothing || vida == Morta = (minhoca,False)
-    | otherwise = (Minhoca{posicaoMinhoca= pos,vidaMinhoca=vida,dinamiteMinhoca=m1,
-                      bazucaMinhoca=m2,jetpackMinhoca=m3,escavadoraMinhoca=m4,minaMinhoca=m5,laserMinhoca=m6,
-                      pocaoMinhoca=m7,nuke=m8,direcaoMinhoca=dir},True)
+    | otherwise = (minhoca,True)
 atualizaDirecaoMinhoca :: Direcao -> Minhocas -> Minhocas
-atualizaDirecaoMinhoca dir Minhoca{posicaoMinhoca= pos,vidaMinhoca=vida,dinamiteMinhoca=m1,
-                      bazucaMinhoca=m2,jetpackMinhoca=m3,escavadoraMinhoca=m4,minaMinhoca=m5,
-                      laserMinhoca=m6,pocaoMinhoca=m7,nuke=m8,direcaoMinhoca=_}
-    = Minhoca{posicaoMinhoca= pos,vidaMinhoca=vida,dinamiteMinhoca=m1,
-              bazucaMinhoca=m2,jetpackMinhoca=m3,escavadoraMinhoca=m4,minaMinhoca=m5,
-              laserMinhoca=m6,pocaoMinhoca=m7,nuke=m8,direcaoMinhoca=dir}
+atualizaDirecaoMinhoca dir m@Minhoca{} = m{direcaoMinhoca=dir}
 
 reageEventos :: Event -> Worms -> Worms
 reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = armaAtual ,jogador=n} 

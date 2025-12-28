@@ -93,7 +93,7 @@ destroiPosicao :: Posicao -> MapaJogo -> MapaJogo
 destroiPosicao _ []  = []
 destroiPosicao (x,y) mapa  = case terreno of 
                                 Just Terra -> atualizaPosicaoMatriz1 (x,y) Ar mapa
-                                Just Pedra -> atualizaPosicaoMatriz1 (x,y) Terra mapa
+                                Just Musgo -> atualizaPosicaoMatriz1 (x,y) Terra mapa
                                 _ -> mapa
 
             where terreno = encontraPosicaoMatriz (x,y) mapa
@@ -141,11 +141,15 @@ testaDrop _ [] = True
 testaDrop pos (Drop{posicaoDrop=pos1}:t) = pos/=pos1 && testaDrop pos t
 testaDrop pos (_:t) = testaDrop pos t
 
+
+
 naoExisteObjeto :: Posicao -> [Objetos] -> Bool
 naoExisteObjeto _ [] = True
 naoExisteObjeto pos (Disparo{posicaoDisparo=pos1}:t) = pos/=pos1 && naoExisteObjeto pos t
 naoExisteObjeto pos (Drop{posicaoDrop = pos1}:t) = pos/= pos1 && naoExisteObjeto pos t
 naoExisteObjeto pos (_:t) = naoExisteObjeto pos t
+
+
 removeObjeto :: Objetos -> [Objetos] -> [Objetos]
 removeObjeto _ [] = []
 removeObjeto ob@Disparo{} (a@Disparo{donoDisparo=d,tipoDisparo=t}:xs) 
@@ -161,6 +165,29 @@ removeObjeto ob@Barril{} (a@Barril{posicaoBarril=pos}:xs)
       | otherwise = a:removeObjeto ob xs
 removeObjeto ob@Barril{} (_:t) = removeObjeto ob t
 
+
+atualizaMinhocas :: Posicao -> [Minhocas] -> [Minhocas]
+atualizaMinhocas _ [] = []
+atualizaMinhocas pos (m@Minhoca{posicaoMinhoca=Just p,vidaMinhoca= Viva k}:t) 
+      | pos==p = m{vidaMinhoca=if k-50 <=0 then Morta else Viva (k-50)}: atualizaMinhocas pos t
+      | otherwise = m:atualizaMinhocas pos t
+atualizaMinhocas pos (m@Minhoca{posicaoMinhoca=Just p,vidaMinhoca= Morta}:t)
+      | pos==p = m{posicaoMinhoca=Nothing} :atualizaMinhocas pos t
+      | otherwise = m:atualizaMinhocas pos t
+atualizaMinhocas pos (_:t) = atualizaMinhocas pos t
+
+
+removeObjetos :: Posicao -> [Objetos] -> [Objetos]
+removeObjetos _ [] = []
+removeObjetos pos (o@Drop{posicaoDrop=p}:t)
+      | pos==p = removeObjetos pos t
+      | otherwise = o:removeObjetos pos t
+removeObjetos pos (o@Barril{posicaoBarril=p,explodeBarril=bool}:t)
+      | pos == p = if bool then removeObjetos pos t else o{explodeBarril=True}:removeObjetos pos t
+      | otherwise = o:removeObjetos pos t
+removeObjetos pos (o@Disparo{posicaoDisparo=p}:t)
+      | pos==p = removeObjetos pos t
+      | otherwise = o:removeObjetos pos t
 
 
 sortMaisAlta :: [Posicao] -> [Posicao]
