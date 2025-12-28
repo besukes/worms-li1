@@ -79,6 +79,100 @@ ilhaFlutuante = Estado
     , minhocasEstado =
         []
     }
+mapaVulcao :: EstadoJogo 
+mapaVulcao = Estado
+    { mapaEstado =
+        [[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Pedra,Pedra,Ar,Ar,Pedra,Pedra,Pedra,Pedra,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Pedra,Pedra,Ar,Ar,Ar,Ar,Ar,Pedra,Pedra,Pedra,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Pedra,Pedra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Pedra,Pedra,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Pedra,Pedra,Pedra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Pedra,Pedra,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Pedra,Pedra,Pedra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Pedra,Pedra,Ar,Ar]
+        ,[Ar,Ar,Pedra,Pedra,Pedra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Pedra,Pedra,Ar,Ar]
+        ,[Ar,Ar,Pedra,Pedra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Pedra,Pedra,Ar]
+        ,[Ar,Pedra,Pedra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Pedra,Pedra,Pedra]
+        ,[Pedra,Pedra,Pedra,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Pedra]
+        ,[Pedra,Pedra,Pedra,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Pedra]
+        ,[Pedra,Pedra,Pedra,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Lava,Pedra]
+        ]
+    , objetosEstado =
+        []
+    , minhocasEstado =
+        []
+    }
+mapaSapo :: EstadoJogo
+mapaSapo = Estado
+    { mapaEstado =
+        [[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Ar,Terra,Ar,Terra,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Pedra,Pedra,Pedra,Pedra]
+        ,[Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Pedra,Terra,Terra,Pedra]
+        ,[Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Agua,Agua,Pedra,Terra,Terra,Pedra]
+        ,[Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Agua,Agua,Agua,Pedra,Pedra,Pedra,Pedra]
+        ,[Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua]
+        ]
+    , objetosEstado =
+        [Barril {posicaoBarril = (5,19), explodeBarril = False}
+        ,Barril {posicaoBarril = (6,19), explodeBarril = False}
+        ,Barril {posicaoBarril = (1,7), explodeBarril = False}
+        ,Barril {posicaoBarril = (1,11), explodeBarril = False}
+        ,Barril {posicaoBarril = (6,18), explodeBarril = False}
+        ]
+    , minhocasEstado =
+        []
+    }
+ilhasFlutuantes2 :: EstadoJogo
+ilhasFlutuantes2 = Estado
+    { mapaEstado =
+        [[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar]
+        ,[Ar,Terra,Terra,Terra,Terra,Pedra,Pedra,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Ar,Ar,Pedra,Pedra,Pedra,Pedra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Pedra,Pedra,Pedra,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Agua,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Agua,Ar,Ar,Ar,Pedra,Pedra,Pedra,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Agua,Ar,Ar,Ar,Ar,Ar,Ar,Agua,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ]
+    , objetosEstado =
+        [Barril {posicaoBarril = (8,16), explodeBarril = False}
+        ,Barril {posicaoBarril = (1,3), explodeBarril = False}
+        ]
+    , minhocasEstado =
+        []
+    }
+temploDaRuina :: EstadoJogo
+temploDaRuina = Estado
+    { mapaEstado =
+        [[Ar,Ar,Ar,Terra,Ar,Ar,Ar,Ar,Ar,Musgo,Musgo,Ar,Ar,Ar,Ar,Ar,Terra,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Terra,Ar,Ar,Ar,Ar,Musgo,Ar,Ar,Musgo,Ar,Ar,Ar,Ar,Terra,Ar,Ar,Ar]
+        ,[Agua,Agua,Terra,Terra,Ar,Ar,Ar,Ar,Musgo,Ar,Ar,Musgo,Ar,Ar,Ar,Ar,Terra,Terra,Agua,Agua]
+        ,[Agua,Pedra,Pedra,Pedra,Ar,Ar,Ar,Musgo,Musgo,Ar,Ar,Musgo,Musgo,Ar,Ar,Ar,Pedra,Pedra,Pedra,Agua]
+        ,[Agua,Ar,Ar,Ar,Ar,Ar,Pedra,Pedra,Ar,Ar,Ar,Ar,Pedra,Pedra,Ar,Ar,Ar,Ar,Ar,Agua]
+        ,[Agua,Ar,Ar,Ar,Ar,Pedra,Pedra,Ar,Ar,Terra,Ar,Ar,Ar,Pedra,Pedra,Ar,Ar,Ar,Ar,Agua]
+        ,[Agua,Ar,Ar,Ar,Pedra,Pedra,Ar,Ar,Terra,Terra,Ar,Terra,Ar,Ar,Pedra,Pedra,Ar,Ar,Ar,Agua]
+        ,[Agua,Ar,Ar,Pedra,Pedra,Ar,Terra,Terra,Terra,Terra,Ar,Terra,Terra,Ar,Ar,Pedra,Pedra,Ar,Ar,Agua]
+        ,[Agua,Ar,Pedra,Pedra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Pedra,Pedra,Ar,Agua]
+        ,[Agua,Pedra,Pedra,Ar,Ar,Pedra,Pedra,Pedra,Pedra,Pedra,Ar,Ar,Ar,Ar,Ar,Pedra,Ar,Pedra,Pedra,Agua]
+        ,[Pedra,Pedra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Ar,Ar,Terra,Ar,Ar,Ar,Pedra,Pedra]
+        ,[Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra]
+        ]
+    , objetosEstado =
+        [Barril {posicaoBarril = (1,17), explodeBarril = False}
+        ,Barril {posicaoBarril = (1,2), explodeBarril = False}
+        ]
+    , minhocasEstado =
+        []
+    }
+
 
 
 estadoTeste :: EstadoJogo
