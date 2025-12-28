@@ -46,13 +46,17 @@ colocaMinhoca e@Estado{minhocasEstado=lMe} (m:_) p
 colocaMinhoca e _ _ = e
 
 reageEventos :: Event -> Worms -> Worms
-reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = armaAtual ,jogador=n} 
+reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = armaAtual ,jogador=n,
+  selecaoDesenhar= tipo} 
     = case tl of 
         Bots ->  novoWorms
         PVP -> w {tela=tl,tipoJogada=trocaArma,jogador=n}
+        DesenhaMapa -> w{selecaoDesenhar=case tipo of
+                                            T terreno -> novoTerreno terreno
+                                            t -> t}
         _ -> w
-        where novoWorms = if n==0 then w {tela=Bots,tipoJogada=trocaArma,jogador=n} else w
-              trocaArma = case armaAtual of 
+    where novoWorms = if n==0 then w {tela=Bots,tipoJogada=trocaArma,jogador=n} else w
+          trocaArma = case armaAtual of 
                             AndarJ -> BazucaJ
                             BazucaJ -> DinamiteJ
                             DinamiteJ -> MinaJ
@@ -62,22 +66,20 @@ reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = a
                             JetpackJ -> EscavadoraJ
                             EscavadoraJ -> PocaoCura
                             PocaoCura -> AndarJ
-reageEventos (EventKey (Char u) Down _ _) w@Worms { tela = tl,jogador=n,
-        tipoControlos=Personalizado,teclasAtribuidas=listaTeclas} 
-    | pertenceControlosPersonalizados
-        = case tl of
-            Bots ->  novoWorms
-            PVP -> w {tela=tl,tipoJogada=trocaArma,jogador=n}
-            MenuControlos -> w {teclasAtribuidas=trocaTeclas u listaTeclas}
-            _ -> w
-    | otherwise = case tl of
-                    MenuControlos ->w {teclasAtribuidas = trocaTeclas u listaTeclas}
-                    _ -> w
-        where novoWorms = if n==0 then w {tela=Bots,tipoJogada=trocaArma,jogador=n} else w
-              (pertenceControlosPersonalizados,trocaArma) = pertencePersonalizados u listaTeclas
+          novoTerreno t = case t of
+                                Ar -> T Terra
+                                Terra -> T Pedra
+                                Pedra -> T Musgo
+                                Musgo -> T Agua
+                                Agua -> T Neve
+                                Neve -> T Lava
+                                Lava -> T Ar
+                                Explosao -> T Ar
+
 -- Este eventMotion é para saber a posição do rato na tela , mais uma vez , é para ficar bonito , podemos tirar
 reageEventos (EventMotion (mx,my)) ws = ws { posrato = (mx,my) }
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuInicial , resolucao = InWindow _ (x,y) _, volume = vol}) 
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
+    ws@(Worms {tela = MenuInicial , resolucao = InWindow _ (x,y) _, volume = vol}) 
     | dentrodoBotao (0,0) (mx,my) (400*escalaX) (132*escalaY) = ws { tela = MenuJogo }       
     | dentrodoBotao (0,-(132*escalaY))  (mx,my) (420*escalaX) (132*escalaY) = ws { tela = MenuControlos }  
     | dentrodoBotao (0,-(264*escalaY))  (mx,my) (400*escalaX) (132*escalaY) = ws { tela = MenuCreditos }  
@@ -93,7 +95,7 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
     ws@(Worms {tela = DesenhaMapa , resolucao = InWindow _ (x,y) _,estadoWorms=estado@Estado{mapaEstado=m},
     estadosJogo=e,selecaoDesenhar= tipo,minhocasJogo = l}) 
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
-        = ws { tela = MenuInicial ,estadosJogo=e ++ [estado]}
+        = ws { tela = MenuJogo ,estadosJogo=e ++ [estado]}
     | clicouDentroDoMapa = ws{estadoWorms= novaSituacao}
     | otherwise= ws
     where escalaX = fromIntegral x / 1920
@@ -106,7 +108,16 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
                             Minhocas -> colocaMinhoca estado l pos
           pos = calculaPosicaoClique (mx,my) (x,y) (dimensaoMatriz m)
 
-
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = PVP , resolucao = InWindow _ (x,y) _ , tipoJogada = _})
+    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
+    | otherwise = ws
+ where escalaX = fromIntegral x /1920
+       escalaY = fromIntegral y /1080
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = Bots , resolucao = InWindow _ (x,y) _ , tipoJogada = _})
+    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
+    | otherwise = ws
+ where escalaX = fromIntegral x /1920
+       escalaY = fromIntegral y /1080
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
     ws@(Worms {tela = MenuControlos , resolucao = InWindow _ (x,y) _}) 
     | dentrodoBotao (700*escalaX,-(5*escalaY)) (mx,my) (160*escalaX) (70*escalaY) 
@@ -129,14 +140,18 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
+
+
 reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,
-    objetosEstado=lOb,mapaEstado=mapa},jogador = n ,jogadasNoTurno = jogadas, tipoJogada = funcao}) 
+    objetosEstado=lOb,mapaEstado=mapa},jogador = n ,jogadasNoTurno = jogadas, tipoJogada = funcao,
+    tipoControlos=tipo}) 
+        | notElem d lChar = if tipo == Personalizado then controlosPersonalizados d w else w
         | not podeJogarMinhoca = w {jogador = if n+1== length lMe then 0 else n+1}
-        | elem d lChar && podeJogarMinhoca && ePosicaoEstadoLivre novaPos estado && funcao==AndarJ
-        && not(ePosicaoEstadoLivre posAbaixo estado) && ePosicaoValida posAbaixo (dimensaoMatriz mapa) 
+        | ePosicaoEstadoLivre novaPos estado && funcao==AndarJ && ePosicaoValida posAbaixo (dimensaoMatriz mapa)
+        && not(ePosicaoEstadoLivre posAbaixo estado)  
             = w {estadoWorms = Estado{minhocasEstado=novaLista,objetosEstado=lOb,mapaEstado=mapa} ,
                   jogadasNoTurno = Move dir:jogadas,tipoJogada = funcao}
-        | elem d lChar && temDisparo = 
+        | temDisparo = 
             w {estadoWorms = Estado{minhocasEstado=novaLista,objetosEstado=lOb,
                 mapaEstado=mapa} ,jogadasNoTurno = Dispara armaAtual dir:jogadas,tipoJogada = funcao}
         | otherwise = w
@@ -157,28 +172,47 @@ reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{
                         PocaoCura -> (temMunicao minhoca Pocao,Pocao)
                         NukeJ -> (temMunicao minhoca Nuke,Nuke)
                   (minhoca,podeJogarMinhoca) = podeJogar (encontraIndiceLista n lMe)
-                  dir :: Direcao = case d of
-                                    'w' -> Norte
-                                    'W' -> Norte
-                                    'S' -> Sul
-                                    's' -> Sul
-                                    'a' -> Oeste
-                                    'A' -> Oeste
-                                    'd' -> Este
-                                    'D' -> Este
-                                    'q' -> Noroeste
-                                    'Q' -> Noroeste
-                                    'e' -> Nordeste
-                                    'E' -> Nordeste
-                                    'z' -> Sudoeste
-                                    'Z' -> Sudoeste
-                                    _ -> Sudeste
+                  dir :: Direcao = calculaDirMovimento d 
                   lChar = ['w','a','d','q','e','z','c','s',
                             'W','A','D','Q','E','Z','C','S']
                   novaLista = atualizaIndiceLista n novaMinhoca lMe
                   novaMinhoca = atualizaDirecaoMinhoca dir minhoca
 reageEventos _ e = e
 
+
+calculaDirMovimento :: Char -> Direcao
+calculaDirMovimento u = case u of
+                        'w' -> Norte
+                        'W' -> Norte
+                        'S' -> Sul
+                        's' -> Sul
+                        'a' -> Oeste
+                        'A' -> Oeste
+                        'd' -> Este
+                        'D' -> Este
+                        'q' -> Noroeste
+                        'Q' -> Noroeste
+                        'e' -> Nordeste
+                        'E' -> Nordeste
+                        'z' -> Sudoeste
+                        'Z' -> Sudoeste
+                        _ -> Sudeste
+
+controlosPersonalizados :: Char -> Worms -> Worms
+controlosPersonalizados u w@Worms { tela = tl,jogador=n,
+        tipoControlos=Personalizado,teclasAtribuidas=listaTeclas} 
+    | pertenceControlosPersonalizados
+        = case tl of
+            Bots ->  novoWorms
+            PVP -> w {tela=tl,tipoJogada=trocaArma,jogador=n}
+            MenuControlos -> w {teclasAtribuidas=trocaTeclas u listaTeclas}
+            _ -> w
+    | otherwise = case tl of
+                    MenuControlos ->w {teclasAtribuidas = trocaTeclas u listaTeclas}
+                    _ -> w
+        where novoWorms = if n==0 then w {tela=Bots,tipoJogada=trocaArma,jogador=n} else w
+              (pertenceControlosPersonalizados,trocaArma) = pertencePersonalizados u listaTeclas
+controlosPersonalizados _ w = w
 
 calculaPosicaoClique :: (Float,Float) -> (Int,Int) -> Dimensao -> Posicao
 calculaPosicaoClique (cX,cY) (x,y) (l,c) 

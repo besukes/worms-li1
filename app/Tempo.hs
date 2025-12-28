@@ -99,7 +99,7 @@ atualizaEstado w@Worms{estadoWorms=estado@Estado{mapaEstado=m,objetosEstado=o,mi
                     boolC = i==80
                     chave = if i>=80 then 0 else i+1
                     novaArma = if aD+1 == 7 then 0 else aD+1
-                    novaLista | te==Bots = [jogada]
+                    novaLista | te==Bots && n/=0 = [jogada]
                               | otherwise = if null l then [] else tail l
               
 procuraArma :: Int -> (TipoArma,Int)
