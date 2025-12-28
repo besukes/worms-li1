@@ -34,7 +34,7 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
 type NumMapa = Int
 data TipoSelecao = Nada | T Terrenos | M Minhocas
 
-data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots 
+data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots | DesenhaMapa
         deriving (Eq,Show)
 
 data TipoJogada = AndarJ | BazucaJ | DinamiteJ | MinaJ | LaserJ | NukeJ 

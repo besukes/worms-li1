@@ -33,8 +33,7 @@ desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
     MenuJogo -> desenhaMenuJogo ws
     MenuControlos -> desenhaMenuControlos ws
     MenuCreditos -> desenhaMenuCreditos ws
-    PVP -> desenhaJogo ws
-    Bots -> desenhaJogo ws
+    _ -> desenhaJogo ws
 
 desenhaJogo :: Worms -> Picture
 desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _, 
