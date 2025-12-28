@@ -323,7 +323,7 @@ desenhaMenuInicial _ = Blank
 
 -- isto desenha TUDO do menu --
 desenhaMenuJogo :: Worms -> Picture
-desenhaMenuJogo (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
+desenhaMenuJogo (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _ , modojogo = n}) =
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
@@ -333,15 +333,20 @@ desenhaMenuJogo (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow 
       , translate (500*escalaX) (-250*escalaY) $ color white $ rectangleWire (600*escalaX) (400*escalaY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 65 imgs)) (350*escalaX,-0*escalaY) (mx,my) (300*escalaX) (100*escalaY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 64 imgs)) (650*escalaX,0*escalaY) (mx,my) (300*escalaX) (100*escalaY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) ( -750 * escalaX , -250 * escalaY) (mx,my) (100*escalaX) (400*escalaY)
-      , botaoImagem (scale escalaX escalaY (Rotate 180 (encontraIndiceLista1 26 imgs))) (150 * escalaX, -250 * escalaY)(mx, my)(100 * escalaX)(400 * escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) ( -750 * escalaX , -250 * escalaY) (mx,my) (100*escalaX) (250*escalaY)
+      , botaoImagem (scale escalaX escalaY (Rotate 180 (encontraIndiceLista1 26 imgs))) (150 * escalaX, -250 * escalaY)(mx, my)(100 * escalaX)(250 * escalaY)
       , botaoImagem (scale (0.7*escalaX) (0.7*escalaY) (encontraIndiceLista1 26 imgs)) (-310*escalaX,0*escalaY) (mx,my) (80*escalaX) (80*escalaY)
       , botaoImagem (scale (0.7*escalaX) (0.7*escalaY) (Rotate 180 (encontraIndiceLista1 26 imgs))) (-230* escalaX, -0 * escalaY)(mx, my)(80 * escalaX)(80 * escalaY)
+      ,  if n == PvP then scale 1.5 1.5 (rectitulo (encontraIndiceLista1 78 imgs) (-200 , -175 ) (floatX,floatY))
+         else if n == PvE then scale 1.5 1.5 (rectitulo (encontraIndiceLista1 79 imgs) (-200 , -175 ) (floatX,floatY))
+         else scale 1.5 1.5 (rectitulo (encontraIndiceLista1 80 imgs) (-200 , -175 ) (floatX,floatY))
+      ,  scale 0.7 0.7 (rectitulo (encontraIndiceLista1 20 imgs) (-425 , -150 ) (floatX,floatY))
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y
           escalaX = floatX / 1920
           escalaY = floatY / 1080
+          
 desenhaMenuJogo _ = Blank
 
 desenhaMenuControlos :: Worms -> Picture

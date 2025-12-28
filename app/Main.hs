@@ -13,9 +13,12 @@ import Text.Read
 import Graphics.Gloss.Interface.IO.Game (playIO)
 import qualified SDL.Mixer as Mix 
 import qualified SDL  
-import SDL.Mixer (HasVolume(setVolume))
+import SDL.Mixer (HasVolume(setVolume),playing)
 import System.Random(randomRIO)
 import Labs2025_1
+import Control.Monad.IO.Class
+import GHC.Conc (threadDelay)
+
 
 
 
@@ -74,7 +77,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    supplyDrop = 0 , randomN = chaveA,armaDrop = chaveB, volume = 40,
                                    tipoControlos = TrocarArma,selecaoDesenhar=Nada,estadosJogo=[],
                                    mapaSelecionado=0,numeroMinhocas=0,teclasAtribuidas= [],
-                                   minhocasJogo = listaDeMinhocas}
+                                   minhocasJogo = listaDeMinhocas , modojogo = PvP}
 
           -- este aqui é obrigatório já que não sei usar withAudio do SDL
           SDL.initialize [SDL.InitAudio]
@@ -96,7 +99,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           setVolume (volume initialState) chunkFundo
           setVolume 100 somSelecao
           setVolume 40 somInicio
-          
+        
         -- faço uso do import when , primeiro porque é recomendado na documentação do SDL , segundo , é melhor para definir casos , 
         -- tmb dá com ifs , mas prefiro dizer que quando as telas diferem , se for PVP toca a inicio , senão toca a seleção (peakwoken)
           playIO janela
@@ -107,10 +110,18 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                  (\e w -> do let w' = reageEventos e w
                              when (tela w /= tela w') $ 
                                if tela w' == PVP 
-                                 then Mix.play somInicio
-                                 else Mix.play somSelecao
+                                 then Mix.playOn 1 1 somInicio >> return ()
+                                 else Mix.playOn 1 1 somSelecao >> return ()
                              when (volume w /= volume w') $ setVolume (volume w') chunkFundo
+                             cb <- playing 7
+                             when (modojogo w /= modojogo w') $
+                                 if not(cb) then
+                                  Mix.play somSelecao
+                                  else threadDelay 100000
+                          
+
                              return w')
+                             
                  (\t w -> return (reageTempo t w))
 
 
@@ -217,6 +228,9 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iPocao2Left_75 <- loadJuicy "app/imagens/Vida2L.png"
                     iPocao3Left_76 <- loadJuicy "app/imagens/Vida3L.png"
                     iPocao4Left_77 <- loadJuicy "app/imagens/Vida4L.png"
+                    iPvPmenu78 <- loadJuicy "app/imagens/fontes/PVP1.png"
+                    iPvEmenu79 <- loadJuicy "app/imagens/fontes/PVE.png"
+                    iTeams80 <- loadJuicy "app/imagens/fontes/Teams.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -230,4 +244,4 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             iMinhocaTux2_59,iMinhocaTux3_60,iMinhocaTux4_61,imusica62,iSE63,iMais64,iMenos65,
                             iDrop66,iMinhocaTuxBase67,iMinhocaTux0Left_68,iMinhocaTux1Left_69,iMinhocaTux2Left_70,
                             iMinhocaTux3Left_71,iMinhocaTux4Left_72,iPocao0Left_73,iPocao1Left_74,iPocao2Left_75,
-                            iPocao3Left_76,iPocao4Left_77]
+                            iPocao3Left_76,iPocao4Left_77, iPvPmenu78, iPvEmenu79, iTeams80]

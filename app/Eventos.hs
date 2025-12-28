@@ -121,6 +121,8 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
     ws@(Worms {tela = MenuControlos , resolucao = InWindow _ (x,y) _}) 
     | dentrodoBotao (700*escalaX,-(5*escalaY)) (mx,my) (160*escalaX) (70*escalaY) 
+
+
         = ws {tipoControlos=Personalizado}
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
         = ws { tela = MenuInicial }       
@@ -133,10 +135,16 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
 --Esta função Eventkey M2 up é para quando clicas , se estiveres com o rato no botão , abres o modo de jogo--
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuJogo , resolucao = InWindow _ (x,y) _ , tipoJogada = _}) 
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuJogo , resolucao = InWindow _ (x,y) _ , tipoJogada = _, modojogo = modo}) 
     | dentrodoBotao (-(350*escalaX),0) (mx,my) (400*escalaX) (132*escalaY) = ws { tela = PVP , tipoJogada = AndarJ }       
     | dentrodoBotao (350*escalaX,0)  (mx,my) (400*escalaX) (132*escalaY) = ws { tela = Bots , tipoJogada = AndarJ }  
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
+    | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvP = ws { modojogo = Teams}
+    | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvE = ws { modojogo = PvP}
+    | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == Teams = ws { modojogo = PvE}
+    | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvP = ws { modojogo = PvE}
+    | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvE = ws { modojogo = Teams}
+    | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == Teams = ws { modojogo = PvP}
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
