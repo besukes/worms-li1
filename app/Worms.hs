@@ -25,14 +25,14 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     volume :: Int,
                     tipoControlos :: TipoControlo,
                     selecaoDesenhar :: TipoSelecao,
-                    mapasJogo :: [MapaJogo],
+                    estadosJogo :: [EstadoJogo],
                     minhocasJogo :: [Minhocas],
                     mapaSelecionado :: NumMapa,
                     numeroMinhocas :: NumMinhoca,
-                    teclasAtribuidas :: [([Char],TipoArma,Bool)]
+                    teclasAtribuidas :: [([Char],TipoJogada,Bool)]
                     } 
 type NumMapa = Int
-data TipoSelecao = Nada | T Terrenos | M Minhocas
+data TipoSelecao = Nada | T Terrenos | Minhocas
 
 data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots | DesenhaMapa
         deriving (Eq,Show)
@@ -40,7 +40,7 @@ data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | 
 data TipoJogada = AndarJ | BazucaJ | DinamiteJ | MinaJ | LaserJ | NukeJ 
                 | JetpackJ | EscavadoraJ | PocaoCura 
         deriving (Eq,Show)
-data TipoControlo = TrocarArma | TeclasParaArmas
+data TipoControlo = TrocarArma | Personalizado
 
 
 testado :: Worms -> EstadoJogo
