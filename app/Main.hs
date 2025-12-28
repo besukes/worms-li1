@@ -72,7 +72,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
                                    listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,minhocaJ= encontraIndiceLista1 0 me,
                                    supplyDrop = 0 , randomN = chaveA,armaDrop = chaveB, volume = 40,
-                                   tipoControlos = TrocarArma,selecaoDesenhar=Nada,mapasJogo=[],
+                                   tipoControlos = TrocarArma,selecaoDesenhar=Nada,estadosJogo=[],
                                    mapaSelecionado=0,numeroMinhocas=0,teclasAtribuidas= [],
                                    minhocasJogo = listaDeMinhocas}
 
