@@ -174,7 +174,7 @@ atualizaMinhocas pos (m@Minhoca{posicaoMinhoca=Just p,vidaMinhoca= Viva k}:t)
 atualizaMinhocas pos (m@Minhoca{posicaoMinhoca=Just p,vidaMinhoca= Morta}:t)
       | pos==p = m{posicaoMinhoca=Nothing} :atualizaMinhocas pos t
       | otherwise = m:atualizaMinhocas pos t
-atualizaMinhocas pos (_:t) = atualizaMinhocas pos t
+atualizaMinhocas pos (m:t) = m:atualizaMinhocas pos t
 
 
 removeObjetos :: Posicao -> [Objetos] -> [Objetos]
