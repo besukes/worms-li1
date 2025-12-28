@@ -326,11 +326,10 @@ desenhaMenuJogo :: Worms -> Picture
 desenhaMenuJogo (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 18 imgs)) (-(350*escalaX),0) (mx,my) (400*escalaX) (132*escalaY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 19 imgs)) (350*escalaX,0) (mx,my) (400*escalaX) (132*escalaY)
-      , rectitulo (encontraIndiceLista1 20 imgs) (0,300) (floatX,floatY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
-      
+      , translate (500*escalaX) 0 $ color white $ rectangleWire (500*escalaX) (500*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 65 imgs)) (375*escalaX,-200*escalaY) (mx,my) (250*escalaX) (100*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 64 imgs)) (625*escalaX,-200*escalaY) (mx,my) (250*escalaX) (100*escalaY)
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y

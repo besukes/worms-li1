@@ -23,7 +23,9 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     randomN :: Int,
                     armaDrop :: Int,
                     volume :: Int,
-                    tipoControlos :: TipoControlo
+                    tipoControlos :: TipoControlo,
+                    selecaoTerreno :: Terrenos
+                    
                     } 
 
 data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots 
