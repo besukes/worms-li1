@@ -16,7 +16,6 @@ import qualified SDL
 import SDL.Mixer (HasVolume(setVolume),playing)
 import System.Random(randomRIO)
 import Labs2025_1
-import Control.Monad.IO.Class
 import GHC.Conc (threadDelay)
 
 
@@ -76,9 +75,11 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,minhocaJ= encontraIndiceLista1 0 me,
                                    supplyDrop = 0 , randomN = chaveA,armaDrop = chaveB, volume = 40,
                                    tipoControlos = TrocarArma,selecaoDesenhar=Nada,
-                                   estadosJogo=[estadoTeste,estado9,estado8],
+                                   estadosJogo=[ilhaFlutuante,mapaVulcao,mapaSapo,ilhasFlutuantes2,
+                                   temploDaRuina],
                                    mapaSelecionado= 0,numeroMinhocas=0,teclasAtribuidas= [],
-                                   minhocasJogo = listaDeMinhocas , modojogo = PvP,mapaDesbloqueado=0}
+                                   minhocasJogo = listaDeMinhocas , modojogo = PvP,mapaDesbloqueado=0,
+                                   pontosEquipa=[0,0,0,0,0],estadoDoJogo = ADecorrer}
 
           -- este aqui é obrigatório já que não sei usar withAudio do SDL
           SDL.initialize [SDL.InitAudio]
