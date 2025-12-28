@@ -27,11 +27,11 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     selecaoDesenhar :: TipoSelecao,
                     estadosJogo :: [EstadoJogo],
                     minhocasJogo :: [Minhocas],
-                    mapaSelecionado :: NumMapa,
+                    mapaSelecionado :: Int,
                     numeroMinhocas :: NumMinhoca,
                     teclasAtribuidas :: [([Char],TipoJogada,Bool)],
                     modojogo :: Textojogo,
-                    mapaDesbloqueado :: NumMapa
+                    mapaDesbloqueado :: Int
                     } 
 type NumMapa = Int
 data TipoSelecao = Nada | T Terrenos | Minhocas

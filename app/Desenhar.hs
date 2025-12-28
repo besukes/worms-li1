@@ -336,7 +336,7 @@ desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindo
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 64 imgs)) (650*escalaX,0*escalaY) (mx,my) (300*escalaX) (100*escalaY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) ( -750 * escalaX , -250 * escalaY) (mx,my) (100*escalaX) (250*escalaY)
       , botaoImagem (scale escalaX escalaY (Rotate 180 (encontraIndiceLista1 26 imgs))) (150 * escalaX, -250 * escalaY)(mx, my)(100 * escalaX)(250 * escalaY)
-      , botaoImagem (scale (0.7*escalaX) (0.7*escalaY) (encontraIndiceLista1 26 imgs)) (-310*escalaX,0*escalaY) (mx,my) (80*escalaX) (80*escalaY)
+      , botaoImagem (scale (0.7*escalaX) (0.7*escalaY) (encontraIndiceLista1 26 imgs)) (-330*escalaX,0*escalaY) (mx,my) (80*escalaX) (80*escalaY)
       , botaoImagem (scale (0.7*escalaX) (0.7*escalaY) (Rotate 180 (encontraIndiceLista1 26 imgs))) (-230* escalaX, -0 * escalaY)(mx, my)(80 * escalaX)(80 * escalaY)
       ,  if n == PvP then scale 1.5 1.5 (rectitulo (encontraIndiceLista1 78 imgs) (-200 , -175 ) (floatX,floatY))
          else if n == PvE then scale 1.5 1.5 (rectitulo (encontraIndiceLista1 79 imgs) (-200 , -175 ) (floatX,floatY))
@@ -367,7 +367,7 @@ desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxM
           resY = fromIntegral y
           scaleX = fromIntegral x/1280
           scaleY = fromIntegral y/720
-      in translate (-(200*scaleX)) (150*scaleY) $ scale (scaleX*0.5) (scaleY*0.30) $ 
+      in translate (-(200*scaleX)) (150*scaleY) $ scale (0.5) (0.30) $ 
         Pictures[mapaDesenhado ,Scale (resX/4) (resY/4) bloqueado] -- fazer desbloqueado
 desenhaMapaMenuJogo _ _ = Blank
 

@@ -109,13 +109,17 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                  initialState
                  (return . desenha)
                  (\e w -> do let w' = reageEventos e w
-                             when (tela w /= tela w') $ 
-                               if tela w' == PVP 
-                                 then Mix.playOn 1 1 somInicio >> return ()
-                                 else Mix.playOn 1 1 somSelecao >> return ()
-                             when (volume w /= volume w') $ setVolume (volume w') chunkFundo
                              cb <- playing 7
+                             when (tela w /= tela w') $ 
+                               if not(cb) then
+                                Mix.play somSelecao
+                                else threadDelay 100000
+                             when (volume w /= volume w') $ setVolume (volume w') chunkFundo
                              when (modojogo w /= modojogo w') $
+                                 if not(cb) then
+                                  Mix.play somSelecao
+                                  else threadDelay 100000
+                             when (mapaSelecionado w /= mapaSelecionado w') $
                                  if not(cb) then
                                   Mix.play somSelecao
                                   else threadDelay 100000

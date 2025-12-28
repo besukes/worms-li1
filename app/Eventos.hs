@@ -135,9 +135,8 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
 --Esta função Eventkey M2 up é para quando clicas , se estiveres com o rato no botão , abres o modo de jogo--
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuJogo , resolucao = InWindow _ (x,y) _ , tipoJogada = _, modojogo = modo}) 
-    | dentrodoBotao (-(350*escalaX),0) (mx,my) (400*escalaX) (132*escalaY) = ws { tela = PVP , tipoJogada = AndarJ }       
-    | dentrodoBotao (350*escalaX,0)  (mx,my) (400*escalaX) (132*escalaY) = ws { tela = Bots , tipoJogada = AndarJ }  
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuJogo , resolucao = InWindow _ (x,y) _ , tipoJogada = _,
+ modojogo = modo , estadosJogo = l , mapaSelecionado = n})  
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
     | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvP = ws { modojogo = Teams}
     | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvE = ws { modojogo = PvP}
@@ -145,6 +144,10 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
     | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvP = ws { modojogo = PvE}
     | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvE = ws { modojogo = Teams}
     | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == Teams = ws { modojogo = PvP}
+    | dentrodoBotao (-(230*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) = if n >= length l then ws {mapaSelecionado = 0}
+                                                                            else ws { mapaSelecionado = n +1}
+    | dentrodoBotao (-(330*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) = if n <= 0 then ws {mapaSelecionado = length l }
+                                                                            else ws { mapaSelecionado = n - 1 }
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
