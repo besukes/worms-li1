@@ -7,7 +7,7 @@ import Labs2025_1 (Jogadas(Dispara),EstadoJogo(mapaEstado, minhocasEstado, objet
     Minhocas(Minhoca,vidaMinhoca,posicaoMinhoca,direcaoMinhoca, jetpackMinhoca, bazucaMinhoca, dinamiteMinhoca, pocaoMinhoca),
     Objetos(..),
     VidaMinhocas(Viva,Morta),TipoArma(..),movePosicao,Direcao(Sul,Nordeste,Este,Sudeste,Oeste,Noroeste,Sudoeste,Norte), minaMinhoca, escavadoraMinhoca, laserMinhoca, nuke)
-import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida)
+import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida,encontraIndiceLista)
 import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
 import Tarefa3Nova(Danos)
 
@@ -323,7 +323,8 @@ desenhaMenuInicial _ = Blank
 
 -- isto desenha TUDO do menu --
 desenhaMenuJogo :: Worms -> Picture
-desenhaMenuJogo (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _ , modojogo = n}) =
+desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _ , modojogo = n,
+    estadosJogo=l}) =
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
@@ -341,13 +342,34 @@ desenhaMenuJogo (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow 
          else if n == PvE then scale 1.5 1.5 (rectitulo (encontraIndiceLista1 79 imgs) (-200 , -175 ) (floatX,floatY))
          else scale 1.5 1.5 (rectitulo (encontraIndiceLista1 80 imgs) (-200 , -175 ) (floatX,floatY))
       ,  scale 0.7 0.7 (rectitulo (encontraIndiceLista1 20 imgs) (-425 , -150 ) (floatX,floatY))
+      , desenhaMapaMenuJogo w l
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y
           escalaX = floatX / 1920
           escalaY = floatY / 1080
-          
 desenhaMenuJogo _ = Blank
+
+desenhaMapaMenuJogo :: Worms -> [EstadoJogo] -> Picture
+desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxMapa,imagens=im,
+    resolucao = InWindow _ (x,y) _} lEstados
+    = let e = encontraIndiceLista n lEstados
+          u = case e of
+                Just Estado{mapaEstado=m} -> m 
+                Nothing -> []
+          d@(i,j) = dimensaoMatriz u
+          bloqueado = if n>maxMapa && modo==PvE then encontraIndiceLista1 81 im else Blank
+          dist@(dx,dy) = (resY/ fromIntegral i ,resX /fromIntegral j )
+          mapaDesenhado = if bloqueado == Blank then desenhaMapa u dist d im []
+                          else Pictures [desenhaMapa u dist d im [],
+                          color (makeColor 0 0 0 0.7 ) (rectangleSolid resX resY)]
+          resX = fromIntegral x - margemHUD x
+          resY = fromIntegral y
+          scaleX = fromIntegral x/1280
+          scaleY = fromIntegral y/720
+      in translate (-(200*scaleX)) (150*scaleY) $ scale (scaleX*0.5) (scaleY*0.30) $ 
+        Pictures[mapaDesenhado ,Scale (resX/4) (resY/4) bloqueado] -- fazer desbloqueado
+desenhaMapaMenuJogo _ _ = Blank
 
 desenhaMenuControlos :: Worms -> Picture
 desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =

@@ -187,7 +187,7 @@ avancaObjeto :: EstadoJogo -> NumObjeto -> Objetos -> Either Objetos Danos
 avancaObjeto estado@Estado{objetosEstado = lOb , minhocasEstado = lme ,mapaEstado = mapa} _ 
     ob@Disparo{direcaoDisparo=dir,posicaoDisparo=pos,tipoDisparo=arma,tempoDisparo = Nothing,donoDisparo=n}
     = case arma of
-        Bazuca->    if ePosicaoEstadoLivre pos estado && naoExisteObjeto pos (removeObjeto ob lOb) then 
+        Bazuca->    if ePosicaoEstadoLivre pos estado && naoExisteObjeto ob (removeObjeto ob lOb) then 
                         if ePosicaoValida proxPos dim then 
                             Left (Disparo{direcaoDisparo=dir,posicaoDisparo=proxPos,tipoDisparo=arma,tempoDisparo=Nothing,donoDisparo=n})
                         else Right []
@@ -238,8 +238,8 @@ avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = _ ,mapaEstado = _
 avancaObjeto estado@Estado{objetosEstado = lOb, minhocasEstado = lMe ,mapaEstado = m} _
     ob@Drop {posicaoDrop=pos,explodeDrop=bool}
     | not bool && testaMinhoca pos lMe && ePosicaoValida posAbaixo (dimensaoMatriz m) 
-    && naoExisteObjeto pos lOb
-        = if ePosicaoEstadoLivre posAbaixo estado && naoExisteObjeto posAbaixo lOb then
+    && naoExisteObjeto ob lOb
+        = if ePosicaoEstadoLivre posAbaixo estado then
             Left ob {posicaoDrop = posAbaixo}
           else Left ob
     | otherwise = Right []

@@ -143,10 +143,19 @@ testaDrop pos (_:t) = testaDrop pos t
 
 
 
-naoExisteObjeto :: Posicao -> [Objetos] -> Bool
+naoExisteObjeto :: Objetos -> [Objetos] -> Bool
 naoExisteObjeto _ [] = True
-naoExisteObjeto pos (Disparo{posicaoDisparo=pos1}:t) = pos/=pos1 && naoExisteObjeto pos t
-naoExisteObjeto pos (Drop{posicaoDrop = pos1}:t) = pos/= pos1 && naoExisteObjeto pos t
+naoExisteObjeto Disparo{tipoDisparo=Mina} _ = True
+naoExisteObjeto d@Drop{posicaoDrop=pos} (Disparo{posicaoDisparo=pos1}:t) = pos/=pos1 && naoExisteObjeto d t
+naoExisteObjeto d@Drop{posicaoDrop=pos,armaDrop1=a1,armaDrop2=b2} 
+      (Drop{posicaoDrop = pos1,armaDrop1=a,armaDrop2=b}:t) 
+       = (pos/= pos1 ||  a==a1 && b==b2) && naoExisteObjeto d t
+naoExisteObjeto d@Disparo{posicaoDisparo=pos} (Disparo{posicaoDisparo=pos1}:t)
+      = pos/= pos1 && naoExisteObjeto d t
+naoExisteObjeto d@Disparo{posicaoDisparo=pos} (Drop{posicaoDrop=pos1}:t)
+      = pos/= pos1 && naoExisteObjeto d t
+naoExisteObjeto d@Disparo{posicaoDisparo=pos} (Barril{posicaoBarril=pos1}:t)
+      = pos/= pos1 && naoExisteObjeto d t
 naoExisteObjeto pos (_:t) = naoExisteObjeto pos t
 
 
