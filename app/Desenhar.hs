@@ -40,7 +40,7 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _,
                objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n,
                tipoJogada = armaEscolhida , minhocaJ = Minhoca{vidaMinhoca=vidaMinhoca, posicaoMinhoca=_ , bazucaMinhoca= bazuca
                , dinamiteMinhoca=dinamite, minaMinhoca=mina,jetpackMinhoca=jetpack, escavadoraMinhoca=escavadora, laserMinhoca=laser,
-               pocaoMinhoca=pocao,nuke=nuke}}
+               pocaoMinhoca=pocao,nuke=nuke}, posrato= (mx,my)}
                
         = Pictures [desenhaHUD x (fromIntegral y), 
                     translate (-(margemHUD x/2)) 0 
@@ -76,6 +76,7 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _,
                     , translate (-posX-(200*escalaX)) (-(350*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
                         $ "Escavadora: " ++ show escavadora ++
                           " | Pocao de Vida: " ++ show pocao  
+                    , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 l)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
                    ]
     where posX :: Float
           posX = -((fromIntegral x - margemHUD x)/2)
@@ -326,9 +327,16 @@ desenhaMenuJogo (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow 
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
-      , translate (500*escalaX) 0 $ color white $ rectangleWire (500*escalaX) (500*escalaY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 65 imgs)) (375*escalaX,-200*escalaY) (mx,my) (250*escalaX) (100*escalaY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 64 imgs)) (625*escalaX,-200*escalaY) (mx,my) (250*escalaX) (100*escalaY)
+      , translate (500*escalaX) (200*escalaY) $ color white $ rectangleWire (600*escalaX) (500*escalaY)
+      , translate (-300*escalaX) (-250*escalaY) $ color white $ rectangleWire (1000 * escalaX) (400*escalaY)
+      , translate (-300*escalaX) (200*escalaY) $ color white $ rectangleWire (1000*escalaX) (500*escalaY)
+      , translate (500*escalaX) (-250*escalaY) $ color white $ rectangleWire (600*escalaX) (400*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 65 imgs)) (350*escalaX,-0*escalaY) (mx,my) (300*escalaX) (100*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 64 imgs)) (650*escalaX,0*escalaY) (mx,my) (300*escalaX) (100*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) ( -750 * escalaX , -250 * escalaY) (mx,my) (100*escalaX) (400*escalaY)
+      , botaoImagem (scale escalaX escalaY (Rotate 180 (encontraIndiceLista1 26 imgs))) (150 * escalaX, -250 * escalaY)(mx, my)(100 * escalaX)(400 * escalaY)
+      , botaoImagem (scale (0.7*escalaX) (0.7*escalaY) (encontraIndiceLista1 26 imgs)) (-310*escalaX,0*escalaY) (mx,my) (80*escalaX) (80*escalaY)
+      , botaoImagem (scale (0.7*escalaX) (0.7*escalaY) (Rotate 180 (encontraIndiceLista1 26 imgs))) (-230* escalaX, -0 * escalaY)(mx, my)(80 * escalaX)(80 * escalaY)
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y
