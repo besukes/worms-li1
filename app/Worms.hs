@@ -31,8 +31,13 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     numeroMinhocas :: NumMinhoca,
                     teclasAtribuidas :: [([Char],TipoJogada,Bool)],
                     modojogo :: Textojogo,
-                    mapaDesbloqueado :: NumMapa
+                    mapaDesbloqueado :: NumMapa,
+                    pontosEquipa :: [Pontos],
+                    estadoDoJogo :: EstadoDecorrer
                     } 
+data EstadoDecorrer = Finalizado | ADecorrer
+    deriving(Eq,Show)
+type Pontos = Int
 type NumMapa = Int
 data TipoSelecao = Nada | T Terrenos | Minhocas
         deriving(Eq,Show)
@@ -52,6 +57,28 @@ data TipoControlo = TrocarArma | Personalizado
 
 testado :: Worms -> EstadoJogo
 testado (Worms {estadoWorms = estado}) = estado
+
+ilhaFlutuante :: EstadoJogo
+ilhaFlutuante = Estado
+    { mapaEstado =
+        [[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Agua,Agua,Terra,Terra,Terra,Terra,Terra,Terra]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Agua,Terra,Terra,Terra,Terra,Terra,Terra,Terra]
+        ,[Terra,Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Agua,Terra,Terra,Terra,Terra,Terra,Terra,Terra]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Ar,Ar,Agua,Ar,Terra,Terra,Terra,Terra,Terra,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Ar,Ar,Agua,Ar,Terra,Pedra,Pedra,Pedra,Ar,Ar]
+        ,[Terra,Terra,Ar,Ar,Ar,Ar,Terra,Terra,Terra,Terra,Terra,Ar,Agua,Agua,Ar,Pedra,Pedra,Ar,Ar,Ar]
+        ,[Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Agua,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Pedra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Terra,Ar,Ar,Agua,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Pedra,Pedra,Pedra,Terra,Terra,Terra,Terra,Terra,Terra,Pedra,Pedra,Ar,Ar,Agua,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Pedra,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua,Agua]
+        ]
+    , objetosEstado =
+        []
+    , minhocasEstado =
+        []
+    }
 
 
 estadoTeste :: EstadoJogo
