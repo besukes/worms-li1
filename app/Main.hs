@@ -64,6 +64,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           l <- todasAsImagens
           chaveA <- randomRIO (0,80)
           chaveB <- randomRIO (0,7)
+          listaDeMinhocas <- cria5Minhocas 5 []
           let me = minhocasEstado estadoTeste
           let listaImagens = maybeToPicture l
           let initialState = Worms {estadoWorms = estadoTeste, resolucao = janela, framerate = fps, 
@@ -71,7 +72,9 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
                                    listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,minhocaJ= encontraIndiceLista1 0 me,
                                    supplyDrop = 0 , randomN = chaveA,armaDrop = chaveB, volume = 40,
-                                   tipoControlos = TrocarArma}
+                                   tipoControlos = TrocarArma,selecaoDesenhar=Nada,mapasJogo=[],
+                                   mapaSelecionado=0,numeroMinhocas=0,teclasAtribuidas= [],
+                                   minhocasJogo = listaDeMinhocas}
 
           -- este aqui é obrigatório já que não sei usar withAudio do SDL
           SDL.initialize [SDL.InitAudio]
@@ -109,6 +112,24 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                              when (volume w /= volume w') $ setVolume (volume w') chunkFundo
                              return w')
                  (\t w -> return (reageTempo t w))
+
+
+cria5Minhocas :: Int -> [Minhocas] -> IO [Minhocas]
+cria5Minhocas 0 l = return l
+cria5Minhocas n l = 
+  do mB <- randomRIO(0,5)
+     mD <- randomRIO(0,5)
+     mJ <- randomRIO(0,10)
+     mE <- randomRIO(0,10)
+     mL <- randomRIO(0,1)
+     mP <- randomRIO(0,2)
+     pN :: Int <- randomRIO(0,100)
+     let mN = if pN==67 then 1 else 0
+     mM <- randomRIO(0,2)
+     cria5Minhocas (n-1) (Minhoca{posicaoMinhoca=Nothing,vidaMinhoca=Viva 100,bazucaMinhoca=mB,dinamiteMinhoca=mD,
+     jetpackMinhoca=mJ,escavadoraMinhoca=mE,laserMinhoca=mL,pocaoMinhoca=mP,nuke=mN,minaMinhoca=mM,
+     direcaoMinhoca=Este,minhocaQueimada = NaoArde}:l)
+
 
 
 maybeToPicture :: [Maybe Picture] -> [Picture]

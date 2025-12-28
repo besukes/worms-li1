@@ -24,9 +24,15 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     armaDrop :: Int,
                     volume :: Int,
                     tipoControlos :: TipoControlo,
-                    selecaoTerreno :: Terrenos
-                    
+                    selecaoDesenhar :: TipoSelecao,
+                    mapasJogo :: [MapaJogo],
+                    minhocasJogo :: [Minhocas],
+                    mapaSelecionado :: NumMapa,
+                    numeroMinhocas :: NumMinhoca,
+                    teclasAtribuidas :: [([Char],TipoArma,Bool)]
                     } 
+type NumMapa = Int
+data TipoSelecao = Nada | T Terrenos | M Minhocas
 
 data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots 
         deriving (Eq,Show)
