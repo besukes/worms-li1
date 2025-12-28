@@ -8,6 +8,7 @@ import Auxiliares
 import Desenhar 
 import Tarefa4Nova(temMunicao)
 import SDL.Mixer as Mix
+import Data.Char(toLower,toUpper,isLower)
 
 
 
@@ -20,6 +21,22 @@ podeJogar (Just minhoca@Minhoca{posicaoMinhoca= pos,vidaMinhoca= vida})
     | otherwise = (minhoca,True)
 atualizaDirecaoMinhoca :: Direcao -> Minhocas -> Minhocas
 atualizaDirecaoMinhoca dir m@Minhoca{} = m{direcaoMinhoca=dir}
+
+pertencePersonalizados :: Char -> [([Char],TipoJogada,Bool)] -> (Bool,TipoJogada)
+pertencePersonalizados _ [] = (False,AndarJ)
+pertencePersonalizados w ((l,t,_):t1) | elem w l = (True,t)
+                                      | otherwise = pertencePersonalizados w t1
+trocaTeclas :: Char -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)]
+trocaTeclas c [] = []
+trocaTeclas c (h@(l,j,bool):t) | bool = if elem c l then (l,j,False):t
+                                        else trocaComandos l c ((novaLista,j,False):t)
+                               | otherwise = h:trocaTeclas c t
+    where novaLista = if isLower c then [c,toUpper c] else [c,toLower c]
+
+trocaComandos :: [Char] -> Char ->  [([Char],TipoJogada,Bool)] ->[([Char],TipoJogada,Bool)]
+trocaComandos _ _ [] = []
+trocaComandos l c (h@(lChar,j,_):t1) | elem c lChar = (l,j,False):t1
+                                      | otherwise = h:trocaComandos l c t1
 
 reageEventos :: Event -> Worms -> Worms
 reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = armaAtual ,jogador=n} 
@@ -38,9 +55,19 @@ reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = a
                             JetpackJ -> EscavadoraJ
                             EscavadoraJ -> PocaoCura
                             PocaoCura -> AndarJ
-      
-
-
+reageEventos (EventKey (Char u) Down _ _) w@Worms { tela = tl,jogador=n,
+        tipoControlos=Personalizado,teclasAtribuidas=listaTeclas} 
+    | pertenceControlosPersonalizados
+        = case tl of
+            Bots ->  novoWorms
+            PVP -> w {tela=tl,tipoJogada=trocaArma,jogador=n}
+            MenuControlos -> w {teclasAtribuidas=trocaTeclas u listaTeclas}
+            _ -> w
+    | otherwise = case tl of
+                    MenuControlos ->w {teclasAtribuidas = trocaTeclas u listaTeclas}
+                    _ -> w
+        where novoWorms = if n==0 then w {tela=Bots,tipoJogada=trocaArma,jogador=n} else w
+              (pertenceControlosPersonalizados,trocaArma) = pertencePersonalizados u listaTeclas
 -- Este eventMotion é para saber a posição do rato na tela , mais uma vez , é para ficar bonito , podemos tirar
 reageEventos (EventMotion (mx,my)) ws = ws { posrato = (mx,my) }
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuInicial , resolucao = InWindow _ (x,y) _, volume = vol}) 
@@ -54,8 +81,12 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuControlos , resolucao = InWindow _ (x,y) _}) 
-    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }       
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
+    ws@(Worms {tela = MenuControlos , resolucao = InWindow _ (x,y) _}) 
+    | dentrodoBotao (700*escalaX,-(5*escalaY)) (mx,my) (160*escalaX) (70*escalaY) 
+        = ws {tipoControlos=Personalizado}
+    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
+        = ws { tela = MenuInicial }       
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
