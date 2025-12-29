@@ -391,16 +391,41 @@ desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxM
 desenhaMapaMenuJogo _ _ = Blank
 
 desenhaMenuControlos :: Worms -> Picture
-desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
+desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _,
+    tipoControlos=tipo,teclasAtribuidas=l}) =
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
-      , rectitulo (encontraIndiceLista1 2 imgs) (0,300) (floatX,floatY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) 
+            (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
+      , rectitulo (encontraIndiceLista1 24 imgs) (0,floatY/2 + 30) (floatX,floatY)
+      , color white $ line [(-(floatX/2),300*escalaY),(floatX/2,300*escalaY)]
+      -- retangulo para mover para cima
+      , translate (-900*escalaX) (105*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Cima"
+      , translate (-380*escalaX) (85*escalaY) $ scale 0.4 0.4 $ color white $ Text "W"
+      , retanguloControlo
+--------------------------------------------------------------------------------------
+      , translate (-900*escalaX) (-45*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Baixo"
+      , translate (-380*escalaX) (-65*escalaY) $ scale 0.4 0.4 $ color white $ Text "S"
+      , translate 0 (-150*escalaY) retanguloControlo
+      ----------------------------
+      , translate (-900*escalaX) (-195*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Esquerda"
+      , translate (-380*escalaX) (-215*escalaY) $ scale 0.4 0.4 $ color white $ Text "A"
+      , translate 0 (-300*escalaY) retanguloControlo
+      ---------------------------------
+      ,translate (-900*escalaX) (-345*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Direita"
+      , translate (-380*escalaX) (-365*escalaY) $ scale 0.4 0.4 $ color white $ Text "D"
+      , translate 0 (-450*escalaY) retanguloControlo
+      , if tipo == Personalizado then 
+            Pictures[]
+        else Pictures []
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y
           escalaX = floatX / 1920
           escalaY = floatY / 1080
+          retanguloControlo = Pictures[color white $ translate (-600*escalaX) (120*escalaY) 
+            $ rectangleWire (700*escalaX) (120*escalaY),
+                    color white $ line [(-450*escalaX,180*escalaY),(-450*escalaX,60*escalaY)]]
 desenhaMenuControlos _ = Blank
 
 desenhaMenuCreditos :: Worms -> Picture
