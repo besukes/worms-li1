@@ -25,7 +25,8 @@ fundo :: Color
 fundo = black
 
 carregaSomFundo :: IO [Mix.Chunk]
-carregaSomFundo = sequence [Mix.load "app/sons/fundo.wav", Mix.load "app/sons/karliah.wav", Mix.load "app/sons/contour4.wav"]
+carregaSomFundo = sequence [Mix.load "app/sons/fundo.wav", Mix.load "app/sons/karliah.wav", Mix.load "app/sons/contour4.wav",
+ Mix.load "app/sons/ELEISON.wav", Mix.load "app/sons/11_59.wav", Mix.load "app/sons/KW.wav", Mix.load "app/sons/Kyrie.wav" ]
 
 carregaSomSelecao :: IO Mix.Chunk
 carregaSomSelecao = Mix.load "app/sons/selecao.wav" :: IO Mix.Chunk
@@ -141,6 +142,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                              -- aqui , infelizmente , tenho de dar setVolume ao channel , não posso ao Chunk porque tinha de o guardar  
                              when (volume w /= volume w') $ do
                               Mix.setVolume (volume w') (2 :: Mix.Channel)
+                            
 
                              return w')
                              
@@ -208,7 +210,7 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iFundoMenu21 <- loadJuicy "app/imagens/fontes/peakwoken_placeholder.png"
                     iFontMenuInicial22 <- loadJuicy "app/imagens/fontes/wormsteste.png"
                     iFontJogar23 <- loadJuicy "app/imagens/fontes/JOGAR.png"
-                    iFontControlos24 <- loadJuicy "app/imagens/fontes/CONTROLOS.png"
+                    iFontControlos24 <- loadJuicy "app/imagens/fontes/ctrls.png"
                     iFontCreditos25 <- loadJuicy "app/imagens/fontes/CREDITOS.png"
                     iFontBackarrow26 <- loadJuicy "app/imagens/fontes/backarrow.png"
                     iMinhoca0Ar27 <- loadJuicy "app/imagens/minhocas/Minhoca0Ar.png"
@@ -272,6 +274,11 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iSwitchOn85 <- loadJuicy "app/imagens/fontes/SwitchOn.png"
                     iSwitchOff86 <- loadJuicy "app/imagens/fontes/SwitchOff.png"
                     iPersonalizado87 <- loadJuicy "app/imagens/fontes/Personalizado.png"
+                    iCima88 <- loadJuicy "app/imagens/fontes/cima.png"
+                    iBaixo89 <- loadJuicy "app/imagens/fontes/baixo.png"
+                    iDireita90 <- loadJuicy "app/imagens/fontes/direita.png"
+                    iEsquerda91 <- loadJuicy "app/imagens/fontes/Esquerda.png"
+                    iSair92 <- loadJuicy "app/imagens/fontes/sair.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -286,4 +293,5 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             iDrop66,iMinhocaTuxBase67,iMinhocaTux0Left_68,iMinhocaTux1Left_69,iMinhocaTux2Left_70,
                             iMinhocaTux3Left_71,iMinhocaTux4Left_72,iPocao0Left_73,iPocao1Left_74,iPocao2Left_75,
                             iPocao3Left_76,iPocao4Left_77, iPvPmenu78, iPvEmenu79, iTeams80,iBloqueado81,
-                            iMusgo82, iMenuV83, iStart84,iSwitchOn85,iSwitchOff86,iPersonalizado87]
+                            iMusgo82, iMenuV83, iStart84,iSwitchOn85,iSwitchOff86,iPersonalizado87
+                            , iCima88, iBaixo89, iDireita90,iEsquerda91, iSair92]

@@ -316,6 +316,7 @@ desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWind
           $ "Volume: " ++ show novoVolume ++ "%"
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 65 imgs)) (600*escalaX,-(450*escalaY)) (mx,my) (80*escalaX) (80*escalaY)
 
+
       ]
         where floatX = fromIntegral x
               floatY = fromIntegral y
@@ -397,22 +398,26 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) 
             (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
-      , rectitulo (encontraIndiceLista1 24 imgs) (0,floatY/2 + 30) (floatX,floatY)
+      , rectitulo (encontraIndiceLista1 24 imgs) (0, 400) (floatX,floatY)
       , color white $ line [(-(floatX/2),300*escalaY),(floatX/2,300*escalaY)]
       -- retangulo para mover para cima
-      , translate (-900*escalaX) (105*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Cima"
+      , scale 0.7 0.7$ rectitulo (encontraIndiceLista1 88 imgs) (-1050, 175) (floatX,floatY)
+     -- , translate (-900*escalaX) (105*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Cima"
       , translate (-380*escalaX) (85*escalaY) $ scale 0.4 0.4 $ color white $ Text "W"
       , retanguloControlo
 --------------------------------------------------------------------------------------
-      , translate (-900*escalaX) (-45*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Baixo"
+      , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 89 imgs) (-1050, -40) (floatX,floatY)
+     -- , translate (-900*escalaX) (-45*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Baixo"
       , translate (-380*escalaX) (-65*escalaY) $ scale 0.4 0.4 $ color white $ Text "S"
       , translate 0 (-150*escalaY) retanguloControlo
       ----------------------------
-      , translate (-900*escalaX) (-195*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Esquerda"
+      , scale 0.69 0.69 $ rectitulo (encontraIndiceLista1 91 imgs) (-1015,-265) (floatX,floatY)
+     -- , translate (-900*escalaX) (-195*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Esquerda"
       , translate (-380*escalaX) (-215*escalaY) $ scale 0.4 0.4 $ color white $ Text "A"
       , translate 0 (-300*escalaY) retanguloControlo
       ---------------------------------
-      ,translate (-900*escalaX) (-345*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Direita"
+      , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 90 imgs) (-1030,-470) (floatX,floatY)
+    --  ,translate (-900*escalaX) (-345*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Direita"
       , translate (-380*escalaX) (-365*escalaY) $ scale 0.4 0.4 $ color white $ Text "D"
       , translate 0 (-450*escalaY) retanguloControlo
       , if tipo == Personalizado then 
