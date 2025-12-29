@@ -69,7 +69,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           listaDeMinhocas <- cria5Minhocas 5 []
           let me = minhocasEstado estadoTeste
           let listaImagens = maybeToPicture l
-          let initialState = Worms {estadoWorms = estadoTeste, resolucao = janela, framerate = fps, 
+          let initialState = Worms {estadoWorms = ilhaFlutuante, resolucao = janela, framerate = fps, 
                                    imagens = listaImagens ,jogador = 0 , tempo = 0,turno=2,
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
                                    listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,minhocaJ= encontraIndiceLista1 0 me,
@@ -79,7 +79,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    temploDaRuina],
                                    mapaSelecionado= 0,numeroMinhocas=0,teclasAtribuidas= [],
                                    minhocasJogo = listaDeMinhocas , modojogo = PvP,mapaDesbloqueado=0,
-                                   pontosEquipa=[0,0,0,0,0],estadoDoJogo = ADecorrer}
+                                   pontosEquipa=[0,0,0,0,0]}
 
           -- este aqui é obrigatório já que não sei usar withAudio do SDL
           SDL.initialize [SDL.InitAudio]

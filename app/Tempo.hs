@@ -22,7 +22,9 @@ reageTempo n it@Worms{tela=PVP,estadoWorms = estado@Estado{mapaEstado= m}}
     = let t = tempo it + n
           w = it{estadoWorms = estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)}}
       in if t >= 0.5 then aplicaAvanca w {tempo = 0}else it {tempo = t}
-            
+reageTempo n w@Worms{tela=FimJogo,modojogo=PvE,pontosEquipa=l,mapaDesbloqueado=m} 
+    = if playerGanhou then w{mapaDesbloqueado= if m+1 >6 then m else m+1} else w
+        where playerGanhou = vencedorJogo l 0 0 == 0
 reageTempo n it = it
 
 atualizaMapaComExplosao :: MapaJogo -> [Posicao] -> MapaJogo
@@ -31,31 +33,35 @@ atualizaMapaComExplosao = foldl (\ mapa h -> atualizaPosicaoMatriz1 h Ar mapa)
 avancaBot :: Worms -> Worms
 avancaBot w@Worms {jogador = 0} = aplicaAvanca w
 avancaBot w@Worms{estadoWorms = estado@Estado{minhocasEstado=lMe},jogador = n ,turno=tur,gifMinhoca=gif}
+        | not(existemMinhocasVivas lMe) = w{tela=FimJogo}
         | tur == 0 = w {estadoWorms = novoEstado,jogador = novoJogador,turno=2, jogadasNoTurno = [],
                         listaDanos= listaDanosCausados,gifMinhoca=0,supplyDrop= novaPos,randomN = novaChave,
-                        armaDrop = novaArma,minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado)}
+                        armaDrop = novaArma,minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado),
+                        pontosEquipa = novosPontos}
         | otherwise = w {estadoWorms = novoEstado,turno=tur-1,jogadasNoTurno = jogada,
                         listaDanos = listaDanosCausados,gifMinhoca=sprite,randomN = novaChave,
                         minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado),
-                        supplyDrop = novaPos, armaDrop =novaArma}
+                        supplyDrop = novaPos, armaDrop =novaArma,pontosEquipa = novosPontos}
     where (novoEstado,novaPos,novaChave,novaArma,jogada,listaDanosCausados) = atualizaEstado w
           novoJogador = if n+1==length lMe then 0 else n+1
           sprite = if gif == 0 then 1 else 0
+          novosPontos = atualizaPontos w listaDanosCausados
 
 
 aplicaAvanca :: Worms -> Worms
 aplicaAvanca worms@Worms {estadoWorms = Estado{minhocasEstado=lMe} ,
                   jogador = n,turno=tur,jogadasNoTurno = lJogadas,gifMinhoca=gif}
+    | not(existemMinhocasVivas lMe) = worms{tela=FimJogo}
 -------------------------------------------------------------------------------------------------------------------
     | tur == 0 = worms {estadoWorms = novoEstado,jogador = novoJogador ,turno=alteraTurno,jogadasNoTurno = [],
                   listaDanos= listaDanosCausados,gifMinhoca=0, 
                   minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado),
-                  supplyDrop=novoIndice,randomN = novaChave,armaDrop = novaArma} 
+                  supplyDrop=novoIndice,randomN = novaChave,armaDrop = novaArma,pontosEquipa=novosPontos} 
 ------------------------------------------------------------------------------------------------------------------- 
     | otherwise = worms {estadoWorms = novoEstado ,turno=novoTurno,jogadasNoTurno = jogada,
                         listaDanos = listaDanosCausados,gifMinhoca=sprite,
                         minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado),
-                        supplyDrop =novoIndice,randomN = novaChave,armaDrop = novaArma}
+                        supplyDrop =novoIndice,randomN = novaChave,armaDrop = novaArma,pontosEquipa=novosPontos}
 -------------------------------------------------------------------------------------------------------------------
           where (novoEstado,novoIndice,novaChave,novaArma,jogada,listaDanosCausados) = atualizaEstado worms
                 novoJogador | listaVazia = n
@@ -64,6 +70,7 @@ aplicaAvanca worms@Worms {estadoWorms = Estado{minhocasEstado=lMe} ,
                 sprite = if listaVazia && gif==0 then 1 else 0
                 alteraTurno = if listaVazia then tur else 2
                 listaVazia = null lJogadas
+                novosPontos = atualizaPontos worms listaDanosCausados
 
 
 atualizaEstado :: Worms -> (EstadoJogo,Int,Int,Int,[Jogadas],Danos)
@@ -113,6 +120,27 @@ procuraArma n = case n of
                     6 -> (Pocao,2)
                     7 -> (Mina,2)
 
+atualizaPontos :: Worms -> Danos -> [Pontos]
+atualizaPontos Worms{pontosEquipa=l} [] = []
+atualizaPontos Worms{modojogo=Teams,pontosEquipa=l,jogador=n,estadoWorms=e} lDanos 
+    = atualizaIndiceLista j novaLista l
+        where novaLista = encontraIndiceLista1 j l + danosParaPontos lDanos e
+              j = if n>=1 then 0 else 1
+atualizaPontos Worms{pontosEquipa=l,jogador=n,estadoWorms=e} lDanos
+    = let novaLista= encontraIndiceLista1 n l + danosParaPontos lDanos e
+      in atualizaIndiceLista n novaLista l
+danosParaPontos :: Danos -> EstadoJogo -> Pontos
+danosParaPontos [] e = 0
+danosParaPontos (h@(pos,d):t) e@Estado{mapaEstado=m,minhocasEstado=lMe}
+    = let danosTerreno = if posAfetada==Terra || posAfetada==Musgo then 10 else 0
+          danosMinhoca = if testaMinhoca pos lMe then 0 else danosCausados h lMe
+      in danosTerreno + danosMinhoca + danosParaPontos t e
+            where posAfetada = encontraPosicaoMatriz1 pos m 
+danosCausados :: (Posicao,Dano) -> [Minhocas] -> Pontos
+danosCausados d [] = 0
+danosCausados (pos,d) (Minhoca{vidaMinhoca=Viva k}:t) = if k-d <0 then k else d
+danosCausados d (_:t) = danosCausados d t
+
 
 atualizaMapa :: [Minhocas] -> MapaJogo -> MapaJogo
 atualizaMapa [] m = m
@@ -147,4 +175,10 @@ mapaExplosao ((pos,danos):t) m
                      else m
       in mapaExplosao t novoMapa
                 where sitioExplosao = encontraPosicaoMatriz1 pos m
+
+vencedorJogo :: [Pontos] -> Int -> Int -> Int
+vencedorJogo [] _ m = m
+vencedorJogo [x] _ m = m
+vencedorJogo (h:u:t) i m | u>h = vencedorJogo (u:t) (i+1) i
+                         | otherwise = vencedorJogo (h:t) (i+1) m
 

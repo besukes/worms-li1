@@ -32,11 +32,8 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     teclasAtribuidas :: [([Char],TipoJogada,Bool)],
                     modojogo :: Textojogo,
                     mapaDesbloqueado :: NumMapa,
-                    pontosEquipa :: [Pontos],
-                    estadoDoJogo :: EstadoDecorrer
+                    pontosEquipa :: [Pontos]
                     } 
-data EstadoDecorrer = Finalizado | ADecorrer
-    deriving(Eq,Show)
 type Pontos = Int
 type NumMapa = Int
 data TipoSelecao = Nada | T Terrenos | Minhocas
@@ -45,7 +42,7 @@ data TipoSelecao = Nada | T Terrenos | Minhocas
 data Textojogo = PvP | PvE | Teams
         deriving(Eq, Show)
 
-data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots | DesenhaMapa
+data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots | DesenhaMapa | FimJogo
         deriving (Eq,Show)
 
 data TipoJogada = AndarJ | BazucaJ | DinamiteJ | MinaJ | LaserJ | NukeJ 

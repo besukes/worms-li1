@@ -202,3 +202,9 @@ removeObjetos pos (o@Disparo{posicaoDisparo=p}:t)
 sortMaisAlta :: [Posicao] -> [Posicao]
 sortMaisAlta [] = []
 sortMaisAlta ((x,y):t) = sortMaisAlta [u | u@(i,_)<-t , i<y] ++ [(x,y)] ++ sortMaisAlta [u | u@(i,_) <- t , i>=y]
+
+
+existemMinhocasVivas :: [Minhocas] -> Bool
+existemMinhocasVivas [] = False
+existemMinhocasVivas (Minhoca{vidaMinhoca=k,posicaoMinhoca=p}:t)
+      =not(k==Morta || p==Nothing) || existemMinhocasVivas t
