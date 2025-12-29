@@ -25,8 +25,8 @@ import GHC.Conc (threadDelay)
 fundo :: Color
 fundo = black
 
-carregaSomFundo :: IO Mix.Chunk
-carregaSomFundo = Mix.load "app/sons/fundo.wav" :: IO Mix.Chunk
+carregaSomFundo :: IO [Mix.Chunk]
+carregaSomFundo = sequence [Mix.load "app/sons/fundo.wav", Mix.load "app/sons/karliah.wav", Mix.load "app/sons/contour4.wav", Mix.load "app/sons/Inicio.wav"]
 
 carregaSomSelecao :: IO Mix.Chunk
 carregaSomSelecao = Mix.load "app/sons/selecao.wav" :: IO Mix.Chunk
@@ -76,27 +76,31 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,minhocaJ= encontraIndiceLista1 0 me,
                                    supplyDrop = 0 , randomN = chaveA,armaDrop = chaveB, volume = 40,
                                    tipoControlos = TrocarArma,selecaoDesenhar=Nada,
-                                   estadosJogo=[estadoTeste,estado9,estado8],
+                                   estadosJogo=reverse[temploDaRuina,ilhasFlutuantes2,mapaSapo,mapaVulcao,ilhaFlutuante],
                                    mapaSelecionado= 0,numeroMinhocas=0,teclasAtribuidas= [],
-                                   minhocasJogo = listaDeMinhocas , modojogo = PvP,mapaDesbloqueado=0}
+                                   minhocasJogo = listaDeMinhocas , modojogo = PvP,mapaDesbloqueado=0,pontosEquipa = [] , estadoDoJogo = ADecorrer}
 
           -- este aqui é obrigatório já que não sei usar withAudio do SDL
           SDL.initialize [SDL.InitAudio]
           Mix.openAudio Mix.defaultAudio 256
-
-
-          chunkFundo <- carregaSomFundo
+      
+         
+          
           somSelecao <- carregaSomSelecao
           somInicio <- carregaSomInicio
           -- pensei que fosse usar , e irei usar mais tarde , mas por agora fica aqui
-          somBazuca <- carregaSomBazuca
+
+          
 
           -- Existe uma cena em SDL que eu acho bué top pq parece AE2 ( aquele mod do mine sobre storage e pattern automations)
           -- , o SDL acessa channels para tocar sons. 
           -- Então já que me dão 8 channels predefinidos , eu uso o 1 para efeitos sonoros e o 2 para o fundo , assim não se sobrepõem 
           -- em termos de channel ( ficava bué eerie ) , o 2 é o channel , o -1 é o loop infinito , já que ele nunca chega a 0 com
           -- subtrações.
-          Mix.playOn 2 (-1) chunkFundo >> return () -- Volume vai de 0 até 128 btw
+          musicasFundo <- carregaSomFundo
+          chunkFundo   <- randomChoice musicasFundo
+
+          Mix.playOn 2 0 chunkFundo
           setVolume (volume initialState) chunkFundo
           setVolume 100 somSelecao
           setVolume 40 somInicio
@@ -110,6 +114,9 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                  (return . desenha)
                  (\e w -> do let w' = reageEventos e w
                              cb <- playing 7
+                             musicaAtiva <- playing 2
+
+                                    
                              when (tela w /= tela w') $ 
                                if not(cb) then
                                 Mix.play somSelecao
@@ -123,12 +130,26 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                  if not(cb) then
                                   Mix.play somSelecao
                                   else threadDelay 100000
+                             when (not (musicaAtiva)) $ 
+                                 tocarMusicaAleatoria musicasFundo (volume w')
+                             
                           
 
                              return w')
                              
                  (\t w -> return (reageTempo t w))
 
+
+tocarMusicaAleatoria :: [Mix.Chunk] -> Int -> IO ()
+tocarMusicaAleatoria musicas vol = do
+    chunk <- randomChoice musicas
+    Mix.playOn 2 0 chunk 
+    Mix.setVolume vol chunk
+
+randomChoice :: [a] -> IO a
+randomChoice xs = do
+  i <- randomRIO (0, length xs - 1)
+  return (xs !! i)
 
 cria5Minhocas :: Int -> [Minhocas] -> IO [Minhocas]
 cria5Minhocas 0 l = return l
@@ -146,7 +167,8 @@ cria5Minhocas n l =
      jetpackMinhoca=mJ,escavadoraMinhoca=mE,laserMinhoca=mL,pocaoMinhoca=mP,nuke=mN,minaMinhoca=mM,
      direcaoMinhoca=Este,minhocaQueimada = NaoArde}:l)
 
-
+escolhemusica :: IO Int
+escolhemusica = randomRIO(0,3)
 
 maybeToPicture :: [Maybe Picture] -> [Picture]
 maybeToPicture [] = []
