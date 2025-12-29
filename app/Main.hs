@@ -256,7 +256,7 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iPvPmenu78 <- loadJuicy "app/imagens/fontes/PVP1.png"
                     iPvEmenu79 <- loadJuicy "app/imagens/fontes/PVE.png"
                     iTeams80 <- loadJuicy "app/imagens/fontes/Teams.png"
-                    iBloqueado81 <- loadJuicy "app/imagens/Bloqueado.png"
+                    iBloqueado81 <- loadJuicy "app/imagens/cadeado.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
