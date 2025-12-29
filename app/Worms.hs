@@ -42,7 +42,7 @@ data TipoSelecao = Nada | T Terrenos | Minhocas
 data Textojogo = PvP | PvE | Teams
         deriving(Eq, Show)
 
-data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots | DesenhaMapa | FimJogo
+data EstadoTela = MenuInicial | MenuJogo | MenuControlos | MenuCreditos | PVP | Bots | DesenhaMapa | FimJogo | Tteams
         deriving (Eq,Show)
 
 data TipoJogada = AndarJ | BazucaJ | DinamiteJ | MinaJ | LaserJ | NukeJ 

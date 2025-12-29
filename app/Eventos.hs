@@ -75,6 +75,21 @@ reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = a
                                 Neve -> T Lava
                                 Lava -> T Ar
                                 Explosao -> T Ar
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = PVP , resolucao = InWindow _ (x,y) _ })
+    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
+    | otherwise = ws
+ where escalaX = fromIntegral x /1920
+       escalaY = fromIntegral y /1080
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = Bots , resolucao = InWindow _ (x,y) _ })
+    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) 160 132 = ws { tela = MenuInicial }
+    | otherwise = ws
+ where escalaX = fromIntegral x /1920
+       escalaY = fromIntegral y /1080
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = FimJogo , resolucao = InWindow _ (x,y) _ })
+    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) 160 132 = ws { tela = MenuInicial }
+    | otherwise = ws
+ where escalaX = fromIntegral x /1920
+       escalaY = fromIntegral y /1080
 
 -- Este eventMotion é para saber a posição do rato na tela , mais uma vez , é para ficar bonito , podemos tirar
 reageEventos (EventMotion (mx,my)) ws = ws { posrato = (mx,my) }
@@ -108,17 +123,6 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
                             Minhocas -> colocaMinhoca estado l pos
           pos = calculaPosicaoClique (mx,my) (x,y) (dimensaoMatriz m)
 
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = PVP , resolucao = InWindow _ (x,y) _ , tipoJogada = _})
-    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
-    | otherwise = ws
- where escalaX = fromIntegral x /1920
-       escalaY = fromIntegral y /1080
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = Bots , resolucao = InWindow _ (x,y) _ , tipoJogada = _})
-    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
-    | otherwise = ws
- where escalaX = fromIntegral x /1920
-       escalaY = fromIntegral y /1080
-
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
     ws@(Worms {tela = MenuControlos , resolucao = InWindow _ (x,y) _,tipoControlos=tipo}) 
     | dentrodoBotao (300*escalaX,270*escalaY) (mx,my) (115*escalaX) (70*escalaY) 
@@ -135,7 +139,7 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
 --Esta função Eventkey M2 up é para quando clicas , se estiveres com o rato no botão , abres o modo de jogo--
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuJogo , resolucao = InWindow _ (x,y) _ , tipoJogada = _,
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {estadoWorms = k, tela = MenuJogo , resolucao = InWindow _ (x,y) _ , tipoJogada = _,
  modojogo = modo , estadosJogo = l , mapaSelecionado = n})  
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
     | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvP = ws { modojogo = Teams}
@@ -147,7 +151,12 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
     | dentrodoBotao (-(250*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) = if n >= length l then ws {mapaSelecionado = 0}
                                                                             else ws { mapaSelecionado = n +1}
     | dentrodoBotao (-(350*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) = if n <= 0 then ws {mapaSelecionado = length l }
-                                                                            else ws { mapaSelecionado = n - 1 }
+                                                                            else ws { mapaSelecionado = n - 1 } 
+
+    --- BOTÃO START
+    | dentrodoBotao (508*escalaX, -(350*escalaY)) (mx,my) (300*escalaX) (100*escalaY) =if  modo == PvP  then ws {tela = PVP, estadoWorms = encontraIndiceLista1 n l}
+                                                                                       else if modo == PvE then ws {tela = Bots, estadoWorms = encontraIndiceLista1 n l}
+                                                                                       else ws {tela = Tteams , estadoWorms = encontraIndiceLista1 n l}
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
