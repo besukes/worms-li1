@@ -367,7 +367,7 @@ desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxM
           resY = fromIntegral y
           scaleX = fromIntegral x/1280
           scaleY = fromIntegral y/720
-      in translate (-(200*scaleX)) (150*scaleY) $ scale (0.5*scaleX) (0.30*scaleY) $ 
+      in translate (-(200*scaleX)) (150*scaleY) $ scale 0.5 0.30 $ 
         Pictures[mapaDesenhado , bloqueado] -- fazer desbloqueado
 desenhaMapaMenuJogo _ _ = Blank
 
