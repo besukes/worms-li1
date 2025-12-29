@@ -101,7 +101,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           musicasFundo <- carregaSomFundo
           chunkFundo   <- randomChoice musicasFundo
 
-          Mix.playOn 2 0 chunkFundo
+          tocarMusicaAleatoria musicasFundo 40
           setVolume (volume initialState) chunkFundo
           setVolume 100 somSelecao
           setVolume 40 somInicio
@@ -131,10 +131,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                  if not(cb) then
                                   Mix.play somSelecao
                                   else threadDelay 100000
-                             when (not (musicaAtiva)) $ 
-                                 tocarMusicaAleatoria musicasFundo (volume w')
-                             
-                          
+                             when (not (musicaAtiva)) $ tocarMusicaAleatoria musicasFundo 40
 
                              return w')
                              
