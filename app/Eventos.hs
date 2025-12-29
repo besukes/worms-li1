@@ -144,9 +144,9 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
     | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvP = ws { modojogo = PvE}
     | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvE = ws { modojogo = Teams}
     | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == Teams = ws { modojogo = PvP}
-    | dentrodoBotao (-(230*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) = if n >= length l then ws {mapaSelecionado = 0}
+    | dentrodoBotao (-(250*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) = if n >= length l then ws {mapaSelecionado = 0}
                                                                             else ws { mapaSelecionado = n +1}
-    | dentrodoBotao (-(330*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) = if n <= 0 then ws {mapaSelecionado = length l }
+    | dentrodoBotao (-(350*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) = if n <= 0 then ws {mapaSelecionado = length l }
                                                                             else ws { mapaSelecionado = n - 1 }
     | otherwise = ws
  where escalaX = fromIntegral x / 1920

@@ -348,6 +348,9 @@ desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindo
          else scale 1.5 1.5 (rectitulo (encontraIndiceLista1 80 imgs) (-200 , -175 ) (floatX,floatY))
       ,  scale 0.7 0.7 (rectitulo (encontraIndiceLista1 20 imgs) (-425 , -150 ) (floatX,floatY))
       , desenhaMapaMenuJogo w l
+      , scale 1.25 1.5 (rectitulo (encontraIndiceLista1 83 imgs)  (-700 , 0) (floatX,floatY))
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 84 imgs)) (508*escalaX ,-(350*escalaY)) (mx,my) (300*escalaX) (100*escalaY)
+
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y
@@ -359,6 +362,10 @@ desenhaMapaMenuJogo :: Worms -> [EstadoJogo] -> Picture
 desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxMapa,imagens=im,
     resolucao = InWindow _ (x,y) _} lEstados
     = let e = encontraIndiceLista n lEstados
+          le = translate (-69 -(resX/2)) 0 $ color (makeColor 231 224 227 0.8) $ rectangleSolid 25 (resY+160)
+          ld = translate (69 +(resX/2)) 0 $ color (makeColor 231 224 227 0.8) $ rectangleSolid 25 (resY+160)
+          lh = translate (0) (-90 -(resY/2)) $ color (makeColor 231 224 227 0.8) $ rectangleSolid (resX+162) 25
+          lc = translate (0) (90 +(resY/2)) $ color (makeColor 231 224 227 0.8) $ rectangleSolid (resX+162) 25
           u = case e of
                 Just Estado{mapaEstado=m} -> m 
                 Nothing -> []
@@ -373,8 +380,8 @@ desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxM
           resY = fromIntegral y
           scaleX = fromIntegral x/1280
           scaleY = fromIntegral y/720
-      in translate (-(200*scaleX)) (150*scaleY) $ scale 0.5 0.30 $ 
-        Pictures[mapaDesenhado , bloqueado] -- fazer desbloqueado
+      in translate (-(200*scaleX)) (160*scaleY) $ scale 0.5 0.30 $ 
+        Pictures[mapaDesenhado , bloqueado, le, lh, ld, lc] -- fazer desbloqueado
 desenhaMapaMenuJogo _ _ = Blank
 
 desenhaMenuControlos :: Worms -> Picture
