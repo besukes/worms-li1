@@ -139,8 +139,8 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
 --Esta função Eventkey M2 up é para quando clicas , se estiveres com o rato no botão , abres o modo de jogo--
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {estadoWorms = k, tela = MenuJogo , resolucao = InWindow _ (x,y) _ , tipoJogada = _,
- modojogo = modo , estadosJogo = l , mapaSelecionado = n})  
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {estadoWorms = _, tela = MenuJogo , resolucao = InWindow _ (x,y) _ , tipoJogada = _,
+ modojogo = modo , estadosJogo = l , mapaSelecionado = n,minhocasJogo=lM,numeroMinhocas=num,mapaDesbloqueado=mB})  
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
     | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvP = ws { modojogo = Teams}
     | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvE = ws { modojogo = PvP}
@@ -154,9 +154,13 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {estadoW
                                                                             else ws { mapaSelecionado = n - 1 } 
 
     --- BOTÃO START
-    | dentrodoBotao (508*escalaX, -(350*escalaY)) (mx,my) (300*escalaX) (100*escalaY) =if  modo == PvP  then ws {tela = PVP, estadoWorms = encontraIndiceLista1 n l}
-                                                                                       else if modo == PvE then ws {tela = Bots, estadoWorms = encontraIndiceLista1 n l}
-                                                                                       else ws {tela = Tteams , estadoWorms = encontraIndiceLista1 n l}
+    | dentrodoBotao (508*escalaX, -(350*escalaY)) (mx,my) (300*escalaX) (100*escalaY) 
+        = let novaTela = case modo of
+                            PvP -> PVP 
+                            PvE -> Bots
+                            Teams -> Tteams
+          in if novaTela == Bots && n>mB && n<6 then ws
+             else ws {tela=novaTela,estadoWorms = calculaEstadoJogo n l lM num}
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
@@ -251,3 +255,26 @@ calculaPosicaoClique (cX,cY) (x,y) (l,c)
               distY = resY / fromIntegral l
               zero :: Int = 0
 
+calculaEstadoJogo :: NumMapa -> [EstadoJogo] -> [Minhocas] -> Int -> EstadoJogo
+calculaEstadoJogo m e u n 
+    | m>5 = let estado = encontraIndiceLista1 m e
+            in estado{minhocasEstado=estadoPersonalizado (minhocasEstado estado) u}
+    | otherwise = let l = case m of 
+                            0 -> [(1,17),(7,10),(3,3),(6,7),(4,9)]
+                            1 -> [(6,5),(4,12),(0,12),(6,18),(7,0)]
+                            2 -> [(4,0),(6,7),(5,12),(5,18),(1,9)]
+                            3 -> [(1,4),(2,14),(9,15),(7,12),(7,5)]
+                            4 -> [(3,6),(7,15),(6,7),(10,6),(10,17)]
+                            _ -> [(0,0),(0,0),(0,0),(0,0),(0,0)]
+                  in adicionaMinhocas l (encontraIndiceLista1 m e) u n
+
+adicionaMinhocas :: [Posicao] -> EstadoJogo -> [Minhocas] -> Int -> EstadoJogo
+adicionaMinhocas _ e _ 0 = e
+adicionaMinhocas (h:t) e@Estado{minhocasEstado=l} (m:t1) n 
+    = adicionaMinhocas t (e{minhocasEstado= m{posicaoMinhoca=Just h}:l})t1 (n-1)
+adicionaMinhocas _ e _ _ = e
+
+estadoPersonalizado :: [Minhocas] -> [Minhocas] -> [Minhocas]
+estadoPersonalizado (Minhoca{posicaoMinhoca=x}:t) (m:t1)
+    = m{posicaoMinhoca=x}:estadoPersonalizado t t1
+estadoPersonalizado _ _ = []

@@ -23,7 +23,7 @@ reageTempo n it@Worms{tela=PVP,estadoWorms = estado@Estado{mapaEstado= m}}
           w = it{estadoWorms = estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)}}
       in if t >= 0.5 then aplicaAvanca w {tempo = 0}else it {tempo = t}
 reageTempo n w@Worms{tela=FimJogo,modojogo=PvE,pontosEquipa=l,mapaDesbloqueado=m} 
-    = if playerGanhou then w{mapaDesbloqueado= if m+1 >6 then m else m+1} else w
+    = if playerGanhou then w{mapaDesbloqueado = if m+1>6 then m else m+1} else w
         where playerGanhou = vencedorJogo l 0 0 == 0
 reageTempo n it = it
 

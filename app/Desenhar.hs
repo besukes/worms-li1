@@ -33,6 +33,7 @@ desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
     MenuJogo -> desenhaMenuJogo ws
     MenuControlos -> desenhaMenuControlos ws
     MenuCreditos -> desenhaMenuCreditos ws
+    FimJogo -> Blank
     _ -> desenhaJogo ws
 
 desenhaJogo :: Worms -> Picture
@@ -172,7 +173,7 @@ desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Viva _,direcaoMinh
 desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Morta}:t) n distancias dimensao w@Worms{imagens=l}
     = Pictures [desenhaPosicao pos distancias dimensao imagem,desenhaMinhocas t (n+1) distancias dimensao 
                 w]
-        where imagem = encontraIndiceLista1 7 l
+        where imagem = encontraIndiceLista1 102 l
 desenhaMinhocas (Minhoca{posicaoMinhoca=Nothing}:t) n dis d w
     = desenhaMinhocas t (n+1) dis d w
 desenhaMinhocas _ _ _ _  _ = Blank

@@ -288,6 +288,7 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iPocaoFonte99 <- loadJuicy "app/imagens/fontes/pocao.png"
                     iNukeFonte100 <- loadJuicy "app/imagens/fontes/Nuke.png"
                     iTrocarArma101 <- loadJuicy "app/imagens/fontes/TrocarArma.png"
+                    iMorta102 <- loadJuicy "app/imagens/Minhocas/MinhocaMorta.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -305,4 +306,4 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             iMusgo82, iMenuV83, iStart84,iSwitchOn85,iSwitchOff86,iPersonalizado87
                             , iCima88, iBaixo89, iDireita90,iEsquerda91, iSair92, iBazucafonte93, iMinaFonte94
                             , iDinamitefonte95, iEscavadoraFonte96, iJetpackFonte97, iLaserFonte98, iPocaoFonte99
-                            , iNukeFonte100,iTrocarArma101]
+                            , iNukeFonte100,iTrocarArma101,iMorta102]
