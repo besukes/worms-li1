@@ -251,20 +251,25 @@ desenhaMapa m dis dime l l1 = Pictures [desenhaTerrenos Ar m dis dime l l1,
 desenhaTerrenos :: Terrenos -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
 desenhaTerrenos terreno mapa dist@(dy,dx) dime@(i,j) l lDanos
     = case terreno of
-        Ar -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 5 l)) (procuraTerrenos mapa Ar))
         Terra -> Pictures (map (\h -> desenhaTerras h mapa dist dime l) (procuraTerrenos mapa Terra))
-        Agua ->  Pictures (map (\h -> desenhaAguas h mapa dist dime l) (procuraTerrenos mapa Agua))
-        Pedra -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 4 l)) (procuraTerrenos mapa Pedra))
-        Lava ->  Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 3 l)) (procuraTerrenos mapa Lava))
         Explosao -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 37 l)) (procuraTerrenos mapa Explosao)
             ++ map (\(pos,danos) -> desenhaPosicao pos dist dime 
                     (translate (-(25*scaleX)) (-(10*scaleY)) (Color black (Scale 0.25 0.25 (Text (show danos))) ) )
                     ) lDanos )
-        _ -> Blank
+        t -> Pictures (map (\h -> desenhaPosicao h dist dime (encontraIndiceLista1 (im t) l)) 
+                        (procuraTerrenos mapa t))
     where resX = dx*fromIntegral j
           resY = dy*fromIntegral i 
           scaleX = resX/1280
           scaleY = resY/720
+          im t = case t of
+                Ar -> 5
+                Agua -> 2
+                Pedra -> 4
+                Lava -> 3
+                Musgo -> 82
+                Neve-> 83
+                _ -> 0
 
 
 desenhaTerras :: Posicao -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
@@ -358,7 +363,8 @@ desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxM
                 Just Estado{mapaEstado=m} -> m 
                 Nothing -> []
           d@(i,j) = dimensaoMatriz u
-          bloqueado = if n>maxMapa && n<5 && modo==PvE then encontraIndiceLista1 81 im else Blank
+          bloqueado = if n>maxMapa && n<5 && modo==PvE then Scale 0.15 0.2 (encontraIndiceLista1 81 im )
+                      else Blank
           dist = (resY/ fromIntegral i ,resX /fromIntegral j )
           mapaDesenhado = if bloqueado == Blank then desenhaMapa u dist d im []
                           else Pictures [desenhaMapa u dist d im [],Scale 1.2 1.2 $
