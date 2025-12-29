@@ -279,6 +279,14 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iDireita90 <- loadJuicy "app/imagens/fontes/direita.png"
                     iEsquerda91 <- loadJuicy "app/imagens/fontes/Esquerda.png"
                     iSair92 <- loadJuicy "app/imagens/fontes/sair.png"
+                    iBazucafonte93 <- loadJuicy "app/imagens/fontes/bazuca.png"
+                    iMinaFonte94 <- loadJuicy "app/imagens/fontes/mina.png"
+                    iDinamitefonte95 <- loadJuicy "app/imagens/fontes/dinamite.png"
+                    iEscavadoraFonte96 <- loadJuicy "app/imagens/fontes/escavadora.png"
+                    iJetpackFonte97 <- loadJuicy "app/imagens/fontes/jetpack.png"
+                    iLaserFonte98 <- loadJuicy "app/imagens/fontes/laser.png"
+                    iPocaoFonte99 <- loadJuicy "app/imagens/fontes/pocao.png"
+                    iNukeFonte100 <- loadJuicy "app/imagens/fontes/Nuke.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -294,4 +302,6 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             iMinhocaTux3Left_71,iMinhocaTux4Left_72,iPocao0Left_73,iPocao1Left_74,iPocao2Left_75,
                             iPocao3Left_76,iPocao4Left_77, iPvPmenu78, iPvEmenu79, iTeams80,iBloqueado81,
                             iMusgo82, iMenuV83, iStart84,iSwitchOn85,iSwitchOff86,iPersonalizado87
-                            , iCima88, iBaixo89, iDireita90,iEsquerda91, iSair92]
+                            , iCima88, iBaixo89, iDireita90,iEsquerda91, iSair92, iBazucafonte93, iMinaFonte94
+                            , iDinamitefonte95, iEscavadoraFonte96, iJetpackFonte97, iLaserFonte98, iPocaoFonte99
+                            , iNukeFonte100]
