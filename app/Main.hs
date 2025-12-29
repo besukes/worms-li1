@@ -25,7 +25,7 @@ fundo :: Color
 fundo = black
 
 carregaSomFundo :: IO [Mix.Chunk]
-carregaSomFundo = sequence [Mix.load "app/sons/fundo.wav", Mix.load "app/sons/karliah.wav", Mix.load "app/sons/contour4.wav", Mix.load "app/sons/Inicio.wav"]
+carregaSomFundo = sequence [Mix.load "app/sons/fundo.wav", Mix.load "app/sons/karliah.wav", Mix.load "app/sons/contour4.wav"]
 
 carregaSomSelecao :: IO Mix.Chunk
 carregaSomSelecao = Mix.load "app/sons/selecao.wav" :: IO Mix.Chunk
