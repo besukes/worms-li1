@@ -265,7 +265,8 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iPvPmenu78 <- loadJuicy "app/imagens/fontes/PVP1.png"
                     iPvEmenu79 <- loadJuicy "app/imagens/fontes/PVE.png"
                     iTeams80 <- loadJuicy "app/imagens/fontes/Teams.png"
-                    iBloqueado81 <- loadJuicy "app/imagens/Bloqueado.png"
+                    iBloqueado81 <- loadJuicy "app/imagens/cadeado.png"
+                    iMusgo82 <- loadJuicy "app/imagens/Musgo.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -279,4 +280,5 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             iMinhocaTux2_59,iMinhocaTux3_60,iMinhocaTux4_61,imusica62,iSE63,iMais64,iMenos65,
                             iDrop66,iMinhocaTuxBase67,iMinhocaTux0Left_68,iMinhocaTux1Left_69,iMinhocaTux2Left_70,
                             iMinhocaTux3Left_71,iMinhocaTux4Left_72,iPocao0Left_73,iPocao1Left_74,iPocao2Left_75,
-                            iPocao3Left_76,iPocao4Left_77, iPvPmenu78, iPvEmenu79, iTeams80,iBloqueado81]
+                            iPocao3Left_76,iPocao4Left_77, iPvPmenu78, iPvEmenu79, iTeams80,iBloqueado81,
+                            iMusgo82]
