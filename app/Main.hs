@@ -64,6 +64,10 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                             Just n -> n
                             Nothing -> 60
           l <- todasAsImagens
+
+
+          
+
           chaveA <- randomRIO (0,80)
           chaveB <- randomRIO (0,7)
           listaDeMinhocas <- cria5Minhocas 5 []
@@ -73,7 +77,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    imagens = listaImagens ,jogador = 0 , tempo = 0,turno=2,
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
                                    listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,minhocaJ= encontraIndiceLista1 0 me,
-                                   supplyDrop = 0 , randomN = chaveA,armaDrop = chaveB, volume = 40,
+                                   supplyDrop = 0 , randomN = chaveA,armaDrop = chaveB, volume = 128,
                                    tipoControlos = TrocarArma,selecaoDesenhar=Nada,
                                    estadosJogo=[ilhaFlutuante,mapaVulcao,mapaSapo,ilhasFlutuantes2,
                                    temploDaRuina],
@@ -81,14 +85,22 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    minhocasJogo = listaDeMinhocas , modojogo = PvP,mapaDesbloqueado=0,
                                    pontosEquipa=[0,0,0,0,0]}
 
-          -- este aqui é obrigatório já que não sei usar withAudio do SDL
+
           SDL.initialize [SDL.InitAudio]
           Mix.openAudio Mix.defaultAudio 256
-      
-         
-          
+
           somSelecao <- carregaSomSelecao
           somInicio <- carregaSomInicio
+          musicasFundo <- carregaSomFundo
+          chunkFundo   <- randomChoice musicasFundo
+
+          tocarMusicaAleatoria musicasFundo (volume initialState)
+          setVolume (volume initialState) chunkFundo
+          setVolume 100 somSelecao
+          setVolume 40 somInicio
+         
+          
+
           -- pensei que fosse usar , e irei usar mais tarde , mas por agora fica aqui
 
           
@@ -98,13 +110,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           -- Então já que me dão 8 channels predefinidos , eu uso o 1 para efeitos sonoros e o 2 para o fundo , assim não se sobrepõem 
           -- em termos de channel ( ficava bué eerie ) , o 2 é o channel , o -1 é o loop infinito , já que ele nunca chega a 0 com
           -- subtrações.
-          musicasFundo <- carregaSomFundo
-          chunkFundo   <- randomChoice musicasFundo
-
-          tocarMusicaAleatoria musicasFundo 40
-          setVolume (volume initialState) chunkFundo
-          setVolume 100 somSelecao
-          setVolume 40 somInicio
+          
         
         -- faço uso do import when , primeiro porque é recomendado na documentação do SDL , segundo , é melhor para definir casos , 
         -- tmb dá com ifs , mas prefiro dizer que quando as telas diferem , se for PVP toca a inicio , senão toca a seleção (peakwoken)
@@ -122,7 +128,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                if not(cb) then
                                 Mix.play somSelecao
                                 else threadDelay 100000
-                             when (volume w /= volume w') $ setVolume (volume w') chunkFundo
+
                              when (modojogo w /= modojogo w') $
                                  if not(cb) then
                                   Mix.play somSelecao
@@ -131,7 +137,10 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                  if not(cb) then
                                   Mix.play somSelecao
                                   else threadDelay 100000
-                             when (not (musicaAtiva)) $ tocarMusicaAleatoria musicasFundo 40
+                             when (not (musicaAtiva)) $ tocarMusicaAleatoria musicasFundo (volume w)
+                             -- aqui , infelizmente , tenho de dar setVolume ao channel , não posso ao Chunk porque tinha de o guardar  
+                             when (volume w /= volume w') $ do
+                              Mix.setVolume (volume w') (2 :: Mix.Channel)
 
                              return w')
                              
