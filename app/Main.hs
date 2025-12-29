@@ -141,7 +141,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
 tocarMusicaAleatoria :: [Mix.Chunk] -> Int -> IO ()
 tocarMusicaAleatoria musicas vol = do
     chunk <- randomChoice musicas
-    Mix.playOn 2 0 chunk 
+    _ <- Mix.playOn 2 0 chunk 
     Mix.setVolume vol chunk
 
 randomChoice :: [a] -> IO a
