@@ -47,7 +47,7 @@ colocaMinhoca e _ _ = e
 
 reageEventos :: Event -> Worms -> Worms
 reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = armaAtual ,jogador=n,
-  selecaoDesenhar= tipo} 
+  selecaoDesenhar= tipo,tipoControlos=TrocarArma} 
     = case tl of 
         Bots ->  novoWorms
         PVP -> w {tela=tl,tipoJogada=trocaArma,jogador=n}
@@ -118,17 +118,17 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
     | otherwise = ws
  where escalaX = fromIntegral x /1920
        escalaY = fromIntegral y /1080
+
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
-    ws@(Worms {tela = MenuControlos , resolucao = InWindow _ (x,y) _}) 
-    | dentrodoBotao (700*escalaX,-(5*escalaY)) (mx,my) (160*escalaX) (70*escalaY) 
-
-
-        = ws {tipoControlos=Personalizado}
+    ws@(Worms {tela = MenuControlos , resolucao = InWindow _ (x,y) _,tipoControlos=tipo}) 
+    | dentrodoBotao (300*escalaX,270*escalaY) (mx,my) (115*escalaX) (70*escalaY) 
+        = if tipo==TrocarArma then ws {tipoControlos=Personalizado} else ws {tipoControlos=TrocarArma}
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
-        = ws { tela = MenuInicial }       
+        = ws { tela = MenuInicial }
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
+
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = MenuCreditos , resolucao = InWindow _ (x,y) _}) 
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }       
     | otherwise = ws

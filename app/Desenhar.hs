@@ -401,36 +401,41 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
       , rectitulo (encontraIndiceLista1 24 imgs) (0, 400) (floatX,floatY)
       , color white $ line [(-(floatX/2),300*escalaY),(floatX/2,300*escalaY)]
       -- retangulo para mover para cima
-      , scale 0.7 0.7$ rectitulo (encontraIndiceLista1 88 imgs) (-1050, 175) (floatX,floatY)
+      , scale 0.7 0.7$ rectitulo (encontraIndiceLista1 88 imgs) (-1050, 220) (floatX,floatY)
      -- , translate (-900*escalaX) (105*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Cima"
-      , translate (-380*escalaX) (85*escalaY) $ scale 0.4 0.4 $ color white $ Text "W"
+      , translate (-430*escalaX) (120*escalaY) $ scale 0.4 0.4 $ color white $ Text "W"
       , retanguloControlo
 --------------------------------------------------------------------------------------
       , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 89 imgs) (-1050, -40) (floatX,floatY)
      -- , translate (-900*escalaX) (-45*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Baixo"
-      , translate (-380*escalaX) (-65*escalaY) $ scale 0.4 0.4 $ color white $ Text "S"
-      , translate 0 (-150*escalaY) retanguloControlo
+      , translate (-430*escalaX) (-10*escalaY) $ scale 0.4 0.4 $ color white $ Text "S"
+      , translate 0 (-120*escalaY) retanguloControlo
       ----------------------------
       , scale 0.69 0.69 $ rectitulo (encontraIndiceLista1 91 imgs) (-1015,-265) (floatX,floatY)
      -- , translate (-900*escalaX) (-195*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Esquerda"
-      , translate (-380*escalaX) (-215*escalaY) $ scale 0.4 0.4 $ color white $ Text "A"
-      , translate 0 (-300*escalaY) retanguloControlo
+      , translate (-430*escalaX) (-160*escalaY) $ scale 0.4 0.4 $ color white $ Text "A"
+      , translate 0 (-240*escalaY) retanguloControlo
       ---------------------------------
       , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 90 imgs) (-1030,-470) (floatX,floatY)
     --  ,translate (-900*escalaX) (-345*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Direita"
-      , translate (-380*escalaX) (-365*escalaY) $ scale 0.4 0.4 $ color white $ Text "D"
-      , translate 0 (-450*escalaY) retanguloControlo
+      , translate (-430*escalaX) (-310*escalaY) $ scale 0.4 0.4 $ color white $ Text "D"
+      , translate 0 (-360*escalaY) retanguloControlo
+      , translate(-100*escalaX) (250*escalaY) $ scale 0.7 0.7 (encontraIndiceLista1 87 imgs)
       , if tipo == Personalizado then 
             Pictures[]
-        else Pictures []
+        else Pictures [translate (300*escalaX) (270*escalaY) $ Scale 0.20 0.20 (encontraIndiceLista1 86 imgs),
+                      translate (1000*escalaX) (-245*escalaY) $ scale 1.2 1.2 retanguloControlo,
+                      translate (130*escalaX) (-100*escalaY) $ scale 0.67 0.67 $ encontraIndiceLista1 101 imgs,
+                      translate (550*escalaX) (-150*escalaY) $ scale 0.6 0.6 $ color white $ Text "2"
+                      ]
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y
           escalaX = floatX / 1920
           escalaY = floatY / 1080
-          retanguloControlo = Pictures[color white $ translate (-600*escalaX) (120*escalaY) 
-            $ rectangleWire (700*escalaX) (120*escalaY),
-                    color white $ line [(-450*escalaX,180*escalaY),(-450*escalaX,60*escalaY)]]
+          retanguloControlo = Pictures[color white $ translate (-650*escalaX) (150*escalaY) 
+            $ rectangleWire (600*escalaX) (100*escalaY),
+                    color white $ line [(-450*escalaX,200*escalaY),(-450*escalaX,100*escalaY)]]
 desenhaMenuControlos _ = Blank
 
 desenhaMenuCreditos :: Worms -> Picture
