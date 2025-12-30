@@ -82,7 +82,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    tipoControlos = TrocarArma,selecaoDesenhar=Nada,
                                    estadosJogo=[ilhaFlutuante,mapaVulcao,mapaSapo,ilhasFlutuantes2,
                                    temploDaRuina],
-                                   mapaSelecionado= 0,numeroMinhocas=0,teclasAtribuidas= [],
+                                   mapaSelecionado= 0,numeroMinhocas=1,teclasAtribuidas= [],
                                    minhocasJogo = listaDeMinhocas , modojogo = PvP,mapaDesbloqueado=0,
                                    pontosEquipa=[0,0,0,0,0]}
 
@@ -127,7 +127,9 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                     
                              when (tela w /= tela w') $ 
                                if not(cb) then
-                                Mix.play somSelecao
+                                   if tela w' == PVP then  
+                                      Mix.play somInicio
+                                   else Mix.play somSelecao
                                 else threadDelay 100000
 
                              when (modojogo w /= modojogo w') $
@@ -136,6 +138,10 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                   else threadDelay 100000
                              when (mapaSelecionado w /= mapaSelecionado w') $
                                  if not(cb) then
+                                  Mix.play somSelecao
+                                  else threadDelay 100000
+                             when (numeroMinhocas w /= numeroMinhocas w')$
+                                 if not(cb) then 
                                   Mix.play somSelecao
                                   else threadDelay 100000
                              when (not (musicaAtiva)) $ tocarMusicaAleatoria musicasFundo (volume w)
@@ -288,7 +294,12 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iPocaoFonte99 <- loadJuicy "app/imagens/fontes/pocao.png"
                     iNukeFonte100 <- loadJuicy "app/imagens/fontes/Nuke.png"
                     iTrocarArma101 <- loadJuicy "app/imagens/fontes/TrocarArma.png"
-                    iMorta102 <- loadJuicy "app/imagens/Minhocas/MinhocaMorta.png"
+                    iMorta102 <- loadJuicy "app/imagens/minhocas/MinhocaMorta.png"
+                    iMinhoca1fonte103 <- loadJuicy "app/imagens/fontes/minhoca1fonte.png"
+                    iMinhoca2fonte104 <- loadJuicy "app/imagens/fontes/minhoca2fonte.png"
+                    iMinhoca3fonte105 <- loadJuicy "app/imagens/fontes/minhoca3fonte.png"
+                    iMinhoca4fonte106 <- loadJuicy "app/imagens/fontes/minhoca4fonte.png"
+                    iMinhoca5fonte107 <- loadJuicy "app/imagens/fontes/minhoca5fonte.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -306,4 +317,5 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             iMusgo82, iMenuV83, iStart84,iSwitchOn85,iSwitchOff86,iPersonalizado87
                             , iCima88, iBaixo89, iDireita90,iEsquerda91, iSair92, iBazucafonte93, iMinaFonte94
                             , iDinamitefonte95, iEscavadoraFonte96, iJetpackFonte97, iLaserFonte98, iPocaoFonte99
-                            , iNukeFonte100,iTrocarArma101,iMorta102]
+                            , iNukeFonte100,iTrocarArma101,iMorta102, iMinhoca1fonte103,iMinhoca2fonte104
+                            ,iMinhoca3fonte105,iMinhoca4fonte106, iMinhoca5fonte107]

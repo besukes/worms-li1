@@ -331,7 +331,7 @@ desenhaMenuInicial _ = Blank
 -- isto desenha TUDO do menu --
 desenhaMenuJogo :: Worms -> Picture
 desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _ , modojogo = n,
-    estadosJogo=l}) =
+    estadosJogo=l, numeroMinhocas = k}) =
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
@@ -353,12 +353,25 @@ desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindo
       , scale 1.25 1.5 (rectitulo (encontraIndiceLista1 83 imgs)  (-700 , 0) (floatX,floatY))
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 84 imgs)) (508*escalaX ,-(350*escalaY)) (mx,my) (300*escalaX) (100*escalaY)
 
+      -- MINHOCAS
+      , desenhaMinhocasFonte w 0
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y
           escalaX = floatX / 1920
           escalaY = floatY / 1080
 desenhaMenuJogo _ = Blank
+
+desenhaMinhocasFonte :: Worms -> Int -> Picture
+desenhaMinhocasFonte w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _ , modojogo = n,
+    estadosJogo=l, numeroMinhocas = k}) numero 
+    | numero == k = Pictures[]
+    | numero < k = Pictures [rectitulo (encontraIndiceLista1 (103+numero) imgs ) (500, 410-(fromIntegral numero * 80)) (floatX, floatY),
+     rectitulo(encontraIndiceLista1 (27+numero) imgs) (250,410-(fromIntegral numero *80)) (floatX,floatY), 
+     translate 500 (370-(fromIntegral numero * 80)) $ color white $ Line [(-300,0),(300,0)] , desenhaMinhocasFonte w (numero + 1) ]
+ where floatX = fromIntegral x
+       floatY = fromIntegral y
+desenhaMinhocasFonte _ _ = error ""
 
 desenhaMapaMenuJogo :: Worms -> [EstadoJogo] -> Picture
 desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxMapa,imagens=im,

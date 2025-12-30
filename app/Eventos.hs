@@ -152,7 +152,8 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {estadoW
                                                                             else ws { mapaSelecionado = n +1}
     | dentrodoBotao (-(350*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) = if n <= 0 then ws {mapaSelecionado = length l }
                                                                             else ws { mapaSelecionado = n - 1 } 
-
+    | dentrodoBotao (350*escalaX,0) (mx,my) (300*escalaX) (100*escalaY) = if num == 1 then ws {numeroMinhocas = 1} else ws {numeroMinhocas = num -1}
+    | dentrodoBotao (650*escalaX, 0) (mx,my) (300*escalaX) (100*escalaY) = if num == 5 then ws {numeroMinhocas = 5} else ws{numeroMinhocas = num + 1}
     --- BOTÃO START
     | dentrodoBotao (508*escalaX, -(350*escalaY)) (mx,my) (300*escalaX) (100*escalaY) 
         = let novaTela = case modo of
@@ -260,18 +261,18 @@ calculaEstadoJogo m e u n
     | m>5 = let estado = encontraIndiceLista1 m e
             in estado{minhocasEstado=estadoPersonalizado (minhocasEstado estado) u}
     | otherwise = let l = case m of 
-                            0 -> [(1,17),(7,10),(3,3),(6,7),(4,9)]
-                            1 -> [(6,5),(4,12),(0,12),(6,18),(7,0)]
+                            0 -> [(1,17),(6,10),(3,2),(7,4),(4,9)]
+                            1 -> [(6,5),(4,12),(0,12),(6,18),(8,0)]
                             2 -> [(4,0),(6,7),(5,12),(5,18),(1,9)]
-                            3 -> [(1,4),(2,14),(9,15),(7,12),(7,5)]
-                            4 -> [(3,6),(7,15),(6,7),(10,6),(10,17)]
+                            3 -> [(1,4),(2,14),(8,15),(7,10),(7,5)]
+                            4 -> [(3,6),(7,14),(6,7),(10,6),(10,17)]
                             _ -> [(0,0),(0,0),(0,0),(0,0),(0,0)]
                   in adicionaMinhocas l (encontraIndiceLista1 m e) u n
 
 adicionaMinhocas :: [Posicao] -> EstadoJogo -> [Minhocas] -> Int -> EstadoJogo
 adicionaMinhocas _ e _ 0 = e
 adicionaMinhocas (h:t) e@Estado{minhocasEstado=l} (m:t1) n 
-    = adicionaMinhocas t (e{minhocasEstado= m{posicaoMinhoca=Just h}:l})t1 (n-1)
+    = adicionaMinhocas t (e{minhocasEstado= l ++ [m{posicaoMinhoca=Just h}]})t1 (n-1)
 adicionaMinhocas _ e _ _ = e
 
 estadoPersonalizado :: [Minhocas] -> [Minhocas] -> [Minhocas]
