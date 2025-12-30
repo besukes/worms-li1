@@ -79,7 +79,9 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _,
                                     $ "Escavadora: " ++ show escavadora ++
                                       " | Pocao de Vida: " ++ show pocao ] 
                    else Pictures [translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
-                                  $ "Esta a desenhar com: "++show desenho
+                                  $ "Esta a desenhar com: "++ case desenho of 
+                                                              Minhocas -> "Minhocas"
+                                                              T terreno -> show terreno
                     , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 l)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
                     , translate (-posX-(200*escalaX)) (-(160*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
                                     $ "!!Para trocar entre Minhoca"
