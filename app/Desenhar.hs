@@ -132,7 +132,13 @@ encontraImagemMinhoca pos dir Worms{estadoWorms=estado@Estado{objetosEstado=ob},
             BazucaJ -> if i==jogador then desenhaBazuca lj else encontraIndiceLista1 imagemAndar l
             NukeJ -> if nukePertence ob i jogador then encontraIndiceLista1 (57+i) l 
                     else encontraIndiceLista1 imagemAndar l
-            PocaoCura -> if i==jogador then encontraIndiceLista1 (43+i) l else encontraIndiceLista1 imagemAndar l
+            PocaoCura -> if i==jogador then 
+                            case gif of 
+                                0 -> if direcaoDir dir then (encontraIndiceLista1 (43+i) l) 
+                                     else encontraIndiceLista1 (73+i) l
+                                _ -> if direcaoDir dir then (encontraIndiceLista1 112 l) 
+                                     else (encontraIndiceLista1 113 l)
+                         else encontraIndiceLista1 imagemAndar l
             _ -> encontraIndiceLista1 imagemAndar l
             where imagemAndar = if direcaoDir dir then ngif else ngif1
                   ngif = if gif==1 && i==jogador then 39 else 10+i
@@ -469,6 +475,12 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
                     ,translate (240*escalaX) (-(242*escalaY)) $ scale 0.4 0.4 $ color white $ Text "2"
                     ,translate (670*escalaX) (-(360*escalaY)) retanguloControlo
                       ]
+      , let (arma,estaATrocar) = estaMudarTeclas l imgs
+        in if not(estaATrocar) then Blank else 
+            Pictures[color (makeColor 0 0 0 0.9) $ rectangleSolid floatX floatY
+                    ,translate (-(300*escalaX)) (-(50*escalaY)) $ scale (0.4*escalaX) (0.4*escalaX) $
+                        color white $ Text "Insira a nova tecla para "
+                    , rectitulo arma (34,-90) (floatX,floatY)]
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y
@@ -478,6 +490,21 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
             $ rectangleWire (600*escalaX) (100*escalaY),
                     color white $ line [(-(450*escalaX),200*escalaY),(-(450*escalaX),100*escalaY)]]
 desenhaMenuControlos _ = Blank
+
+estaMudarTeclas :: [([Char],TipoJogada,Bool)] -> [Picture] -> (Picture,Bool)
+estaMudarTeclas [] _= (Blank,False)
+estaMudarTeclas ((_,tipo,bool):t) i | bool = (encontraIndiceLista1 n i,True)
+                                    | otherwise = estaMudarTeclas t i
+        where n = case tipo of 
+                    BazucaJ -> 93
+                    DinamiteJ -> 95
+                    NukeJ -> 100
+                    MinaJ -> 94
+                    LaserJ -> 98
+                    JetpackJ -> 97
+                    EscavadoraJ -> 96
+                    _ -> 99
+
 desenhaControlosPersonalizados :: [([Char],TipoJogada,Bool)] -> Picture -> (Float,Float) -> [Picture] -> Picture
 desenhaControlosPersonalizados [] _ _ _= Blank
 desenhaControlosPersonalizados (h:t) p c@(floatX,floatY) imgs

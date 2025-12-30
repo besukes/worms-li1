@@ -209,6 +209,7 @@ Pela mesma razão do 'aplicaJogada'
 -}
 efetuarmove :: NumMinhoca -> Jogadas -> EstadoJogo -> EstadoJogo
 efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = minhocas , mapaEstado = mapa}
+ | ePosicaoValida (i+1,j) dim && encontraPosicaoMatriz1 (i+1,j) mapa == Musgo = estadomover
  | ePosicaoEstadoLivre (i+1,j) estadomover 
     = estadomover{minhocasEstado=atualizaIndiceLista n m{minhocaQueimada=arde1} minhocas}
  | not inmapa = Estado{objetosEstado = obj , mapaEstado = mapa 

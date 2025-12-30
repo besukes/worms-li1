@@ -302,12 +302,13 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iNoroeste104 <-loadJuicy "app/imagens/fontes/Noroeste.png"
                     iSudeste105<- loadJuicy "app/imagens/fontes/Sudeste.png"
                     iSudoeste106<- loadJuicy "app/imagens/fontes/Sudoeste.png"
-                    
                     iMinhoca1fonte107 <- loadJuicy "app/imagens/fontes/minhoca1fonte.png"
                     iMinhoca2fonte108 <- loadJuicy "app/imagens/fontes/minhoca2fonte.png"
                     iMinhoca3fonte109 <- loadJuicy "app/imagens/fontes/minhoca3fonte.png"
                     iMinhoca4fonte110 <- loadJuicy "app/imagens/fontes/minhoca4fonte.png"
                     iMinhoca5fonte111 <- loadJuicy "app/imagens/fontes/minhoca5fonte.png"
+                    iPocaoCuraBaseR112 <- loadJuicy "app/imagens/VidaBase.png"
+                    iPocaoCuraBaseL113 <- loadJuicy "app/imagens/VidaBaseL.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -326,4 +327,5 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             , iCima88, iBaixo89, iDireita90,iEsquerda91, iSair92, iBazucafonte93, iMinaFonte94
                             , iDinamitefonte95, iEscavadoraFonte96, iJetpackFonte97, iLaserFonte98, iPocaoFonte99
                             , iNukeFonte100,iTrocarArma101,iMorta102,iNordeste103,iNoroeste104,iSudeste105,
-                            iSudoeste106,iMinhoca1fonte107,iMinhoca2fonte108,iMinhoca3fonte109,iMinhoca4fonte110,iMinhoca5fonte111]
+                            iSudoeste106,iMinhoca1fonte107,iMinhoca2fonte108,iMinhoca3fonte109,iMinhoca4fonte110,
+                            iMinhoca5fonte111,iPocaoCuraBaseR112,iPocaoCuraBaseL113]

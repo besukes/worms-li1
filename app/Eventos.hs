@@ -26,13 +26,16 @@ pertencePersonalizados :: Char -> [([Char],TipoJogada,Bool)] -> (Bool,TipoJogada
 pertencePersonalizados _ [] = (False,AndarJ)
 pertencePersonalizados w ((l,t,_):t1) | elem w l = (True,t)
                                       | otherwise = pertencePersonalizados w t1
-trocaTeclas :: Char -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)]
-trocaTeclas _ [] = []
-trocaTeclas c (h@(l,j,bool):t) | bool = if elem c l then (l,j,False):t
-                                        else (novaLista,j,False):trocaComandos l c t
-                               | otherwise = h:trocaTeclas c t
+trocaTeclas :: Char -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)]
+trocaTeclas _ [] i = i
+trocaTeclas c (h@(l,j,bool):t) i | bool = if elem c l then (l,j,False):(retira j i)
+                                    else (novaLista,j,False):trocaComandos l c (retira j i)
+                                 | otherwise = trocaTeclas c t i
     where novaLista = if isLower c then [toUpper c,c] else [c,toLower c]
-
+          retira :: TipoJogada ->  [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)]
+          retira _ [] = []
+          retira tipo (h1@(_,tp1,_):t1) | tipo== tp1 = t1
+                                        | otherwise = h1:retira tipo t1
 trocaComandos :: [Char] -> Char ->  [([Char],TipoJogada,Bool)] ->[([Char],TipoJogada,Bool)]
 trocaComandos _ _ [] = []
 trocaComandos l c (h@(lChar,j,_):t1) | elem c lChar = (l,j,False):t1
@@ -129,7 +132,30 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
         = if tipo==TrocarArma then ws {tipoControlos=Personalizado} else ws {tipoControlos=TrocarArma}
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
         = ws { tela = MenuInicial }
-    | dentrodoBotao (0*escalaX,0) (mx,my) (1000*escalaX) (1000*escalaY) = ws {teclasAtribuidas = mudarControlo BazucaJ l} 
+    | dentrodoBotao (244*escalaX,-(242*escalaY)) (mx,my) (50*escalaX) (50*escalaY) 
+    && tipo == Personalizado
+        = ws {teclasAtribuidas = mudarControlo BazucaJ l} 
+    | dentrodoBotao (244*escalaX,-(362*escalaY)) (mx,my) (50*escalaX) (50*escalaY) 
+    && tipo == Personalizado
+        = ws {teclasAtribuidas = mudarControlo DinamiteJ l} 
+    | dentrodoBotao (880*escalaX,120*escalaY) (mx,my) (50*escalaX) (50*escalaY) 
+    && tipo == Personalizado
+        = ws {teclasAtribuidas = mudarControlo NukeJ l} 
+    | dentrodoBotao (880*escalaX,-escalaY) (mx,my) (50*escalaX) (50*escalaY) 
+    && tipo == Personalizado
+        = ws {teclasAtribuidas = mudarControlo MinaJ l}
+    | dentrodoBotao (880*escalaX,-(120*escalaY)) (mx,my) (50*escalaX) (50*escalaY) 
+    && tipo == Personalizado
+        = ws {teclasAtribuidas = mudarControlo LaserJ l} 
+    | dentrodoBotao (880*escalaX,-(240*escalaY)) (mx,my) (50*escalaX) (50*escalaY) 
+    && tipo == Personalizado
+        = ws {teclasAtribuidas = mudarControlo JetpackJ l} 
+    | dentrodoBotao (880*escalaX,-(360*escalaY)) (mx,my) (50*escalaX) (50*escalaY) 
+    && tipo == Personalizado
+        = ws {teclasAtribuidas = mudarControlo EscavadoraJ l}
+     | dentrodoBotao (574*escalaX,-(470*escalaY)) (mx,my) (50*escalaX) (50*escalaY) 
+    && tipo == Personalizado
+        = ws {teclasAtribuidas = mudarControlo PocaoCura l} 
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
@@ -231,10 +257,10 @@ controlosPersonalizados u w@Worms { tela = tl,jogador=n,
         = case tl of
             Bots ->  novoWorms
             PVP -> w {tela=tl,tipoJogada=trocaArma,jogador=n}
-            MenuControlos -> w {teclasAtribuidas=trocaTeclas u listaTeclas}
+            MenuControlos -> w {teclasAtribuidas=trocaTeclas u listaTeclas listaTeclas}
             _ -> w
     | otherwise = case tl of
-                    MenuControlos ->w {teclasAtribuidas = trocaTeclas u listaTeclas}
+                    MenuControlos ->w {teclasAtribuidas = trocaTeclas u listaTeclas listaTeclas}
                     _ -> w
         where novoWorms = if n==0 then w {tela=Bots,tipoJogada=trocaArma,jogador=n} else w
               (pertenceControlosPersonalizados,trocaArma) = pertencePersonalizados u listaTeclas
