@@ -29,9 +29,9 @@ pertencePersonalizados w ((l,t,_):t1) | elem w l = (True,t)
 trocaTeclas :: Char -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)]
 trocaTeclas _ [] = []
 trocaTeclas c (h@(l,j,bool):t) | bool = if elem c l then (l,j,False):t
-                                        else trocaComandos l c ((novaLista,j,False):t)
+                                        else (novaLista,j,False):trocaComandos l c t
                                | otherwise = h:trocaTeclas c t
-    where novaLista = if isLower c then [c,toUpper c] else [c,toLower c]
+    where novaLista = if isLower c then [toUpper c,c] else [c,toLower c]
 
 trocaComandos :: [Char] -> Char ->  [([Char],TipoJogada,Bool)] ->[([Char],TipoJogada,Bool)]
 trocaComandos _ _ [] = []
