@@ -88,7 +88,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    temploDaRuina],
                                    mapaSelecionado= 0,numeroMinhocas=1,teclasAtribuidas= controlos,
                                    minhocasJogo = listaDeMinhocas , modojogo = PvP,mapaDesbloqueado=0,
-                                   pontosEquipa=[0,0,0,0,0], saida = False}
+                                   pontosEquipa=[0,0,0,0,0], saida = False,botaoPressionado=False}
 
 
           SDL.initialize [SDL.InitAudio]

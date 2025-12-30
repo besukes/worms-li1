@@ -46,7 +46,7 @@ pertencePersonalizados w ((l,t,_):t1) | elem w l = (True,t)
                                       | otherwise = pertencePersonalizados w t1
 trocaTeclas :: Char -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)]
 trocaTeclas _ [] i = i
-trocaTeclas c (h@(l,j,bool):t) i | bool = if elem c l then (l,j,False):(retira j i)
+trocaTeclas c ((l,j,bool):t) i | bool = if elem c l then (l,j,False):(retira j i)
                                     else (novaLista,j,False):trocaComandos l c (retira j i)
                                  | otherwise = trocaTeclas c t i
     where novaLista = if isLower c then [toUpper c,c] else [c,toLower c]
@@ -61,17 +61,29 @@ trocaComandos l c (h@(lChar,j,_):t1) | elem c lChar = (l,j,False):t1
 
 colocaMinhoca :: EstadoJogo -> [Minhocas] -> Posicao -> EstadoJogo
 colocaMinhoca e@Estado{minhocasEstado=lMe} l@(m:_) p 
-    | null lMe = e{minhocasEstado=[m{posicaoMinhoca= Just p}]}
-    | otherwise = e{minhocasEstado=lMe ++ [mi{posicaoMinhoca= Just p}]}
+    | null lMe = if ePosicaoEstadoLivre p e then e{minhocasEstado=[m{posicaoMinhoca= Just p}]}
+                 else if testaMinhoca p lMe then
+                            e
+                      else e{minhocasEstado=removeMinhoca p lMe}
+    | otherwise = if ePosicaoEstadoLivre p e then e{minhocasEstado=lMe ++ [mi{posicaoMinhoca= Just p}]}
+                  else if testaMinhoca p lMe then
+                            e
+                      else e{minhocasEstado=removeMinhoca p lMe}
         where mi = encontraIndiceLista1 (length lMe) l
 colocaMinhoca e _ _ = e
+removeMinhoca :: Posicao -> [Minhocas] -> [Minhocas]
+removeMinhoca p
+    = filter (\Minhoca{posicaoMinhoca=p1} -> case p1 of 
+                    Nothing -> True
+                    Just pos -> p/=pos
+             )
 
 reageEventos :: Event -> Worms -> Worms
 reageEventos (EventKey (Char '1') Down _ _) w@Worms { tela = tl,selecaoDesenhar= tipo,tipoControlos=TrocarArma} 
     = case tl of
         DesenhaMapa -> w{selecaoDesenhar=case tipo of
                                             Minhocas -> T Ar
-                                            T t -> Minhocas}
+                                            T _ -> Minhocas}
         _ -> w
 reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = armaAtual ,jogador=n,
   selecaoDesenhar= tipo,tipoControlos=TrocarArma} 
@@ -122,6 +134,22 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
  where escalaX = fromIntegral x /1920
        escalaY = fromIntegral y /1080
 
+
+reageEventos (EventMotion (mx,my)) ws@(Worms {tela = DesenhaMapa , resolucao = InWindow _ (x,y) _,
+    estadoWorms=estado@Estado{mapaEstado=m,minhocasEstado=lMe},selecaoDesenhar= tipo,minhocasJogo = l,
+    botaoPressionado=b}) 
+    | not b = ws{posrato=(mx,my)}
+    | clicouDentroDoMapa = ws{estadoWorms= novaSituacao,posrato=(mx,my)}
+    | otherwise = ws{posrato=(mx,my)}
+    where clicouDentroDoMapa = mx <= (fromIntegral x - margemHUD x)/2 && mx>= -(fromIntegral x/2)
+                && my>= -(fromIntegral y/2) && my<= fromIntegral y /2
+          novaSituacao = case tipo of
+                            T terreno -> estado{mapaEstado = atualizaPosicaoMatriz1 pos terreno m}
+                            Minhocas -> if length (minhocasEstado estado)>4 then 
+                                            if not(testaMinhoca pos lMe) then colocaMinhoca estado l pos
+                                            else estado
+                                        else colocaMinhoca estado l pos
+          pos = calculaPosicaoClique (mx,my) (x,y) (dimensaoMatriz m)
 -- Este eventMotion é para saber a posição do rato na tela , mais uma vez , é para ficar bonito , podemos tirar
 reageEventos (EventMotion (mx,my)) ws = ws { posrato = (mx,my) }
 
@@ -140,23 +168,17 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
 
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
-    ws@(Worms {tela = DesenhaMapa , resolucao = InWindow _ (x,y) _,estadoWorms=estado@Estado{mapaEstado=m},
-    estadosJogo=e,selecaoDesenhar= tipo,minhocasJogo = l}) 
+reageEventos (EventKey (MouseButton LeftButton) Up _ _) ws@Worms{tela=DesenhaMapa,selecaoDesenhar=_}
+    = ws{botaoPressionado=False}
+reageEventos (EventKey (MouseButton LeftButton) Down _ (mx,my)) ws@Worms{tela=DesenhaMapa,selecaoDesenhar=s,
+    estadoWorms=estado,resolucao=InWindow _ (x,y) _,estadosJogo=e}
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
-        = ws { tela = MenuJogo ,estadosJogo=e ++ [estado]}
-    | clicouDentroDoMapa = ws{estadoWorms= novaSituacao}
-    | otherwise = ws
-    where escalaX = fromIntegral x / 1920
-          escalaY = fromIntegral y / 1080
-          clicouDentroDoMapa = mx <= (fromIntegral x - margemHUD x)/2 && mx>= -(fromIntegral x/2)
-                && my>= -(fromIntegral y/2) && my<= fromIntegral y /2
-          novaSituacao = case tipo of
-                            T terreno -> estado{mapaEstado = atualizaPosicaoMatriz1 pos terreno m}
-                            Minhocas -> if length (minhocasEstado estado )>4 then estado 
-                                        else colocaMinhoca estado l pos
-          pos = calculaPosicaoClique (mx,my) (x,y) (dimensaoMatriz m)
-
+        = ws { tela = MenuJogo ,estadosJogo=e ++ [estado],posrato=(mx,my)}
+    |otherwise = case s of 
+                    Minhocas -> reageEventos (EventMotion (mx,my)) ws{botaoPressionado=True}
+                    _ -> ws {botaoPressionado=True}
+            where escalaX = fromIntegral x/1920
+                  escalaY = fromIntegral y/1080
 
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
     ws@(Worms {tela = MenuControlos , resolucao = InWindow _ (x,y) _,tipoControlos=tipo,teclasAtribuidas= l}) 

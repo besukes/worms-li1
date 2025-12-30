@@ -33,8 +33,10 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     modojogo :: Textojogo,
                     mapaDesbloqueado :: NumMapa,
                     pontosEquipa :: [Pontos],
-                    saida :: Bool
+                    saida :: Bool,
+                    botaoPressionado :: Bool
                     } 
+
 type Pontos = Int
 type NumMapa = Int
 data TipoSelecao = T Terrenos | Minhocas
