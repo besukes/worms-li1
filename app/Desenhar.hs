@@ -366,7 +366,7 @@ desenhaMinhocasFonte :: Worms -> Int -> Picture
 desenhaMinhocasFonte w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _ , modojogo = n,
     estadosJogo=l, numeroMinhocas = k}) numero 
     | numero == k = Pictures[]
-    | numero < k = Pictures [rectitulo (encontraIndiceLista1 (103+numero) imgs ) (500, 410-(fromIntegral numero * 80)) (floatX, floatY),
+    | numero < k = Pictures [rectitulo (encontraIndiceLista1 (107+numero) imgs ) (500, 410-(fromIntegral numero * 80)) (floatX, floatY),
      rectitulo(encontraIndiceLista1 (27+numero) imgs) (250,410-(fromIntegral numero *80)) (floatX,floatY), 
      translate 500 (370-(fromIntegral numero * 80)) $ color white $ Line [(-300,0),(300,0)] , desenhaMinhocasFonte w (numero + 1) ]
  where floatX = fromIntegral x
