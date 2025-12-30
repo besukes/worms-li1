@@ -76,7 +76,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           let listaImagens = maybeToPicture l
           let controlos = [(['1','1'],BazucaJ,False),(['2','2'],DinamiteJ,False),(['T','t'],NukeJ,False),
                           (['3','3'],LaserJ,False),(['4','4'],MinaJ,False),(['R','r'],PocaoCura,False),
-                          (['F','f'],JetpackJ,False),(['V','v'],EscavadoraJ,False)]
+                          (['F','f'],JetpackJ,False),(['V','v'],EscavadoraJ,False),(['X','x'],AndarJ,False)]
           let initialState = Worms {estadoWorms = ilhaFlutuante, resolucao = janela, framerate = fps, 
                                    imagens = listaImagens ,jogador = 0 , tempo = 0,turno=2,
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
@@ -309,6 +309,8 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iMinhoca5fonte111 <- loadJuicy "app/imagens/fontes/minhoca5fonte.png"
                     iPocaoCuraBaseR112 <- loadJuicy "app/imagens/VidaBase.png"
                     iPocaoCuraBaseL113 <- loadJuicy "app/imagens/VidaBaseL.png"
+                    iPassarAndar114 <- loadJuicy "app/imagens/fontes/andar.png"
+                    iTrocarTecla115 <- loadJuicy "app/imagens/fontes/novatecla.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -328,4 +330,5 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             , iDinamitefonte95, iEscavadoraFonte96, iJetpackFonte97, iLaserFonte98, iPocaoFonte99
                             , iNukeFonte100,iTrocarArma101,iMorta102,iNordeste103,iNoroeste104,iSudeste105,
                             iSudoeste106,iMinhoca1fonte107,iMinhoca2fonte108,iMinhoca3fonte109,iMinhoca4fonte110,
-                            iMinhoca5fonte111,iPocaoCuraBaseR112,iPocaoCuraBaseL113]
+                            iMinhoca5fonte111,iPocaoCuraBaseR112,iPocaoCuraBaseL113,iPassarAndar114,
+                            iTrocarTecla115]

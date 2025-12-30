@@ -54,6 +54,7 @@ reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = a
     = case tl of 
         Bots ->  novoWorms
         PVP -> w {tela=tl,tipoJogada=trocaArma,jogador=n}
+        Tteams -> w{tela=tl,tipoJogada=trocaArma,jogador=n}
         DesenhaMapa -> w{selecaoDesenhar=case tipo of
                                             T terreno -> novoTerreno terreno
                                             t -> t}
@@ -132,30 +133,42 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
         = if tipo==TrocarArma then ws {tipoControlos=Personalizado} else ws {tipoControlos=TrocarArma}
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
         = ws { tela = MenuInicial }
-    | dentrodoBotao (244*escalaX,-(242*escalaY)) (mx,my) (50*escalaX) (50*escalaY) 
+    ---------trocar bazuca
+    | dentrodoBotao (270*escalaX,-(202*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
-        = ws {teclasAtribuidas = mudarControlo BazucaJ l} 
-    | dentrodoBotao (244*escalaX,-(362*escalaY)) (mx,my) (50*escalaX) (50*escalaY) 
+        = ws {teclasAtribuidas = mudarControlo BazucaJ l}
+    ------------trocar dinamite
+    | dentrodoBotao (270*escalaX,-(322*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo DinamiteJ l} 
-    | dentrodoBotao (880*escalaX,120*escalaY) (mx,my) (50*escalaX) (50*escalaY) 
+    -------------trocar nuke
+    | dentrodoBotao (900*escalaX,160*escalaY) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo NukeJ l} 
-    | dentrodoBotao (880*escalaX,-escalaY) (mx,my) (50*escalaX) (50*escalaY) 
+    ------------trocar mina
+    | dentrodoBotao (900*escalaX,40*escalaY) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo MinaJ l}
-    | dentrodoBotao (880*escalaX,-(120*escalaY)) (mx,my) (50*escalaX) (50*escalaY) 
+    ----------------------trocar laser
+    | dentrodoBotao (900*escalaX,-(80*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo LaserJ l} 
-    | dentrodoBotao (880*escalaX,-(240*escalaY)) (mx,my) (50*escalaX) (50*escalaY) 
+    -----------------------trocar jetpack
+    | dentrodoBotao (900*escalaX,-(200*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo JetpackJ l} 
-    | dentrodoBotao (880*escalaX,-(360*escalaY)) (mx,my) (50*escalaX) (50*escalaY) 
+    -----------------trocar escavadora
+    | dentrodoBotao (900*escalaX,-(320*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo EscavadoraJ l}
-     | dentrodoBotao (574*escalaX,-(470*escalaY)) (mx,my) (50*escalaX) (50*escalaY) 
+    --trocar pocao cura
+    | dentrodoBotao (594*escalaX,-(450*escalaY)) (mx,my) (120*escalaX) (120*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo PocaoCura l} 
+    ----------------trocar andar
+    | dentrodoBotao (900*escalaX,260*escalaY) (mx,my) (100*escalaX) (100*escalaY) 
+    && tipo == Personalizado
+        = ws {teclasAtribuidas = mudarControlo AndarJ l} 
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
@@ -169,18 +182,29 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {estadoWorms = _, tela = MenuJogo , resolucao = InWindow _ (x,y) _ , tipoJogada = _,
  modojogo = modo , estadosJogo = l , mapaSelecionado = n,minhocasJogo=lM,numeroMinhocas=num,mapaDesbloqueado=mB})  
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
-    | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvP = ws { modojogo = Teams}
-    | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvE = ws { modojogo = PvP}
-    | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == Teams = ws { modojogo = PvE}
-    | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvP = ws { modojogo = PvE}
-    | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == PvE = ws { modojogo = Teams}
-    | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) && modo == Teams = ws { modojogo = PvP}
-    | dentrodoBotao (-(250*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) = if n >= length l then ws {mapaSelecionado = 0}
-                                                                            else ws { mapaSelecionado = n +1}
-    | dentrodoBotao (-(350*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) = if n <= 0 then ws {mapaSelecionado = length l }
-                                                                            else ws { mapaSelecionado = n - 1 } 
-    | dentrodoBotao (350*escalaX,0) (mx,my) (300*escalaX) (100*escalaY) = if num == 1 then ws {numeroMinhocas = 1} else ws {numeroMinhocas = num -1}
-    | dentrodoBotao (650*escalaX, 0) (mx,my) (300*escalaX) (100*escalaY) = if num == 5 then ws {numeroMinhocas = 5} else ws{numeroMinhocas = num + 1}
+    | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) 
+        && modo == PvP = ws { modojogo = Teams,numeroMinhocas=4}
+    | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) 
+        && modo == PvE = ws { modojogo = PvP,numeroMinhocas=2}
+    | dentrodoBotao (-(750*escalaX), -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) 
+        && modo == Teams = ws { modojogo = PvE,numeroMinhocas=2}
+    | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) 
+        && modo == PvP = ws { modojogo = PvE,numeroMinhocas=2}
+    | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) 
+        && modo == PvE = ws { modojogo = Teams,numeroMinhocas=4}
+    | dentrodoBotao (150*escalaX, -(250*escalaY)) (mx,my) (100*escalaX) (250*escalaY) 
+        && modo == Teams = ws { modojogo = PvP,numeroMinhocas=2}
+    | dentrodoBotao (-(250*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) 
+        = if n >= length l then ws {mapaSelecionado = 0}
+          else ws { mapaSelecionado = n +1}
+    | dentrodoBotao (-(350*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) 
+        = if n <= 0 then ws {mapaSelecionado = length l }
+          else ws { mapaSelecionado = n - 1 } 
+    | dentrodoBotao (350*escalaX,0) (mx,my) (300*escalaX) (100*escalaY) 
+        = if num == 1 then ws {numeroMinhocas = 1} else 
+            if modo==Teams || (modo==PvE && num==2) then ws else  ws {numeroMinhocas = num -1}
+    | dentrodoBotao (650*escalaX, 0) (mx,my) (300*escalaX) (100*escalaY) 
+        = if num == 5 || modo==Teams then ws {numeroMinhocas = num} else ws{numeroMinhocas = num + 1}
     --- BOTÃO START
     | dentrodoBotao (508*escalaX, -(350*escalaY)) (mx,my) (300*escalaX) (100*escalaY) 
         = let novaTela = case modo of

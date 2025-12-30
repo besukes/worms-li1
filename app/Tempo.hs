@@ -22,6 +22,10 @@ reageTempo n it@Worms{tela=PVP,estadoWorms = estado@Estado{mapaEstado= m}}
     = let t = tempo it + n
           w = it{estadoWorms = estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)}}
       in if t >= 0.5 then aplicaAvanca w {tempo = 0}else it {tempo = t}
+reageTempo n it@Worms{tela=Tteams,estadoWorms = estado@Estado{mapaEstado= m}} 
+    = let t = tempo it + n
+          w = it{estadoWorms = estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)}}
+      in if t >= 0.5 then aplicaAvanca w {tempo = 0}else it {tempo = t}
 reageTempo n w@Worms{tela=FimJogo,modojogo=PvE,pontosEquipa=l,mapaDesbloqueado=m} 
     = if playerGanhou then w{mapaDesbloqueado = if m+1>6 then m else m+1} else w
         where playerGanhou = vencedorJogo l 0 0 == 0
@@ -54,7 +58,7 @@ aplicaAvanca worms@Worms {estadoWorms = Estado{minhocasEstado=lMe} ,
     | not(existemMinhocasVivas lMe) = worms{tela=FimJogo}
 -------------------------------------------------------------------------------------------------------------------
     | tur == 0 = worms {estadoWorms = novoEstado,jogador = novoJogador ,turno=alteraTurno,jogadasNoTurno = [],
-                  listaDanos= listaDanosCausados,gifMinhoca=0, 
+                  listaDanos= listaDanosCausados,gifMinhoca=sprite, 
                   minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado),
                   supplyDrop=novoIndice,randomN = novaChave,armaDrop = novaArma,pontosEquipa=novosPontos} 
 ------------------------------------------------------------------------------------------------------------------- 

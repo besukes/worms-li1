@@ -124,7 +124,13 @@ nukePertence (_:t) i k = nukePertence t i k
 
 encontraImagemMinhoca :: Posicao -> Direcao -> Worms -> Int -> Picture
 encontraImagemMinhoca pos dir Worms{estadoWorms=estado@Estado{objetosEstado=ob},gifMinhoca=gif,jogador=jogador
-    ,imagens=l,tipoJogada=tipo,jogadasNoTurno=lj} i
+    ,imagens=l,tipoJogada=tipo,jogadasNoTurno=lj,tela=tl} i
+    | tl == Tteams = 
+        if direcaoDir dir then 
+            if jogador==i && gif==1  then encontraIndiceLista1 39 l 
+            else encontraIndiceLista1 (10+mod i 2) l
+        else if jogador==i && gif== 1 then encontraIndiceLista1 40 l
+             else encontraIndiceLista1 (32+mod i 2) l
     | ePosicaoEstadoLivre (movePosicao Sul pos) estado && null lj
         = if gif==1 && jogador==i then encontraIndiceLista1 41 l else encontraIndiceLista1 (27+i) l 
     | otherwise = 
@@ -140,21 +146,21 @@ encontraImagemMinhoca pos dir Worms{estadoWorms=estado@Estado{objetosEstado=ob},
                                      else (encontraIndiceLista1 113 l)
                          else encontraIndiceLista1 imagemAndar l
             _ -> encontraIndiceLista1 imagemAndar l
-            where imagemAndar = if direcaoDir dir then ngif else ngif1
-                  ngif = if gif==1 && i==jogador then 39 else 10+i
-                  ngif1 = if gif==1 && i==jogador then 40 else 32+i
-                  indiceBazuca d = if direcaoDir d then 10+i else 32+i
-                  direcaoDir :: Direcao -> Bool 
-                  direcaoDir k = k==Nordeste || k==Sudeste || k==Este
-                  desenhaBazuca :: [Jogadas] -> Picture
-                  desenhaBazuca ((Dispara Bazuca d):_) = 
+        where imagemAndar = if direcaoDir dir then ngif else ngif1
+              ngif = if gif==1 && i==jogador then 39 else 10+i
+              ngif1 = if gif==1 && i==jogador then 40 else 32+i
+              indiceBazuca d = if direcaoDir d then 10+i else 32+i
+              direcaoDir :: Direcao -> Bool 
+              direcaoDir k = k==Nordeste || k==Sudeste || k==Este
+              desenhaBazuca :: [Jogadas] -> Picture
+              desenhaBazuca ((Dispara Bazuca d):_) = 
                     Rotate (rotacaoImagem d (direcaoDir d)) $ Pictures 
                             [encontraIndiceLista1 (indiceBazuca d) l,
                             Rotate (rotacaoBazuca (direcaoDir d)) (encontraIndiceLista1 42 l)
                             ]
-                  desenhaBazuca _ = Pictures [encontraIndiceLista1 imagemAndar l,
+              desenhaBazuca _ = Pictures [encontraIndiceLista1 imagemAndar l,
                                     encontraIndiceLista1 y l]
-                  y = if direcaoDir dir then 42 else 56
+              y = if direcaoDir dir then 42 else 56
 rotacaoBazuca :: Bool -> Float
 rotacaoBazuca bool | bool = 0
                    | otherwise= -180
@@ -427,42 +433,42 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
       , rectitulo (encontraIndiceLista1 24 imgs) (0, 400) (floatX,floatY)
       , translate (-(900*escalaX)) (-(460*escalaY)) $ scale (0.2*escalaX) (0.2*escalaY) $
         color white $ Text "com uma arma selecionada"
-      , color white $ line [(-(floatX/2),320*escalaY),(floatX/2,320*escalaY)]
+      , color white $ line [(-(floatX/2),330*escalaY),(floatX/2,330*escalaY)]
       -- retangulo para mover para cima
       , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 88 imgs) (-1050, 218) (floatX,floatY)
      -- , translate (-900*escalaX) (105*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Cima"
-      , translate (-(430*escalaX)) (120*escalaY) $ scale 0.4 0.4 $ color white $ Text "W"
+      , translate (-(430*escalaX)) (120*escalaY) $ scale (0.6*escalaX) (0.6*escalaY) $ color white $ Text "W"
       , retanguloControlo
 --------------------------------------------------------------------------------------
       , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 89 imgs) (-1050, 44) (floatX,floatY)
      -- , translate (-900*escalaX) (-45*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Baixo"
-      , translate (-(426*escalaX)) escalaY $ scale 0.4 0.4 $ color white $ Text "S"
+      , translate (-(426*escalaX)) escalaY $ scale (0.6*escalaX) (0.6*escalaY) $ color white $ Text "S"
       , translate 0 (-(120*escalaY)) retanguloControlo
       ----------------------------
       , scale 0.69 0.69 $ rectitulo (encontraIndiceLista1 91 imgs) (-1015,-130) (floatX,floatY)
      -- , translate (-900*escalaX) (-195*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Esquerda"
-      , translate (-(426*escalaX)) (-(118*escalaY)) $ scale 0.4 0.4 $ color white $ Text "A"
+      , translate (-(426*escalaX)) (-(118*escalaY)) $ scale (0.6*escalaX) (0.6*escalaY) $ color white $ Text "A"
       , translate 0 (-(240*escalaY)) retanguloControlo
       ---------------------------------
       , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 90 imgs) (-1030,-290) (floatX,floatY)
-      , translate (-(426*escalaX)) (-(242*escalaY)) $ scale 0.4 0.4 $ color white $ Text "D"
+      , translate (-(426*escalaX)) (-(242*escalaY)) $ scale (0.6*escalaX) (0.6*escalaY) $ color white $ Text "D"
       , translate 0 (-(360*escalaY)) retanguloControlo
 -------------------------------------------------------------------------------------------------------
       , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 103 imgs) (-1010,-474) (floatX,floatY)
-      , translate (-(426*escalaX)) (-(362*escalaY)) $ scale 0.4 0.4 $ color white $ Text "E"
+      , translate (-(426*escalaX)) (-(362*escalaY)) $ scale (0.6*escalaX) (0.6*escalaY) $ color white $ Text "E"
       , translate 0 (-(480*escalaY)) retanguloControlo
 -------------------------------------------------------------------------------------------------------
       , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 104 imgs) (-24,218) (floatX,floatY)
-      , translate (240*escalaX) (120*escalaY) $ scale 0.4 0.4 $ color white $ Text "Q"
+      , translate (240*escalaX) (120*escalaY) $ scale (0.6*escalaX) (0.6*escalaY) $ color white $ Text "Q"
       , translate (670*escalaX) 0 retanguloControlo
 -------------------------------------------------------------------------------------------------------
       , translate (-(20*escalaX)) 0 $ scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 105 imgs) 
                     (-24,44) (floatX,floatY)
-      , translate (240*escalaX) escalaY $ scale 0.4 0.4 $ color white $ Text "Z"
+      , translate (240*escalaX) escalaY $ scale (0.6*escalaX) (0.6*escalaY) $ color white $ Text "Z"
       , translate (670*escalaX) (-(120*escalaY)) retanguloControlo
 -------------------------------------------------------------------------------------------------------
       , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 106 imgs) (-24,-130) (floatX,floatY)
-      , translate (240*escalaX) (-(118*escalaY)) $ scale 0.4 0.4 $ color white $ Text "C"
+      , translate (240*escalaX) (-(118*escalaY)) $ scale (0.6*escalaX) (0.6*escalaY) $ color white $ Text "C"
       , translate (670*escalaX) (-(240*escalaY)) retanguloControlo
 --------------------------------------------------------------------------------------------------------
       , translate(-(100*escalaX)) (270*escalaY) $ scale (0.8*escalaX) (0.8*escalaY)
@@ -472,15 +478,16 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
                     desenhaControlosPersonalizados l retanguloControlo (floatX,floatY) imgs]
         else Pictures [translate (225*escalaX) (293*escalaY) $ Scale (0.4*escalaX) (0.4*escalaY) (encontraIndiceLista1 86 imgs)
                     ,translate (-64*escalaX) 0 $ scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 101 imgs) (-24,-290) (floatX,floatY)
-                    ,translate (240*escalaX) (-(242*escalaY)) $ scale 0.4 0.4 $ color white $ Text "2"
+                    ,translate (240*escalaX) (-(242*escalaY)) $ scale (0.6*escalaX) (0.6*escalaX) 
+                        $ color white $ Text "2"
                     ,translate (670*escalaX) (-(360*escalaY)) retanguloControlo
                       ]
       , let (arma,estaATrocar) = estaMudarTeclas l imgs
-        in if not(estaATrocar) then Blank else 
+        in if not estaATrocar then Blank else 
             Pictures[color (makeColor 0 0 0 0.9) $ rectangleSolid floatX floatY
-                    ,translate (-(300*escalaX)) (-(50*escalaY)) $ scale (0.4*escalaX) (0.4*escalaX) $
-                        color white $ Text "Insira a nova tecla para "
-                    , rectitulo arma (34,-90) (floatX,floatY)]
+                    ,translate (10*escalaX) (20*escalaY) $ scale (0.9*escalaX) (0.9*escalaX) $
+                        (encontraIndiceLista1 115 imgs)
+                    , rectitulo arma (34,-40) (floatX,floatY)]
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y
@@ -503,7 +510,8 @@ estaMudarTeclas ((_,tipo,bool):t) i | bool = (encontraIndiceLista1 n i,True)
                     LaserJ -> 98
                     JetpackJ -> 97
                     EscavadoraJ -> 96
-                    _ -> 99
+                    PocaoCura -> 99
+                    _ -> 114
 
 desenhaControlosPersonalizados :: [([Char],TipoJogada,Bool)] -> Picture -> (Float,Float) -> [Picture] -> Picture
 desenhaControlosPersonalizados [] _ _ _= Blank
@@ -542,13 +550,13 @@ desenhaControlosPersonalizados (h:t) p c@(floatX,floatY) imgs
             ,desenhaControlosPersonalizados t p c imgs]
     (lChar,JetpackJ,_) ->
         Pictures[scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 97 imgs) (670,-300) (floatX,floatY)
-            ,translate (880*escalaX) (-(240*escalaY)) $ scale (0.4*escalaX) (0.4*escalaY) 
+            ,translate (880*escalaX) (-(240*escalaY)) $ scale (0.6*escalaX) (0.6*escalaY) 
                     $ color white $ Text [head lChar]
             ,translate (1300*escalaX) (-(360*escalaY)) p
             ,desenhaControlosPersonalizados t p c imgs]
     (lChar,EscavadoraJ,_) -> 
         Pictures[scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 96 imgs) (730,-470) (floatX,floatY)
-            ,translate (880*escalaX) (-(360*escalaY)) $ scale (0.4*escalaX) (0.4*escalaY) 
+            ,translate (880*escalaX) (-(360*escalaY)) $ scale (0.6*escalaX) (0.6*escalaY) 
                     $ color white $ Text [head lChar]
             ,translate (1300*escalaX) (-(480*escalaY)) p
             ,desenhaControlosPersonalizados t p c imgs]
@@ -558,7 +566,11 @@ desenhaControlosPersonalizados (h:t) p c@(floatX,floatY) imgs
                     $ color white $ Text [head lChar]
             ,translate (1000*escalaX) (-(590*escalaY)) p
             ,desenhaControlosPersonalizados t p c imgs]
-    _ -> Blank
+    (lChar,_,_) -> Pictures[scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 114 imgs) (780,380) (floatX,floatY)
+            ,translate (880*escalaX) (230*escalaY) $ scale (0.6*escalaX) (0.6*escalaY) 
+                    $ color white $ Text [head lChar]
+            ,translate (1300*escalaX) (110*escalaY) p
+            ,desenhaControlosPersonalizados t p c imgs]
  where escalaX = floatX /1920
        escalaY = floatY/1080
 
