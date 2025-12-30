@@ -452,9 +452,9 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
 --------------------------------------------------------------------------------------------------------
       , translate(-(100*escalaX)) (250*escalaY) $ scale 0.7 0.7 (encontraIndiceLista1 87 imgs)
       , if tipo == Personalizado then 
-            Pictures[translate (300*escalaX) (240*escalaY) $ Scale 0.20 0.20 (encontraIndiceLista1 85 imgs),
+            Pictures[translate (225*escalaX) (235*escalaY) $ Scale (0.4*escalaX) (0.4*escalaY) (encontraIndiceLista1 85 imgs),
                     desenhaControlosPersonalizados l retanguloControlo (floatX,floatY) imgs]
-        else Pictures [translate (300*escalaX) (268*escalaY) $ Scale 0.20 0.20 (encontraIndiceLista1 86 imgs)
+        else Pictures [translate (225*escalaX) (273*escalaY) $ Scale (0.4*escalaX) (0.4*escalaY) (encontraIndiceLista1 86 imgs)
                     ,scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 101 imgs) (-24,-290) (floatX,floatY)
                     ,translate (240*escalaX) (-(242*escalaY)) $ scale 0.4 0.4 $ color white $ Text "2"
                     ,translate (670*escalaX) (-(360*escalaY)) retanguloControlo
