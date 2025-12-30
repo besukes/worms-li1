@@ -407,9 +407,13 @@ desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxM
           bloqueado = if n>maxMapa && n<5 && modo==PvE then Scale 0.15 0.2 (encontraIndiceLista1 81 im )
                       else Blank
           dist = (resY/ fromIntegral i ,resX /fromIntegral j )
-          mapaDesenhado = if bloqueado == Blank then desenhaMapa u dist d im []
-                          else Pictures [desenhaMapa u dist d im [],Scale 1.2 1.2 $
-                        color (makeColor 0 0 0 0.7 ) (rectangleSolid resX resY)]
+          mapaDesenhado | bloqueado== Blank = 
+                            if null u then translate (-(330*scaleX)) (scaleY) $ color white 
+                                $ scale (0.4*scaleX) (0.4*scaleY) $ Text "Criar Estado Personalizado"
+                            else desenhaMapa u dist d im []
+                        | otherwise =  
+                            Pictures [desenhaMapa u dist d im [],Scale 1.2 1.2 $
+                            color (makeColor 0 0 0 0.7 ) (rectangleSolid resX resY)]
           resX = fromIntegral x - margemHUD x
           resY = fromIntegral y
           scaleX = fromIntegral x/1280
