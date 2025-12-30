@@ -10,7 +10,25 @@ import Tarefa4Nova(temMunicao)
 import SDL.Mixer as Mix
 import Data.Char(toLower,toUpper,isLower)
 
-
+estadoVazio :: EstadoJogo
+estadoVazio = Estado
+    { mapaEstado =
+        [[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ,[Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar,Ar]
+        ]
+    , objetosEstado =
+        []
+    , minhocasEstado =
+        []
+    }
 
 podeJogar :: Maybe Minhocas -> (Minhocas,Bool)
 podeJogar Nothing = (Minhoca{posicaoMinhoca= Just (-1,-1),vidaMinhoca=Morta,dinamiteMinhoca=0,bazucaMinhoca=0,
@@ -80,17 +98,20 @@ reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = a
                                 Lava -> T Ar
                                 Explosao -> T Ar
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = PVP , resolucao = InWindow _ (x,y) _ })
-    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) = ws { tela = MenuInicial }
+    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
+        = ws { tela = MenuJogo }
     | otherwise = ws
  where escalaX = fromIntegral x /1920
        escalaY = fromIntegral y /1080
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = Bots , resolucao = InWindow _ (x,y) _ })
-    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) 160 132 = ws { tela = MenuInicial }
+    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) 160 132 
+        = ws { tela = MenuJogo }
     | otherwise = ws
  where escalaX = fromIntegral x /1920
        escalaY = fromIntegral y /1080
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = FimJogo , resolucao = InWindow _ (x,y) _ })
-    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) 160 132 = ws { tela = MenuInicial }
+    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) 160 132 
+        = ws { tela = MenuJogo }
     | otherwise = ws
  where escalaX = fromIntegral x /1920
        escalaY = fromIntegral y /1080
@@ -213,6 +234,10 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {estadoW
                             Teams -> Tteams
           in if novaTela == Bots && n>mB && n<6 then ws
              else ws {tela=novaTela,estadoWorms = calculaEstadoJogo n l lM num}
+    -- desenhaMapa
+    | dentrodoBotao (-(330*escalaX),-(50*escalaY)) (mx,my) (40*escalaX) (40*escalaY) &&
+    encontraIndiceLista n l == Nothing
+            = ws{estadoWorms=estadoVazio,tela=DesenhaMapa}
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
@@ -315,7 +340,7 @@ calculaEstadoJogo m e u n
     | otherwise = let l = case m of 
                             0 -> [(1,17),(6,10),(3,2),(7,4),(4,9)]
                             1 -> [(6,5),(4,12),(2,5),(6,18),(8,0)]
-                            2 -> [(4,0),(6,7),(5,12),(5,18),(1,9)]
+                            2 -> [(4,0),(7,7),(5,12),(5,18),(1,9)]
                             3 -> [(1,4),(2,14),(8,15),(7,10),(7,5)]
                             4 -> [(3,6),(7,14),(6,7),(10,6),(10,17)]
                             _ -> [(0,0),(0,0),(0,0),(0,0),(0,0)]
@@ -336,3 +361,4 @@ mudarControlo :: TipoJogada -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada
 mudarControlo _ [] = []
 mudarControlo t ((lChar,tipo,bool):t1) | t==tipo = ((lChar,tipo,True):t1)
                                        | otherwise = (lChar,tipo,bool):mudarControlo t t1
+        

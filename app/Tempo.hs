@@ -22,10 +22,12 @@ reageTempo n it@Worms{tela=PVP,estadoWorms = estado@Estado{mapaEstado= m}}
     = let t = tempo it + n
           w = it{estadoWorms = estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)}}
       in if t >= 0.5 then aplicaAvanca w {tempo = 0}else it {tempo = t}
-reageTempo n it@Worms{tela=Tteams,estadoWorms = estado@Estado{mapaEstado= m}} 
-    = let t = tempo it + n
-          w = it{estadoWorms = estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)}}
-      in if t >= 0.5 then aplicaAvanca w {tempo = 0}else it {tempo = t}
+reageTempo n it@Worms{tela=Tteams,estadoWorms = estado@Estado{mapaEstado= m,minhocasEstado=l}} 
+    | soUmaEquipaViva = it{tela=FimJogo}
+    | otherwise =  let t = tempo it + n
+                       w = it{estadoWorms = estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)}}
+                   in if t >= 0.5 then aplicaAvanca w {tempo = 0}else it {tempo = t}
+        where soUmaEquipaViva = equipasVivas l
 reageTempo n w@Worms{tela=FimJogo,modojogo=PvE,pontosEquipa=l,mapaDesbloqueado=m} 
     = if playerGanhou then w{mapaDesbloqueado = if m+1>6 then m else m+1} else w
         where playerGanhou = vencedorJogo l 0 0 == 0
@@ -129,7 +131,7 @@ atualizaPontos Worms{pontosEquipa=l} [] = []
 atualizaPontos Worms{modojogo=Teams,pontosEquipa=l,jogador=n,estadoWorms=e} lDanos 
     = atualizaIndiceLista j novaLista l
         where novaLista = encontraIndiceLista1 j l + danosParaPontos lDanos e
-              j = if n>=1 then 0 else 1
+              j = mod n 2
 atualizaPontos Worms{pontosEquipa=l,jogador=n,estadoWorms=e} lDanos
     = let novaLista= encontraIndiceLista1 n l + danosParaPontos lDanos e
       in atualizaIndiceLista n novaLista l
@@ -186,3 +188,13 @@ vencedorJogo [x] _ m = m
 vencedorJogo (h:u:t) i m | u>h = vencedorJogo (u:t) (i+1) i
                          | otherwise = vencedorJogo (h:t) (i+1) m
 
+
+equipasVivas :: [Minhocas] -> Bool
+equipasVivas l = ((estaViva (encontraIndiceLista1 0 l) || estaViva(encontraIndiceLista1 2 l))
+                && (not(estaViva (encontraIndiceLista1 1 l)) &&not(estaViva (encontraIndiceLista1 3 l))))
+                || ((estaViva (encontraIndiceLista1 1 l) || estaViva(encontraIndiceLista1 3 l))
+                && (not(estaViva (encontraIndiceLista1 0 l)) &&not(estaViva (encontraIndiceLista1 2 l))))
+estaViva :: Minhocas -> Bool
+estaViva Minhoca{posicaoMinhoca=Nothing} = False
+estaViva Minhoca{vidaMinhoca=Morta} = False
+estaViva _ = True
