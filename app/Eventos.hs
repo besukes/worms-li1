@@ -134,35 +134,35 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
         = ws { tela = MenuInicial }
     ---------trocar bazuca
-    | dentrodoBotao (270*escalaX,-(202*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
+    | dentrodoBotao (270*escalaX,-(210*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo BazucaJ l}
     ------------trocar dinamite
-    | dentrodoBotao (270*escalaX,-(322*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
+    | dentrodoBotao (270*escalaX,-(330*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo DinamiteJ l} 
     -------------trocar nuke
-    | dentrodoBotao (900*escalaX,160*escalaY) (mx,my) (100*escalaX) (100*escalaY) 
+    | dentrodoBotao (900*escalaX,150*escalaY) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo NukeJ l} 
     ------------trocar mina
-    | dentrodoBotao (900*escalaX,40*escalaY) (mx,my) (100*escalaX) (100*escalaY) 
+    | dentrodoBotao (900*escalaX,30*escalaY) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo MinaJ l}
     ----------------------trocar laser
-    | dentrodoBotao (900*escalaX,-(80*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
+    | dentrodoBotao (900*escalaX,-(90*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo LaserJ l} 
     -----------------------trocar jetpack
-    | dentrodoBotao (900*escalaX,-(200*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
+    | dentrodoBotao (900*escalaX,-(210*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo JetpackJ l} 
     -----------------trocar escavadora
-    | dentrodoBotao (900*escalaX,-(320*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
+    | dentrodoBotao (900*escalaX,-(330*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo EscavadoraJ l}
     --trocar pocao cura
-    | dentrodoBotao (594*escalaX,-(450*escalaY)) (mx,my) (120*escalaX) (120*escalaY) 
+    | dentrodoBotao (600*escalaX,-(440*escalaY)) (mx,my) (100*escalaX) (100*escalaY) 
     && tipo == Personalizado
         = ws {teclasAtribuidas = mudarControlo PocaoCura l} 
     ----------------trocar andar

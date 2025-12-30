@@ -147,6 +147,14 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                  if not(cb) then 
                                   Mix.play somSelecao
                                   else threadDelay 100000
+                             when (tipoControlos w /= tipoControlos w') $
+                                 if not(cb) then
+                                  Mix.play somSelecao
+                                  else threadDelay 100000
+                             when (teclasAtribuidas w /= teclasAtribuidas w') $
+                                 if not(cb) then
+                                  Mix.play somSelecao
+                                  else threadDelay 100000
                              when (not (musicaAtiva)) $ tocarMusicaAleatoria musicasFundo (volume w)
                              -- aqui , infelizmente , tenho de dar setVolume ao channel , não posso ao Chunk porque tinha de o guardar  
                              when (volume w /= volume w') $ do
@@ -311,6 +319,7 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iPocaoCuraBaseL113 <- loadJuicy "app/imagens/VidaBaseL.png"
                     iPassarAndar114 <- loadJuicy "app/imagens/fontes/andar.png"
                     iTrocarTecla115 <- loadJuicy "app/imagens/fontes/novatecla.png"
+                    iImagemvazia116 <- loadJuicy "app"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -331,4 +340,4 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             , iNukeFonte100,iTrocarArma101,iMorta102,iNordeste103,iNoroeste104,iSudeste105,
                             iSudoeste106,iMinhoca1fonte107,iMinhoca2fonte108,iMinhoca3fonte109,iMinhoca4fonte110,
                             iMinhoca5fonte111,iPocaoCuraBaseR112,iPocaoCuraBaseL113,iPassarAndar114,
-                            iTrocarTecla115]
+                            iTrocarTecla115, iImagemvazia116]

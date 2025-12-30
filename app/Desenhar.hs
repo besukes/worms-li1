@@ -488,6 +488,17 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
                     ,translate (10*escalaX) (20*escalaY) $ scale (0.9*escalaX) (0.9*escalaX) $
                         (encontraIndiceLista1 115 imgs)
                     , rectitulo arma (34,-40) (floatX,floatY)]
+      , if tipo == Personalizado then 
+        Pictures [botaoImagem  (scale escalaX escalaY (encontraIndiceLista1 116 imgs)) (270*escalaX, (-(210*escalaY))) (mx,my) (100*escalaX) (100*escalaY)
+         ,botaoImagem  (scale escalaX escalaY (encontraIndiceLista1 116 imgs)) (270*escalaX, (-(330*escalaY))) (mx,my) (100*escalaX) (100*escalaY)
+         ,botaoImagem  (scale escalaX escalaY (encontraIndiceLista1 116 imgs)) (900*escalaX, (150*escalaY)) (mx,my) (100*escalaX) (100*escalaY)
+         ,botaoImagem  (scale escalaX escalaY (encontraIndiceLista1 116 imgs)) (900*escalaX, (30*escalaY)) (mx,my) (100*escalaX) (100*escalaY)
+         ,botaoImagem  (scale escalaX escalaY (encontraIndiceLista1 116 imgs)) (900*escalaX, (-(90*escalaY))) (mx,my) (100*escalaX) (100*escalaY)
+         ,botaoImagem  (scale escalaX escalaY (encontraIndiceLista1 116 imgs)) (900*escalaX, (-(210*escalaY))) (mx,my) (100*escalaX) (100*escalaY)
+         ,botaoImagem  (scale escalaX escalaY (encontraIndiceLista1 116 imgs)) (900*escalaX, (-(330*escalaY))) (mx,my) (100*escalaX) (100*escalaY)
+         ,botaoImagem  (scale escalaX escalaY (encontraIndiceLista1 116 imgs)) (600*escalaX, (-(440*escalaY))) (mx,my) (100*escalaX) (100*escalaY)
+         ,botaoImagem  (scale escalaX escalaY (encontraIndiceLista1 116 imgs)) (900*escalaX, (260*escalaY)) (mx,my) (100*escalaX) (100*escalaY)]
+        else blank
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y
