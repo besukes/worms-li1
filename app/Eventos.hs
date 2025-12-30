@@ -125,7 +125,7 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
 
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
     ws@(Worms {tela = MenuControlos , resolucao = InWindow _ (x,y) _,tipoControlos=tipo,teclasAtribuidas= l}) 
-    | dentrodoBotao (225*escalaX,254*escalaY) (mx,my) (150*escalaX) (70*escalaY) 
+    | dentrodoBotao (225*escalaX,274*escalaY) (mx,my) (150*escalaX) (70*escalaY) 
         = if tipo==TrocarArma then ws {tipoControlos=Personalizado} else ws {tipoControlos=TrocarArma}
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
         = ws { tela = MenuInicial }

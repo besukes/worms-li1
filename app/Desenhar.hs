@@ -331,20 +331,20 @@ desenhaMenuInicial _ = Blank
 -- isto desenha TUDO do menu --
 desenhaMenuJogo :: Worms -> Picture
 desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _ , modojogo = n,
-    estadosJogo=l, numeroMinhocas = k}) =
+    estadosJogo=l}) =
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
       , translate (500*escalaX) (200*escalaY) $ color white $ rectangleWire (600*escalaX) (500*escalaY)
-      , translate (-300*escalaX) (-250*escalaY) $ color white $ rectangleWire (1000 * escalaX) (400*escalaY)
-      , translate (-300*escalaX) (200*escalaY) $ color white $ rectangleWire (1000*escalaX) (500*escalaY)
-      , translate (500*escalaX) (-250*escalaY) $ color white $ rectangleWire (600*escalaX) (400*escalaY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 65 imgs)) (350*escalaX,-0*escalaY) (mx,my) (300*escalaX) (100*escalaY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 64 imgs)) (650*escalaX,0*escalaY) (mx,my) (300*escalaX) (100*escalaY)
-      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) ( -750 * escalaX , -250 * escalaY) (mx,my) (100*escalaX) (250*escalaY)
-      , botaoImagem (scale escalaX escalaY (Rotate 180 (encontraIndiceLista1 26 imgs))) (150 * escalaX, -250 * escalaY)(mx, my)(100 * escalaX)(250 * escalaY)
-      , botaoImagem (scale (0.7*escalaX) (0.7*escalaY) (encontraIndiceLista1 26 imgs)) (-350*escalaX,0*escalaY) (mx,my) (80*escalaX) (80*escalaY)
-      , botaoImagem (scale (0.7*escalaX) (0.7*escalaY) (Rotate 180 (encontraIndiceLista1 26 imgs))) (-250* escalaX, -0 * escalaY)(mx, my)(80 * escalaX)(80 * escalaY)
+      , translate (-(300*escalaX)) (-(250*escalaY)) $ color white $ rectangleWire (1000 * escalaX) (400*escalaY)
+      , translate (-(300*escalaX)) (200*escalaY) $ color white $ rectangleWire (1000*escalaX) (500*escalaY)
+      , translate (500*escalaX) (-(250*escalaY)) $ color white $ rectangleWire (600*escalaX) (400*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 65 imgs)) (350*escalaX,0) (mx,my) (300*escalaX) (100*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 64 imgs)) (650*escalaX,0) (mx,my) (300*escalaX) (100*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) ( -(750 * escalaX) , -(250 * escalaY)) (mx,my) (100*escalaX) (250*escalaY)
+      , botaoImagem (scale escalaX escalaY (Rotate 180 (encontraIndiceLista1 26 imgs))) (150 * escalaX, -(250 * escalaY))(mx, my)(100 * escalaX)(250 * escalaY)
+      , botaoImagem (scale (0.7*escalaX) (0.7*escalaY) (encontraIndiceLista1 26 imgs)) (-(350*escalaX),0) (mx,my) (80*escalaX) (80*escalaY)
+      , botaoImagem (scale (0.7*escalaX) (0.7*escalaY) (Rotate 180 (encontraIndiceLista1 26 imgs))) (-(250* escalaX), 0)(mx, my)(80 * escalaX)(80 * escalaY)
       ,  if n == PvP then scale 1.5 1.5 (rectitulo (encontraIndiceLista1 78 imgs) (-200 , -175 ) (floatX,floatY))
          else if n == PvE then scale 1.5 1.5 (rectitulo (encontraIndiceLista1 79 imgs) (-200 , -175 ) (floatX,floatY))
          else scale 1.5 1.5 (rectitulo (encontraIndiceLista1 80 imgs) (-200 , -175 ) (floatX,floatY))
@@ -363,14 +363,17 @@ desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindo
 desenhaMenuJogo _ = Blank
 
 desenhaMinhocasFonte :: Worms -> Int -> Picture
-desenhaMinhocasFonte w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _ , modojogo = n,
-    estadosJogo=l, numeroMinhocas = k}) numero 
+desenhaMinhocasFonte w@(Worms { imagens = imgs, resolucao = InWindow _ (x,y) _ , numeroMinhocas = k}) numero 
     | numero == k = Pictures[]
     | numero < k = Pictures [rectitulo (encontraIndiceLista1 (107+numero) imgs ) (500, 410-(fromIntegral numero * 80)) (floatX, floatY),
      rectitulo(encontraIndiceLista1 (27+numero) imgs) (250,410-(fromIntegral numero *80)) (floatX,floatY), 
-     translate 500 (370-(fromIntegral numero * 80)) $ color white $ Line [(-300,0),(300,0)] , desenhaMinhocasFonte w (numero + 1) ]
+     translate (500*scaleX) ((370-(fromIntegral numero * 80))*scaleY) 
+            $ color white $ Line [(-(300*scaleX),0),(300*scaleX,0)] 
+        , desenhaMinhocasFonte w (numero + 1) ]
  where floatX = fromIntegral x
        floatY = fromIntegral y
+       scaleX = floatX/1920
+       scaleY = floatY/1080
 desenhaMinhocasFonte _ _ = error ""
 
 desenhaMapaMenuJogo :: Worms -> [EstadoJogo] -> Picture
@@ -413,9 +416,14 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) 
             (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
       , rectitulo (encontraIndiceLista1 24 imgs) (0, 400) (floatX,floatY)
-      , color white $ line [(-(floatX/2),300*escalaY),(floatX/2,300*escalaY)]
+      , translate (-(900*escalaX)) (-(430*escalaY)) $ scale (0.2*escalaX) (0.2*escalaY) $
+        color white $ Text "As armas sao usadas ao clicar nas teclas de movimentaçao"
+      , rectitulo (encontraIndiceLista1 24 imgs) (0, 400) (floatX,floatY)
+      , translate (-(900*escalaX)) (-(460*escalaY)) $ scale (0.2*escalaX) (0.2*escalaY) $
+        color white $ Text "com uma arma selecionada"
+      , color white $ line [(-(floatX/2),320*escalaY),(floatX/2,320*escalaY)]
       -- retangulo para mover para cima
-      , scale 0.7 0.7$ rectitulo (encontraIndiceLista1 88 imgs) (-1050, 218) (floatX,floatY)
+      , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 88 imgs) (-1050, 218) (floatX,floatY)
      -- , translate (-900*escalaX) (105*escalaY) $ scale 0.2 0.2 $ color white $ Text "Mover Para Cima"
       , translate (-(430*escalaX)) (120*escalaY) $ scale 0.4 0.4 $ color white $ Text "W"
       , retanguloControlo
@@ -442,20 +450,22 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
       , translate (240*escalaX) (120*escalaY) $ scale 0.4 0.4 $ color white $ Text "Q"
       , translate (670*escalaX) 0 retanguloControlo
 -------------------------------------------------------------------------------------------------------
-      , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 105 imgs) (-24,44) (floatX,floatY)
-      , translate (240*escalaX) (escalaY) $ scale 0.4 0.4 $ color white $ Text "Z"
+      , translate (-(20*escalaX)) 0 $ scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 105 imgs) 
+                    (-24,44) (floatX,floatY)
+      , translate (240*escalaX) escalaY $ scale 0.4 0.4 $ color white $ Text "Z"
       , translate (670*escalaX) (-(120*escalaY)) retanguloControlo
 -------------------------------------------------------------------------------------------------------
       , scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 106 imgs) (-24,-130) (floatX,floatY)
       , translate (240*escalaX) (-(118*escalaY)) $ scale 0.4 0.4 $ color white $ Text "C"
       , translate (670*escalaX) (-(240*escalaY)) retanguloControlo
 --------------------------------------------------------------------------------------------------------
-      , translate(-(100*escalaX)) (250*escalaY) $ scale 0.7 0.7 (encontraIndiceLista1 87 imgs)
+      , translate(-(100*escalaX)) (270*escalaY) $ scale (0.8*escalaX) (0.8*escalaY)
+                (encontraIndiceLista1 87 imgs)
       , if tipo == Personalizado then 
-            Pictures[translate (225*escalaX) (235*escalaY) $ Scale (0.4*escalaX) (0.4*escalaY) (encontraIndiceLista1 85 imgs),
+            Pictures[translate (225*escalaX) (255*escalaY) $ Scale (0.4*escalaX) (0.4*escalaY) (encontraIndiceLista1 85 imgs),
                     desenhaControlosPersonalizados l retanguloControlo (floatX,floatY) imgs]
-        else Pictures [translate (225*escalaX) (273*escalaY) $ Scale (0.4*escalaX) (0.4*escalaY) (encontraIndiceLista1 86 imgs)
-                    ,scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 101 imgs) (-24,-290) (floatX,floatY)
+        else Pictures [translate (225*escalaX) (293*escalaY) $ Scale (0.4*escalaX) (0.4*escalaY) (encontraIndiceLista1 86 imgs)
+                    ,translate (-64*escalaX) 0 $ scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 101 imgs) (-24,-290) (floatX,floatY)
                     ,translate (240*escalaX) (-(242*escalaY)) $ scale 0.4 0.4 $ color white $ Text "2"
                     ,translate (670*escalaX) (-(360*escalaY)) retanguloControlo
                       ]
@@ -464,53 +474,61 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
           floatY = fromIntegral y
           escalaX = floatX / 1920
           escalaY = floatY / 1080
-          retanguloControlo = Pictures[color white $ translate (-650*escalaX) (150*escalaY) 
+          retanguloControlo = Pictures[color white $ translate (-(650*escalaX)) (150*escalaY) 
             $ rectangleWire (600*escalaX) (100*escalaY),
-                    color white $ line [(-450*escalaX,200*escalaY),(-450*escalaX,100*escalaY)]]
+                    color white $ line [(-(450*escalaX),200*escalaY),(-(450*escalaX),100*escalaY)]]
 desenhaMenuControlos _ = Blank
 desenhaControlosPersonalizados :: [([Char],TipoJogada,Bool)] -> Picture -> (Float,Float) -> [Picture] -> Picture
 desenhaControlosPersonalizados [] _ _ _= Blank
 desenhaControlosPersonalizados (h:t) p c@(floatX,floatY) imgs
  = case h of
     (lChar,BazucaJ,_) -> 
-        Pictures[scale 2 2 $ rectitulo (encontraIndiceLista1 93 imgs) (0,-80) (floatX,floatY)
-            ,translate (240*escalaX) (-(242*escalaY)) $ scale 0.4 0.4 $ color white $ Text [head lChar]
+        Pictures[scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 93 imgs) (-240,-300) (floatX,floatY)
+            ,translate (244*escalaX) (-(242*escalaY)) $ scale (0.6*escalaX) (0.6*escalaY) 
+                    $ color white $ Text [head lChar]
             ,translate (670*escalaX) (-(360*escalaY)) p
             ,desenhaControlosPersonalizados t p c imgs]
     (lChar,DinamiteJ,_) ->
-        Pictures[scale 2 2 $ rectitulo (encontraIndiceLista1 95 imgs) (0,0) (floatX,floatY)
-            ,translate (240*escalaX) (-(362*escalaY)) $ scale 0.4 0.4 $ color white $ Text [head lChar]
+        Pictures[scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 95 imgs) (-210,-470) (floatX,floatY)
+            ,translate (244*escalaX) (-(362*escalaY)) $ scale (0.6*escalaX) (0.6*escalaY) 
+                    $ color white $ Text [head lChar]
             ,translate (670*escalaX) (-(480*escalaY)) p
             ,desenhaControlosPersonalizados t p c imgs]
     (lChar,NukeJ,_) ->
-        Pictures[scale 2 2 $ rectitulo (encontraIndiceLista1 100 imgs) (0,0) (floatX,floatY)
-            ,translate (880*escalaX) (120*escalaY) $ scale 0.4 0.4 $ color white $ Text [head lChar]
+        Pictures[scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 100 imgs) (640,220) (floatX,floatY)
+            ,translate (880*escalaX) (120*escalaY) $ scale (0.6*escalaX) (0.6*escalaY) 
+                    $ color white $ Text [head lChar]
             ,translate (1300*escalaX) 0 p
             ,desenhaControlosPersonalizados t p c imgs]
 ---------------------------------------------------------------------------------------------
     (lChar,MinaJ,_) -> 
-        Pictures[scale 2 2 $ rectitulo (encontraIndiceLista1 93 imgs) (0,-80) (floatX,floatY)
-            ,translate (880*escalaX) escalaY $ scale 0.4 0.4 $ color white $ Text [head lChar]
+        Pictures[scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 94 imgs) (640,48) (floatX,floatY)
+            ,translate (880*escalaX) escalaY $ scale (0.6*escalaX) (0.6*escalaY) 
+                    $ color white $ Text [head lChar]
             ,translate (1300*escalaX) (-(120*escalaY)) p
             ,desenhaControlosPersonalizados t p c imgs]
     (lChar,LaserJ,_) ->
-        Pictures[scale 2 2 $ rectitulo (encontraIndiceLista1 95 imgs) (0,0) (floatX,floatY)
-            ,translate (880*escalaX) (-(120*escalaY)) $ scale 0.4 0.4 $ color white $ Text [head lChar]
+        Pictures[scale 0.7 0.7$ rectitulo (encontraIndiceLista1 98 imgs) (640,-126) (floatX,floatY)
+            ,translate (880*escalaX) (-(120*escalaY)) $ scale (0.6*escalaX) (0.6*escalaY)  
+                    $ color white $ Text [head lChar]
             ,translate (1300*escalaX) (-(240*escalaY)) p
             ,desenhaControlosPersonalizados t p c imgs]
     (lChar,JetpackJ,_) ->
-        Pictures[scale 2 2 $ rectitulo (encontraIndiceLista1 100 imgs) (0,0) (floatX,floatY)
-            ,translate (880*escalaX) (-(240*escalaY)) $ scale 0.4 0.4 $ color white $ Text [head lChar]
+        Pictures[scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 97 imgs) (670,-300) (floatX,floatY)
+            ,translate (880*escalaX) (-(240*escalaY)) $ scale (0.4*escalaX) (0.4*escalaY) 
+                    $ color white $ Text [head lChar]
             ,translate (1300*escalaX) (-(360*escalaY)) p
             ,desenhaControlosPersonalizados t p c imgs]
     (lChar,EscavadoraJ,_) -> 
-        Pictures[scale 2 2 $ rectitulo (encontraIndiceLista1 93 imgs) (0,-80) (floatX,floatY)
-            ,translate (880*escalaX) (-(360*escalaY)) $ scale 0.4 0.4 $ color white $ Text [head lChar]
+        Pictures[scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 96 imgs) (730,-470) (floatX,floatY)
+            ,translate (880*escalaX) (-(360*escalaY)) $ scale (0.4*escalaX) (0.4*escalaY) 
+                    $ color white $ Text [head lChar]
             ,translate (1300*escalaX) (-(480*escalaY)) p
             ,desenhaControlosPersonalizados t p c imgs]
     (lChar,PocaoCura,_) ->
-        Pictures[scale 2 2 $ rectitulo (encontraIndiceLista1 95 imgs) (0,0) (floatX,floatY)
-            ,translate (574*escalaX) (-(470*escalaY)) $ scale 0.4 0.4 $ color white $ Text [head lChar]
+        Pictures[scale 0.7 0.7 $ rectitulo (encontraIndiceLista1 99 imgs) (340,-630) (floatX,floatY)
+            ,translate (574*escalaX) (-(470*escalaY)) $ scale (0.6*escalaX) (0.6*escalaY) 
+                    $ color white $ Text [head lChar]
             ,translate (1000*escalaX) (-(590*escalaY)) p
             ,desenhaControlosPersonalizados t p c imgs]
     _ -> Blank
@@ -561,7 +579,6 @@ botaoImagem pic (bx,by) (mx,my) w h =
     corEmhover = if dentrodoBotao (bx,by) (mx,my) w h
                  then makeColor 0 50 0 0.1
                  else makeColor 1 1 1 0        
-
 
 --  verifica se o rato está dentro da area do botao --
 dentrodoBotao :: (Float, Float) -> (Float, Float) -> Float -> Float -> Bool

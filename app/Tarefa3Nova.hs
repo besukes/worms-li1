@@ -48,13 +48,12 @@ avancaMinhoca e@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = ma
                 funcaoAvanca mi@Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca=k,minhocaQueimada=a} m
                     | ePosicaoEstadoLivre (i+1,j) e || not(ePosicaoValida (i+1,j) dim)
                         = case terreno of
-                            Nothing -> mi{posicaoMinhoca= Nothing,vidaMinhoca = Morta}
-                            Just Lava -> mi{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida terreno k,
-                                            minhocaQueimada = Arde 3}
+                            Nothing -> if terrenoAtual == Lava then mi{minhocaQueimada=Arde 3}
+                                       else mi{posicaoMinhoca= Nothing,vidaMinhoca = Morta}
+                            Just Lava -> mi{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida terreno k}
                             _ -> mi{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida terreno k}
                     | otherwise = mi{posicaoMinhoca = Just novaPos,vidaMinhoca = calculaVida terreno k,
-                                    minhocaQueimada = if encontraPosicaoMatriz1 novaPos mapa == Lava then
-                                                        Arde 3 else novoArde}
+                                    minhocaQueimada = if terrenoAtual==Lava then Arde 3 else novoArde}
                                 where terreno = encontraPosicaoMatriz (i+1,j) m
                                       d = dimensaoMatriz mapa
                                       calculaVida :: Maybe Terrenos -> VidaMinhocas -> VidaMinhocas
@@ -70,9 +69,11 @@ avancaMinhoca e@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = ma
                                          if n-1==0 then NaoArde else Arde (n-1))
                                       calculaVida2 NaoArde u = (u,NaoArde)
                                       (novaVida,novoArde) = calculaVida2 a k
+                                      terrenoAtual = encontraPosicaoMatriz1 (i,j) m
                                       novaPos = if (ePosicaoEstadoLivre (i+2,j) e || not(ePosicaoValida(i+2,j) d)) 
                                         && (not(testaBarril (i+1,j) ob) || not(testaMinhoca (i+1,j) me))
                                                 then (i+1,j) else (i,j)
+                                        
                 funcaoAvanca _ _ = error "impossivel"
 ---------------------------------------------------------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------------------------------------

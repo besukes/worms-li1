@@ -74,7 +74,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           listaDeMinhocas <- cria5Minhocas 5 []
           let me = minhocasEstado estadoTeste
           let listaImagens = maybeToPicture l
-          let controlos = [(['1','1'],BazucaJ,False),(['2','2'],DinamiteJ,False),(['T','T'],NukeJ,False),
+          let controlos = [(['1','1'],BazucaJ,False),(['2','2'],DinamiteJ,False),(['T','t'],NukeJ,False),
                           (['3','3'],LaserJ,False),(['4','4'],MinaJ,False),(['R','r'],PocaoCura,False),
                           (['F','f'],JetpackJ,False),(['V','v'],EscavadoraJ,False)]
           let initialState = Worms {estadoWorms = ilhaFlutuante, resolucao = janela, framerate = fps, 
