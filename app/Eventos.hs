@@ -279,3 +279,8 @@ estadoPersonalizado :: [Minhocas] -> [Minhocas] -> [Minhocas]
 estadoPersonalizado (Minhoca{posicaoMinhoca=x}:t) (m:t1)
     = m{posicaoMinhoca=x}:estadoPersonalizado t t1
 estadoPersonalizado _ _ = []
+
+mudarControlo :: TipoJogada -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)]
+mudarControlo _ [] = []
+mudarControlo t ((lChar,tipo,bool):t1) | t==tipo = ((lChar,tipo,True):t1)
+                                       | otherwise = (lChar,tipo,bool):mudarControlo t t1
