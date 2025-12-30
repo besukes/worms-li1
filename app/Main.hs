@@ -82,7 +82,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
                                    listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,minhocaJ= encontraIndiceLista1 0 me,
                                    supplyDrop = 0 , randomN = chaveA,armaDrop = chaveB, volume = 128,
-                                   tipoControlos = TrocarArma,selecaoDesenhar=Nada,
+                                   tipoControlos = TrocarArma,selecaoDesenhar=T Ar,
                                    estadosJogo=[ilhaFlutuante,mapaVulcao,mapaSapo,ilhasFlutuantes2,
                                    temploDaRuina],
                                    mapaSelecionado= 0,numeroMinhocas=1,teclasAtribuidas= controlos,

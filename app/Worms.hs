@@ -36,7 +36,7 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     } 
 type Pontos = Int
 type NumMapa = Int
-data TipoSelecao = Nada | T Terrenos | Minhocas
+data TipoSelecao = T Terrenos | Minhocas
         deriving(Eq,Show)
 
 data Textojogo = PvP | PvE | Teams

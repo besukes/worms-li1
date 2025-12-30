@@ -60,13 +60,19 @@ trocaComandos l c (h@(lChar,j,_):t1) | elem c lChar = (l,j,False):t1
                                      | otherwise = h:trocaComandos l c t1
 
 colocaMinhoca :: EstadoJogo -> [Minhocas] -> Posicao -> EstadoJogo
-colocaMinhoca e@Estado{minhocasEstado=lMe} (m:_) p 
+colocaMinhoca e@Estado{minhocasEstado=lMe} l@(m:_) p 
     | null lMe = e{minhocasEstado=[m{posicaoMinhoca= Just p}]}
     | otherwise = e{minhocasEstado=lMe ++ [mi{posicaoMinhoca= Just p}]}
-        where mi = encontraIndiceLista1 (length lMe) lMe
+        where mi = encontraIndiceLista1 (length lMe) l
 colocaMinhoca e _ _ = e
 
 reageEventos :: Event -> Worms -> Worms
+reageEventos (EventKey (Char '1') Down _ _) w@Worms { tela = tl,selecaoDesenhar= tipo,tipoControlos=TrocarArma} 
+    = case tl of
+        DesenhaMapa -> w{selecaoDesenhar=case tipo of
+                                            Minhocas -> T Ar
+                                            T t -> Minhocas}
+        _ -> w
 reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = armaAtual ,jogador=n,
   selecaoDesenhar= tipo,tipoControlos=TrocarArma} 
     = case tl of 
@@ -75,7 +81,7 @@ reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = a
         Tteams -> w{tela=tl,tipoJogada=trocaArma,jogador=n}
         DesenhaMapa -> w{selecaoDesenhar=case tipo of
                                             T terreno -> novoTerreno terreno
-                                            t -> t}
+                                            Minhocas -> Minhocas}
         _ -> w
     where novoWorms = if n==0 then w {tela=Bots,tipoJogada=trocaArma,jogador=n} else w
           trocaArma = case armaAtual of 
@@ -137,15 +143,15 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
         = ws { tela = MenuJogo ,estadosJogo=e ++ [estado]}
     | clicouDentroDoMapa = ws{estadoWorms= novaSituacao}
-    | otherwise= ws
+    | otherwise = ws
     where escalaX = fromIntegral x / 1920
           escalaY = fromIntegral y / 1080
           clicouDentroDoMapa = mx <= (fromIntegral x - margemHUD x)/2 && mx>= -(fromIntegral x/2)
                 && my>= -(fromIntegral y/2) && my<= fromIntegral y /2
           novaSituacao = case tipo of
-                            Nada -> estado
-                            T terreno -> estado{mapaEstado=atualizaPosicaoMatriz1 pos terreno m}
-                            Minhocas -> colocaMinhoca estado l pos
+                            T terreno -> estado{mapaEstado = atualizaPosicaoMatriz1 pos terreno m}
+                            Minhocas -> if length (minhocasEstado estado )>4 then estado 
+                                        else colocaMinhoca estado l pos
           pos = calculaPosicaoClique (mx,my) (x,y) (dimensaoMatriz m)
 
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
@@ -237,7 +243,7 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {estadoW
     -- desenhaMapa
     | dentrodoBotao (-(300*escalaX),(240*escalaY)) (mx,my) (800*escalaX) (375*escalaY) &&
     encontraIndiceLista n l == Nothing
-            = ws{estadoWorms=estadoVazio,tela=DesenhaMapa}
+            = ws{estadoWorms=estadoVazio,tela=DesenhaMapa,tipoControlos=TrocarArma}
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
@@ -245,7 +251,8 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {estadoW
 
 reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{minhocasEstado=lMe,
     objetosEstado=lOb,mapaEstado=mapa},jogador = n ,jogadasNoTurno = jogadas, tipoJogada = funcao,
-    tipoControlos=tipo}) 
+    tipoControlos=tipo,tela=tl}) 
+        | tl==DesenhaMapa && n>=4 = w{jogador=0}
         | notElem d lChar = if tipo == Personalizado then controlosPersonalizados d w else w
         | not podeJogarMinhoca = w {jogador = if n+1== length lMe then 0 else n+1}
         | ePosicaoEstadoLivre novaPos estado && funcao==AndarJ && ePosicaoValida posAbaixo (dimensaoMatriz mapa)
@@ -318,21 +325,19 @@ controlosPersonalizados _ w = w
 
 calculaPosicaoClique :: (Float,Float) -> (Int,Int) -> Dimensao -> Posicao
 calculaPosicaoClique (cX,cY) (x,y) (l,c) 
-    = let centroLinhas= div l 2
-          centroColunas = div c 2
-          calculaPosX :: Float -> Int -> Int
-          calculaPosX u j | u<0 = if round u == zero then j else calculaPosX (u+distX) (j-1)
-                          | otherwise = if round u == zero then j else calculaPosX (u-distX) (j+1)
+    = let calculaPosX :: Float -> Int -> Int
+          calculaPosX u j | dentrodoBotao (cX,0) (u,0) distX distY = j
+                          | otherwise = calculaPosX (u+distX) (j+1)
           calculaPosY :: Float -> Int -> Int
-          calculaPosY u i | u<0 = if round u == zero then i else calculaPosY (u+distY) (i+1)
-                          | otherwise = if round u==zero then i else calculaPosY(u-distY) (i-1)
-      in (calculaPosX cX centroColunas,calculaPosY cY centroLinhas)
-        where resX = fromIntegral x
-              resY = fromIntegral y
-              distX = resX-margemHUD x / fromIntegral c
-              distY = resY / fromIntegral l
-              zero :: Int = 0
-
+          calculaPosY k i | dentrodoBotao (0,cY) (0,k) distX distY = i
+                          | otherwise = calculaPosY (k-distY) (i+1)
+      in (calculaPosY inY 0 , calculaPosX inX 0)
+  where resX = fromIntegral x
+        resY = fromIntegral y
+        inX = -(resX/2)
+        inY = resY/2
+        distX = (resX-margemHUD x)/ fromIntegral c
+        distY = resY / fromIntegral l
 calculaEstadoJogo :: NumMapa -> [EstadoJogo] -> [Minhocas] -> Int -> EstadoJogo
 calculaEstadoJogo m e u n 
     | m>5 = let estado = encontraIndiceLista1 m e
