@@ -342,7 +342,7 @@ desenhaMenuInicial _ = Blank
 
 -- isto desenha TUDO do menu --
 desenhaMenuJogo :: Worms -> Picture
-desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _ , modojogo = n,
+desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _ , modojogo = n, mapaSelecionado = k,
     estadosJogo=l}) =
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
@@ -367,6 +367,13 @@ desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindo
 
       -- MINHOCAS
       , desenhaMinhocasFonte w 0
+      , if encontraIndiceLista k l == Nothing then 
+        botaoImagem  (scale escalaX escalaY (encontraIndiceLista1 116 imgs))
+         (-(300*escalaX), (240*escalaY))
+          (mx,my)
+           (800*escalaX)
+            (375*escalaY)
+        else blank
       ]
     where floatX = fromIntegral x
           floatY = fromIntegral y

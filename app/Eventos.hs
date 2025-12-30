@@ -235,7 +235,7 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {estadoW
           in if novaTela == Bots && n>mB && n<6 then ws
              else ws {tela=novaTela,estadoWorms = calculaEstadoJogo n l lM num}
     -- desenhaMapa
-    | dentrodoBotao (-(330*escalaX),-(50*escalaY)) (mx,my) (40*escalaX) (40*escalaY) &&
+    | dentrodoBotao (-(300*escalaX),(240*escalaY)) (mx,my) (800*escalaX) (375*escalaY) &&
     encontraIndiceLista n l == Nothing
             = ws{estadoWorms=estadoVazio,tela=DesenhaMapa}
     | otherwise = ws
