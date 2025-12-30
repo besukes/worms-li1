@@ -281,6 +281,7 @@ controlosPersonalizados u w@Worms { tela = tl,jogador=n,
         = case tl of
             Bots ->  novoWorms
             PVP -> w {tela=tl,tipoJogada=trocaArma,jogador=n}
+            Tteams -> w{tela=tl,tipoJogada=trocaArma,jogador=n}
             MenuControlos -> w {teclasAtribuidas=trocaTeclas u listaTeclas listaTeclas}
             _ -> w
     | otherwise = case tl of
@@ -313,7 +314,7 @@ calculaEstadoJogo m e u n
             in estado{minhocasEstado=estadoPersonalizado (minhocasEstado estado) u}
     | otherwise = let l = case m of 
                             0 -> [(1,17),(6,10),(3,2),(7,4),(4,9)]
-                            1 -> [(6,5),(4,12),(0,12),(6,18),(8,0)]
+                            1 -> [(6,5),(4,12),(2,5),(6,18),(8,0)]
                             2 -> [(4,0),(6,7),(5,12),(5,18),(1,9)]
                             3 -> [(1,4),(2,14),(8,15),(7,10),(7,5)]
                             4 -> [(3,6),(7,14),(6,7),(10,6),(10,17)]

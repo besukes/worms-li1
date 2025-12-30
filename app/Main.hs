@@ -172,11 +172,11 @@ randomChoice xs = do
 cria5Minhocas :: Int -> [Minhocas] -> IO [Minhocas]
 cria5Minhocas 0 l = return l
 cria5Minhocas n l = 
-  do mB <- randomRIO(0,5)
-     mD <- randomRIO(0,5)
+  do mB <- randomRIO(1,6)
+     mD <- randomRIO(1,6)
      mJ <- randomRIO(0,10)
      mE <- randomRIO(0,10)
-     mL <- randomRIO(0,1)
+     mL <- randomRIO(0,3)
      mP <- randomRIO(0,2)
      pN :: Int <- randomRIO(0,100)
      let mN = if pN==67 then 1 else 0

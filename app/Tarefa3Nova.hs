@@ -46,33 +46,37 @@ avancaMinhoca e@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = ma
                 funcaoAvanca :: Minhocas -> MapaJogo -> Minhocas
                 funcaoAvanca minhoca1@Minhoca{posicaoMinhoca = Nothing,vidaMinhoca = Morta} _= minhoca1
                 funcaoAvanca mi@Minhoca{posicaoMinhoca = Just (i,j),vidaMinhoca=k,minhocaQueimada=a} m
+                    | not(ePosicaoValida (i,j) dim) = mi{posicaoMinhoca=Nothing,vidaMinhoca=Morta}
                     | ePosicaoEstadoLivre (i+1,j) e || not(ePosicaoValida (i+1,j) dim)
                         = case terreno of
-                            Nothing -> if terrenoAtual == Lava then mi{minhocaQueimada=Arde 3}
+                            Nothing -> if boolLava then 
+                                            mi{minhocaQueimada=Arde 3,vidaMinhoca=novaVida}
                                        else mi{posicaoMinhoca= Nothing,vidaMinhoca = Morta}
-                            Just Lava -> mi{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida terreno k}
-                            _ -> mi{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida terreno k}
-                    | otherwise = mi{posicaoMinhoca = Just novaPos,vidaMinhoca = calculaVida terreno k,
-                                    minhocaQueimada = if terrenoAtual==Lava then Arde 3 else novoArde}
+                            Just Lava -> mi{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida k}
+                            _ -> mi{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida k,
+                                    minhocaQueimada=if boolLava then Arde 3 else novoArde}
+                    | otherwise = mi{posicaoMinhoca = Just novaPos,vidaMinhoca = calculaVida k,
+                                    minhocaQueimada = if boolLava then Arde 3 else novoArde}
                                 where terreno = encontraPosicaoMatriz (i+1,j) m
                                       d = dimensaoMatriz mapa
-                                      calculaVida :: Maybe Terrenos -> VidaMinhocas -> VidaMinhocas
-                                      calculaVida _ (Viva 0) = Morta
-                                      calculaVida terreno1 _ = case terreno1 of
-                                                                    Nothing -> Morta
-                                                                    Just Agua -> Morta
-                                                                    _ -> novaVida
+                                      calculaVida :: VidaMinhocas -> VidaMinhocas
+                                      calculaVida (Viva 0) = Morta
+                                      calculaVida _ = case terrenoAtual of
+                                                            Nothing -> Morta
+                                                            Just Agua -> Morta
+                                                            _ -> novaVida
                                       calculaVida2 :: ArdeMinhoca -> VidaMinhocas -> (VidaMinhocas,ArdeMinhoca)
                                       calculaVida2 _ Morta = (Morta,NaoArde)
                                       calculaVida2 (Arde n) (Viva c) = 
-                                        (if c-11<=0 then Morta else Viva (c-11),
+                                        (if c-10<=0 then Morta else Viva (c-10),
                                          if n-1==0 then NaoArde else Arde (n-1))
-                                      calculaVida2 NaoArde u = (u,NaoArde)
-                                      (novaVida,novoArde) = calculaVida2 a k
-                                      terrenoAtual = encontraPosicaoMatriz1 (i,j) m
+                                      calculaVida2 NaoArde (Viva u) = (if u<=0 then Morta else Viva u,NaoArde)
+                                      (novaVida,novoArde) = calculaVida2 (if boolLava then Arde 3 else a) k
+                                      terrenoAtual = encontraPosicaoMatriz (i,j) m
                                       novaPos = if (ePosicaoEstadoLivre (i+2,j) e || not(ePosicaoValida(i+2,j) d)) 
                                         && (not(testaBarril (i+1,j) ob) || not(testaMinhoca (i+1,j) me))
                                                 then (i+1,j) else (i,j)
+                                      boolLava = terrenoAtual==Just Lava
                                         
                 funcaoAvanca _ _ = error "impossivel"
 ---------------------------------------------------------------------------------------------------------------------------
