@@ -124,8 +124,9 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
 
 -- Este eventMotion é para saber a posição do rato na tela , mais uma vez , é para ficar bonito , podemos tirar
 reageEventos (EventMotion (mx,my)) ws = ws { posrato = (mx,my) }
+
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
-    ws@(Worms {tela = MenuInicial , resolucao = InWindow _ (x,y) _, volume = vol}) 
+    ws@(Worms {tela = MenuInicial , resolucao = InWindow _ (x,y) _, volume = vol, saida = _}) 
     | dentrodoBotao (0,0) (mx,my) (400*escalaX) (132*escalaY) = ws { tela = MenuJogo }       
     | dentrodoBotao (0,-(132*escalaY))  (mx,my) (420*escalaX) (132*escalaY) = ws { tela = MenuControlos }  
     | dentrodoBotao (0,-(264*escalaY))  (mx,my) (400*escalaX) (132*escalaY) = ws { tela = MenuCreditos }  
@@ -133,6 +134,8 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
         = ws { volume = min 128 (vol + 8) }    
     | dentrodoBotao (600*escalaX,-(450*escalaY)) (mx,my) (80*escalaX) (80*escalaY) && vol > 0 
         = ws { volume = max 0 (vol - 8) }  
+    | dentrodoBotao (-(850*escalaX), -(450*escalaY)) (mx,my) (200*escalaX) (100*escalaY) 
+      = ws {saida = True}
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
@@ -153,6 +156,7 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
                             Minhocas -> if length (minhocasEstado estado )>4 then estado 
                                         else colocaMinhoca estado l pos
           pos = calculaPosicaoClique (mx,my) (x,y) (dimensaoMatriz m)
+
 
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
     ws@(Worms {tela = MenuControlos , resolucao = InWindow _ (x,y) _,tipoControlos=tipo,teclasAtribuidas= l}) 

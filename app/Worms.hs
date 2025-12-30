@@ -32,7 +32,8 @@ data Worms = Worms {estadoWorms :: EstadoJogo,
                     teclasAtribuidas :: [([Char],TipoJogada,Bool)],
                     modojogo :: Textojogo,
                     mapaDesbloqueado :: NumMapa,
-                    pontosEquipa :: [Pontos]
+                    pontosEquipa :: [Pontos],
+                    saida :: Bool
                     } 
 type Pontos = Int
 type NumMapa = Int

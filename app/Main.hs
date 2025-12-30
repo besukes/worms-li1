@@ -17,6 +17,7 @@ import SDL.Mixer (HasVolume(setVolume),playing)
 import System.Random(randomRIO)
 import Labs2025_1
 import GHC.Conc (threadDelay)
+import System.Exit(exitSuccess)
 
 
 
@@ -87,7 +88,7 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    temploDaRuina],
                                    mapaSelecionado= 0,numeroMinhocas=1,teclasAtribuidas= controlos,
                                    minhocasJogo = listaDeMinhocas , modojogo = PvP,mapaDesbloqueado=0,
-                                   pontosEquipa=[0,0,0,0,0]}
+                                   pontosEquipa=[0,0,0,0,0], saida = False}
 
 
           SDL.initialize [SDL.InitAudio]
@@ -159,6 +160,8 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                              -- aqui , infelizmente , tenho de dar setVolume ao channel , não posso ao Chunk porque tinha de o guardar  
                              when (volume w /= volume w') $ do
                               Mix.setVolume (volume w') (2 :: Mix.Channel)
+                             when (saida w /= saida w') $ do
+                               exitSuccess
                             
 
                              return w')

@@ -38,19 +38,20 @@ desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
 
 desenhaJogo :: Worms -> Picture
 desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _, 
-               objetosEstado = _}, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n,
+               objetosEstado = _}, tela = te, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n,
                tipoJogada = armaEscolhida , minhocaJ = Minhoca{vidaMinhoca=vidaMinhoca, posicaoMinhoca=_ , bazucaMinhoca= bazuca
                , dinamiteMinhoca=dinamite, minaMinhoca=mina,jetpackMinhoca=jetpack, escavadoraMinhoca=escavadora, laserMinhoca=laser,
-               pocaoMinhoca=pocao,nuke=nuke}, posrato= (mx,my)}
+               pocaoMinhoca=pocao,nuke=nuke}, posrato= (mx,my), selecaoDesenhar = desenho}
                
         = Pictures [desenhaHUD x (fromIntegral y), 
                     translate (-(margemHUD x/2)) 0 
                               (desenhaEstado (x,y) (posX,posY) w (distY,distX) ),
                 -- desenha no HUD qual minhoca é que está no turno de jogar
-                    translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
-                        $ "Turno da Minhoca "++show n, --turnoJogador
-                    translate (-posX-(200*escalaX)) (-(130*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
-                        $ "Arma: " ++ case armaEscolhida of
+                   if te /= DesenhaMapa then Pictures [
+                                translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                  $ "Turno da Minhoca "++show n, --turnoJogador
+                                translate (-posX-(200*escalaX)) (-(130*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
+                                  $ "Arma: " ++ case armaEscolhida of
                                         AndarJ -> "Andar"
                                         BazucaJ -> "Bazuca"
                                         DinamiteJ -> "Dinamite"
@@ -60,24 +61,35 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _,
                                         LaserJ -> "Laser"
                                         PocaoCura -> "Pocao de Cura"
                                         NukeJ -> "Arma Destruidora de Mundos",
-                    translate (-posX-(200*escalaX)) (-(160*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
-                        $ "Vida: " ++ case vidaMinhoca of
-                                        Viva v -> show v
-                                        Morta -> "Morta"
-                    , translate (-posX-(200*escalaX)) (-(190*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
-                         "Municoes:"
-                    , translate (-posX-(200*escalaX)) (-(250*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
-                        $ "Bazuca: " ++ show bazuca ++
-                          " | Dinamite: " ++ show dinamite ++
-                          " | Mina: " ++ show mina
-                    , translate (-posX-(200*escalaX)) (-(300*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
-                        $ "Laser: " ++ show laser ++
-                          " | Nuke: " ++ show nuke ++
-                          " | Jetpack: " ++ show jetpack
-                    , translate (-posX-(200*escalaX)) (-(350*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
-                        $ "Escavadora: " ++ show escavadora ++
-                          " | Pocao de Vida: " ++ show pocao  
+                                translate (-posX-(200*escalaX)) (-(160*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
+                                    $ "Vida: " ++ case vidaMinhoca of
+                                                    Viva v -> show v
+                                                    Morta -> "Morta"
+                                , translate (-posX-(200*escalaX)) (-(190*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
+                                     "Municoes:"
+                                , translate (-posX-(200*escalaX)) (-(250*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
+                                    $ "Bazuca: " ++ show bazuca ++
+                                      " | Dinamite: " ++ show dinamite ++
+                                      " | Mina: " ++ show mina
+                                , translate (-posX-(200*escalaX)) (-(300*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
+                                    $ "Laser: " ++ show laser ++
+                                      " | Nuke: " ++ show nuke ++
+                                      " | Jetpack: " ++ show jetpack
+                                , translate (-posX-(200*escalaX)) (-(350*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
+                                    $ "Escavadora: " ++ show escavadora ++
+                                      " | Pocao de Vida: " ++ show pocao ] 
+                   else Pictures [translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                  $ "Esta a desenhar com: "++show desenho
                     , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 l)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
+                    , translate (-posX-(200*escalaX)) (-(160*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                    $ "!!Para trocar entre Minhoca"
+                    , translate (-posX-(200*escalaX)) (-(200*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                    $ "e Terreno , pressione 1!!"
+                    , translate (-posX-(200*escalaX)) (-(290*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                    $ "!!Para trocar o tipo de "
+                    , translate (-posX-(200*escalaX)) (-(330*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                    $ "Terreno , pressione 2!!"
+                     ] 
                    ]
     where posX :: Float
           posX = -((fromIntegral x - margemHUD x)/2)
@@ -328,6 +340,7 @@ desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWind
       , translate (650*escalaX) (-(450*escalaY)) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color white $ Text 
           $ "Volume: " ++ show novoVolume ++ "%"
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 65 imgs)) (600*escalaX,-(450*escalaY)) (mx,my) (80*escalaX) (80*escalaY)
+      , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 92 imgs)) (-(850*escalaX),-(450*escalaY)) (mx,my) (200*escalaX) (100*escalaY)
 
 
       ]
