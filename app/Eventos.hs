@@ -1,3 +1,14 @@
+{-|
+Module      : Eventos
+Description : Dado um input de um jogador , realizar uma ação.
+
+
+
+Neste módulo pretendemos receber um input de um jogador e , dependendo da situação atual do mesmo , i.e, onde ele se encontra
+no jogo e qual o tipo do input , efetuar uma dada ação.
+
+--}
+
 module Eventos where
 
 import Graphics.Gloss.Interface.Pure.Game
@@ -30,6 +41,8 @@ estadoVazio = Estado
         []
     }
 
+-- |
+-- -> Uma Minhoca pode jogar se não estiver morta e tiver posição , as outras verificações se necessárias são feitas posteriormente
 podeJogar :: Maybe Minhocas -> (Minhocas,Bool)
 podeJogar Nothing = (Minhoca{posicaoMinhoca= Just (-1,-1),vidaMinhoca=Morta,dinamiteMinhoca=0,bazucaMinhoca=0,
                      jetpackMinhoca=0,escavadoraMinhoca=0,minaMinhoca=0,laserMinhoca=0,pocaoMinhoca=0,nuke=0,
@@ -37,28 +50,61 @@ podeJogar Nothing = (Minhoca{posicaoMinhoca= Just (-1,-1),vidaMinhoca=Morta,dina
 podeJogar (Just minhoca@Minhoca{posicaoMinhoca= pos,vidaMinhoca= vida})
     | pos == Nothing || vida == Morta = (minhoca,False)
     | otherwise = (minhoca,True)
+-- |
+
+-- |
+-- -> Dado uma dirção e uma minhoca altera a direção da mesma
 atualizaDirecaoMinhoca :: Direcao -> Minhocas -> Minhocas
 atualizaDirecaoMinhoca dir m@Minhoca{} = m{direcaoMinhoca=dir}
+-- |
 
+-- |
+-- -> Função que verifica se um Char pertence aos controlos personalizados do jogador
 pertencePersonalizados :: Char -> [([Char],TipoJogada,Bool)] -> (Bool,TipoJogada)
 pertencePersonalizados _ [] = (False,AndarJ)
 pertencePersonalizados w ((l,t,_):t1) | elem w l = (True,t)
                                       | otherwise = pertencePersonalizados w t1
+-- |
+
+
+{- Função que recebe uma tecla pressionada pelo utilizador e ,dado a lista de controlos personalizados atuais , troca a tecla 
+== __Como Funciona:__
+Só é utilizada no Menu Controlos.Quando um utilizador clica num controlo que pode alterar (Ex. Bazuca), irá aparecer na tela do mesmo
+a dizer para inserir uma nova tecla para trocar para a arma bazuca e , também vai ativar um bool na lista de controlos personalizados. 
+O que esta função faz é procurar esse bool e , quando ele for true , trocar a tecla. 
+Há porém dois desafios, quando o utilizador troca para a mesma tecla e quando troca para uma tecla que já esta a ser utilizada . 
+O primeiro é fácil de resolver , apenas verificamos se o novo char pertence à lista e , se pertencer , devolve a mesma lista ,mudando o bool para false. 
+O segundo é mais complicado. A maneira de resolver foi colocar a novaLista (com o char em Upper e Lower) , desativando o bool , e executando uma 
+nova função @trocaComandos@ , com a lista que estava no TipoJogada que queremos trocar , com o char que trocamos , e com a lista inteira de
+controlos personalizados mas retirando este tipo de jogada à lista , pois este trocaComandos é suposto verificar se a pessoa está a trocar 
+de comandos e , portanto , não será necessário manter este na lista pois já foi adicionado à cabeça.
+-}
 trocaTeclas :: Char -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)]
 trocaTeclas _ [] i = i
-trocaTeclas c ((l,j,bool):t) i | bool = if elem c l then (l,j,False):(retira j i)
+trocaTeclas c ((l,j,bool):t) i  | bool = if elem c l then (l,j,False):(retira j i)
                                     else (novaLista,j,False):trocaComandos l c (retira j i)
-                                 | otherwise = trocaTeclas c t i
+                                | otherwise = trocaTeclas c t i
     where novaLista = if isLower c then [toUpper c,c] else [c,toLower c]
           retira :: TipoJogada ->  [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)]
           retira _ [] = []
           retira tipo (h1@(_,tp1,_):t1) | tipo== tp1 = t1
                                         | otherwise = h1:retira tipo t1
+{-Função que pega na lista que estava associada a um tipo de jogada , em um char , em parte da lista de controlos personalizados,
+e devolve parte da lista de controlos alterada , caso o utilizador esteja a trocar de teclas
+==__Como Funciona:__
+Se o utilizador está a trocar de teclas , então temos de verificar se o novo caractér pertence a alguma [Char]
+do triplo da lista de controlos , pois se pertencer então é porque realmente o utilizador está a trocar de teclas e
+temos que , portanto , substituir a [Char] dos controlos com a nossa [Char] (1ºInput). 
+Caso o utilizador não esteja a mudar e o Char não pertencer a nenhuma lista não faz mal pois vai retornar a mesma lista
+que recebemos de início
+-}
 trocaComandos :: [Char] -> Char ->  [([Char],TipoJogada,Bool)] ->[([Char],TipoJogada,Bool)]
 trocaComandos _ _ [] = []
 trocaComandos l c (h@(lChar,j,_):t1) | elem c lChar = (l,j,False):t1
                                      | otherwise = h:trocaComandos l c t1
 
+-- |
+-- -> Função que dado um estado vai colocar minhocas no estado que esta a ser desenhado , ou remover , caso já exista uma minhoca na posição clicada
 colocaMinhoca :: EstadoJogo -> [Minhocas] -> Posicao -> EstadoJogo
 colocaMinhoca e@Estado{minhocasEstado=lMe} l@(m:_) p 
     | null lMe = if ePosicaoEstadoLivre p e then e{minhocasEstado=[m{posicaoMinhoca= Just p}]}
@@ -71,13 +117,20 @@ colocaMinhoca e@Estado{minhocasEstado=lMe} l@(m:_) p
                       else e{minhocasEstado=removeMinhoca p lMe}
         where mi = encontraIndiceLista1 (length lMe) l
 colocaMinhoca e _ _ = e
+-- |
+
+-- |
+-- -> Dado uma posição remove todas as minhocas que estejam nessa posição
 removeMinhoca :: Posicao -> [Minhocas] -> [Minhocas]
 removeMinhoca p
     = filter (\Minhoca{posicaoMinhoca=p1} -> case p1 of 
                     Nothing -> True
                     Just pos -> p/=pos
              )
+-- |
 
+{-| Serve para guardar todos os eventos que o utilizador faça , desde clicar em teclas para trocar de arma , ou clicar 
+em teclas para alterar o tipo de desenho , como também mudar de telas tendo em conta os cliques em botões , etc..|-}
 reageEventos :: Event -> Worms -> Worms
 reageEventos (EventKey (Char '1') Down _ _) w@Worms { tela = tl,selecaoDesenhar= tipo,tipoControlos=TrocarArma} 
     = case tl of
@@ -344,7 +397,8 @@ reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{
                   novaMinhoca = atualizaDirecaoMinhoca dir minhoca
 reageEventos _ e = e
 
-
+-- |
+-- -> Dado um char associa a uma direção , é necessário fazer um "case of" , pois temos o caso lower & upper case , e ambos devem funcionar para movimentar
 calculaDirMovimento :: Char -> Direcao
 calculaDirMovimento u = case u of
                         'w' -> Norte
@@ -363,6 +417,12 @@ calculaDirMovimento u = case u of
                         'Z' -> Sudoeste
                         _ -> Sudeste
 
+
+{-| Função que dado um Char introduzido pelo utilizador , troca a jogada que o jogador está a fazer , caso o
+utilizador esteja em jogo , ou troca a tecla dos controlos personalizados , caso o jogador tenha essa opção ativa. 
+Não há problema executar a trocaTeclas pois se o utilizador não estiver a tentar trocar de tecla então todos os bools serão "false",
+e ,portanto, não irá alterar nada
+-}
 controlosPersonalizados :: Char -> Worms -> Worms
 controlosPersonalizados u w@Worms { tela = tl,jogador=n,
         tipoControlos=Personalizado,teclasAtribuidas=listaTeclas} 
@@ -380,6 +440,18 @@ controlosPersonalizados u w@Worms { tela = tl,jogador=n,
               (pertenceControlosPersonalizados,trocaArma) = pertencePersonalizados u listaTeclas
 controlosPersonalizados _ w = w
 
+
+{-| Função que dado uma posição de clique , a resolução do utilizador e a dimensão do mapa , calcula a posição
+em que o utilizador clicou recorrendo à recursividade e à função "dentroDoBotao" , que verifica se o clique 
+está dentro de um retângulo de dimensões definidas. 
+== __Como Funciona:__ 
+Pegamos na posição inicial do mapa (0,0) e na posição que corresponderia a essa mesma (inY,inX) e vamos
+incrementando a distX a inX e distY a inY , que seriam a distância de uma quadricula a outra do mapa em termos 
+horizontais e verticais , respectivamente, e incrementamos também o "j" e "i" que seriam os nossos contadores em termos de 
+posição de mapa e , quando a nossa posição (inX,0) estiver dentro do retângulo (cX,0) então obteremos o 
+número de colunas correspondente à posição de clique , e algo análogo acontece para o número de linhas, 
+de modo a que no final obtemos a posição de clique transformada de posição em termos de resolução para 
+posição no mapa.-}
 calculaPosicaoClique :: (Float,Float) -> (Int,Int) -> Dimensao -> Posicao
 calculaPosicaoClique (cX,cY) (x,y) (l,c) 
     = let calculaPosX :: Float -> Int -> Int
@@ -395,6 +467,12 @@ calculaPosicaoClique (cX,cY) (x,y) (l,c)
         inY = resY/2
         distX = (resX-margemHUD x)/ fromIntegral c
         distY = resY / fromIntegral l
+{-|Função que trata de adicionar minhocas num estado. 
+    Recebe um índice de mapa escolhido , uma lista de estadosJogo , a lista de minhocas com munições aleatórias
+e posição ainda não definida , e o número de minhocas selecionado pelo utilizador , 
+e retorna o estado que o utilizador escolheu com posições pré definidas pelos criadores(nós) para cada mapa,
+ou faz a função auxiliar @estadoPersonalizado@ , caso o mapa selecionado seja um mapa Personalizado
+(pois o utilizador é que define as posições das minhocas nesse caso)-}
 calculaEstadoJogo :: NumMapa -> [EstadoJogo] -> [Minhocas] -> Int -> EstadoJogo
 calculaEstadoJogo m e u n 
     | m>5 = let estado = encontraIndiceLista1 m e
@@ -408,22 +486,39 @@ calculaEstadoJogo m e u n
                             _ -> [(10,13),(13,27),(8,2),(9,24),(7,19)]
                   in adicionaMinhocas l (encontraIndiceLista1 m e) u n
 
+
+-- |
+-- -> Função que até o int recebido ser 0 , dado uma lista de posições vai pegando numa lista de minhocas e trocando a posição delas pela cabeça da lista de posições e , no final , entrega esse novo estado
+-- -> Basicamente pega no número de minhocas selecionadas , num mapa selecionado e coloca as minhocas no Estado
 adicionaMinhocas :: [Posicao] -> EstadoJogo -> [Minhocas] -> Int -> EstadoJogo
 adicionaMinhocas _ e _ 0 = e
 adicionaMinhocas (h:t) e@Estado{minhocasEstado=l} (m:t1) n 
     = adicionaMinhocas t (e{minhocasEstado= l ++ [m{posicaoMinhoca=Just h}]})t1 (n-1)
 adicionaMinhocas _ e _ _ = e
 
+-- | 
+-- > Quando o utilizador escolhe um mapa personalizado então vamos pegar na lista de minhocas de munição aleatórias e apenas alterar as posições delas para serem iguais às do mapa selecionado e coloca-las no estado
 estadoPersonalizado :: [Minhocas] -> [Minhocas] -> [Minhocas]
 estadoPersonalizado (Minhoca{posicaoMinhoca=x}:t) (m:t1)
     = m{posicaoMinhoca=x}:estadoPersonalizado t t1
 estadoPersonalizado _ _ = []
+-- |
 
+
+-- |
+-- -> Dado um tipo Jogada altera na lista de controlos esse triplo com esse tipo de jogada para true 
+-- -> Esta é a função que dado um clique do utilizador numa posição para trocar de controlos personalizados ativa o bool
 mudarControlo :: TipoJogada -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)]
 mudarControlo _ [] = []
 mudarControlo t ((lChar,tipo,bool):t1) | t==tipo = ((lChar,tipo,True):t1)
                                        | otherwise = (lChar,tipo,bool):mudarControlo t t1
-        
+-- |
+
+{-Função que coloca uma minhoca no Mapa Personalizado caso o utilizador tenha clicado dentro do mapa. 
+Caso o estado personalizado do utilizador ja tiver 5 minhocas , então ele não pode inserir mais e , portanto
+, o estado mantem se igual.
+Caso contrário ,calcula a posição em que o utilizador clicou para inserir a minhoca utilizando a função 
+@calculaPosicaoClique@ e , com essa posição , executa a @colocaMinhoca@ -}
 minhocasPersonalizado :: (Float,Float) -> Worms -> Worms
 minhocasPersonalizado (mx,my) ws@(Worms {resolucao = InWindow _ (x,y) _,
     estadoWorms=estado@Estado{mapaEstado=m,minhocasEstado=lMe},selecaoDesenhar= tipo,minhocasJogo = l}) 
