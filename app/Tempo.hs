@@ -37,7 +37,7 @@ avancaBot w@Worms {jogador = 0,estadoWorms=Estado{minhocasEstado=lMe}}
     | otherwise = aplicaAvanca w
 avancaBot w@Worms{estadoWorms = estado@Estado{minhocasEstado=lMe},jogador = n ,turno=tur,gifMinhoca=gif,
     minhocaJ = mi,nukeUsada=(nDetonada,detonador)}
-        | not(estaViva (encontraIndiceLista1 0 lMe )) || (not(temMunicaoMinhocas lMe))= w{tela=FimJogo}
+        | not(estaViva (encontraIndiceLista1 0 lMe )) || not(temMunicaoMinhocas lMe)= w{tela=FimJogo}
         | vidaMinhoca mi == Morta = 
             w{estadoWorms = avancaEstado estado,jogador = novoJogador,turno=2, jogadasNoTurno = [],
                 gifMinhoca=0,supplyDrop= novaPos,randomN = novaChave,
@@ -119,7 +119,8 @@ atualizaEstado w@Worms{estadoWorms=estado@Estado{mapaEstado=m,objetosEstado=o,mi
                         juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 
                                                         Right danos' -> danos'
                                                         _-> []) o)
-                    danosDisparo = if null l || not(minhocaTemDisparo (pegaArma jogada) n o) then [] 
+                    danosDisparo = if null l || not(minhocaTemDisparo (pegaArma jogada) n o) 
+                            || not(estaViva (encontraIndiceLista1 n lMe)) then [] 
                         else let estadoDanos=efetuaJogada n jogada estado{objetosEstado=[]}
                              in juntaListaDanos (map (\c -> funcaoDevolveDanosFinaisC (Left c) estadoDanos 0) 
                                                 (objetosEstado estadoDanos)
