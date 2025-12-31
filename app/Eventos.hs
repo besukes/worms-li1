@@ -129,6 +129,12 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
     | otherwise = ws
  where escalaX = fromIntegral x /1920
        escalaY = fromIntegral y /1080
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = Tteams , resolucao = InWindow _ (x,y) _ })
+    | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) 160 132 
+        = ws { tela = MenuJogo }
+    | otherwise = ws
+ where escalaX = fromIntegral x /1920
+       escalaY = fromIntegral y /1080
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = FimJogo , resolucao = InWindow _ (x,y) _ ,
     modojogo=modo,pontosEquipa=l,mapaDesbloqueado=m,mapaSelecionado=u})
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) 160 132 

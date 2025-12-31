@@ -81,7 +81,8 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _,
                                       " | Jetpack: " ++ show jetpack
                                 , translate (-posX-(200*escalaX)) (-(350*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
                                     $ "Escavadora: " ++ show escavadora ++
-                                      " | Pocao de Vida: " ++ show pocao ] 
+                                      " | Pocao de Vida: " ++ show pocao ,
+                                      botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 l)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)] 
                    else Pictures [translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
                                   $ "Esta a desenhar com: "++ case desenho of 
                                                               Minhocas -> "Minhocas"
@@ -410,7 +411,17 @@ desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindo
 desenhaMenuJogo _ = Blank
 
 desenhaMinhocasFonte :: Worms -> Int -> Picture
-desenhaMinhocasFonte w@(Worms { imagens = imgs, resolucao = InWindow _ (x,y) _ , numeroMinhocas = k}) numero 
+desenhaMinhocasFonte w@(Worms { imagens = imgs, resolucao = InWindow _ (x,y) _ , numeroMinhocas = k, modojogo = modo}) numero 
+
+    | (modo == Teams && numero == 2) = Pictures [rectitulo (encontraIndiceLista1 (124+numero) imgs ) (500, 410-(fromIntegral numero * 80)) (floatX, floatY),
+                                                     rectitulo(encontraIndiceLista1 (25+numero) imgs) (250,410-(fromIntegral numero *80)) (floatX,floatY),
+                                                     translate (500*scaleX) ((370-(fromIntegral numero * 80))*scaleY)$ color white $ Line [(-(300*scaleX),0),(300*scaleX,0)]
+                                                    , desenhaMinhocasFonte w (numero +1 )]
+    | (modo == Teams && numero == 3) = Pictures [rectitulo (encontraIndiceLista1 (124+numero) imgs ) (500, 410-(fromIntegral numero * 80)) (floatX, floatY),
+                                                     rectitulo(encontraIndiceLista1 (25+numero) imgs) (250,410-(fromIntegral numero *80)) (floatX,floatY),
+                                                     translate (500*scaleX) ((370-(fromIntegral numero * 80))*scaleY)$ color white $ Line [(-(300*scaleX),0),(300*scaleX,0)]
+                                                    , desenhaMinhocasFonte w (numero +1 )]                
+                         
     | numero == k = Pictures[]
     | numero < k = Pictures [rectitulo (encontraIndiceLista1 (107+numero) imgs ) (500, 410-(fromIntegral numero * 80)) (floatX, floatY),
      rectitulo(encontraIndiceLista1 (27+numero) imgs) (250,410-(fromIntegral numero *80)) (floatX,floatY), 
@@ -643,7 +654,7 @@ desenhaMenuCreditos _ = Blank
 
 desenhaFimJogo :: Worms -> Picture
 desenhaFimJogo Worms{pontosEquipa=l,resolucao= InWindow _ (x,y) _,modojogo=modo,nukeUsada=(b,j),
-    numeroMinhocas=m}
+    numeroMinhocas=m, imagens = imgs, posrato = (mx,my)}
     | b = if modo==PvE then
             if j /=0 then 
                 Pictures[translate(-500*scaleX) (50*scaleY) $ scale 0.2 0.2 $ color white
@@ -651,19 +662,22 @@ desenhaFimJogo Worms{pontosEquipa=l,resolucao= InWindow _ (x,y) _,modojogo=modo,
                     translate(-200*scaleX) (20*scaleY) $ scale 0.2 0.2 $ color white
                     $ Text "foi mais forte e pervaleceu,",
                     translate(-200*scaleX) (20*scaleY) $ scale 0.2 0.2 $ color red
-                    $ Text "DERROTA"]
+                    $ Text "DERROTA",
+                    botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
             else Pictures[translate(-200*scaleX) (50*scaleY) $ scale 0.2 0.2 $ color white
                     $ Text "Voce ganhou ,mas a que custo???",
                     translate(-50*scaleX) (20*scaleY) $ scale 0.2 0.2 $ color white
                     $ Text "nem sempre o fim justifica os meios...",
                     translate(-150*scaleX) (scaleY) $ scale 0.2 0.2 $ color red
-                    $ Text "VITORIA"]
+                    $ Text "VITORIA"
+                    ,botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
           else Pictures[translate(-200*scaleX) (50*scaleY) $ scale 0.2 0.2 $ color white
                     $ Text "Uma nuke foi detonada,todos perderam.",
                     translate(-50*scaleX) (20*scaleY) $ scale 0.2 0.2 $ color white
                     $ Text "ninguem vence numa guerra nuclear...",
                     translate(-150*scaleX) (scaleY) $ scale 0.2 0.2 $ color red
-                    $ Text "EMPATE"]
+                    $ Text "EMPATE",
+                    botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
     | otherwise = 
         if m<=1 then 
             Pictures[translate(-(140*scaleX)) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
@@ -671,7 +685,8 @@ desenhaFimJogo Worms{pontosEquipa=l,resolucao= InWindow _ (x,y) _,modojogo=modo,
                         translate(-(360*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
                             $ Text "para a proxima vez coloca minhocas no mapa",
                         translate(-(160*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleY) $ color red
-                            $ Text "Derrota????"]
+                            $ Text "Derrota????",
+                            botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
         else
         case modo of
             PvE -> if vencedorJogo l 0 0 == 0 then 
@@ -680,35 +695,42 @@ desenhaFimJogo Worms{pontosEquipa=l,resolucao= InWindow _ (x,y) _,modojogo=modo,
                         translate(-(290*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
                             $ Text "e desbloqueaste um novo MAPA",
                         translate(-(150*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleX) $ color green
-                            $ Text "VITORIA"]
+                            $ Text "VITORIA",
+                            botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
                     else Pictures[translate(-(360*scaleX)) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
                             $ Text "A inteligencia artificial foi superior,",
                         translate(-(290*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
                             $ Text "foste derrotado por uma maquina...",
                         translate(-(150*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleX) $ color red
-                                $ Text "DERROTA"]
+                                $ Text "DERROTA",
+                                botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
             Teams -> if m /=4 then
                         Pictures[translate(-(140*scaleX)) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
                                 $ Text "Nao houve jogo,para jogares em equipa",
                         translate(-(360*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
                             $ Text "coloca 4 minhocas no mapa",
                         translate(-(160*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleY) $ color red
-                            $ Text "Derrota????"]
+                            $ Text "Derrota????",
+                            botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
                 --------------------------------------------------------
                      else Pictures[translate(-200*scaleX) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
                             $ Text $ "A equipa 1 obteve uma pontuacao de " ++ (show(encontraIndiceLista1 0 l)),
                     translate(-50*scaleX) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
                             $ Text $ "A equipa 2 obteve uma pontuacao de " ++ (show(encontraIndiceLista1 1 l)),
                     translate(-150*scaleX) (scaleY) $ scale (0.4*scaleX) (0.4*scaleY) $ color green
-                                $ Text $ "Parabens à equipa " ++ show(vencedorJogo l 0 0 +1) ++ " pela vitoria."]
+                                $ Text $ "Parabens à equipa " ++ show(vencedorJogo l 0 0 +1) ++ " pela vitoria.",
+                                botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
                 ------------------------------------------------------------
             _ -> Pictures[desenhaJogadores 1 m l (280*scaleY) (scaleX,scaleY),
                         translate (-(390*scaleX)) (-(100*scaleY)) $ scale 0.3 0.3 $ color yellow
-                            $ Text $ "Parabens ao jogador " ++ show(vencedorJogo l 0 0 +1) ++ " pela vitoria."]
+                            $ Text $ "Parabens ao jogador " ++ show(vencedorJogo l 0 0 +1) ++ " pela vitoria.",
+                            botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
         where scaleX = resX/1280
               scaleY = resY/720
               resX=fromIntegral x
               resY = fromIntegral y
+              escalaX = resX/1920
+              escalaY = resY/1080
 desenhaFimJogo _ = Blank
 
 desenhaJogadores :: Int -> Int -> [Pontos] -> Float -> (Float,Float) -> Picture
