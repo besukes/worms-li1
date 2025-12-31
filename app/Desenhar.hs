@@ -760,7 +760,7 @@ desenhaJogadores _ _ [] _ _ = Blank
 desenhaJogadores n m (h:t) f (scaleX,scaleY) 
     | n>m = Blank
     | otherwise 
-        = Pictures[translate (-(560*scaleX)) (f*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
+        = Pictures[translate (-(560*scaleX)) f $ scale (0.2*scaleX) (0.2*scaleY) $ color white
             $ Text $ "O jogador " ++ show n ++  " obteve uma pontuacao de: " ++ show h
                     ++ " Pontos",
                 desenhaJogadores (n+1) m t (f-50*scaleY) (scaleX,scaleY)]
