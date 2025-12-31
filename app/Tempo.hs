@@ -37,7 +37,7 @@ avancaBot w@Worms {jogador = 0,estadoWorms=Estado{minhocasEstado=lMe}}
     | otherwise = aplicaAvanca w
 avancaBot w@Worms{estadoWorms = estado@Estado{minhocasEstado=lMe},jogador = n ,turno=tur,gifMinhoca=gif,
     minhocaJ = mi,nukeUsada=(nDetonada,detonador)}
-        | not(existemMinhocasVivas lMe) || (not(temMunicaoMinhocas lMe))= w{tela=FimJogo}
+        | not(estaViva (encontraIndiceLista1 0 lMe )) || (not(temMunicaoMinhocas lMe))= w{tela=FimJogo}
         | vidaMinhoca mi == Morta = 
             w{estadoWorms = avancaEstado estado,jogador = novoJogador,turno=2, jogadasNoTurno = [],
                 gifMinhoca=0,supplyDrop= novaPos,randomN = novaChave,
