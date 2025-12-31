@@ -35,12 +35,15 @@ avancaBot :: Worms -> Worms
 avancaBot w@Worms {jogador = 0,pontosEquipa=u,estadoWorms=Estado{minhocasEstado=lMe}} 
     | not $ estaViva $ encontraIndiceLista1 0 lMe = 
         if existemMinhocasVivas (removeDaLista lMe 0) then 
-            w{tela=FimJogo,pontosEquipa=atualizaIndiceLista 0 (-1000) u}
+            w{tela=FimJogo,pontosEquipa= atualizaIndiceLista 0 (-1000) u}
         else w{tela=FimJogo}
     | otherwise = aplicaAvanca w
 avancaBot w@Worms{estadoWorms = estado@Estado{minhocasEstado=lMe},jogador = n ,turno=tur,gifMinhoca=gif,
-    minhocaJ = mi,nukeUsada=(nDetonada,detonador)}
-        | not(estaViva (encontraIndiceLista1 0 lMe )) || not(temMunicaoMinhocas lMe)= w{tela=FimJogo}
+    minhocaJ = mi,nukeUsada=(nDetonada,detonador),pontosEquipa=u}
+        | not(estaViva (encontraIndiceLista1 0 lMe )) || not(temMunicaoMinhocas lMe)
+            = if existemMinhocasVivas (removeDaLista lMe 0) then 
+                w{tela=FimJogo,pontosEquipa= atualizaIndiceLista 0 (-1000) u}
+            else w{tela=FimJogo}
         | vidaMinhoca mi == Morta = 
             w{estadoWorms = avancaEstado estado,jogador = novoJogador,turno=2, jogadasNoTurno = [],
                 gifMinhoca=0,supplyDrop= novaPos,randomN = novaChave,
