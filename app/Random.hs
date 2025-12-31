@@ -4,6 +4,9 @@ import Labs2025_1
 type Random a = a
 type Limite = Int
 
+-- Modulo não utilizado mas seria para questões de gerar números aleatoriamente
+
+
 randomPosGen :: [Posicao] -> Int -> Posicao
 randomPosGen l n = encontraIndiceLista1 n l
 
