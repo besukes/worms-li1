@@ -744,7 +744,7 @@ desenhaFimJogo Worms{pontosEquipa=l,resolucao= InWindow _ (x,y) _,modojogo=modo,
                                 botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
                 ------------------------------------------------------------
             _ -> Pictures[desenhaJogadores 1 m l (280*scaleY) (scaleX,scaleY),
-                        translate (-(390*scaleX)) (-(100*scaleY)) $ scale 0.3 0.3 $ color yellow
+                translate (-(390*scaleX)) (-(100*scaleY)) $ scale (0.3*scaleX) (0.3*scaleY) $ color yellow
                             $ Text $ "Parabens ao jogador " ++ show(vencedorJogo l 0 0 +1) ++ " pela vitoria.",
                             botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
         where scaleX = resX/1280
