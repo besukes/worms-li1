@@ -12,22 +12,29 @@ import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
 import Tarefa3Nova(Danos)
 import Tempo(vencedorJogo)
 
-
-
+-- | margemHUD | 
+--
+-- -> É um número que é usado na largura do HUD dentro do Jogo 
 margemHUD :: Int -> Float
 margemHUD resX = 300*scaleX -- base 1280x720
     where scaleX = fromIntegral resX/1280 
-{-desenha as linhas do mapa -}
+-- | linhas' |
+--
+-- -> Função usada na criação de linhas horizontais , usada para desenhar o mapa
 linhas' :: Int -> Picture
 linhas' x = Color black $ Line [(-((fromIntegral x - margemHUD x)/2), 0), 
                                 ((fromIntegral x - margemHUD x)/2, 0)]
-{-desenha as colunas do mapa -}
+-- | colunas' |
+--
+-- -> Função usada na criação de linhas verticais , usadas para desenhar o mapa
 colunas' :: Int -> Picture
 colunas' y =  Color black $ Line [(0, fromIntegral y / 2), (0, -(fromIntegral y / 2))]
 
 
 
-
+-- | desenha |
+-- 
+-- -> Função que controla a imagem que aparece no ecrâ dependendo da tela onde o utilizador se situa
 desenha :: Worms -> Picture
 desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
     MenuInicial -> desenhaMenuInicial ws
@@ -36,7 +43,9 @@ desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
     MenuCreditos -> desenhaMenuCreditos ws
     FimJogo -> desenhaFimJogo ws
     _ -> desenhaJogo ws
-
+-- | desenhaJogo |
+--
+-- _> Função que desenha o Ecrâ do Jogo base para os 'EstadoTela's : 'PVP' , 'Bots' e 'Tteams'
 desenhaJogo :: Worms -> Picture
 desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _, 
                objetosEstado = _}, tela = te, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n,
@@ -130,7 +139,9 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _,
           escalaY = fromIntegral y / 1080
 desenhaJogo _ = Blank
 
-
+-- | desenhaEstado | 
+--
+-- -> Função que desenha o mapa com recurso á 'desenhaEstado'' , 'desenhaLinhas' e 'desenhaColunas' , fazendo o mapa com as respectivas bordas e espaços entre 'Terrenos'
 desenhaEstado :: (Int,Int) -> (Float,Float) -> Worms -> (Float,Float) -> Picture
 desenhaEstado (resX,resY) (posX,posY) w@Worms{estadoWorms= Estado{mapaEstado=mapa}} (distY,distX)
     = Pictures [desenhaEstado' w (distY,distX) (linhas,colunas),
@@ -138,14 +149,22 @@ desenhaEstado (resX,resY) (posX,posY) w@Worms{estadoWorms= Estado{mapaEstado=map
                 desenhaColunas resY posX [0..fromIntegral (colunas+1)] distX
                ]
         where (linhas,colunas) = dimensaoMatriz mapa
+-- | desenhaLinhas |
+--
+-- -> Função que usa 'linhas'' de forma recursiva para criar as várias linhas que definem o mapa do Jogo.
 desenhaLinhas :: Int -> Float -> [Float] -> Float  -> Picture
 desenhaLinhas x posInicial l dist
     = Pictures (map (\h -> translate 0 (posInicial + (h*dist)) (linhas' x)) l ) 
+-- | desenhaColunas |
+--
+-- -> Função que usa 'colunas'' da mesma forma que 'desenhaLinhas' de forma a definir as colunas do mapa do Jogo
 desenhaColunas :: Int-> Float -> [Float] -> Float  -> Picture
 desenhaColunas y posInicial l dist
     = Pictures (map (\h -> translate (posInicial + (h*dist)) 0 (colunas' y)) l ) 
 
-
+-- | desenhaEstado' | 
+--
+-- -> Função que usa 'desenhaMapa' , 'desenhaMinhocas' e 'desenhaObjetos'  de forma a desenhar todos os 'Terrenos' , 'Minhocas' e 'Objetos' que existem no mapa do Jogo
 desenhaEstado' :: Worms -> (Float,Float) -> Dimensao -> Picture
 desenhaEstado' w@Worms{estadoWorms= Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa},
                 listaDanos=l1,imagens=l} dist dime
@@ -153,12 +172,21 @@ desenhaEstado' w@Worms{estadoWorms= Estado{minhocasEstado=lMe,objetosEstado=lOb,
                 desenhaMinhocas lMe 0 dist dime w, 
                 desenhaObjetos lOb dist dime l
                ]
-
+-- | nukePertence |
+-- 
+-- -> Função que verifica se :
+-- == __1__:
+--O jogador está com a arma 'nuke' na mão
+--
+-- ==__2__:
+--A 'nuke' existente no mapa , é de algum jogador , se sim , então desenha o jogador com um sprite diferente
 nukePertence :: [Objetos] -> Int -> Int -> Bool
 nukePertence [] i n = i==n
 nukePertence (Disparo{tipoDisparo=Nuke,donoDisparo=n}:t) i k = i==n || nukePertence t i k
 nukePertence (_:t) i k = nukePertence t i k
-
+-- | encontraImagemMinhoca |
+--
+-- -> Função que verifica a 'Direcao', arma e 'Minhocas' , e retorna a imagem dessa mesma 'Minhocas' tendo em conta a arma e a 'Direcao' , criando a ilusão de uma minhoca a olhar para alguma direção
 encontraImagemMinhoca :: Posicao -> Direcao -> Worms -> Int -> Picture
 encontraImagemMinhoca pos dir Worms{estadoWorms=estado@Estado{objetosEstado=ob},gifMinhoca=gif,jogador=jogador
     ,imagens=l,tipoJogada=tipo,jogadasNoTurno=lj,tela=tl} i
@@ -210,9 +238,15 @@ encontraImagemMinhoca pos dir Worms{estadoWorms=estado@Estado{objetosEstado=ob},
               inc = case tl of
                         Tteams -> mod i 2
                         _ -> i
+-- | rotacaoBazuca |
+-- 
+-- -> Função criada para inverter a imagem da bazuca caso esteja a olhar para as direções contrárias ás 'Nordeste' , 'Sudeste' e 'Este'
 rotacaoBazuca :: Bool -> Float
 rotacaoBazuca bool | bool = 0
                    | otherwise= -180
+-- | rotacaoImagem | 
+--
+-- -> Função criada para rodar a imagem dependendo da 'Direcao' do 'Disparo' da 'Minhocas'
 rotacaoImagem :: Direcao -> Bool -> Float
 rotacaoImagem d b = case d of
                     Este -> 0
@@ -224,7 +258,9 @@ rotacaoImagem d b = case d of
                     Sudeste -> 45
                     Sudoeste -> -45
 
-
+-- | desenhaMinhocas |
+--
+-- -> Função responsável por desenhar ,as diferentes 'Minhocas' que existem num estado , no mapa do Jogo
 desenhaMinhocas :: [Minhocas] -> Int -> (Float,Float) -> Dimensao -> Worms -> Picture
 desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Viva _,direcaoMinhoca=dir}:t) 
     n distancias dimensao w
@@ -238,7 +274,9 @@ desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Morta}:t) n distan
 desenhaMinhocas (Minhoca{posicaoMinhoca=Nothing}:t) n dis d w
     = desenhaMinhocas t (n+1) dis d w
 desenhaMinhocas _ _ _ _  _ = Blank
-
+-- | calculaRotacao |
+-- 
+-- -> Função criada com o intuito de prever a rotação em graus dos diferentes tipos de 'Direcao' que uma 'Minhocas' ou 'Disparo' podem ter.
 calculaRotacao :: Direcao -> Float
 calculaRotacao Oeste = -180 --(-180)
 calculaRotacao Norte = -90 --(-90)
@@ -248,6 +286,9 @@ calculaRotacao Nordeste = -45 --(-45)
 calculaRotacao Sudeste = -315 --(-315)
 calculaRotacao Noroeste = -135 --(-135)
 calculaRotacao Sudoeste = -225 --(-225)
+-- | calculaRotacaoDinamite |
+--
+-- -> Função designada para prever a rotação em graus de um 'Disparo' de 'Dinamite'
 calculaRotacaoDinamite :: Direcao -> Float
 calculaRotacaoDinamite Oeste = -90 --(-180)
 calculaRotacaoDinamite Norte = 0 --(-90)
@@ -257,7 +298,9 @@ calculaRotacaoDinamite Nordeste = 45 --(-45)
 calculaRotacaoDinamite Sudeste = 135 --(-315)
 calculaRotacaoDinamite Noroeste = -45 --(-135)
 calculaRotacaoDinamite Sudoeste = -135 --(-225)
-
+-- | desenhaObjetos |
+-- 
+-- -> Função criada para desenhar no mapa do Jogo , os diferentes 'Objetos' de um estado existente
 desenhaObjetos :: [Objetos] -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaObjetos (Barril{posicaoBarril=pos}:t) dist dime l = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 9 l),desenhaObjetos t dist dime l]
 desenhaObjetos (Disparo{posicaoDisparo = pos , tipoDisparo = Mina,tempoDisparo=u}:t) dist@(dy,dx) dime@(i,j) l 
@@ -302,14 +345,18 @@ desenhaObjetos (Disparo{posicaoDisparo = pos , direcaoDisparo = dir , tipoDispar
 desenhaObjetos (Drop{posicaoDrop=pos}:t) dist dime l 
     = Pictures [desenhaPosicao pos dist dime (encontraIndiceLista1 66 l),desenhaObjetos t dist dime l]
 desenhaObjetos _ _ _ _ = Blank
-
+-- | desenhaMapa |
+-- 
+-- -> Função criada com o intuito de desenhar todos os 'Terrenos' de um estado existente no mapa do Jogo , usando como recurso a função 'desenhaTerrenos'
 desenhaMapa :: MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
 desenhaMapa m dis dime l l1 = Pictures [desenhaTerrenos Ar m dis dime l l1, 
             desenhaTerrenos Agua m dis dime l l1,desenhaTerrenos Pedra m dis dime l l1, 
             desenhaTerrenos Terra m dis dime l l1,desenhaTerrenos Explosao m dis dime l l1,
             desenhaTerrenos Lava m dis dime l l1,desenhaTerrenos Musgo m dis dime l l1,
             desenhaTerrenos Neve m dis dime l l1]
-
+-- | desenhaTerrenos| 
+--
+-- -> Função criada para desenhar um tipo de 'Terrenos' de um estado existente , no mapa do Jogo , usando como recurso (somente na 'Terra') a função 'desenhaTerras' e a 'desenhaPosicao'
 desenhaTerrenos :: Terrenos -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Danos -> Picture
 desenhaTerrenos terreno mapa dist@(dy,dx) dime@(i,j) l lDanos
     = case terreno of
@@ -333,15 +380,22 @@ desenhaTerrenos terreno mapa dist@(dy,dx) dime@(i,j) l lDanos
                 Neve-> 117
                 _ -> 0
 
-
+-- | desenhaTerras |
+-- 
+-- -> Função responsável por desenhar os 'Terrenos' do tipo 'Terra' e fazer a ilusão de relva nos 'Terrenos' onde por cima exista 'Ar' , usando como recurso a 'desehaPosicao'
 desenhaTerras :: Posicao -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaTerras (x,y) m dist dime l | ePosicaoValida (x-1,y) dime && encontraPosicaoMatriz1 (x-1,y) m == Ar 
                                         = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 1 l)
                                   | otherwise
                                         = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 0 l)
+-- | desenhaAguas |
+-- 
+-- -> Função responsável por desenhar os 'Terrenos' do tipo 'Agua',  usando como recurso a 'desenhaPosicao'
 desenhaAguas :: Posicao -> MapaJogo -> (Float,Float) -> Dimensao -> [Picture] -> Picture
 desenhaAguas (x,y) _ dist dime l = desenhaPosicao (x,y) dist dime (encontraIndiceLista1 2 l)
-
+-- | desenhaPosicao |
+-- 
+-- -> Função responsável por desenhar as quadriculas que fazem um mapa , dependendo da dimensão do mapa e da resolução do utilizador
 desenhaPosicao :: Posicao -> (Float,Float) -> Dimensao -> Picture -> Picture
 desenhaPosicao (p1,p2) (dLinhas,dColunas) (l,c) imagem
     | p1>l || p2>c || p1<0 || p2<0 = Blank
@@ -353,7 +407,9 @@ desenhaPosicao (p1,p2) (dLinhas,dColunas) (l,c) imagem
               difX = p2 - div c 2
               difY = div l 2 - p1
 
-
+-- | desenhaHUD | 
+--
+-- -> Função que desenha o HUD base do jogo , somente o retângulo azul, tendo em conta as dimensões do ecrã do utilizador
 desenhaHUD :: Int -> Float -> Picture
 desenhaHUD larguraTotal alturaTotal = 
     let
@@ -364,7 +420,21 @@ desenhaHUD larguraTotal alturaTotal =
     in
         translate posicaoCentroX 0 hudBackground
             where margemDireita = margemHUD larguraTotal
-
+-- | desenhaMenuInicial |
+--
+-- -> Função que desenha o primeira ecrâ que o utilizador ve ao entrar no Jogo 
+-- 
+-- /__AQUI ENCONTRA OS BOTÕES PARA__/
+--
+-- Aumentar e Diminuir o volume do fundo
+--
+-- Sair do Jogo
+--
+-- Entrar no 'MenuJogo'
+--
+-- Entrar no 'MenuCreditos'
+--
+-- Entrar no 'MenuControlos'
 desenhaMenuInicial :: Worms -> Picture
 desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _, volume = vol}) =
     Pictures 
@@ -390,7 +460,18 @@ desenhaMenuInicial (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWind
 desenhaMenuInicial _ = Blank
 
 
--- isto desenha TUDO do menu --
+-- | desenhaMenuJogo |
+-- 
+-- -> Função que desenha os botões de: 
+--
+-- Trocar de mapa
+-- 
+-- Trocar de Modo de Jogo
+--
+-- Aumentar ou Diminuir o Número de 'Minhocas'
+--
+-- Start e Voltar para o 'MenuInicial'
+
 desenhaMenuJogo :: Worms -> Picture
 desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _ , modojogo = n, mapaSelecionado = k,
     estadosJogo=l}) =
@@ -430,7 +511,20 @@ desenhaMenuJogo w@(Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindo
           escalaX = floatX / 1920
           escalaY = floatY / 1080
 desenhaMenuJogo _ = Blank
-
+-- |desenhaMinhocasFonte |
+-- 
+-- -> Função auxiliar á 'desenhaMenuJogo' 
+-- 
+-- Desenhar as Fontes para as Minhocas do 'MenuJogo' , e as respetivas imagems para identificar as minhocas
+-- 
+-- == __Caso 'Teams'__: 
+-- Desenha /OBRIGATÓRIAMENTE/ quatro 'Minhocas' , duas com vermelho e duas com azul , para identificar as equipas
+--
+-- == __Caso 'PvP'__:
+-- Desenha /no Mínimo/ uma 'Minhocas e /no Máximo/ cinco 'Minhocas' 
+--
+-- == __Caso 'PvE'__: 
+-- Desenha /no Mínimo/ duas 'Minhocas' e /no Máximo/ cinco 'Minhocas'
 desenhaMinhocasFonte :: Worms -> Int -> Picture
 desenhaMinhocasFonte w@(Worms { imagens = imgs, resolucao = InWindow _ (x,y) _ , numeroMinhocas = k, modojogo = modo}) numero 
 
@@ -455,7 +549,14 @@ desenhaMinhocasFonte w@(Worms { imagens = imgs, resolucao = InWindow _ (x,y) _ ,
        scaleX = floatX/1920
        scaleY = floatY/1080
 desenhaMinhocasFonte _ _ = error ""
-
+-- | desenhaMapaMenuJogo |
+--
+-- -> Função que cria uma "imagem" de um mapa para demonstrar ao jogador como é antes de entrar no jogo
+--
+-- ==__Caso Mapa Existente__:
+-- Demonstra o mapa como ele é 
+-- ==__Caso Mapa Personalizado__:
+-- Mostra um botão que permite criar o seu pŕoprio mapa , com as suas minhocas , é possivel alterar este mapa depois da sua criação
 desenhaMapaMenuJogo :: Worms -> [EstadoJogo] -> Picture
 desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxMapa,imagens=im,
     resolucao = InWindow _ (x,y) _} lEstados
@@ -491,7 +592,15 @@ desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxM
       in translate (-(200*scaleX)) (160*scaleY) $ scale 0.5 0.30 $ 
         Pictures[mapaDesenhado , bloqueado, le, lh, ld, lc] -- fazer desbloqueado
 desenhaMapaMenuJogo _ _ = Blank
-
+-- | desenhaMenuControlos |
+-- 
+-- -> Função responsável por mostrar os controlos do jogador 
+--
+-- ==__Caso 'Personalizado'__:
+-- Aparecem botões onde o jogador pode trocar as teclas onde interage com as armas existentes
+-- 
+-- ==__Caso 'TrocarArma'__:
+-- Só aparecem os textos normais que permitem o utilizador saber quais são os comandos para jogar
 desenhaMenuControlos :: Worms -> Picture
 desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _,
     tipoControlos=tipo,teclasAtribuidas=l}) =
@@ -580,7 +689,9 @@ desenhaMenuControlos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWi
             $ rectangleWire (600*escalaX) (100*escalaY),
                     color white $ line [(-(450*escalaX),200*escalaY),(-(450*escalaX),100*escalaY)]]
 desenhaMenuControlos _ = Blank
-
+-- | estaMudarTeclas |
+--
+-- -> Função responsável por verificar se o jogador quer trocar alguma tecla que interage com as armas
 estaMudarTeclas :: [([Char],TipoJogada,Bool)] -> [Picture] -> (Picture,Bool)
 estaMudarTeclas [] _= (Blank,False)
 estaMudarTeclas ((_,tipo,bool):t) i | bool = (encontraIndiceLista1 n i,True)
@@ -595,7 +706,9 @@ estaMudarTeclas ((_,tipo,bool):t) i | bool = (encontraIndiceLista1 n i,True)
                     EscavadoraJ -> 96
                     PocaoCura -> 99
                     _ -> 114
-
+-- | desenhaControlosPersonalizados|
+--
+-- -> Função que desenha os botões e textos quando o 'TipoControlo' é 'Personalizado'
 desenhaControlosPersonalizados :: [([Char],TipoJogada,Bool)] -> Picture -> (Float,Float) -> [Picture] -> Picture
 desenhaControlosPersonalizados [] _ _ _= Blank
 desenhaControlosPersonalizados (h:t) p c@(floatX,floatY) imgs
@@ -658,7 +771,9 @@ desenhaControlosPersonalizados (h:t) p c@(floatX,floatY) imgs
        escalaY = floatY/1080
 
 
-
+-- | desenhaMenuCreditos |
+--
+-- -> Função que desenha as imagems que existem no 'MenuCreditos' , demonstram os criadores do Jogo , e os donos do efeitos sonoros
 desenhaMenuCreditos :: Worms -> Picture
 desenhaMenuCreditos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
     Pictures 
@@ -674,7 +789,18 @@ desenhaMenuCreditos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWin
               escalaX = floatX / 1920
               escalaY = floatY / 1080
 desenhaMenuCreditos _ = Blank
-
+-- | desenhaFimJogo |
+-- 
+-- -> Função criada com intuito de quando o Jogo acaba , aparece o Vencedor e os pontos de cada 'Minhocas'
+--
+-- ==__Caso 'Teams'__: 
+-- Aparece a pontuação das equipas e qual ganhou
+--
+-- ==__Caso 'PvP'__:
+-- Aparece a pontuação das 'Minhocas' e qual ganhou
+-- 
+-- ==__Caso 'PvE'__:
+-- Aparece se o Jogador , ou o Bot , venceu
 desenhaFimJogo :: Worms -> Picture
 desenhaFimJogo Worms{pontosEquipa=l,resolucao= InWindow _ (x,y) _,modojogo=modo,nukeUsada=(b,j),
     numeroMinhocas=m, imagens = imgs, posrato = (mx,my)}
@@ -755,7 +881,9 @@ desenhaFimJogo Worms{pontosEquipa=l,resolucao= InWindow _ (x,y) _,modojogo=modo,
               escalaX = resX/1920
               escalaY = resY/1080
 desenhaFimJogo _ = Blank
-
+-- | desenhaJogadores |
+-- 
+-- -> Função que desenha os 'Pontos' de cada Jogador na tela 'FimJogo'
 desenhaJogadores :: Int -> Int -> [Pontos] -> Float -> (Float,Float) -> Picture
 desenhaJogadores _ _ [] _ _ = Blank
 desenhaJogadores n m (h:t) f (scaleX,scaleY) 
@@ -765,7 +893,9 @@ desenhaJogadores n m (h:t) f (scaleX,scaleY)
             $ Text $ "O jogador " ++ show n ++  " obteve uma pontuacao de: " ++ show h
                     ++ " Pontos",
                 desenhaJogadores (n+1) m t (f-50*scaleY) (scaleX,scaleY)]
-
+-- | desenhaPontos |
+--
+-- -> Função que desenha os 'Pontos' de cada Jogador no HUD do Jogo
 desenhaPontos :: Int -> Int -> [Pontos] -> (Float,Float) -> (Float,Float) -> Picture
 desenhaPontos n maxN l (f1,f2) (escalaX,escalaY)
     | n>=maxN = Blank
@@ -774,7 +904,9 @@ desenhaPontos n maxN l (f1,f2) (escalaX,escalaY)
         desenhaPontos (n+1) maxN l (f1,f2-50*escalaY) (escalaX,escalaY)]
         
 
--- alberto , isto desenha o fundo--
+-- | fundoMenu |
+-- 
+-- -> Função base que desenha a imagem de fundo
 fundoMenu :: (Float , Float) -> Picture -> Picture
 fundoMenu (altura,largura) pic = Scale escalaX escalaY pic
   where
@@ -782,14 +914,18 @@ fundoMenu (altura,largura) pic = Scale escalaX escalaY pic
     escalaY = altura / alturaImagem
     larguraImagem = 1920    
     alturaImagem  = 1080
--- auto explicativo ?? desenha o rectangulo do titulo -- 
+-- | rectítulo |
+--
+-- -> Função que desenha uma imagem de acordo com a posição e o ecrâ, ajusta automáticamente á resolução do Utilizador
 rectitulo :: Picture -> (Float, Float) -> (Float,Float) -> Picture
 rectitulo pic (bx,by) (resX,resY) 
     = let scaleX = resX/1920
           scaleY = resY/1080
       in Scale scaleX scaleY (Translate bx by  pic) 
 
--- botoes , com imagens --                                          
+-- |botaoImagem |
+-- 
+-- -> Função que desenha uma imagem que serve como base dos botões , tem uma mudança de cor quando o utilizador passa o mouse por cima , simulando o efeito de "Hover"                                          
 botaoImagem :: Picture -> (Float, Float) -> (Float, Float) -> Float -> Float -> Picture
 botaoImagem pic (bx,by) (mx,my) w h =
     Translate bx by $ Pictures
@@ -802,7 +938,9 @@ botaoImagem pic (bx,by) (mx,my) w h =
                  then makeColor 0 50 0 0.1
                  else makeColor 1 1 1 0        
 
---  verifica se o rato está dentro da area do botao --
+-- | dentrodoBotao |
+--
+-- -> Função usada no 'botaoImagem' , para verificar se a posição do mouse do Utilizador é igual á do botão , para simular o efeito de "Hover"
 dentrodoBotao :: (Float, Float) -> (Float, Float) -> Float -> Float -> Bool
 dentrodoBotao (bx,by) (mx,my) w h =
   let hw = w / 2
