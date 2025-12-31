@@ -1,3 +1,14 @@
+
+{-|
+Module      : Desenhar
+Description : Desenha o Jogo nas suas diferentes etapas
+
+
+
+Neste módulo pretendemos desenhar todas as coisas que sejam preciso desenhar , Mapas , Minhocas , Terrenos , Botões , Textos ...
+Este é o principal que controla o que aparece na tela do utilizador em cada etapa do jogo , dependendo do que o jogador esteja a fazer
+
+--}
 module Desenhar where
 
 import Graphics.Gloss
@@ -175,10 +186,11 @@ desenhaEstado' w@Worms{estadoWorms= Estado{minhocasEstado=lMe,objetosEstado=lOb,
 -- | nukePertence |
 -- 
 -- -> Função que verifica se :
+--
 -- == __1__:
 --O jogador está com a arma 'nuke' na mão
 --
--- ==__2__:
+-- == __2__:
 --A 'nuke' existente no mapa , é de algum jogador , se sim , então desenha o jogador com um sprite diferente
 nukePertence :: [Objetos] -> Int -> Int -> Bool
 nukePertence [] i n = i==n
@@ -555,6 +567,7 @@ desenhaMinhocasFonte _ _ = error ""
 --
 -- ==__Caso Mapa Existente__:
 -- Demonstra o mapa como ele é 
+--
 -- ==__Caso Mapa Personalizado__:
 -- Mostra um botão que permite criar o seu pŕoprio mapa , com as suas minhocas , é possivel alterar este mapa depois da sua criação
 desenhaMapaMenuJogo :: Worms -> [EstadoJogo] -> Picture
@@ -925,7 +938,7 @@ rectitulo pic (bx,by) (resX,resY)
 
 -- |botaoImagem |
 -- 
--- -> Função que desenha uma imagem que serve como base dos botões , tem uma mudança de cor quando o utilizador passa o mouse por cima , simulando o efeito de "Hover"                                          
+-- -> Função que desenha uma imagem que serve como base dos botões , tem uma mudança de cor quando o utilizador passa o mouse por cima , simulando o efeito de Hover                                          
 botaoImagem :: Picture -> (Float, Float) -> (Float, Float) -> Float -> Float -> Picture
 botaoImagem pic (bx,by) (mx,my) w h =
     Translate bx by $ Pictures
@@ -940,7 +953,13 @@ botaoImagem pic (bx,by) (mx,my) w h =
 
 -- | dentrodoBotao |
 --
--- -> Função usada no 'botaoImagem' , para verificar se a posição do mouse do Utilizador é igual á do botão , para simular o efeito de "Hover"
+-- -> Função usada para 
+-- 
+-- ==__Caso botãoImagem__:
+-- Verificar se a posição do mouse do Utilizador é igual á do botão , para simular o efeito de Hover
+--
+-- ==__Caso 'reageEventos'__:
+-- Verificar se a posição do mouse do Utilizador é igual á do botão para simular um clique , e fazer o que está na sua função
 dentrodoBotao :: (Float, Float) -> (Float, Float) -> Float -> Float -> Bool
 dentrodoBotao (bx,by) (mx,my) w h =
   let hw = w / 2

@@ -1,3 +1,12 @@
+{-|
+Module      : Main
+Description : Centro de Tudo
+
+
+
+É o módulo que faz a interação de todos os módulos em um só , serve como módulo onde o playIO chama o 'Eventos' 'Desenhar' 'Worms' e 'Tempo'
+
+--}
 module Main where
 
 import Graphics.Gloss

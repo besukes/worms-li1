@@ -1,3 +1,12 @@
+{-|
+Module      : Auxiliares
+Description : Guardar funções que são usadas pelo decorrer dos módulos
+
+
+
+Este módulo é um acumulo de funções que são usadas em todos os outros , é um centro que se guarda funções auxiliares ( que achamos que não tinham importância suficiente para estar no seu módulo)
+
+--}
 module Auxiliares where
 
 import Tarefa0_geral
