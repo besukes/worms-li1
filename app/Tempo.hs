@@ -119,7 +119,7 @@ atualizaEstado w@Worms{estadoWorms=estado@Estado{mapaEstado=m,objetosEstado=o,mi
                         juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 
                                                         Right danos' -> danos'
                                                         _-> []) o)
-                    danosDisparo = if null l then [] 
+                    danosDisparo = if null l || not(minhocaTemDisparo (pegaArma jogada) n o) then [] 
                         else let estadoDanos=efetuaJogada n jogada estado{objetosEstado=[]}
                              in juntaListaDanos (map (\c -> funcaoDevolveDanosFinaisC (Left c) estadoDanos 0) 
                                                 (objetosEstado estadoDanos)
@@ -135,6 +135,9 @@ atualizaEstado w@Worms{estadoWorms=estado@Estado{mapaEstado=m,objetosEstado=o,mi
                     novaArma = if aD+1 == 8 then 0 else aD+1
                     novaLista | te==Bots && n/=0 = [jogada]
                               | otherwise = if null l then [] else tail l
+                    pegaArma :: Jogadas -> TipoArma
+                    pegaArma (Move _) = Bazuca
+                    pegaArma (Dispara arma4 _) = arma4
               
 procuraArma :: Int -> (TipoArma,Int)
 procuraArma n = case n of 

@@ -238,7 +238,7 @@ funcaoDevolveDanosFinais (Left ob) estado = funcaoDevolveDanosFinais (avancaObje
 funcaoDevolveDanosFinais(Right d) _ = d
 
 funcaoDevolveDanosFinaisC :: Either Objetos Danos -> EstadoJogo -> Int -> Danos
-funcaoDevolveDanosFinaisC (Left ob) estado n | n>7 = []
+funcaoDevolveDanosFinaisC (Left ob) estado n | n>15 = []
       | otherwise = funcaoDevolveDanosFinaisC (avancaObjeto estado 0 ob) estado (n+1)
 funcaoDevolveDanosFinaisC (Right d) _ _ = d
 
