@@ -19,13 +19,22 @@ data EstadoJogo = Estado{mapaEstado::MapaJogo,
                         }
             deriving (Eq,Ord,Show,Read)
 type MapaJogo = Matriz Terrenos
-data Terrenos =  Ar
+-- | Um tipo de terreno no mapa
+data Terrenos =  -- | Terreno vazio.
+                Ar
+                -- | Terreno que afoga minhocas.
                 | Agua
+                -- | Terreno Opaco e destrutível.
                 | Terra
+                -- | Terreno Opaco e indestrutível.
                 | Pedra
+                -- | Terreno Opaco que prende as minhocas (caso for destrúido transforma se em terra).
                 | Musgo
+                -- | Terreno que queima as minhocas.
                 | Lava
+                -- | Terreno Opaco e destrutível, serve apenas para decoração mas poderia ser uma forma de apagar o fogo caso uma minhoca estivesse a arder
                 | Neve 
+                -- | Terreno de explosão.
                 | Explosao
             deriving (Eq,Ord,Show,Read,Enum) 
 data Minhocas = Minhoca {posicaoMinhoca :: Maybe Posicao
@@ -53,9 +62,12 @@ data Minhocas = Minhoca {posicaoMinhoca :: Maybe Posicao
                         ,minhocaQueimada :: ArdeMinhoca
                         }
                 deriving (Eq,Ord,Show,Read)
-
-data ArdeMinhoca = NaoArde | Arde Int
+-- |
+--   -> Guarda o estado da Minhoca , se está ou não a arder na lava
+data ArdeMinhoca = NaoArde -- ^ Se não estiver a arder
+                | Arde Int -- ^ Se estiver , então tem um Int associado(tempo de 0-3 segundos)
             deriving (Eq,Ord,Show,Read)
+-- |
 
 data VidaMinhocas = Viva Int | Morta
                 deriving (Eq,Ord,Show,Read)
@@ -63,11 +75,17 @@ data VidaMinhocas = Viva Int | Morta
 data Objetos = Barril {posicaoBarril :: Posicao
                         ,explodeBarril :: Bool
                       }
-               | Drop {posicaoDrop ::Posicao,
+               | Drop { -- | A posição do drop no mapa.
+                       posicaoDrop ::Posicao,
+                        -- | Primeira arma que o Drop tem dentro.
                        armaDrop1 :: TipoArma,
+                       -- | Segunda arma que o Drop tem dentro.
                        armaDrop2 :: TipoArma,
+                       -- | Munição da primeira arma do Drop.
                        municaoDrop1 :: Int,
+                       -- | Munição da segunda arma do Drop.
                        municaoDrop2 :: Int,
+                       -- | Bool que verifica se o drop foi atingido por algo ou não
                        explodeDrop :: Bool}
                | Disparo
                     -- | A posição do disparo no mapa.
