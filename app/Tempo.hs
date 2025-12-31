@@ -119,7 +119,7 @@ atualizaEstado w@Worms{estadoWorms=estado@Estado{mapaEstado=m,objetosEstado=o,mi
                         juntaListaDanos (map (\c -> case avancaObjeto estado 0 c of 
                                                         Right danos' -> danos'
                                                         _-> []) o)
-                    danosDisparo = if null l || not(minhocaTemDisparo (pegaArma jogada) n o) 
+                    danosDisparo = if (null l && (te/=Bots || n==0)) || not(minhocaTemDisparo (pegaArma jogada) n o) 
                             || not(estaViva (encontraIndiceLista1 n lMe)) then [] 
                         else let estadoDanos=efetuaJogada n jogada estado{objetosEstado=[]}
                              in juntaListaDanos (map (\c -> funcaoDevolveDanosFinaisC (Left c) estadoDanos 0) 
@@ -215,7 +215,7 @@ mapaExplosao ((pos,danos):t) m
 vencedorJogo :: [Pontos] -> Int -> Int -> Int
 vencedorJogo [] _ m = m
 vencedorJogo [x] _ m = m
-vencedorJogo (h:u:t) i m | u>h = vencedorJogo (u:t) (i+1) (i+1)
+vencedorJogo (h:u:t) i m | u>=h = vencedorJogo (u:t) (i+1) (i+1)
                          | otherwise = vencedorJogo (h:t) (i+1) m
 
 
