@@ -103,6 +103,18 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _,
                                     $ "!!Para trocar o tipo de "
                     , translate (-posX-(200*escalaX)) (-(330*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
                                     $ "Terreno , pressione 2!!"
+                    --------------
+                    , translate (-posX-(200*escalaX)) (-(420*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                    $ "!!Para remover uma minhoca "
+                    , translate (-posX-(200*escalaX)) (-(460*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                    $ "basta apenas clicar nela!!"
+                    ----------------
+                    , translate (-posX-(200*escalaX)) (-(550*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                    $ "!!Se sair pode voltar a editar "
+                    , translate (-posX-(200*escalaX)) (-(590*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                    $ "o mapa , clicando nele "
+                    , translate (-posX-(200*escalaX)) (-(630*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                    $ "no menu jogo!! "
                      ] 
                    ]
     where posX :: Float
@@ -172,7 +184,7 @@ encontraImagemMinhoca pos dir Worms{estadoWorms=estado@Estado{objetosEstado=ob},
                             imagemEscavadora (direcaoDir dir)
                           else encontraIndiceLista1 imagemAndar l
             JetpackJ -> if ePosicaoEstadoLivre (movePosicao Sul pos) estado then
-                            encontraIndiceLista1 (125+inc) l
+                            encontraIndiceLista1 (128+inc) l
                         else encontraIndiceLista1 imagemAndar l
             _ -> encontraIndiceLista1 imagemAndar l
         where imagemAndar = if direcaoDir dir then ngif else ngif1
@@ -652,9 +664,9 @@ desenhaMenuCreditos :: Worms -> Picture
 desenhaMenuCreditos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
-      , rectitulo (encontraIndiceLista1 3 imgs) (0,300) (floatX,floatY)
+      , rectitulo (encontraIndiceLista1 17 imgs) (0,300) (floatX,floatY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
-      , rectitulo (encontraIndiceLista1 62 imgs) (-(75*escalaX),-(0*escalaY)) (floatX,floatY)
+      , rectitulo (encontraIndiceLista1 62 imgs) (-(75*escalaX),40*escalaY) (floatX,floatY)
       , rectitulo (encontraIndiceLista1 63 imgs) (0,-(50*escalaY)) (floatX,floatY)
       ]
         where floatX = fromIntegral x

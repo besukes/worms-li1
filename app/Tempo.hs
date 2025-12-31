@@ -5,7 +5,7 @@ module Tempo where
 import Worms
 import Tarefa3Nova (avancaEstado,Danos,avancaObjeto,Dano)
 import Tarefa2Nova
-import Tarefa4Nova (jogadaTatica,funcaoDevolveDanosFinais,temMunicaoMinhocas)
+import Tarefa4Nova (jogadaTatica,funcaoDevolveDanosFinaisC,temMunicaoMinhocas)
 import Auxiliares
 import Labs2025_1
 -- | Tempo em segundos.
@@ -121,7 +121,7 @@ atualizaEstado w@Worms{estadoWorms=estado@Estado{mapaEstado=m,objetosEstado=o,mi
                                                         _-> []) o)
                     danosDisparo = if null l then [] 
                         else let estadoDanos=efetuaJogada n jogada estado{objetosEstado=[]}
-                             in juntaListaDanos (map (\c -> funcaoDevolveDanosFinais (Left c) estadoDanos) 
+                             in juntaListaDanos (map (\c -> funcaoDevolveDanosFinaisC (Left c) estadoDanos 0) 
                                                 (objetosEstado estadoDanos)
                                                 )
                     (arma1,mun1) = procuraArma aD 

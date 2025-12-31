@@ -329,6 +329,11 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iEscavadora3L125 <- loadJuicy "app/imagens/minhocas/Minhoca3_escavadoraL.png"
                     iMinhoca3Teams126 <- loadJuicy "app/imagens/fontes/teamsminhoca3.png"
                     iMinhoca4Teams127 <- loadJuicy "app/imagens/fontes/teamsminhoca4.png"
+                    iMinhocaJetpack0_128 <- loadJuicy "app/imagens/minhocas/Minhoca0Jetpack.png"
+                    iMinhocaJetpack1_129 <- loadJuicy "app/imagens/minhocas/Minhoca1Jetpack.png"
+                    iMinhocaJetpack2_130 <- loadJuicy "app/imagens/minhocas/Minhoca2Jetpack.png"
+                    iMinhocaJetpack3_131 <- loadJuicy "app/imagens/minhocas/Minhoca3Jetpack.png"
+                    iMinhocaJetpack4_132 <- loadJuicy "app/imagens/minhocas/Minhoca4Jetpack.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -351,4 +356,6 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             iMinhoca5fonte111,iPocaoCuraBaseR112,iPocaoCuraBaseL113,iPassarAndar114,
                             iTrocarTecla115, iImagemvazia116,iNeve117,iEscavadoraBaseL118,iEscavadora4L119,
                             iEscavadora4R120,iEscavadoraBaseR121,iEscavadora0L122,iEscavadora1L123,
-                            iEscavadora2L124,iEscavadora3L125, iMinhoca3Teams126, iMinhoca4Teams127]
+                            iEscavadora2L124,iEscavadora3L125, iMinhoca3Teams126, iMinhoca4Teams127,
+                            iMinhocaJetpack0_128,iMinhocaJetpack1_129,iMinhocaJetpack2_130,
+                            iMinhocaJetpack3_131,iMinhocaJetpack4_132]

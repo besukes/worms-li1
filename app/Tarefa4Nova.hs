@@ -237,6 +237,11 @@ funcaoDevolveDanosFinais :: Either Objetos Danos -> EstadoJogo -> Danos
 funcaoDevolveDanosFinais (Left ob) estado = funcaoDevolveDanosFinais (avancaObjeto estado 0 ob) estado
 funcaoDevolveDanosFinais(Right d) _ = d
 
+funcaoDevolveDanosFinaisC :: Either Objetos Danos -> EstadoJogo -> Int -> Danos
+funcaoDevolveDanosFinaisC (Left ob) estado n | n>7 = []
+      | otherwise = funcaoDevolveDanosFinaisC (avancaObjeto estado 0 ob) estado (n+1)
+funcaoDevolveDanosFinaisC (Right d) _ _ = d
+
 {-|calculaDanosPossiveis| 
     -> Para todas as posições livres já filtradas , calcula todos os objetos possíveis de uma direcaoDestruicao (usando a funcao todosOsDisparosPossiveis)
     e , após obter a lista do devolveTodosOsDanos desses objetos , ordena a lista tendo em conta o número de terrenos destruídos (as funções de ordenação serão
