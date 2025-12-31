@@ -218,7 +218,7 @@ efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = 
     ,minhocasEstado = atualizaIndiceLista n m{vidaMinhoca = Morta,posicaoMinhoca = Nothing} minhocas}
  | encontraPosicaoMatriz1 chegada mapa == Agua  && verificaPos
   = Estado{objetosEstado = obj , mapaEstado = mapa 
-    ,minhocasEstado = atualizaIndiceLista n m{vidaMinhoca = Morta} minhocas}
+    ,minhocasEstado = atualizaIndiceLista n m{vidaMinhoca = Morta,posicaoMinhoca=Just chegada} minhocas}
  | otherwise = if not verificaPos then estadomover
                else Estado{objetosEstado = obj , minhocasEstado = atualizaIndiceLista n 
                             (estaNoDrop m{vidaMinhoca = Viva k ,posicaoMinhoca = Just chegada,

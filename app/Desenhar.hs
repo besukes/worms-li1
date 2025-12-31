@@ -126,7 +126,6 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _,
           distX :: Float
           distX = (fromIntegral x - margemHUD x) / fromIntegral(u2+1)
           (u1,u2) = dimensaoMatriz mapa
-          turnoJogador = encontraIndiceLista1 (36+n) l
           escalaX = fromIntegral x / 1920
           escalaY = fromIntegral y / 1080
 desenhaJogo _ = Blank

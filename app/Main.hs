@@ -66,10 +66,6 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                             Just n -> n
                             Nothing -> 60
           l <- todasAsImagens
-
-
-          
-
           chaveA <- randomRIO (0,80)
           chaveB <- randomRIO (0,7)
           listaDeMinhocas <- cria5Minhocas 5 []
@@ -184,8 +180,8 @@ cria5Minhocas n l =
      mE <- randomRIO(0,10)
      mL <- randomRIO(0,3)
      mP <- randomRIO(0,2)
-     pN :: Int <- randomRIO(0,1) -- mudar nuke
-     let mN = if pN==1 then 1 else 0
+     pN :: Int <- randomRIO(18,68) 
+     let mN = if pN==67 then 1 else 0
      mM <- randomRIO(0,2)
      cria5Minhocas (n-1) (Minhoca{posicaoMinhoca=Nothing,vidaMinhoca=Viva 100,bazucaMinhoca=mB,dinamiteMinhoca=mD,
      jetpackMinhoca=mJ,escavadoraMinhoca=mE,laserMinhoca=mL,pocaoMinhoca=mP,nuke=mN,minaMinhoca=mM,

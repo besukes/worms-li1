@@ -7,7 +7,6 @@ import Labs2025_1
 import Auxiliares
 import Desenhar 
 import Tarefa4Nova(temMunicao)
-import SDL.Mixer as Mix
 import Data.Char(toLower,toUpper,isLower)
 import Tempo(vencedorJogo)
 
