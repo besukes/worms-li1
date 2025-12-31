@@ -175,7 +175,7 @@ desenhaColunas y posInicial l dist
 
 -- | desenhaEstado' | 
 --
--- -> Função que usa 'desenhaMapa' , 'desenhaMinhocas' e 'desenhaObjetos'  de forma a desenhar todos os 'Terrenos' , 'Minhocas' e 'Objetos' que existem no mapa do Jogo
+-- -> Função que usa 'desenhaMapa' , 'desenhaMinhocas' e 'desenhaObjetos'  de forma a desenhar todos os 'Terrenos' , 'Minhoca' e 'Objetos' que existem no mapa do Jogo
 desenhaEstado' :: Worms -> (Float,Float) -> Dimensao -> Picture
 desenhaEstado' w@Worms{estadoWorms= Estado{minhocasEstado=lMe,objetosEstado=lOb,mapaEstado=mapa},
                 listaDanos=l1,imagens=l} dist dime
@@ -198,7 +198,7 @@ nukePertence (Disparo{tipoDisparo=Nuke,donoDisparo=n}:t) i k = i==n || nukePerte
 nukePertence (_:t) i k = nukePertence t i k
 -- | encontraImagemMinhoca |
 --
--- -> Função que verifica a 'Direcao', arma e 'Minhocas' , e retorna a imagem dessa mesma 'Minhocas' tendo em conta a arma e a 'Direcao' , criando a ilusão de uma minhoca a olhar para alguma direção
+-- -> Função que verifica a 'Direcao', arma e 'Minhoca' , e retorna a imagem dessa mesma 'Minhoca' tendo em conta a arma e a 'Direcao' , criando a ilusão de uma minhoca a olhar para alguma direção
 encontraImagemMinhoca :: Posicao -> Direcao -> Worms -> Int -> Picture
 encontraImagemMinhoca pos dir Worms{estadoWorms=estado@Estado{objetosEstado=ob},gifMinhoca=gif,jogador=jogador
     ,imagens=l,tipoJogada=tipo,jogadasNoTurno=lj,tela=tl} i
@@ -258,7 +258,7 @@ rotacaoBazuca bool | bool = 0
                    | otherwise= -180
 -- | rotacaoImagem | 
 --
--- -> Função criada para rodar a imagem dependendo da 'Direcao' do 'Disparo' da 'Minhocas'
+-- -> Função criada para rodar a imagem dependendo da 'Direcao' do 'Disparo' da 'Minhoca'
 rotacaoImagem :: Direcao -> Bool -> Float
 rotacaoImagem d b = case d of
                     Este -> 0
@@ -272,7 +272,7 @@ rotacaoImagem d b = case d of
 
 -- | desenhaMinhocas |
 --
--- -> Função responsável por desenhar ,as diferentes 'Minhocas' que existem num estado , no mapa do Jogo
+-- -> Função responsável por desenhar ,as diferentes 'Minhoca' que existem num estado , no mapa do Jogo
 desenhaMinhocas :: [Minhocas] -> Int -> (Float,Float) -> Dimensao -> Worms -> Picture
 desenhaMinhocas (Minhoca{posicaoMinhoca=Just pos ,vidaMinhoca=Viva _,direcaoMinhoca=dir}:t) 
     n distancias dimensao w
@@ -288,7 +288,7 @@ desenhaMinhocas (Minhoca{posicaoMinhoca=Nothing}:t) n dis d w
 desenhaMinhocas _ _ _ _  _ = Blank
 -- | calculaRotacao |
 -- 
--- -> Função criada com o intuito de prever a rotação em graus dos diferentes tipos de 'Direcao' que uma 'Minhocas' ou 'Disparo' podem ter.
+-- -> Função criada com o intuito de prever a rotação em graus dos diferentes tipos de 'Direcao' que uma 'Minhoca' ou 'Disparo' podem ter.
 calculaRotacao :: Direcao -> Float
 calculaRotacao Oeste = -180 --(-180)
 calculaRotacao Norte = -90 --(-90)
@@ -480,7 +480,7 @@ desenhaMenuInicial _ = Blank
 -- 
 -- Trocar de Modo de Jogo
 --
--- Aumentar ou Diminuir o Número de 'Minhocas'
+-- Aumentar ou Diminuir o Número de 'Minhoca'
 --
 -- Start e Voltar para o 'MenuInicial'
 
@@ -530,13 +530,13 @@ desenhaMenuJogo _ = Blank
 -- Desenhar as Fontes para as Minhocas do 'MenuJogo' , e as respetivas imagems para identificar as minhocas
 -- 
 -- == __Caso 'Teams'__: 
--- Desenha /OBRIGATÓRIAMENTE/ quatro 'Minhocas' , duas com vermelho e duas com azul , para identificar as equipas
+-- Desenha /OBRIGATÓRIAMENTE/ quatro 'Minhoca' , duas com vermelho e duas com azul , para identificar as equipas
 --
 -- == __Caso 'PvP'__:
--- Desenha /no Mínimo/ uma 'Minhocas e /no Máximo/ cinco 'Minhocas' 
+-- Desenha /no Mínimo/ uma 'Minhocas e /no Máximo/ cinco 'Minhoca' 
 --
 -- == __Caso 'PvE'__: 
--- Desenha /no Mínimo/ duas 'Minhocas' e /no Máximo/ cinco 'Minhocas'
+-- Desenha /no Mínimo/ duas 'Minhoca' e /no Máximo/ cinco 'Minhoca'
 desenhaMinhocasFonte :: Worms -> Int -> Picture
 desenhaMinhocasFonte w@(Worms { imagens = imgs, resolucao = InWindow _ (x,y) _ , numeroMinhocas = k, modojogo = modo}) numero 
 
@@ -804,13 +804,13 @@ desenhaMenuCreditos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWin
 desenhaMenuCreditos _ = Blank
 -- | desenhaFimJogo |
 -- 
--- -> Função criada com intuito de quando o Jogo acaba , aparece o Vencedor e os pontos de cada 'Minhocas'
+-- -> Função criada com intuito de quando o Jogo acaba , aparece o Vencedor e os pontos de cada 'Minhoca'
 --
 -- ==__Caso 'Teams'__: 
 -- Aparece a pontuação das equipas e qual ganhou
 --
 -- ==__Caso 'PvP'__:
--- Aparece a pontuação das 'Minhocas' e qual ganhou
+-- Aparece a pontuação das 'Minhoca' e qual ganhou
 -- 
 -- ==__Caso 'PvE'__:
 -- Aparece se o Jogador , ou o Bot , venceu

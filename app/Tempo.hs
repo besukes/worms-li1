@@ -51,20 +51,24 @@ atualizaMapaComExplosao :: MapaJogo -> [Posicao] -> MapaJogo
 atualizaMapaComExplosao = foldl (\ mapa h -> atualizaPosicaoMatriz1 h Ar mapa)
  -- |
 
-{-|Esta função primeiro verifica qual é a minhoca que está a jogar , se for a minhoca 0 , então é um player a controla la, pelo
-que pode ser feita a @aplicaAvanca@ , visto que os critérios são os mesmos , se a minhoca 0 estiver viva então acaba o jogo.
-  ==__Avanca O Bot__:
+{- |Esta função primeiro verifica qual é a minhoca que está a jogar , se for a minhoca 0 , então é um player a controla la, pelo
+que pode ser feita a 'aplicaAvanca' , visto que os critérios são os mesmos , se a minhoca 0 estiver viva então acaba o jogo.
+
+==__Avanca O Bot__:
+
 Se não estiver viva a minhoca 0 ou as minhocas BOT não tiverem munições então o jogo acaba, se existirem minhocas vivas 
 e a minhoca 0 estiver morta , então a minhoca 0 perdeu e por isso atualizamos os pontos dela para "-1000" , pois o objetivo dela
 seria eleminar todos os BOTS e fazer uma melhor pontuação que eles , simultaneamente.
 Se o bot atual estiver morto passa para o próximo jogador , se não estiver , então verificamos o turno atual da minhoca
+
 -> Se a minhoca estiver no seu último turno(3) então executa a jogada que a tarefa4 considera a melhor, e atualiza os parâmetros do worms,
 alterando o jogador para o próximo da ordem ,alterando o turno para 2,o gif minhoca para 0 ,reseta a lista de jogadas para lista vazia
 e altera o estado,os pontos de cada jogador , verifica se uma nuke foi usada e altera tudo oque tem haver com o drop.
+
 -> O estado é alterado no sentido de efetuar a jogada que o bot decidiu melhor e adicionando um drop caso o temporizador tenha atingido os 80, alterando as
 armas que o supply drop tem dentro , a posição em que este vai aparecer da próxima vez , e voltando com o temporizador para 0
 
-|-}
+-}
 avancaBot :: Worms -> Worms
 avancaBot w@Worms {jogador = 0,pontosEquipa=u,estadoWorms=Estado{minhocasEstado=lMe}} 
     | not $ estaViva $ encontraIndiceLista1 0 lMe = 
@@ -102,16 +106,16 @@ avancaBot w@Worms{estadoWorms = estado@Estado{minhocasEstado=lMe},jogador = n ,t
                 else (verificaDanos, if verificaDanos then n else detonador)
 
 
-{- Função que avança o estado tendo em conta jogadas realizadas pelo utilizador. 
-É semelhante à função @avancaBot@ , sendo apenas diferentes no sentido em que esta função apenas recebe inputs do utilizador e ,
-portanto , se o utilizador não realizar uma jogada , então o estado vai avançar mas o turno continua o mesmo , de modo a criar um tempo
-onde o utilizador pode criar uma estratégia e tentar aplica la. 
-==__Tela Teams:__
-Se o jogador estiver na tela teams , o jogo vai avançar de modo parecido ao PVP , mudando apenas o facto de que agora o jogo acaba se uma equipa inteira estiver morta,
-o que gera uma dinâmica totalmente nova , pois é preciso criar estratégias de modo a tentar destruir o máximo de terrenos possíveis ,
-mas também é necessário ter em atenção a vida das minhocas adversárias pois , se estiverem a ganhar em pontos , podem apenas destruirem se
-e ganhar o jogo . 
--}
+-- | Função que avança o estado tendo em conta jogadas realizadas pelo utilizador. 
+--É semelhante à função '0avancaBot' , sendo apenas diferentes no sentido em que esta função apenas recebe inputs do utilizador e ,
+--portanto , se o utilizador não realizar uma jogada , então o estado vai avançar mas o turno continua o mesmo , de modo a criar um tempo
+--onde o utilizador pode criar uma estratégia e tentar aplica la. 
+--
+-- ==__Tela Teams__:
+--Se o jogador estiver na tela teams , o jogo vai avançar de modo parecido ao PVP , mudando apenas o facto de que agora o jogo acaba se uma equipa inteira estiver morta,
+--o que gera uma dinâmica totalmente nova , pois é preciso criar estratégias de modo a tentar destruir o máximo de terrenos possíveis ,
+--mas também é necessário ter em atenção a vida das minhocas adversárias pois , se estiverem a ganhar em pontos , podem apenas destruirem se
+--e ganhar o jogo . 
 aplicaAvanca :: Worms -> Worms
 aplicaAvanca worms@Worms {tela=tl,estadoWorms = Estado{minhocasEstado=lMe} ,
     jogador = n,turno=tur,jogadasNoTurno = lJogadas,gifMinhoca=gif,nukeUsada=(nDetonada,detonador)}
@@ -143,24 +147,26 @@ aplicaAvanca worms@Worms {tela=tl,estadoWorms = Estado{minhocasEstado=lMe} ,
                 (nukeDetonada,op) = if nDetonada then (nDetonada,detonador) 
                 else (verificaDanos, if verificaDanos then n else detonador)
 
-{- Esta função serve unicamente para avançar o estado,mudar no worms tudo a respeito do supply Drop , caso este
-tenha sido colocado neste momento no mapa , atualizar a lista de jogadas , atualizar a lista de danos para posteriormente desenhar
-os danos causados por esta jogada no mapa , e avançar o estado gerado pela nova jogada até ao final , só com o objeto criado nesta jogada
-(se um objeto tiver sido criado obviamente), de modo a atualizar os pontos de um dado jogador/equipa (pois assim temos
-melhor noção dos danos realmente causados pelo jogador , e não dependemos do sistema de turnos que , por vezes , 
-pode ser "enganador")
-== __Primeira Situação__:
-Para atualizarmos o estado é rápido perceber que , se a nossa lista de jogadas for vazia , depende da tela e do numero de jogador
-para podermos tomar decisões , pois o BOT não cria eventos e , portanto , não adiciona inicialmente uma jogada.
-É importante então , verificar isso e , caso esse seja o caso , então apenas avançamos o estado e vemos se o Supply Drop
-está pronto a ser deixado no mapa, e também verificamos se os objetos do estado causam destruição. 
-== __Segunda Situação__:
-Neste caso já sabemos que existem jogadas a serem efetuadas , portanto apenas testamos se o drop irá cair ou não. 
-Se sim então adicionamos o drop ao estado e avançamo-lo. 
--> É importante perceber que esta função funciona tanto para quando o Bot está a jogar , como o player e , portanto
-há condições que têm de ser consideradas como qual o player que está a jogar, de modo a retornar todos os paramêtros acima mencionados
-de forma inequívoca.
--}
+-- | Esta função serve unicamente para avançar o estado,mudar no worms tudo a respeito do supply Drop , caso este
+-- tenha sido colocado neste momento no mapa , atualizar a lista de jogadas , atualizar a lista de danos para posteriormente desenhar
+-- os danos causados por esta jogada no mapa , e avançar o estado gerado pela nova jogada até ao final , só com o objeto criado nesta jogada
+-- (se um objeto tiver sido criado obviamente), de modo a atualizar os pontos de um dado jogador/equipa (pois assim temos
+-- melhor noção dos danos realmente causados pelo jogador , e não dependemos do sistema de turnos que , por vezes , 
+-- pode ser "enganador")
+--
+-- == __Primeira Situação__:
+-- Para atualizarmos o estado é rápido perceber que , se a nossa lista de jogadas for vazia , depende da tela e do numero de jogador
+-- para podermos tomar decisões , pois o BOT não cria eventos e , portanto , não adiciona inicialmente uma jogada.
+-- É importante então , verificar isso e , caso esse seja o caso , então apenas avançamos o estado e vemos se o Supply Drop
+-- está pronto a ser deixado no mapa, e também verificamos se os objetos do estado causam destruição. 
+--
+-- == __Segunda Situação__:
+-- Neste caso já sabemos que existem jogadas a serem efetuadas , portanto apenas testamos se o drop irá cair ou não. 
+-- Se sim então adicionamos o drop ao estado e avançamo-lo. 
+--
+-- -> É importante perceber que esta função funciona tanto para quando o Bot está a jogar , como o player e , portanto
+-- há condições que têm de ser consideradas como qual o player que está a jogar, de modo a retornar todos os paramêtros acima mencionados
+-- de forma inequívoca.
 atualizaEstado :: Worms -> (EstadoJogo,Int,Int,Int,[Jogadas],Danos,Danos)
 atualizaEstado w@Worms{estadoWorms=estado@Estado{mapaEstado=m,objetosEstado=o,minhocasEstado=lMe},
     jogador=n,armaDrop=aD,randomN=i,supplyDrop=indice,tela=te,jogadasNoTurno=l}
