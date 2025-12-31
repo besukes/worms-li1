@@ -735,11 +735,11 @@ desenhaFimJogo Worms{pontosEquipa=l,resolucao= InWindow _ (x,y) _,modojogo=modo,
                             $ Text "Derrota????",
                             botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
                 --------------------------------------------------------
-                     else Pictures[translate(-200*scaleX) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
+                     else Pictures[translate(-(560*scaleX)) (250*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
                             $ Text $ "A equipa 1 obteve uma pontuacao de " ++ (show(encontraIndiceLista1 0 l)),
-                    translate(-50*scaleX) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
+                    translate(-(560*scaleX)) (150*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
                             $ Text $ "A equipa 2 obteve uma pontuacao de " ++ (show(encontraIndiceLista1 1 l)),
-                    translate(-150*scaleX) (scaleY) $ scale (0.4*scaleX) (0.4*scaleY) $ color green
+                    translate(-(450*scaleX)) (-(10*scaleY)) $ scale (0.4*scaleX) (0.4*scaleY) $ color green
                                 $ Text $ "Parabens à equipa " ++ show(vencedorJogo l 0 0 +1) ++ " pela vitoria.",
                                 botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
                 ------------------------------------------------------------
@@ -760,7 +760,7 @@ desenhaJogadores _ _ [] _ _ = Blank
 desenhaJogadores n m (h:t) f (scaleX,scaleY) 
     | n>m = Blank
     | otherwise 
-        = Pictures[translate (-(560*scaleX)) (f*scaleY) $ scale 0.2 0.2 $ color white
+        = Pictures[translate (-(560*scaleX)) (f*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
             $ Text $ "O jogador " ++ show n ++  " obteve uma pontuacao de: " ++ show h
                     ++ " Pontos",
                 desenhaJogadores (n+1) m t (f-50*scaleY) (scaleX,scaleY)]
