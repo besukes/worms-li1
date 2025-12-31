@@ -33,7 +33,7 @@ atualizaMapaComExplosao = foldl (\ mapa h -> atualizaPosicaoMatriz1 h Ar mapa)
  
 avancaBot :: Worms -> Worms
 avancaBot w@Worms {jogador = 0,estadoWorms=Estado{minhocasEstado=lMe}} 
-    | not(existemMinhocasVivas lMe) = w{tela=FimJogo}
+    | not $ estaViva $ encontraIndiceLista1 0 lMe = w{tela=FimJogo}
     | otherwise = aplicaAvanca w
 avancaBot w@Worms{estadoWorms = estado@Estado{minhocasEstado=lMe},jogador = n ,turno=tur,gifMinhoca=gif,
     minhocaJ = mi,nukeUsada=(nDetonada,detonador)}
