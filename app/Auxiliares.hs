@@ -3,13 +3,24 @@ module Auxiliares where
 import Tarefa0_geral
 import Labs2025_1
 
+
+-- |
+-- -> Função que dado um Mapa e um terreno retorna todas as posições desse mesmo mapa correspondentes a esse terreno , utilizando a função @calculaPosições@ e @funcaoTerreno@
 procuraTerrenos :: MapaJogo -> Terrenos -> [Posicao]
 procuraTerrenos [] _ = []
 procuraTerrenos mapa terreno = funcaoTerreno terreno mapa $ calculaPosicoes $ dimensaoMatriz mapa
+-- |
+
+-- |
+-- -> Função complementar da procuraTerrenos , filtra as posições da calculaPosicoes , tal que dado um terreno retorna todas as posições de um mapa com esse terreno
 funcaoTerreno :: Terrenos -> MapaJogo -> [Posicao] -> [Posicao]
 funcaoTerreno _ _ [] = []
 funcaoTerreno terreno mapa l
     = filter (\terrenoAtual ->  encontraPosicaoMatriz1 terrenoAtual mapa == terreno) l
+-- |
+
+-- |
+-- -> Função da tarefa4 que dado uma dimensão de uma matriz calcula todas as posições dessa mesma
 calculaPosicoes :: Dimensao -> [Posicao]
 calculaPosicoes (i,j) | i>=0 = calculaLinha i j ++ calculaPosicoes (i-1,j)
                       | otherwise = []
@@ -17,8 +28,13 @@ calculaPosicoes (i,j) | i>=0 = calculaLinha i j ++ calculaPosicoes (i-1,j)
           calculaLinha ind coluna
             | coluna >= 0 = (ind,coluna):calculaLinha ind (coluna-1)
             | otherwise = []
+-- |
+
+-- |
+-- -> Função que testa se uma posição é destrutível , isto é , se pode ser alterada pela utilização de Bazuca,Dinamite e Escavadora(o Laser destroí todos os terrenos exceto água)
 eTerrenoDestrutivel :: Terrenos -> Bool
-eTerrenoDestrutivel terreno = terreno == Terra || terreno==Musgo 
+eTerrenoDestrutivel terreno = terreno == Terra || terreno==Musgo || terreno==Neve
+-- |
 
 encontraQuantidadeArmaMinhoca :: TipoArma -> Minhocas -> Int
 encontraQuantidadeArmaMinhoca Jetpack Minhoca{jetpackMinhoca = a} = a
@@ -141,17 +157,24 @@ removeDaLista (_:t) 0 = t
 removeDaLista (h:t) n = h:removeDaLista t (n-1)
 removeDaLista [] _ = []
 
+
+-- | 
+-- -> Função que dado uma minhoca retorna sempre uma posição , de modo a tornar certas funções que requerem a posição da minhoca mais seguras
 encontraPosicao :: Minhocas -> Posicao
 encontraPosicao Minhoca{posicaoMinhoca=Nothing} = (-1,-1)
 encontraPosicao Minhoca{posicaoMinhoca=Just pos} = pos
+-- |
 
+-- |
+-- -> Função que testa se uma dada posição já contém um drop
 testaDrop :: Posicao -> [Objetos] -> Bool
 testaDrop _ [] = True
 testaDrop pos (Drop{posicaoDrop=pos1}:t) = pos/=pos1 && testaDrop pos t
 testaDrop pos (_:t) = testaDrop pos t
+-- |
 
-
-
+-- |
+-- -> Função que dado um objeto testa se existe outro nessa mesma posição e , se for um objeto do tipo disparo (que não mina) que cause um disparo , então explode ao entrar em contacto com outro objeto
 naoExisteObjeto :: Objetos -> [Objetos] -> Bool
 naoExisteObjeto _ [] = True
 naoExisteObjeto Disparo{tipoDisparo=Mina} _ = True
@@ -166,8 +189,11 @@ naoExisteObjeto d@Disparo{posicaoDisparo=pos} (Drop{posicaoDrop=pos1}:t)
 naoExisteObjeto d@Disparo{posicaoDisparo=pos} (Barril{posicaoBarril=pos1}:t)
       = pos/= pos1 && naoExisteObjeto d t
 naoExisteObjeto pos (_:t) = naoExisteObjeto pos t
+-- |
 
 
+-- |
+-- -> Função que retira um dado objeto de uma lista de objetos , se ele pertencer à mesma
 removeObjeto :: Objetos -> [Objetos] -> [Objetos]
 removeObjeto _ [] = []
 removeObjeto ob@Disparo{} (a@Disparo{donoDisparo=d,tipoDisparo=t}:xs) 
@@ -182,8 +208,10 @@ removeObjeto ob@Barril{} (a@Barril{posicaoBarril=pos}:xs)
       | posicaoBarril ob == pos = xs
       | otherwise = a:removeObjeto ob xs
 removeObjeto ob@Barril{} (_:t) = removeObjeto ob t
+-- |
 
-
+-- |
+-- -> Função referente à utilização do laser numa minhoca , caso o laser seja utilizado numa minhoca , causa 50 de dano à mesma
 atualizaMinhocas :: Posicao -> [Minhocas] -> [Minhocas]
 atualizaMinhocas _ [] = []
 atualizaMinhocas pos (m@Minhoca{posicaoMinhoca=Just p,vidaMinhoca= Viva k}:t) 
@@ -193,8 +221,10 @@ atualizaMinhocas pos (m@Minhoca{posicaoMinhoca=Just p,vidaMinhoca= Morta}:t)
       | pos==p = m{posicaoMinhoca=Nothing} :atualizaMinhocas pos t
       | otherwise = m:atualizaMinhocas pos t
 atualizaMinhocas pos (m:t) = m:atualizaMinhocas pos t
+-- |
 
-
+-- |
+-- -> Dado uma posição remove todos os objetos de uma lista nessa mesma posição
 removeObjetos :: Posicao -> [Objetos] -> [Objetos]
 removeObjetos _ [] = []
 removeObjetos pos (o@Drop{posicaoDrop=p}:t)
@@ -206,18 +236,28 @@ removeObjetos pos (o@Barril{posicaoBarril=p,explodeBarril=bool}:t)
 removeObjetos pos (o@Disparo{posicaoDisparo=p}:t)
       | pos==p = removeObjetos pos t
       | otherwise = o:removeObjetos pos t
+-- |
 
 
+-- |
+-- -> Função estilo quickSort que ordena uma lista de posições de modo crescente pelo índice de linha da posição
 sortMaisAlta :: [Posicao] -> [Posicao]
 sortMaisAlta [] = []
 sortMaisAlta ((x,y):t) = sortMaisAlta [u | u@(i,_)<-t , i<y] ++ [(x,y)] ++ sortMaisAlta [u | u@(i,_) <- t , i>=y]
+-- |
 
 
+-- | 
+-- -> Testa se exita alguma minhoca viva numa lista de minhocas (tem posição e não está morta)
 existemMinhocasVivas :: [Minhocas] -> Bool
 existemMinhocasVivas [] = False
 existemMinhocasVivas (Minhoca{vidaMinhoca=k,posicaoMinhoca=p}:t)
       =not(k==Morta || p==Nothing) || existemMinhocasVivas t
+-- |
 
+
+-- | 
+-- -> Função que testa se uma minhoca está na posição de um drop , e se estiver recebe as munições desse drop
 estaNoDrop :: Minhocas -> [Objetos] -> Minhocas
 estaNoDrop m@Minhoca{vidaMinhoca = Viva _ ,posicaoMinhoca = Just pos} 
             (Drop {posicaoDrop=posDrop,armaDrop1= arma1,armaDrop2=arma2,municaoDrop1=mun1,
@@ -227,3 +267,4 @@ estaNoDrop m@Minhoca{vidaMinhoca = Viva _ ,posicaoMinhoca = Just pos}
       | otherwise = estaNoDrop m t
 estaNoDrop m (_:t) = estaNoDrop m t
 estaNoDrop m _ = m
+-- |

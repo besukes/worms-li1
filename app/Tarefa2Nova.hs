@@ -34,6 +34,8 @@ testaMinhocasObjetos n (Dispara  arma  _) (Just minhoca@(Minhoca{vidaMinhoca=Viv
               ftestaObjeto n1 arma1 (_:t) = ftestaObjeto n1 arma1 t
 testaMinhocasObjetos _ _ _ _ = error "impossivel"
 
+-- | 
+--   -> Funcao que funciona quando uma nuke é acionada . Pega na posição (0,j) , sendo j a coluna atual da minhoca , e torna essa posição e a de baixo em Ar , de modo a criar um efeito de queda livre dessa mesma nuke
 nukeArmaPoderosa :: Posicao -> MapaJogo -> MapaJogo
 nukeArmaPoderosa (i,j) m 
     = atualizaPosicaoMatriz1 pos1 Ar (atualizaPosicaoMatriz1 pos2 Ar (atualizaPosicaoMatriz1 pos3 Ar m))
@@ -41,6 +43,7 @@ nukeArmaPoderosa (i,j) m
           pos2 = if ePosicaoValida (i,j-1) dim then (i,j-1) else (i,j)
           pos3 = if ePosicaoValida(i+1,j) dim then (i+1,j) else (i,j)
           dim = dimensaoMatriz m
+-- |
 
 {- | aplicaJogada | é uma funcao que para uma dada minhoca , um tipo de arma e numero de minhoca (anteriormente verificados),
 segue uma serie de condições e aplica a devida jogada
@@ -189,6 +192,9 @@ existeminhoca (Just (Minhoca{vidaMinhoca = Viva _})) = True
 {- | efetuarmove| responsável por fazer a movimentação da minhoca , que posteriormente é usado no efetuaJogada , verifica se a minhoca está no ar/água
 , se irá se movimentar para água ou 
 se irá tentar movimentar para terreno opaco/objeto 
+
+== __Está num Terreno Musgo:__ 
+Não existe movimento , retorna estado atual , a minhoca encontra-se "presa" enquanto o terreno não for destruído
 
 == __Está no 'Ar', Existe um 'Barril' , Existe uma 'Minhoca':__ 
 Não existe movimento , retorna estado atual

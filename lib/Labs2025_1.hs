@@ -2,7 +2,7 @@
 Module      : Labs2025_1
 Description : Tipos de dados do jogo.
 
-Módulo com os tipos de dados que vão ser utilizados para modelar as tarefas do trabalho prático de LI1\/LP1 em 2025\/26.
+Módulo com os tipos de dados utilizados para o jogo
 -}
 
 -- | 
@@ -101,8 +101,18 @@ data Objetos = Barril {posicaoBarril :: Posicao
                 }
                     deriving (Eq,Ord,Show,Read)
 type Ticks = Int
-data TipoArma = Jetpack | Escavadora | Bazuca | Mina | Dinamite | Laser | Nuke | Pocao
+-- |
+-- -> Diferentes tipos de armas do jogo
+data TipoArma = Jetpack -- ^ Faz com que a minhoca possa voar
+            | Escavadora -- ^ Destroi terrenos destrutíveis e move-se para esse terreno
+            | Bazuca -- ^ Explode e destroi terrenos destrutíveis num raio de 3 unidades
+            | Mina -- ^ Explode e destroí terrenos destrutíveis num raio de 2 unidades
+            | Dinamite -- ^ Explode e destroí terrenos destrutíveis num raio de 4 unidades
+            | Laser -- ^ É capaz de destruir todos os terrenos num só clique e também causa 50 de dano
+            | Nuke -- ^ Destroí tudo no Mapa
+            | Pocao -- ^ Cura 50 de vida à Minhoca
              deriving (Eq,Ord,Show,Read,Enum)
+-- |
 type NumMinhoca = Int
 type NumObjeto = Int
 
