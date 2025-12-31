@@ -1,3 +1,12 @@
+{-|
+Module      : Worms
+Description : Guardar todas as informações do tipo Worms
+
+
+
+Este módulo serve como base para guardar os nossos tipos que passam de módulo para módulo, sem que haja interferencia de tipos ou imports
+
+--}
 module Worms where
 import Labs2025_1
 import Graphics.Gloss (Display,Picture)
