@@ -663,10 +663,11 @@ desenhaMenuCreditos :: Worms -> Picture
 desenhaMenuCreditos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWindow _ (x,y) _}) =
     Pictures 
       [fundoMenu (floatY, floatX) (encontraIndiceLista1 21 imgs)
-      , rectitulo (encontraIndiceLista1 17 imgs) (0,300) (floatX,floatY)
+      , rectitulo (encontraIndiceLista1 25 imgs) (0,400) (floatX,floatY)
       , botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)
-      , rectitulo (encontraIndiceLista1 62 imgs) (-(75*escalaX),40*escalaY) (floatX,floatY)
-      , rectitulo (encontraIndiceLista1 63 imgs) (0,-(50*escalaY)) (floatX,floatY)
+      , scale (0.5*escalaX) (0.5*escalaY) $ rectitulo (encontraIndiceLista1 62 imgs) (0,-350) (floatX,floatY)
+      , scale (0.5*escalaX) (0.5*escalaY) $ rectitulo (encontraIndiceLista1 63 imgs) (0,-500) (floatX,floatY)
+      , scale (0.5*escalaX) (0.5*escalaY) $ rectitulo (encontraIndiceLista1 133 imgs) (0 , 250) (floatX,floatY)
       ]
         where floatX = fromIntegral x
               floatY = fromIntegral y

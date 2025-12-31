@@ -25,23 +25,64 @@ import System.Exit(exitSuccess)
 fundo :: Color
 fundo = black
 
+-- | careegaSomFundo | 
+--
+-- -> Lista de 'Chunk's com todas as músicas para o ambiente do jogo
 carregaSomFundo :: IO [Mix.Chunk]
 carregaSomFundo = sequence [Mix.load "app/sons/fundo.wav", Mix.load "app/sons/karliah.wav", Mix.load "app/sons/contour4.wav",
  Mix.load "app/sons/ELEISON.wav", Mix.load "app/sons/11_59.wav", Mix.load "app/sons/KW.wav", Mix.load "app/sons/Kyrie.wav" ]
-
+-- | carregaSomSelecao |
+--
+-- -> 'Chunk' com o som que é ouvido ao pressionar qualquer botão 
 carregaSomSelecao :: IO Mix.Chunk
 carregaSomSelecao = Mix.load "app/sons/selecao.wav" :: IO Mix.Chunk
-
+-- | carregaSomInicio |
+--
+-- -> 'Chunk' com o som que é ouvido ao entrar no modo PVP
 carregaSomInicio :: IO Mix.Chunk
 carregaSomInicio = Mix.load "app/sons/Inicio.wav" :: IO Mix.Chunk
 
-carregaSomBazuca :: IO Mix.Chunk
-carregaSomBazuca = Mix.load "app/sons/bazuca.wav" :: IO Mix.Chunk
+
 
 
 
 
 -- | Função principal que invoca o Gloss para correr o jogo.
+-- 
+-- == __1º__: 
+-- O utilizador é questionado acerca da sua resolução para uma experiência mais fluída , se o utilizador ignorar este espaço ao pressionar a tecla Enter
+-- , a resolução introduzida é a base de 1920x1080, além disso é também pedido o framerate que o utilizador preferir 
+--
+-- == __2º__: 
+-- As imagens são carregadas apartir de uma lista de Maybe 'Picture' para eventuais usos de imagens que são chamadas pelo jogo inteiro. 
+-- O sistema de som da Lib 'SDL.Mixer' é inicializado com "SDL.initialize [SDL.InitAudio] Mix.openAudio Mix.defaultAudio 256" , é a inicialização default 
+-- encontrada na documentação do SDL.Mixer no Hackage , este sistema começa com 8 channels para usar e dá hold em todas as músicas e sound effects para o jogo inteiro
+--
+-- == __3º__: 
+-- É chamado a função 'tocarMusicaAleatoria' com a lista de 'Chunk' 'carregaSomFundo' que agora foi transformada de IO 'Chunk' para 'Chunk' com o nome de 'musicasFundo'
+-- e com o Volume pré-definido no Worms (este volume foi definido como 128 pois houve um problema a chamar Mix.setVolume para um 'Chunk' , e como o channel
+-- começa em 100% , achamos melhor que ao invés de começar com 40 a ser 100% , que ao menos 128(máximo volume para um 'Chunk') fosse o 100% , e o utilizador 
+-- moderasse isso por ele mesmo :) )
+-- 
+-- Foi também chamado o 'somInicio' e o 'somSelecao' com volumes pré-definidos com 40 e 100 , respetivamente , para induzir o jogador a uma experiência sonora de 
+-- melhor qualidade
+--
+--  == __4º__: 
+-- Agora é chamado o PlayIO que é responsável por inicializar o jogo com todos os paramêtros de todas as outras tarefas , e os que foram definidos anteriormente, neste 
+-- em especifico acho melhor falar sobre o nosso reageEventos que está aqui concluido .
+-- Em primeiro falarei do 'cb' e 'musicaAtiva' , o cb (Channel botão) é uma verificação que previne o SDL de crashar ,( um erro que nos ocorria se houvessem
+-- muitos cliques efetuados em botões , o que gerava muitos sons a serem lançados , e com a limitação de 8 channels , simplesmente crashava)
+-- este faz 'playing 7' que retorna um boolean que verifica se existe sons no channnel de indice 7 (8º channel e ultimo) , e limita todos os sons quando este está em 'True'
+-- . A musicaAtiva só verifica se a musica de fundo (que passa sempre no channel 2) está ativa ou não , se estiver não faz nada , mas se não estiver chama a 
+-- função 'tocarMusicaAleatoria' com os mesmos paramêtros. 
+--
+-- Em próximo caso falarei de todos os 'when' que existem aqui dentro do eventos , estes são verificações para ver se é possível tocar algum som ou até mesmo fechar 
+-- o jogo , ele compara o Worms do Estado atual ao do próximo Estado , e se houver uma diferença (entre as escritas) ele ativa Mix.play e o som respetivo
+-- usamos aqui o cb referido anteriormente , isto é uma ilusão de quando o utilizador clica no botão , reproduz o som já que o botão em si não pode reproduzir sons
+--
+--
+--
+-- -> 
 main :: IO ()
 main = do putStrLn "Escolhe a resolução desejada para jogar:"
           putStrLn "1) 720x480 (480p)"
@@ -92,28 +133,14 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           somSelecao <- carregaSomSelecao
           somInicio <- carregaSomInicio
           musicasFundo <- carregaSomFundo
-          chunkFundo   <- randomChoice musicasFundo
+          
 
           tocarMusicaAleatoria musicasFundo (volume initialState)
-          setVolume (volume initialState) chunkFundo
           setVolume 100 somSelecao
           setVolume 40 somInicio
          
           
 
-          -- pensei que fosse usar , e irei usar mais tarde , mas por agora fica aqui
-
-          
-
-          -- Existe uma cena em SDL que eu acho bué top pq parece AE2 ( aquele mod do mine sobre storage e pattern automations)
-          -- , o SDL acessa channels para tocar sons. 
-          -- Então já que me dão 8 channels predefinidos , eu uso o 1 para efeitos sonoros e o 2 para o fundo , assim não se sobrepõem 
-          -- em termos de channel ( ficava bué eerie ) , o 2 é o channel , o -1 é o loop infinito , já que ele nunca chega a 0 com
-          -- subtrações.
-          
-        
-        -- faço uso do import when , primeiro porque é recomendado na documentação do SDL , segundo , é melhor para definir casos , 
-        -- tmb dá com ifs , mas prefiro dizer que quando as telas diferem , se for PVP toca a inicio , senão toca a seleção (peakwoken)
           playIO janela
                  fundo
                  fps
@@ -159,18 +186,24 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                              
                  (\t w -> return (reageTempo t w))
 
-
+-- | tocarMusicaAleatoria | 
+--
+-- -> Função , que em par com 'randomChoice' , randomiza dentro de uma lista de 'Chunk's , a música de fundo do Jogo
 tocarMusicaAleatoria :: [Mix.Chunk] -> Int -> IO ()
 tocarMusicaAleatoria musicas vol = do
     chunk <- randomChoice musicas
     _ <- Mix.playOn 2 0 chunk 
     Mix.setVolume vol chunk
-
+-- | randomChoice |
+--
+-- -> Função auxiliar que de uma lista de A, retorna um indice que no minimo é o primeiro valor da lista , e no máximo é o ultimo valor da lista
 randomChoice :: [a] -> IO a
 randomChoice xs = do
   i <- randomRIO (0, length xs - 1)
   return (xs !! i)
-
+-- | cria5Minhocas |
+--
+-- -> Função que atribuí munição aleatóriamente(dentro dos limites definidos) para qualquer 'Minhoca' que é criada para o jogo
 cria5Minhocas :: Int -> [Minhocas] -> IO [Minhocas]
 cria5Minhocas 0 l = return l
 cria5Minhocas n l = 
@@ -187,14 +220,17 @@ cria5Minhocas n l =
      jetpackMinhoca=mJ,escavadoraMinhoca=mE,laserMinhoca=mL,pocaoMinhoca=mP,nuke=mN,minaMinhoca=mM,
      direcaoMinhoca=Este,minhocaQueimada = NaoArde}:l)
 
-escolhemusica :: IO Int
-escolhemusica = randomRIO(0,3)
-
+-- | maybeToPicture |
+--
+-- -> Função que recebe todas as imagens definidas em 'todasAsImagens' , se as imagens existirem , desenha , senão retorna blank e faz para a próxima imagem
 maybeToPicture :: [Maybe Picture] -> [Picture]
 maybeToPicture [] = []
 maybeToPicture (h:t) = case h of
                          Just im -> im:maybeToPicture t
                          _ -> Blank:maybeToPicture t
+-- | todasAsImages |
+--
+-- -> Função que recebe todas as imagens que temos nas pasta de imagens , e retorna uma lista com elas todas juntas para aplicar no jogo , funciona em par com a 'maybeToPicture'
 todasAsImagens :: IO [Maybe Picture]
 todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iRelva1 <- loadJuicy "app/imagens/Relva.png"
@@ -259,8 +295,8 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iMinhocaTux2_59 <- loadJuicy "app/imagens/MinhocaNuke2.png"
                     iMinhocaTux3_60 <- loadJuicy "app/imagens/MinhocaNuke3.png"
                     iMinhocaTux4_61 <- loadJuicy "app/imagens/MinhocaNuke4.png"
-                    imusica62 <- loadJuicy "app/imagens/fontes/musica.png"
-                    iSE63 <- loadJuicy "app/imagens/fontes/SE.png"
+                    iDeepwoken62 <- loadJuicy "app/imagens/fontes/DeepBack.png"
+                    iSE63 <- loadJuicy "app/imagens/fontes/DAdeep.png"
                     iMais64 <- loadJuicy "app/imagens/fontes/mais.png"
                     iMenos65 <- loadJuicy "app/imagens/fontes/menos.png"
                     iDrop66 <- loadJuicy "app/imagens/Drop.png"
@@ -330,6 +366,7 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iMinhocaJetpack2_130 <- loadJuicy "app/imagens/minhocas/Minhoca2Jetpack.png"
                     iMinhocaJetpack3_131 <- loadJuicy "app/imagens/minhocas/Minhoca3Jetpack.png"
                     iMinhocaJetpack4_132 <- loadJuicy "app/imagens/minhocas/Minhoca4Jetpack.png"
+                    iCreditos133 <- loadJuicy "app/imagens/fontes/créditos.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -340,7 +377,7 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             iPocao0_43,iPocao1_44,iPocao2_45,iPocao3_46,iPocao4_47,iBazuca0R_48,
                             iBazuca1R_49,iBazuca2R_50,iBazuca3R_51,iEscavadora0R_52,iEscavadora1R_53,
                             iEscavadora2R_54,iEscavadora3R_55,iBazucaL56,iMinhocaTux0_57,iMinhocaTux1_58,
-                            iMinhocaTux2_59,iMinhocaTux3_60,iMinhocaTux4_61,imusica62,iSE63,iMais64,iMenos65,
+                            iMinhocaTux2_59,iMinhocaTux3_60,iMinhocaTux4_61,iDeepwoken62,iSE63,iMais64,iMenos65,
                             iDrop66,iMinhocaTuxBase67,iMinhocaTux0Left_68,iMinhocaTux1Left_69,iMinhocaTux2Left_70,
                             iMinhocaTux3Left_71,iMinhocaTux4Left_72,iPocao0Left_73,iPocao1Left_74,iPocao2Left_75,
                             iPocao3Left_76,iPocao4Left_77, iPvPmenu78, iPvEmenu79, iTeams80,iBloqueado81,
@@ -354,4 +391,4 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             iEscavadora4R120,iEscavadoraBaseR121,iEscavadora0L122,iEscavadora1L123,
                             iEscavadora2L124,iEscavadora3L125, iMinhoca3Teams126, iMinhoca4Teams127,
                             iMinhocaJetpack0_128,iMinhocaJetpack1_129,iMinhocaJetpack2_130,
-                            iMinhocaJetpack3_131,iMinhocaJetpack4_132]
+                            iMinhocaJetpack3_131,iMinhocaJetpack4_132,iCreditos133]
