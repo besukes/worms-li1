@@ -49,7 +49,10 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _,
                               (desenhaEstado (x,y) (posX,posY) w (distY,distX) ),
                 -- desenha no HUD qual minhoca é que está no turno de jogar
                    if te /= DesenhaMapa then Pictures [
-                                translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                if te==Tteams then 
+                                    translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                  $ "Turno da Equipa "++ show (mod n 2) --turnodaEquipa
+                                else translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
                                   $ "Turno da Minhoca "++show n, --turnoJogador
                                 translate (-posX-(200*escalaX)) (-(130*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
                                   $ "Arma: " ++ case armaEscolhida of
@@ -140,31 +143,31 @@ nukePertence (_:t) i k = nukePertence t i k
 encontraImagemMinhoca :: Posicao -> Direcao -> Worms -> Int -> Picture
 encontraImagemMinhoca pos dir Worms{estadoWorms=estado@Estado{objetosEstado=ob},gifMinhoca=gif,jogador=jogador
     ,imagens=l,tipoJogada=tipo,jogadasNoTurno=lj,tela=tl} i
-    | tl == Tteams = 
-        if direcaoDir dir then 
-            if jogador==i && gif==1  then encontraIndiceLista1 39 l 
-            else encontraIndiceLista1 (10+mod i 2) l
-        else if jogador==i && gif== 1 then encontraIndiceLista1 40 l
-             else encontraIndiceLista1 (32+mod i 2) l
     | ePosicaoEstadoLivre (movePosicao Sul pos) estado && null lj
-        = if gif==1 && jogador==i then encontraIndiceLista1 41 l else encontraIndiceLista1 (27+i) l 
+        = if gif==1 && jogador==i then encontraIndiceLista1 41 l else encontraIndiceLista1 (27+inc) l
     | otherwise = 
         case tipo of
             BazucaJ -> if i==jogador then desenhaBazuca lj else encontraIndiceLista1 imagemAndar l
-            NukeJ -> if nukePertence ob i jogador then encontraIndiceLista1 (57+i) l 
+            NukeJ -> if nukePertence ob i jogador then
+                        if gif==1 then 
+                            encontraIndiceLista1 67 l
+                        else encontraIndiceLista1 (57+inc) l 
                     else encontraIndiceLista1 imagemAndar l
             PocaoCura -> if i==jogador then 
                             case gif of 
-                                0 -> if direcaoDir dir then (encontraIndiceLista1 (43+i) l) 
-                                     else encontraIndiceLista1 (73+i) l
-                                _ -> if direcaoDir dir then (encontraIndiceLista1 112 l) 
-                                     else (encontraIndiceLista1 113 l)
+                                0 -> if direcaoDir dir then encontraIndiceLista1 (43+inc) l
+                                     else encontraIndiceLista1 (73+inc) l
+                                _ -> if direcaoDir dir then encontraIndiceLista1 112 l
+                                     else encontraIndiceLista1 113 l
                          else encontraIndiceLista1 imagemAndar l
+            EscavadoraJ -> if i==jogador then
+                            imagemEscavadora (direcaoDir dir)
+                          else encontraIndiceLista1 imagemAndar l
             _ -> encontraIndiceLista1 imagemAndar l
         where imagemAndar = if direcaoDir dir then ngif else ngif1
-              ngif = if gif==1 && i==jogador then 39 else 10+i
-              ngif1 = if gif==1 && i==jogador then 40 else 32+i
-              indiceBazuca d = if direcaoDir d then 10+i else 32+i
+              ngif = if gif==1 && i==jogador then 39 else 10+inc
+              ngif1 = if gif==1 && i==jogador then 40 else 32+inc
+              indiceBazuca d = if direcaoDir d then 10+inc else 32+inc
               direcaoDir :: Direcao -> Bool 
               direcaoDir k = k==Nordeste || k==Sudeste || k==Este
               desenhaBazuca :: [Jogadas] -> Picture
@@ -175,7 +178,16 @@ encontraImagemMinhoca pos dir Worms{estadoWorms=estado@Estado{objetosEstado=ob},
                             ]
               desenhaBazuca _ = Pictures [encontraIndiceLista1 imagemAndar l,
                                     encontraIndiceLista1 y l]
+              imagemEscavadora b | gif==1 = encontraIndiceLista1(118 + if b then 3 else 0) l
+                                 | otherwise = if inc==4 then 
+                                                if direcaoDir dir then encontraIndiceLista1 120 l
+                                                else encontraIndiceLista1 119 l
+                                        else encontraIndiceLista1 (52+inc+if b then 0 else 70) l
+
               y = if direcaoDir dir then 42 else 56
+              inc = case tl of
+                        Tteams -> mod i 2
+                        _ -> i
 rotacaoBazuca :: Bool -> Float
 rotacaoBazuca bool | bool = 0
                    | otherwise= -180

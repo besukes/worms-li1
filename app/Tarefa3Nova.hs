@@ -13,7 +13,7 @@ import Data.Either
 
 import Labs2025_1
 import Auxiliares(estaNoAr,ePosicaoEstadoLivre,roda45,testaBarril,testaMinhoca,removeDaLista,destroiPosicao,
-                    calculaPosicoes,naoExisteObjeto,removeObjeto)
+                    calculaPosicoes,naoExisteObjeto,removeObjeto,estaNoDrop)
 -------------------------------------------------------------------------------------------------------------------------------------
 --cabal clean && rm -rf t3-feedback.tix
 --cabal run --enable-coverage t3-feedback
@@ -52,9 +52,10 @@ avancaMinhoca e@Estado{objetosEstado = ob , minhocasEstado = me ,mapaEstado = ma
                             Nothing -> if boolLava then 
                                             mi{minhocaQueimada=Arde 3,vidaMinhoca=novaVida}
                                        else mi{posicaoMinhoca= Nothing,vidaMinhoca = Morta}
-                            Just Lava -> mi{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida k}
-                            _ -> mi{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida k,
-                                    minhocaQueimada=if boolLava then Arde 3 else novoArde}
+                            Just Lava -> 
+                                estaNoDrop mi{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida k} ob
+                            _ -> estaNoDrop mi{posicaoMinhoca = Just (i+1,j),vidaMinhoca = calculaVida k,
+                                    minhocaQueimada=if boolLava then Arde 3 else novoArde} ob
                     | otherwise = mi{posicaoMinhoca = Just novaPos,vidaMinhoca = calculaVida k,
                                     minhocaQueimada = if boolLava then Arde 3 else novoArde}
                                 where terreno = encontraPosicaoMatriz (i+1,j) m
@@ -243,12 +244,13 @@ avancaObjeto estado@Estado{objetosEstado = _, minhocasEstado = _ ,mapaEstado = _
 avancaObjeto estado@Estado{objetosEstado = lOb, minhocasEstado = lMe ,mapaEstado = m} _
     ob@Drop {posicaoDrop=pos,explodeDrop=bool}
     | not bool && testaMinhoca pos lMe && ePosicaoValida posAbaixo (dimensaoMatriz m) 
-    && naoExisteObjeto ob lOb
+    && naoExisteObjeto ob lOb && terreno /= Agua && terreno/=Lava
         = if ePosicaoEstadoLivre posAbaixo estado then
             Left ob {posicaoDrop = posAbaixo}
           else Left ob
     | otherwise = Right []
         where posAbaixo = movePosicao Sul pos
+              terreno = encontraPosicaoMatriz1 pos m
 ---------------------------------------------------------------------------------------------------
 -- | Para uma lista de posições afetadas por uma explosão, recebe um estado e calcula o novo estado em que esses danos são aplicados.
 aplicaDanos :: Danos -> EstadoJogo -> EstadoJogo

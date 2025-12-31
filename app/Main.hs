@@ -323,6 +323,14 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iTrocarTecla115 <- loadJuicy "app/imagens/fontes/novatecla.png"
                     iImagemvazia116 <- loadJuicy "app"
                     iNeve117 <- loadJuicy "app/imagens/Neve.png"
+                    iEscavadoraBaseL118 <- loadJuicy "app/imagens/minhocas/MinhocaBase_escavadoraL.png"
+                    iEscavadora4L119 <- loadJuicy "app/imagens/minhocas/Minhoca4_EscavadoraL.png"
+                    iEscavadora4R120 <- loadJuicy "app/imagens/minhocas/Minhoca4_Escavadora.png"
+                    iEscavadoraBaseR121 <-loadJuicy "app/imagens/minhocas/MinhocaBase_Escavadora.png"
+                    iEscavadora0L122 <- loadJuicy "app/imagens/minhocas/Minhoca0_escavadoraL.png"
+                    iEscavadora1L123 <- loadJuicy "app/imagens/minhocas/Minhoca1_escavadoraL.png"
+                    iEscavadora2L124 <- loadJuicy "app/imagens/minhocas/Minhoca2_escavadoraL.png"
+                    iEscavadora3L125 <- loadJuicy "app/imagens/minhocas/Minhoca3_escavadoraL.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -343,4 +351,6 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             , iNukeFonte100,iTrocarArma101,iMorta102,iNordeste103,iNoroeste104,iSudeste105,
                             iSudoeste106,iMinhoca1fonte107,iMinhoca2fonte108,iMinhoca3fonte109,iMinhoca4fonte110,
                             iMinhoca5fonte111,iPocaoCuraBaseR112,iPocaoCuraBaseL113,iPassarAndar114,
-                            iTrocarTecla115, iImagemvazia116,iNeve117]
+                            iTrocarTecla115, iImagemvazia116,iNeve117,iEscavadoraBaseL118,iEscavadora4L119,
+                            iEscavadora4R120,iEscavadoraBaseR121,iEscavadora0L122,iEscavadora1L123,
+                            iEscavadora2L124,iEscavadora3L125]

@@ -18,8 +18,7 @@ calculaPosicoes (i,j) | i>=0 = calculaLinha i j ++ calculaPosicoes (i-1,j)
             | coluna >= 0 = (ind,coluna):calculaLinha ind (coluna-1)
             | otherwise = []
 eTerrenoDestrutivel :: Terrenos -> Bool
-eTerrenoDestrutivel terreno | terreno == Terra = True
-                            | otherwise = False
+eTerrenoDestrutivel terreno = terreno == Terra || terreno==Musgo 
 
 encontraQuantidadeArmaMinhoca :: TipoArma -> Minhocas -> Int
 encontraQuantidadeArmaMinhoca Jetpack Minhoca{jetpackMinhoca = a} = a
@@ -33,14 +32,22 @@ encontraQuantidadeArmaMinhoca Laser Minhoca{laserMinhoca = a} = a
 -------------------------------------------------------------------------------------------------
 {- | atualizaQuantidadeArmaMinhoca | Função responsável por atualizar a quantidade de munição de um 'TipoArma' de uma 'Minhoca' -}
 atualizaQuantidadeArmaMinhoca :: TipoArma -> Minhocas -> Int -> Minhocas
-atualizaQuantidadeArmaMinhoca   Jetpack minhoca novaM       = minhoca {jetpackMinhoca = novaM}
-atualizaQuantidadeArmaMinhoca   Escavadora minhoca novaM    = minhoca {escavadoraMinhoca = novaM}
-atualizaQuantidadeArmaMinhoca   Bazuca minhoca novaM        = minhoca{bazucaMinhoca = novaM}
-atualizaQuantidadeArmaMinhoca   Mina minhoca novaM          = minhoca {minaMinhoca = novaM}
-atualizaQuantidadeArmaMinhoca   Dinamite minhoca novaM      = minhoca {dinamiteMinhoca = novaM}
-atualizaQuantidadeArmaMinhoca   Nuke minhoca novaM      = minhoca {nuke = novaM}
-atualizaQuantidadeArmaMinhoca   Laser minhoca novaM      = minhoca {laserMinhoca = novaM}
-atualizaQuantidadeArmaMinhoca   Pocao minhoca novaM      = minhoca {pocaoMinhoca = novaM}
+atualizaQuantidadeArmaMinhoca   Jetpack minhoca@Minhoca{jetpackMinhoca=m1} novaM       
+      = minhoca {jetpackMinhoca = novaM+m1}
+atualizaQuantidadeArmaMinhoca   Escavadora minhoca@Minhoca{escavadoraMinhoca=m1} novaM    
+      = minhoca {escavadoraMinhoca = novaM+m1}
+atualizaQuantidadeArmaMinhoca   Bazuca minhoca@Minhoca{bazucaMinhoca=m1} novaM        
+      = minhoca{bazucaMinhoca = novaM+m1}
+atualizaQuantidadeArmaMinhoca   Mina minhoca@Minhoca{minaMinhoca=m1} novaM          
+      = minhoca {minaMinhoca = novaM+m1}
+atualizaQuantidadeArmaMinhoca   Dinamite minhoca@Minhoca{dinamiteMinhoca=m1} novaM      
+      = minhoca {dinamiteMinhoca = novaM+m1}
+atualizaQuantidadeArmaMinhoca   Nuke minhoca@Minhoca{nuke=m1} novaM      
+      = minhoca {nuke = novaM+m1}
+atualizaQuantidadeArmaMinhoca   Laser minhoca@Minhoca{laserMinhoca=m1} novaM      
+      = minhoca {laserMinhoca = novaM+m1}
+atualizaQuantidadeArmaMinhoca   Pocao minhoca@Minhoca{pocaoMinhoca=m1} novaM      
+      = minhoca {pocaoMinhoca = novaM+m1}
 
 -- | Verifica se um tipo de terreno é opaco, i.e., não permite que objetos ou minhocas se encontrem por cima dele.
 -----------------------------------------------------------------------------------------------------------------
@@ -209,3 +216,13 @@ existemMinhocasVivas :: [Minhocas] -> Bool
 existemMinhocasVivas [] = False
 existemMinhocasVivas (Minhoca{vidaMinhoca=k,posicaoMinhoca=p}:t)
       =not(k==Morta || p==Nothing) || existemMinhocasVivas t
+
+estaNoDrop :: Minhocas -> [Objetos] -> Minhocas
+estaNoDrop m@Minhoca{vidaMinhoca = Viva _ ,posicaoMinhoca = Just pos} 
+            (Drop {posicaoDrop=posDrop,armaDrop1= arma1,armaDrop2=arma2,municaoDrop1=mun1,
+            municaoDrop2=mun2,explodeDrop=bool}:t)
+      | pos == posDrop && not bool 
+            = atualizaQuantidadeArmaMinhoca arma2 (atualizaQuantidadeArmaMinhoca arma1 m mun1) mun2
+      | otherwise = estaNoDrop m t
+estaNoDrop m (_:t) = estaNoDrop m t
+estaNoDrop m _ = m

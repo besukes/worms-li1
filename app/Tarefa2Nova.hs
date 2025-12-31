@@ -131,7 +131,8 @@ aplicaJogada iM jogada@(Dispara  arma  dir) estado@Estado{objetosEstado = objeto
                     = if not(ePosicaoEstadoLivre (i+1,j) estado)
                         then if eTerrenoDestrutivel(encontraPosicaoMatriz1 moverPos mapa) then
                             Estado{objetosEstado = objetos ,minhocasEstado = 
-                                atualizaIndiceLista n (m{posicaoMinhoca = Just moverPos,
+                        atualizaIndiceLista n (m{posicaoMinhoca = Just $ if encontraPosicaoMatriz1 moverPos mapa == Musgo 
+                                then (i,j)else moverPos,
                                 escavadoraMinhoca =m2-1,minhocaQueimada=arde}) minhocasLista
                                     , mapaEstado = destroiPosicao moverPos mapa}
                             else if poslivre then 

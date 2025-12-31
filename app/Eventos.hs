@@ -276,7 +276,7 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {estadoW
               e = encontraIndiceLista n l
               u = case e of
                     Nothing -> True
-                    Just es -> modo==Teams && length(minhocasEstado es) <4
+                    Just es -> modo==Teams && n>5 && length(minhocasEstado es) <4
           in if (novaTela == Bots && n>mB && n<6 ) || u then ws
              else ws {tela=novaTela,estadoWorms = calculaEstadoJogo n l lM num}
     -- desenhaMapa
