@@ -310,7 +310,8 @@ reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{
         | tl==DesenhaMapa && n>=4 = w{jogador=0}
         | notElem d lChar = if tipo == Personalizado then controlosPersonalizados d w else w
         | not podeJogarMinhoca = w {jogador = if n+1== length lMe then 0 else n+1}
-        | ePosicaoEstadoLivre novaPos estado && funcao==AndarJ && ePosicaoValida posAbaixo (dimensaoMatriz mapa)
+        | (ePosicaoEstadoLivre novaPos estado || not(ePosicaoValida novaPos dime) ) 
+        && funcao==AndarJ && ePosicaoValida posAbaixo dime
         && not(ePosicaoEstadoLivre posAbaixo estado)  
             = w {estadoWorms = Estado{minhocasEstado=novaLista,objetosEstado=lOb,mapaEstado=mapa} ,
                   jogadasNoTurno = Move dir:jogadas,tipoJogada = funcao}
@@ -319,6 +320,7 @@ reageEventos (EventKey (Char d) Down _ _) w@(Worms {estadoWorms = estado@Estado{
                 mapaEstado=mapa} ,jogadasNoTurno = Dispara armaAtual dir:jogadas,tipoJogada = funcao}
         | otherwise = w
             where novaPos = movePosicao dir pos
+                  dime = dimensaoMatriz mapa
                   posAbaixo = movePosicao Sul pos
                   pos = encontraPosicao minhoca
                   (temDisparo,armaAtual) 
