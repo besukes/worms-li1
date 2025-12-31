@@ -67,18 +67,20 @@ pertencePersonalizados w ((l,t,_):t1) | elem w l = (True,t)
 -- |
 
 
-{- Função que recebe uma tecla pressionada pelo utilizador e ,dado a lista de controlos personalizados atuais , troca a tecla 
-== __Como Funciona:__
-Só é utilizada no Menu Controlos.Quando um utilizador clica num controlo que pode alterar (Ex. Bazuca), irá aparecer na tela do mesmo
-a dizer para inserir uma nova tecla para trocar para a arma bazuca e , também vai ativar um bool na lista de controlos personalizados. 
-O que esta função faz é procurar esse bool e , quando ele for true , trocar a tecla. 
-Há porém dois desafios, quando o utilizador troca para a mesma tecla e quando troca para uma tecla que já esta a ser utilizada . 
-O primeiro é fácil de resolver , apenas verificamos se o novo char pertence à lista e , se pertencer , devolve a mesma lista ,mudando o bool para false. 
-O segundo é mais complicado. A maneira de resolver foi colocar a novaLista (com o char em Upper e Lower) , desativando o bool , e executando uma 
-nova função 'trocaComandos' , com a lista que estava no TipoJogada que queremos trocar , com o char que trocamos , e com a lista inteira de
-controlos personalizados mas retirando este tipo de jogada à lista , pois este trocaComandos é suposto verificar se a pessoa está a trocar 
-de comandos e , portanto , não será necessário manter este na lista pois já foi adicionado à cabeça.
--}
+-- | Função que recebe uma tecla pressionada pelo utilizador e ,dado a lista de controlos personalizados atuais , troca a tecla 
+--
+-- == __Como Funciona__:
+-- Só é utilizada no Menu Controlos.Quando um utilizador clica num controlo que pode alterar (Ex. Bazuca), irá aparecer na tela do mesmo
+-- a dizer para inserir uma nova tecla para trocar para a arma bazuca e , também vai ativar um bool na lista de controlos personalizados. 
+-- O que esta função faz é procurar esse bool e , quando ele for true , trocar a tecla. 
+-- Há porém dois desafios, quando o utilizador troca para a mesma tecla e quando troca para uma tecla que já esta a ser utilizada . 
+--
+-- O primeiro é fácil de resolver , apenas verificamos se o novo char pertence à lista e , se pertencer , devolve a mesma lista ,mudando o bool para false. 
+--
+-- O segundo é mais complicado. A maneira de resolver foi colocar a novaLista (com o char em Upper e Lower) , desativando o bool , e executando uma 
+-- nova função 'trocaComandos' , com a lista que estava no TipoJogada que queremos trocar , com o char que trocamos , e com a lista inteira de
+-- controlos personalizados mas retirando este tipo de jogada à lista , pois este trocaComandos é suposto verificar se a pessoa está a trocar 
+-- de comandos e , portanto , não será necessário manter este na lista pois já foi adicionado à cabeça.
 trocaTeclas :: Char -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)] -> [([Char],TipoJogada,Bool)]
 trocaTeclas _ [] i = i
 trocaTeclas c ((l,j,bool):t) i  | bool = if elem c l then (l,j,False):(retira j i)
@@ -89,15 +91,15 @@ trocaTeclas c ((l,j,bool):t) i  | bool = if elem c l then (l,j,False):(retira j 
           retira _ [] = []
           retira tipo (h1@(_,tp1,_):t1) | tipo== tp1 = t1
                                         | otherwise = h1:retira tipo t1
-{-Função que pega na lista que estava associada a um tipo de jogada , em um char , em parte da lista de controlos personalizados,
-e devolve parte da lista de controlos alterada , caso o utilizador esteja a trocar de teclas
-==__Como Funciona:__
-Se o utilizador está a trocar de teclas , então temos de verificar se o novo caractér pertence a alguma [Char]
-do triplo da lista de controlos , pois se pertencer então é porque realmente o utilizador está a trocar de teclas e
-temos que , portanto , substituir a [Char] dos controlos com a nossa [Char] (1ºInput). 
-Caso o utilizador não esteja a mudar e o Char não pertencer a nenhuma lista não faz mal pois vai retornar a mesma lista
-que recebemos de início
--}
+-- |Função que pega na lista que estava associada a um tipo de jogada , em um char , em parte da lista de controlos personalizados,
+--e devolve parte da lista de controlos alterada , caso o utilizador esteja a trocar de teclas
+--
+-- ==__Como Funciona__:
+--Se o utilizador está a trocar de teclas , então temos de verificar se o novo caractér pertence a alguma [Char]
+--do triplo da lista de controlos , pois se pertencer então é porque realmente o utilizador está a trocar de teclas e
+--temos que , portanto , substituir a [Char] dos controlos com a nossa [Char] (1ºInput). 
+--Caso o utilizador não esteja a mudar e o Char não pertencer a nenhuma lista não faz mal pois vai retornar a mesma lista
+--que recebemos de início
 trocaComandos :: [Char] -> Char ->  [([Char],TipoJogada,Bool)] ->[([Char],TipoJogada,Bool)]
 trocaComandos _ _ [] = []
 trocaComandos l c (h@(lChar,j,_):t1) | elem c lChar = (l,j,False):t1
@@ -441,17 +443,18 @@ controlosPersonalizados u w@Worms { tela = tl,jogador=n,
 controlosPersonalizados _ w = w
 
 
-{-| Função que dado uma posição de clique , a resolução do utilizador e a dimensão do mapa , calcula a posição
-em que o utilizador clicou recorrendo à recursividade e à função "dentroDoBotao" , que verifica se o clique 
-está dentro de um retângulo de dimensões definidas. 
-== __Como Funciona:__ 
-Pegamos na posição inicial do mapa (0,0) e na posição que corresponderia a essa mesma (inY,inX) e vamos
-incrementando a distX a inX e distY a inY , que seriam a distância de uma quadricula a outra do mapa em termos 
-horizontais e verticais , respectivamente, e incrementamos também o "j" e "i" que seriam os nossos contadores em termos de 
-posição de mapa e , quando a nossa posição (inX,0) estiver dentro do retângulo (cX,0) então obteremos o 
-número de colunas correspondente à posição de clique , e algo análogo acontece para o número de linhas, 
-de modo a que no final obtemos a posição de clique transformada de posição em termos de resolução para 
-posição no mapa.-}
+-- | Função que dado uma posição de clique , a resolução do utilizador e a dimensão do mapa , calcula a posição
+-- em que o utilizador clicou recorrendo à recursividade e à função "dentroDoBotao" , que verifica se o clique 
+-- está dentro de um retângulo de dimensões definidas. 
+--
+-- == __Como Funciona:__ 
+-- Pegamos na posição inicial do mapa (0,0) e na posição que corresponderia a essa mesma (inY,inX) e vamos
+-- incrementando a distX a inX e distY a inY , que seriam a distância de uma quadricula a outra do mapa em termos 
+-- horizontais e verticais , respectivamente, e incrementamos também o "j" e "i" que seriam os nossos contadores em termos de 
+-- posição de mapa e , quando a nossa posição (inX,0) estiver dentro do retângulo (cX,0) então obteremos o 
+-- número de colunas correspondente à posição de clique , e algo análogo acontece para o número de linhas, 
+-- de modo a que no final obtemos a posição de clique transformada de posição em termos de resolução para 
+-- posição no mapa.
 calculaPosicaoClique :: (Float,Float) -> (Int,Int) -> Dimensao -> Posicao
 calculaPosicaoClique (cX,cY) (x,y) (l,c) 
     = let calculaPosX :: Float -> Int -> Int
