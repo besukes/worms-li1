@@ -102,6 +102,7 @@ destroiPosicao _ []  = []
 destroiPosicao (x,y) mapa  = case terreno of 
                                 Just Terra -> atualizaPosicaoMatriz1 (x,y) Ar mapa
                                 Just Musgo -> atualizaPosicaoMatriz1 (x,y) Terra mapa
+                                Just Neve -> atualizaPosicaoMatriz1 (x,y) Ar mapa
                                 _ -> mapa
 
             where terreno = encontraPosicaoMatriz (x,y) mapa

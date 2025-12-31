@@ -5,7 +5,7 @@ module Tempo where
 import Worms
 import Tarefa3Nova (avancaEstado,Danos,avancaObjeto,Dano)
 import Tarefa2Nova
-import Tarefa4Nova (jogadaTatica,funcaoDevolveDanosFinais)
+import Tarefa4Nova (jogadaTatica,funcaoDevolveDanosFinais,temMunicaoMinhocas)
 import Auxiliares
 import Labs2025_1
 -- | Tempo em segundos.
@@ -23,11 +23,9 @@ reageTempo n it@Worms{tela=PVP,estadoWorms = estado@Estado{mapaEstado= m}}
           w = it{estadoWorms = estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)}}
       in if t >= 0.5 then aplicaAvanca w {tempo = 0}else it {tempo = t}
 reageTempo n it@Worms{tela=Tteams,estadoWorms = estado@Estado{mapaEstado= m,minhocasEstado=l}} 
-    | soUmaEquipaViva = it{tela=FimJogo,numeroMinhocas=4}
-    | otherwise =  let t = tempo it + n
-                       w = it{estadoWorms = estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)}}
-                   in if t >= 0.5 then aplicaAvanca w {tempo = 0}else it {tempo = t}
-        where soUmaEquipaViva = equipasVivas l
+    =  let t = tempo it + n
+           w = it{estadoWorms = estado{mapaEstado=atualizaMapaComExplosao m (procuraTerrenos m Explosao)}}
+       in if t >= 0.5 then aplicaAvanca w {tempo = 0}else it {tempo = t}
 reageTempo n it = it
 
 atualizaMapaComExplosao :: MapaJogo -> [Posicao] -> MapaJogo
@@ -38,8 +36,8 @@ avancaBot w@Worms {jogador = 0,estadoWorms=Estado{minhocasEstado=lMe}}
     | not(existemMinhocasVivas lMe) = w{tela=FimJogo}
     | otherwise = aplicaAvanca w
 avancaBot w@Worms{estadoWorms = estado@Estado{minhocasEstado=lMe},jogador = n ,turno=tur,gifMinhoca=gif,
-    minhocaJ = mi}
-        | not(existemMinhocasVivas lMe) = w{tela=FimJogo}
+    minhocaJ = mi,nukeUsada=(nDetonada,detonador)}
+        | not(existemMinhocasVivas lMe) || (not(temMunicaoMinhocas lMe))= w{tela=FimJogo}
         | vidaMinhoca mi == Morta = 
             w{estadoWorms = avancaEstado estado,jogador = novoJogador,turno=2, jogadasNoTurno = [],
                 gifMinhoca=0,supplyDrop= novaPos,randomN = novaChave,
@@ -48,36 +46,38 @@ avancaBot w@Worms{estadoWorms = estado@Estado{minhocasEstado=lMe},jogador = n ,t
                         listaDanos= listaDanosCausados,gifMinhoca=0,supplyDrop= novaPos,randomN = novaChave,
                         armaDrop = novaArma,minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado),
                         pontosEquipa = novosPontos,
-                        nukeUsada=(nukeDetonada,if nukeDetonada then n else 0)}
+                        nukeUsada=(nukeDetonada,op)}
         | otherwise = w {estadoWorms = novoEstado,turno=tur-1,jogadasNoTurno = jogada,
                         listaDanos = listaDanosCausados,gifMinhoca=sprite,randomN = novaChave,
                         minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado),
                         supplyDrop = novaPos, armaDrop =novaArma,pontosEquipa = novosPontos,
-                        nukeUsada=(nukeDetonada,if nukeDetonada then n else 0)}
+                        nukeUsada=(nukeDetonada,op)}
     where (novoEstado,novaPos,novaChave,novaArma,jogada,listaDanosCausados,danosDisparo) 
             = atualizaEstado w
           novoJogador = if n+1==length lMe then 0 else n+1
           sprite = if gif == 0 then 1 else 0
           novosPontos = atualizaPontos w danosDisparo
-          nukeDetonada = foldr ((||).(\(_,d) -> d>=1000)) False danosDisparo
-
+          verificaDanos = foldr ((||).(\(_,d) -> d>=1000)) False danosDisparo
+          (nukeDetonada,op) = if nDetonada then (nDetonada,detonador) 
+                else (verificaDanos, if verificaDanos then n else detonador)
 
 aplicaAvanca :: Worms -> Worms
-aplicaAvanca worms@Worms {estadoWorms = Estado{minhocasEstado=lMe} ,
-                  jogador = n,turno=tur,jogadasNoTurno = lJogadas,gifMinhoca=gif}
+aplicaAvanca worms@Worms {tela=tl,estadoWorms = Estado{minhocasEstado=lMe} ,
+    jogador = n,turno=tur,jogadasNoTurno = lJogadas,gifMinhoca=gif,nukeUsada=(nDetonada,detonador)}
+    | tl==Tteams && equipasVivas lMe = worms{tela=FimJogo,numeroMinhocas=4}
     | not(existemMinhocasVivas lMe) = worms{tela=FimJogo}
 -------------------------------------------------------------------------------------------------------------------
     | tur == 0 = worms {estadoWorms = novoEstado,jogador = novoJogador ,turno=alteraTurno,jogadasNoTurno = [],
                   listaDanos= listaDanosCausados,gifMinhoca=sprite, 
                   minhocaJ = encontraIndiceLista1 novoJogador (minhocasEstado novoEstado),
                   supplyDrop=novoIndice,randomN = novaChave,armaDrop = novaArma,pontosEquipa=novosPontos,
-                  nukeUsada=(nukeDetonada,if nukeDetonada then n else 0)} 
+                  nukeUsada=(nukeDetonada,op)} 
 ------------------------------------------------------------------------------------------------------------------- 
     | otherwise = worms {estadoWorms = novoEstado ,turno=novoTurno,jogadasNoTurno = jogada,
                         listaDanos = listaDanosCausados,gifMinhoca=sprite,
                         minhocaJ = encontraIndiceLista1 n (minhocasEstado novoEstado),
                         supplyDrop =novoIndice,randomN = novaChave,armaDrop = novaArma,pontosEquipa=novosPontos,
-                        nukeUsada=(nukeDetonada,if nukeDetonada then n else 0)}
+                        nukeUsada=(nukeDetonada,op)}
 -------------------------------------------------------------------------------------------------------------------
           where (novoEstado,novoIndice,novaChave,novaArma,jogada,listaDanosCausados,danosDisparo) 
                     = atualizaEstado worms
@@ -88,7 +88,9 @@ aplicaAvanca worms@Worms {estadoWorms = Estado{minhocasEstado=lMe} ,
                 alteraTurno = if listaVazia then tur else 2
                 listaVazia = null lJogadas
                 novosPontos = atualizaPontos worms danosDisparo
-                nukeDetonada = foldr ((||).(\(_,d) -> d>=1000)) False danosDisparo
+                verificaDanos = foldr ((||).(\(_,d) -> d>=1000)) False danosDisparo
+                (nukeDetonada,op) = if nDetonada then (nDetonada,detonador) 
+                else (verificaDanos, if verificaDanos then n else detonador)
 
 
 atualizaEstado :: Worms -> (EstadoJogo,Int,Int,Int,[Jogadas],Danos,Danos)
@@ -106,8 +108,10 @@ atualizaEstado w@Worms{estadoWorms=estado@Estado{mapaEstado=m,objetosEstado=o,mi
             where   efetuarJogada = if jogadaJetpack jogada then efetuaJogada n jogada estado
                                     else efetuaJogada n jogada novoEstado
                     novoEstado = atualizaMapaExplosao listaDanosCausados (avancaEstado estado)
+                    ticks = if not(estaViva (encontraIndiceLista1 0 lMe)) then 10
+                            else 0
                     (_,jogada) = if te==Bots && n/=0 then 
-                                    jogadaTatica 0 novoEstado1
+                                    jogadaTatica ticks novoEstado1
                                  else (n,head l)
                     novoEstado1 = Estado{mapaEstado=atualizaMapa (removeDaLista lMe n) m,objetosEstado=[],
                                 minhocasEstado= [encontraIndiceLista1 n lMe]}
@@ -121,14 +125,14 @@ atualizaEstado w@Worms{estadoWorms=estado@Estado{mapaEstado=m,objetosEstado=o,mi
                                                 (objetosEstado estadoDanos)
                                                 )
                     (arma1,mun1) = procuraArma aD 
-                    (arma2,mun2) = procuraArma (if aD+1 == 7 then 0 else aD+1) 
+                    (arma2,mun2) = procuraArma (if aD+1 == 8 then 0 else aD+1) 
                     novoIndice = if boolC then indice+1 else indice
                     posDrop = encontraIndiceLista1 novoIndice posLivres
                     posLivres = sortMaisAlta $ filter(\c -> ePosicaoEstadoLivre c estado 
                         && ePosicaoEstadoLivre (movePosicao Sul c) estado) (procuraTerrenos m Ar)
                     boolC = i==80
                     chave = if i>=80 then 0 else i+1
-                    novaArma = if aD+1 == 7 then 0 else aD+1
+                    novaArma = if aD+1 == 8 then 0 else aD+1
                     novaLista | te==Bots && n/=0 = [jogada]
                               | otherwise = if null l then [] else tail l
               
@@ -141,7 +145,7 @@ procuraArma n = case n of
                     4 -> (Jetpack,10)
                     5 -> (Laser,2)
                     6 -> (Pocao,2)
-                    7 -> (Mina,2)
+                    _ -> (Mina,2)
 
 atualizaPontos :: Worms -> Danos -> [Pontos]
 atualizaPontos Worms{pontosEquipa=l} [] = l
@@ -207,17 +211,23 @@ mapaExplosao ((pos,danos):t) m
 vencedorJogo :: [Pontos] -> Int -> Int -> Int
 vencedorJogo [] _ m = m
 vencedorJogo [x] _ m = m
-vencedorJogo (h:u:t) i m | u>h = vencedorJogo (u:t) (i+1) i
+vencedorJogo (h:u:t) i m | u>h = vencedorJogo (u:t) (i+1) (i+1)
                          | otherwise = vencedorJogo (h:t) (i+1) m
 
 
 equipasVivas :: [Minhocas] -> Bool
-equipasVivas l = ((estaViva (encontraIndiceLista1 0 l) || estaViva(encontraIndiceLista1 2 l))
-                && (not(estaViva (encontraIndiceLista1 1 l)) &&not(estaViva (encontraIndiceLista1 3 l))))
-                || ((estaViva (encontraIndiceLista1 1 l) || estaViva(encontraIndiceLista1 3 l))
-                && (not(estaViva (encontraIndiceLista1 0 l)) &&not(estaViva (encontraIndiceLista1 2 l))))
-                || (not(estaViva (encontraIndiceLista1 0 l) && estaViva(encontraIndiceLista1 1 l) 
-                    && estaViva (encontraIndiceLista1 2 l) && estaViva(encontraIndiceLista1 3 l)))
+equipasVivas l = ( ( estaViva (encontraIndiceLista1 0 l) || estaViva(encontraIndiceLista1 2 l) )
+                                            && 
+                    not( estaViva (encontraIndiceLista1 1 l) || estaViva (encontraIndiceLista1 3 l) )
+                 )                          || 
+                ( ( estaViva (encontraIndiceLista1 1 l) || estaViva(encontraIndiceLista1 3 l) )
+                                            && 
+                 not(estaViva (encontraIndiceLista1 0 l) || estaViva (encontraIndiceLista1 2 l))
+                )
+                || (not(estaViva (encontraIndiceLista1 0 l)) && not(estaViva(encontraIndiceLista1 1 l)) 
+                        && not(estaViva (encontraIndiceLista1 2 l)) 
+                        && not(estaViva(encontraIndiceLista1 3 l))
+                    )
 estaViva :: Minhocas -> Bool
 estaViva Minhoca{posicaoMinhoca=Nothing} = False
 estaViva Minhoca{vidaMinhoca=Morta} = False

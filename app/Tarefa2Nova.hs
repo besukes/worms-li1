@@ -16,7 +16,8 @@ module Tarefa2Nova where
 
 import Labs2025_1
 import Auxiliares(eTerrenoDestrutivel,destroiPosicao,encontraQuantidadeArmaMinhoca,
-                    ePosicaoEstadoLivre,adicionaObjeto,atualizaMinhocas,removeObjetos)
+                    ePosicaoEstadoLivre,adicionaObjeto,atualizaMinhocas,removeObjetos,
+                    estaNoDrop)
 
 {- | testaMinhocasObjetos | responsável por testar se para um tipo de arma a minhoca tem munição suficiente 
  e ,se para o mesmo número de minhoca ,já existe um disparo desse tipo na lista de objetos pertencente à mesma-}
@@ -212,7 +213,7 @@ efetuarmove :: NumMinhoca -> Jogadas -> EstadoJogo -> EstadoJogo
 efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = minhocas , mapaEstado = mapa}
  | ePosicaoValida (i+1,j) dim && encontraPosicaoMatriz1 (i+1,j) mapa == Musgo = estadomover
  | ePosicaoEstadoLivre (i+1,j) estadomover 
-    = estadomover{minhocasEstado=atualizaIndiceLista n m{minhocaQueimada=arde1} minhocas}
+    = estadomover{minhocasEstado=atualizaIndiceLista n (estaNoDrop m{minhocaQueimada=arde1} obj) minhocas}
  | not inmapa = Estado{objetosEstado = obj , mapaEstado = mapa 
     ,minhocasEstado = atualizaIndiceLista n m{vidaMinhoca = Morta,posicaoMinhoca = Nothing} minhocas}
  | encontraPosicaoMatriz1 chegada mapa == Agua  && verificaPos
@@ -220,7 +221,8 @@ efetuarmove n (Move dir) estadomover@Estado{objetosEstado =obj,minhocasEstado = 
     ,minhocasEstado = atualizaIndiceLista n m{vidaMinhoca = Morta} minhocas}
  | otherwise = if not verificaPos then estadomover
                else Estado{objetosEstado = obj , minhocasEstado = atualizaIndiceLista n 
-                            m{vidaMinhoca = Viva k ,posicaoMinhoca = Just chegada,minhocaQueimada=arde} 
+                            (estaNoDrop m{vidaMinhoca = Viva k ,posicaoMinhoca = Just chegada,
+                            minhocaQueimada=arde}  obj)
                         minhocas , mapaEstado = mapa}
   where chegada = movePosicao dir (i,j) 
         dim = dimensaoMatriz mapa

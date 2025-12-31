@@ -138,8 +138,14 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = FimJogo , resolucao = InWindow _ (x,y) _ ,
     modojogo=modo,pontosEquipa=l,mapaDesbloqueado=m,mapaSelecionado=u})
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) 160 132 
-        = if playerGanhou && u<5 && modo==PvE then ws{mapaDesbloqueado = if m+1>5 then m else m+1,tela=MenuJogo} 
-          else ws{tela=MenuJogo}
+        = if playerGanhou && u<5 && modo==PvE 
+                then ws {jogador = 0 , tempo = 0,turno=2,tela = MenuJogo,jogadasNoTurno = [],
+                listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,selecaoDesenhar=T Ar,pontosEquipa=[0,0,0,0,0], 
+                saida = False,botaoPressionado=False,nukeUsada=(False,0),
+                mapaDesbloqueado = if m+1>5 then m else m+1} 
+          else ws {jogador = 0 , tempo = 0,turno=2,tela = MenuJogo,jogadasNoTurno = [],
+                listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,selecaoDesenhar=T Ar,pontosEquipa=[0,0,0,0,0], 
+                saida = False,botaoPressionado=False,nukeUsada=(False,0)}
     | otherwise = ws
  where escalaX = fromIntegral x /1920
        escalaY = fromIntegral y /1080
@@ -183,16 +189,19 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
        escalaY = fromIntegral y / 1080
 
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@Worms{tela=DesenhaMapa,selecaoDesenhar=_,
- estadoWorms=estado,resolucao=InWindow _ (x,y) _,estadosJogo=e}
+ estadoWorms=estado,resolucao=InWindow _ (x,y) _,estadosJogo=e,mapaSelecionado=n}
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
-        = ws { tela = MenuJogo ,estadosJogo=e ++ [estado],posrato=(mx,my),botaoPressionado=False,
+        = if encontraIndiceLista n e == Nothing then 
+            ws { tela = MenuJogo ,estadosJogo=e ++ [estado],posrato=(mx,my),botaoPressionado=False,
                 numeroMinhocas=length (minhocasEstado estado)}
+          else ws { tela = MenuJogo ,estadosJogo=atualizaIndiceLista n estado e,posrato=(mx,my),
+                botaoPressionado=False,numeroMinhocas=length (minhocasEstado estado)}
     | otherwise = ws{botaoPressionado=False}
         where escalaX = fromIntegral x/1920
               escalaY = fromIntegral y/1080
 reageEventos (EventKey (MouseButton LeftButton) Down _ (mx,my)) ws@Worms{tela=DesenhaMapa,selecaoDesenhar=s}
     = case s of 
-        Minhocas -> reageEventos (EventMotion (mx,my)) ws{botaoPressionado=True}
+        Minhocas -> minhocasPersonalizado (mx,my) ws
         _ -> ws {botaoPressionado=True}
 
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
@@ -391,11 +400,11 @@ calculaEstadoJogo m e u n
             in estado{minhocasEstado=estadoPersonalizado (minhocasEstado estado) u}
     | otherwise = let l = case m of 
                             0 -> [(1,17),(6,10),(3,2),(7,4),(4,9)]
-                            1 -> [(6,5),(4,12),(2,5),(6,18),(8,0)]
+                            1 -> [(4,12),(6,5),(2,5),(6,18),(8,0)]
                             2 -> [(4,0),(7,7),(5,12),(5,18),(1,9)]
                             3 -> [(1,4),(2,14),(8,15),(7,10),(7,5)]
                             4 -> [(3,6),(7,14),(6,7),(10,6),(10,17)]
-                            _ -> [(8,18),(0,0),(0,0),(0,0),(0,0)]
+                            _ -> [(10,13),(13,27),(8,2),(9,24),(7,19)]
                   in adicionaMinhocas l (encontraIndiceLista1 m e) u n
 
 adicionaMinhocas :: [Posicao] -> EstadoJogo -> [Minhocas] -> Int -> EstadoJogo
@@ -414,3 +423,21 @@ mudarControlo _ [] = []
 mudarControlo t ((lChar,tipo,bool):t1) | t==tipo = ((lChar,tipo,True):t1)
                                        | otherwise = (lChar,tipo,bool):mudarControlo t t1
         
+minhocasPersonalizado :: (Float,Float) -> Worms -> Worms
+minhocasPersonalizado (mx,my) ws@(Worms {resolucao = InWindow _ (x,y) _,
+    estadoWorms=estado@Estado{mapaEstado=m,minhocasEstado=lMe},selecaoDesenhar= tipo,minhocasJogo = l}) 
+    | clicouDentroDoMapa = ws{estadoWorms= novaSituacao,posrato=(mx,my),
+        numeroMinhocas=length(minhocasEstado novaSituacao)}
+    | otherwise = ws{posrato=(mx,my)}
+    where clicouDentroDoMapa = mx <= (fromIntegral x - margemHUD x)/2 && mx>= -(fromIntegral x/2)
+                && my>= -(fromIntegral y/2) && my<= fromIntegral y /2
+          novaSituacao = case tipo of
+                T terreno -> if testaMinhoca pos lMe then 
+                        estado{mapaEstado = atualizaPosicaoMatriz1 pos terreno m}
+                             else estado
+                Minhocas -> if length (minhocasEstado estado) > 4 then 
+                                if not(testaMinhoca pos lMe) then colocaMinhoca estado l pos
+                                        else estado
+                                else colocaMinhoca estado l pos
+          pos = calculaPosicaoClique (mx,my) (x,y) (dimensaoMatriz m)
+minhocasPersonalizado (mx,my) w = w{posrato=(mx,my)}

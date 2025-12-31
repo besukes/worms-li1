@@ -42,19 +42,26 @@ desenhaJogo w@Worms{estadoWorms = Estado{mapaEstado = mapa, minhocasEstado= _,
                objetosEstado = _}, tela = te, resolucao = InWindow _ (x,y) _ , imagens = l,jogador=n,
                tipoJogada = armaEscolhida , minhocaJ = Minhoca{vidaMinhoca=vidaMinhoca, posicaoMinhoca=_ , bazucaMinhoca= bazuca
                , dinamiteMinhoca=dinamite, minaMinhoca=mina,jetpackMinhoca=jetpack, escavadoraMinhoca=escavadora, laserMinhoca=laser,
-               pocaoMinhoca=pocao,nuke=nuke}, posrato= (mx,my), selecaoDesenhar = desenho}
+               pocaoMinhoca=pocao,nuke=nuke}, posrato= (mx,my), selecaoDesenhar = desenho,pontosEquipa=pontos,
+               numeroMinhocas=num}
                
         = Pictures [desenhaHUD x (fromIntegral y), 
                     translate (-(margemHUD x/2)) 0 
                               (desenhaEstado (x,y) (posX,posY) w (distY,distX) ),
                 -- desenha no HUD qual minhoca é que está no turno de jogar
                    if te /= DesenhaMapa then Pictures [
-                                if te==Tteams then 
-                                    translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
-                                  $ "Turno da Equipa "++ show (mod n 2) --turnodaEquipa
-                                else translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
-                                  $ "Turno da Minhoca "++show n, --turnoJogador
-                                translate (-posX-(200*escalaX)) (-(130*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
+                        if te==Tteams then 
+                        Pictures[translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                    $ "Turno da Equipa "++ show (mod n 2) --turnodaEquipa
+                                ,translate (-posX-(200*escalaX)) (-(450*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                    $ "Pontos da equipa 1: "++ show (encontraIndiceLista1 0 pontos)
+                                ,translate (-posX-(200*escalaX)) (-(500*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                    $ "Pontos da equipa 2: "++ show (encontraIndiceLista1 1 pontos)]
+                                else Pictures[translate (-posX-(200*escalaX)) (-(100*escalaY)-posY) $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black $ Text 
+                                        $ "Turno da Minhoca "++show n,
+                                desenhaPontos 0 num pontos (-posX-(200*escalaX),-(450*escalaY)-posY) (escalaX,escalaY)
+                                            ] --turnoJogador
+                                ,translate (-posX-(200*escalaX)) (-(130*escalaY)-posY) $ Scale (0.15*escalaX) (0.15*escalaY) $ Color black $ Text 
                                   $ "Arma: " ++ case armaEscolhida of
                                         AndarJ -> "Andar"
                                         BazucaJ -> "Bazuca"
@@ -164,6 +171,9 @@ encontraImagemMinhoca pos dir Worms{estadoWorms=estado@Estado{objetosEstado=ob},
             EscavadoraJ -> if i==jogador then
                             imagemEscavadora (direcaoDir dir)
                           else encontraIndiceLista1 imagemAndar l
+            JetpackJ -> if ePosicaoEstadoLivre (movePosicao Sul pos) estado then
+                            encontraIndiceLista1 (125+inc) l
+                        else encontraIndiceLista1 imagemAndar l
             _ -> encontraIndiceLista1 imagemAndar l
         where imagemAndar = if direcaoDir dir then ngif else ngif1
               ngif = if gif==1 && i==jogador then 39 else 10+inc
@@ -428,6 +438,7 @@ desenhaMinhocasFonte w@(Worms { imagens = imgs, resolucao = InWindow _ (x,y) _ ,
      translate (500*scaleX) ((370-(fromIntegral numero * 80))*scaleY) 
             $ color white $ Line [(-(300*scaleX),0),(300*scaleX,0)] 
         , desenhaMinhocasFonte w (numero + 1) ]
+    | otherwise = Blank
  where floatX = fromIntegral x
        floatY = fromIntegral y
        scaleX = floatX/1920
@@ -657,25 +668,25 @@ desenhaFimJogo Worms{pontosEquipa=l,resolucao= InWindow _ (x,y) _,modojogo=modo,
     numeroMinhocas=m, imagens = imgs, posrato = (mx,my)}
     | b = if modo==PvE then
             if j /=0 then 
-                Pictures[translate(-500*scaleX) (50*scaleY) $ scale 0.2 0.2 $ color white
+                Pictures[translate(-(260*scaleX)) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
                     $ Text "A nuke foi detonada , a inteligencia artificial",
-                    translate(-200*scaleX) (20*scaleY) $ scale 0.2 0.2 $ color white
-                    $ Text "foi mais forte e pervaleceu,",
-                    translate(-200*scaleX) (20*scaleY) $ scale 0.2 0.2 $ color red
+                    translate(-(110*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
+                    $ Text "foi mais forte e pervaleceu.",
+                    translate(-150*scaleX) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleY) $ color red
                     $ Text "DERROTA",
                     botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
-            else Pictures[translate(-200*scaleX) (50*scaleY) $ scale 0.2 0.2 $ color white
-                    $ Text "Voce ganhou ,mas a que custo???",
-                    translate(-50*scaleX) (20*scaleY) $ scale 0.2 0.2 $ color white
+            else Pictures[translate(-(390*scaleX)) (50*scaleY) $ scale (0.3*scaleX) (0.3*scaleY) $ color white
+                    $ Text "Ganhaste a guerra....mas a que custo???",
+                    translate(-(70*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
                     $ Text "nem sempre o fim justifica os meios...",
-                    translate(-150*scaleX) (scaleY) $ scale 0.2 0.2 $ color red
+                    translate(-(136*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleY) $ color red
                     $ Text "VITORIA"
                     ,botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
-          else Pictures[translate(-200*scaleX) (50*scaleY) $ scale 0.2 0.2 $ color white
-                    $ Text "Uma nuke foi detonada,todos perderam.",
-                    translate(-50*scaleX) (20*scaleY) $ scale 0.2 0.2 $ color white
+          else Pictures[translate(-(360*scaleX)) (50*scaleY) $ scale (0.3*scaleX) (0.3*scaleY) $ color white
+                    $ Text "Uma nuke foi detonada , todos perderam.",
+                    translate(-(50*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
                     $ Text "ninguem vence numa guerra nuclear...",
-                    translate(-150*scaleX) (scaleY) $ scale 0.2 0.2 $ color red
+                    translate(-(130*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleY) $ color red
                     $ Text "EMPATE",
                     botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
     | otherwise = 
@@ -690,18 +701,18 @@ desenhaFimJogo Worms{pontosEquipa=l,resolucao= InWindow _ (x,y) _,modojogo=modo,
         else
         case modo of
             PvE -> if vencedorJogo l 0 0 == 0 then 
-                        Pictures[translate(-(360*scaleX)) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
+                        Pictures[translate(-(320*scaleX)) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
                             $ Text "Parabens , Venceste a inteligencia artificial",
-                        translate(-(290*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
+                        translate(-(260*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
                             $ Text "e desbloqueaste um novo MAPA",
-                        translate(-(150*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleX) $ color green
+                        translate(-(130*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleX) $ color green
                             $ Text "VITORIA",
                             botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
-                    else Pictures[translate(-(360*scaleX)) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
+                    else Pictures[translate(-(220*scaleX)) (50*scaleY) $ scale (0.3*scaleX) (0.3*scaleX) $ color white
                             $ Text "A inteligencia artificial foi superior,",
-                        translate(-(290*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
+                        translate(-(190*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
                             $ Text "foste derrotado por uma maquina...",
-                        translate(-(150*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleX) $ color red
+                        translate(-(130*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleX) $ color red
                                 $ Text "DERROTA",
                                 botaoImagem (scale escalaX escalaY (encontraIndiceLista1 26 imgs)) (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY)]
             Teams -> if m /=4 then
@@ -743,6 +754,13 @@ desenhaJogadores n m (h:t) f (scaleX,scaleY)
                     ++ " Pontos",
                 desenhaJogadores (n+1) m t (f-50*scaleY) (scaleX,scaleY)]
 
+desenhaPontos :: Int -> Int -> [Pontos] -> (Float,Float) -> (Float,Float) -> Picture
+desenhaPontos n maxN l (f1,f2) (escalaX,escalaY)
+    | n>=maxN = Blank
+    | otherwise = Pictures[translate f1 f2 $ Scale (0.20*escalaX) (0.20*escalaY) $ Color black 
+        $ Text $ "Pontos do jogador " ++ show(n+1) ++ ": " ++ show (encontraIndiceLista1 n l),
+        desenhaPontos (n+1) maxN l (f1,f2-50*escalaY) (escalaX,escalaY)]
+        
 
 -- alberto , isto desenha o fundo--
 fundoMenu :: (Float , Float) -> Picture -> Picture

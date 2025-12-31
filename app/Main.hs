@@ -143,10 +143,6 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                  if not(cb) then
                                   Mix.play somSelecao
                                   else threadDelay 100000
-                             when (numeroMinhocas w /= numeroMinhocas w')$
-                                 if not(cb) then 
-                                  Mix.play somSelecao
-                                  else threadDelay 100000
                              when (tipoControlos w /= tipoControlos w') $
                                  if not(cb) then
                                   Mix.play somSelecao
