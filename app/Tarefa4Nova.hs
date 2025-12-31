@@ -96,6 +96,7 @@ avancaObjetoJogada e objetos (i,objeto') = if elem objeto' objetos
 -- | Para um número de ticks desde o início da tática, dado um estado, determina a próxima jogada.
 jogadaTatica :: Ticks -> EstadoJogo -> (NumMinhoca,Jogadas)
 jogadaTatica t estado@Estado{minhocasEstado= mE , objetosEstado = _ , mapaEstado = mapa}
+    | temMunicao (encontraIndiceLista1 0 mE) Nuke = (0,Dispara Nuke Norte)
     | minhocasDisparam && not ( null $ procuraTerrenos mapa Terra) =
             destruirTerrenos lista estado (100-t)
     | otherwise = funcaoAvancaMinhocas mE estado (100-t) 0

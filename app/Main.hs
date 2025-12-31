@@ -73,7 +73,6 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           chaveA <- randomRIO (0,80)
           chaveB <- randomRIO (0,7)
           listaDeMinhocas <- cria5Minhocas 5 []
-          let me = minhocasEstado estadoTeste
           let listaImagens = maybeToPicture l
           let controlos = [(['1','1'],BazucaJ,False),(['2','2'],DinamiteJ,False),(['T','t'],NukeJ,False),
                           (['3','3'],LaserJ,False),(['4','4'],MinaJ,False),(['R','r'],PocaoCura,False),
@@ -81,16 +80,16 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
           let initialState = Worms {estadoWorms = ilhaFlutuante, resolucao = janela, framerate = fps, 
                                    imagens = listaImagens ,jogador = 0 , tempo = 0,turno=2,
                                    tela = MenuInicial , posrato = (0,0),jogadasNoTurno = [],
-                                   listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,minhocaJ= encontraIndiceLista1 0 me,
+                                   listaDanos=[],tipoJogada=AndarJ,gifMinhoca=0,
+                                   minhocaJ= encontraIndiceLista1 0 listaDeMinhocas,
                                    supplyDrop = 0 , randomN = chaveA,armaDrop = chaveB, volume = 128,
                                    tipoControlos = TrocarArma,selecaoDesenhar=T Ar,
                                    estadosJogo=[ilhaFlutuante,mapaVulcao,mapaSapo,ilhasFlutuantes2,
-                                   temploDaRuina],
+                                   temploDaRuina,mapaHimalaias],
                                    mapaSelecionado= 0,numeroMinhocas=1,teclasAtribuidas= controlos,
                                    minhocasJogo = listaDeMinhocas , modojogo = PvP,mapaDesbloqueado=0,
-                                   pontosEquipa=[0,0,0,0,0], saida = False,botaoPressionado=False}
-
-
+                                   pontosEquipa=[0,0,0,0,0], saida = False,botaoPressionado=False,
+                                   nukeUsada=(False,0)}
           SDL.initialize [SDL.InitAudio]
           Mix.openAudio Mix.defaultAudio 256
 
@@ -189,8 +188,8 @@ cria5Minhocas n l =
      mE <- randomRIO(0,10)
      mL <- randomRIO(0,3)
      mP <- randomRIO(0,2)
-     pN :: Int <- randomRIO(0,100)
-     let mN = if pN==67 then 1 else 0
+     pN :: Int <- randomRIO(0,1) -- mudar nuke
+     let mN = if pN==1 then 1 else 0
      mM <- randomRIO(0,2)
      cria5Minhocas (n-1) (Minhoca{posicaoMinhoca=Nothing,vidaMinhoca=Viva 100,bazucaMinhoca=mB,dinamiteMinhoca=mD,
      jetpackMinhoca=mJ,escavadoraMinhoca=mE,laserMinhoca=mL,pocaoMinhoca=mP,nuke=mN,minaMinhoca=mM,
@@ -323,6 +322,7 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                     iPassarAndar114 <- loadJuicy "app/imagens/fontes/andar.png"
                     iTrocarTecla115 <- loadJuicy "app/imagens/fontes/novatecla.png"
                     iImagemvazia116 <- loadJuicy "app"
+                    iNeve117 <- loadJuicy "app/imagens/Neve.png"
                     return [iTerra0,iRelva1,iAgua2,iLava3,iPedra4,iAr5,iBazucaDisparo6,iDinamite7,
                             iMina8, iBarril9,iMinhoca0_10,iMinhoca1_11,iMinhoca2_12,iMinhoca3_13,iMinhoca4_14,
                             iJetpack15 ,iEscavadora16,iNuke17,iFontPvP18,iFontBots19,iFontEscolha20,iFundoMenu21,
@@ -343,4 +343,4 @@ todasAsImagens = do iTerra0 <- loadJuicy "app/imagens/Terra.png"
                             , iNukeFonte100,iTrocarArma101,iMorta102,iNordeste103,iNoroeste104,iSudeste105,
                             iSudoeste106,iMinhoca1fonte107,iMinhoca2fonte108,iMinhoca3fonte109,iMinhoca4fonte110,
                             iMinhoca5fonte111,iPocaoCuraBaseR112,iPocaoCuraBaseL113,iPassarAndar114,
-                            iTrocarTecla115, iImagemvazia116]
+                            iTrocarTecla115, iImagemvazia116,iNeve117]

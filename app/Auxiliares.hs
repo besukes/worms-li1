@@ -46,7 +46,8 @@ atualizaQuantidadeArmaMinhoca   Pocao minhoca novaM      = minhoca {pocaoMinhoca
 -----------------------------------------------------------------------------------------------------------------
 -- __NB:__ Apenas @Terra@ ou @Pedra@ são opacos.
 eTerrenoOpaco :: Terrenos -> Bool
-eTerrenoOpaco terreno   | terreno == Pedra || terreno == Terra || terreno == Musgo = True
+eTerrenoOpaco terreno   | terreno == Pedra || terreno == Terra || terreno == Musgo 
+                              || terreno==Neve = True
                         | otherwise = False
 
 -- | Verifica se uma posição do mapa está livre, i.e., pode ser ocupada por um objeto ou minhoca.

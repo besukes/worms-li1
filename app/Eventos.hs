@@ -9,6 +9,7 @@ import Desenhar
 import Tarefa4Nova(temMunicao)
 import SDL.Mixer as Mix
 import Data.Char(toLower,toUpper,isLower)
+import Tempo(vencedorJogo)
 
 estadoVazio :: EstadoJogo
 estadoVazio = Estado
@@ -85,15 +86,25 @@ reageEventos (EventKey (Char '1') Down _ _) w@Worms { tela = tl,selecaoDesenhar=
                                             Minhocas -> T Ar
                                             T _ -> Minhocas}
         _ -> w
+reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = DesenhaMapa,selecaoDesenhar= tipo} 
+    = w{selecaoDesenhar=case tipo of
+            T terreno -> novoTerreno terreno
+            Minhocas -> Minhocas}
+        where novoTerreno t = case t of
+                                Ar -> T Terra
+                                Terra -> T Pedra
+                                Pedra -> T Musgo
+                                Musgo -> T Agua
+                                Agua -> T Neve
+                                Neve -> T Lava
+                                Lava -> T Ar
+                                Explosao -> T Ar
 reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = armaAtual ,jogador=n,
-  selecaoDesenhar= tipo,tipoControlos=TrocarArma} 
+  tipoControlos=TrocarArma} 
     = case tl of 
         Bots ->  novoWorms
         PVP -> w {tela=tl,tipoJogada=trocaArma,jogador=n}
         Tteams -> w{tela=tl,tipoJogada=trocaArma,jogador=n}
-        DesenhaMapa -> w{selecaoDesenhar=case tipo of
-                                            T terreno -> novoTerreno terreno
-                                            Minhocas -> Minhocas}
         _ -> w
     where novoWorms = if n==0 then w {tela=Bots,tipoJogada=trocaArma,jogador=n} else w
           trocaArma = case armaAtual of 
@@ -106,15 +117,6 @@ reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = tl , tipoJogada = a
                             JetpackJ -> EscavadoraJ
                             EscavadoraJ -> PocaoCura
                             PocaoCura -> AndarJ
-          novoTerreno t = case t of
-                                Ar -> T Terra
-                                Terra -> T Pedra
-                                Pedra -> T Musgo
-                                Musgo -> T Agua
-                                Agua -> T Neve
-                                Neve -> T Lava
-                                Lava -> T Ar
-                                Explosao -> T Ar
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = PVP , resolucao = InWindow _ (x,y) _ })
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
         = ws { tela = MenuJogo }
@@ -127,28 +129,34 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = 
     | otherwise = ws
  where escalaX = fromIntegral x /1920
        escalaY = fromIntegral y /1080
-reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = FimJogo , resolucao = InWindow _ (x,y) _ })
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {tela = FimJogo , resolucao = InWindow _ (x,y) _ ,
+    modojogo=modo,pontosEquipa=l,mapaDesbloqueado=m,mapaSelecionado=u})
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) 160 132 
-        = ws { tela = MenuJogo }
+        = if playerGanhou && u<5 && modo==PvE then ws{mapaDesbloqueado = if m+1>5 then m else m+1,tela=MenuJogo} 
+          else ws{tela=MenuJogo}
     | otherwise = ws
  where escalaX = fromIntegral x /1920
        escalaY = fromIntegral y /1080
+       playerGanhou = vencedorJogo l 0 0 == 0
 
 
 reageEventos (EventMotion (mx,my)) ws@(Worms {tela = DesenhaMapa , resolucao = InWindow _ (x,y) _,
     estadoWorms=estado@Estado{mapaEstado=m,minhocasEstado=lMe},selecaoDesenhar= tipo,minhocasJogo = l,
     botaoPressionado=b}) 
     | not b = ws{posrato=(mx,my)}
-    | clicouDentroDoMapa = ws{estadoWorms= novaSituacao,posrato=(mx,my)}
+    | clicouDentroDoMapa = ws{estadoWorms= novaSituacao,posrato=(mx,my),
+        numeroMinhocas=length(minhocasEstado novaSituacao)}
     | otherwise = ws{posrato=(mx,my)}
     where clicouDentroDoMapa = mx <= (fromIntegral x - margemHUD x)/2 && mx>= -(fromIntegral x/2)
                 && my>= -(fromIntegral y/2) && my<= fromIntegral y /2
           novaSituacao = case tipo of
-                            T terreno -> estado{mapaEstado = atualizaPosicaoMatriz1 pos terreno m}
-                            Minhocas -> if length (minhocasEstado estado)>4 then 
-                                            if not(testaMinhoca pos lMe) then colocaMinhoca estado l pos
-                                            else estado
-                                        else colocaMinhoca estado l pos
+                T terreno -> if testaMinhoca pos lMe then 
+                        estado{mapaEstado = atualizaPosicaoMatriz1 pos terreno m}
+                             else estado
+                Minhocas -> if length (minhocasEstado estado) > 4 then 
+                                if not(testaMinhoca pos lMe) then colocaMinhoca estado l pos
+                                        else estado
+                                else colocaMinhoca estado l pos
           pos = calculaPosicaoClique (mx,my) (x,y) (dimensaoMatriz m)
 -- Este eventMotion é para saber a posição do rato na tela , mais uma vez , é para ficar bonito , podemos tirar
 reageEventos (EventMotion (mx,my)) ws = ws { posrato = (mx,my) }
@@ -168,17 +176,18 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my))
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
 
-reageEventos (EventKey (MouseButton LeftButton) Up _ _) ws@Worms{tela=DesenhaMapa,selecaoDesenhar=_}
-    = ws{botaoPressionado=False}
-reageEventos (EventKey (MouseButton LeftButton) Down _ (mx,my)) ws@Worms{tela=DesenhaMapa,selecaoDesenhar=s,
-    estadoWorms=estado,resolucao=InWindow _ (x,y) _,estadosJogo=e}
+reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@Worms{tela=DesenhaMapa,selecaoDesenhar=_,
+ estadoWorms=estado,resolucao=InWindow _ (x,y) _,estadosJogo=e}
     | dentrodoBotao (880*escalaX,-(450*escalaY)) (mx,my) (160*escalaX) (132*escalaY) 
-        = ws { tela = MenuJogo ,estadosJogo=e ++ [estado],posrato=(mx,my)}
-    |otherwise = case s of 
-                    Minhocas -> reageEventos (EventMotion (mx,my)) ws{botaoPressionado=True}
-                    _ -> ws {botaoPressionado=True}
-            where escalaX = fromIntegral x/1920
-                  escalaY = fromIntegral y/1080
+        = ws { tela = MenuJogo ,estadosJogo=e ++ [estado],posrato=(mx,my),botaoPressionado=False,
+                numeroMinhocas=length (minhocasEstado estado)}
+    | otherwise = ws{botaoPressionado=False}
+        where escalaX = fromIntegral x/1920
+              escalaY = fromIntegral y/1080
+reageEventos (EventKey (MouseButton LeftButton) Down _ (mx,my)) ws@Worms{tela=DesenhaMapa,selecaoDesenhar=s}
+    = case s of 
+        Minhocas -> reageEventos (EventMotion (mx,my)) ws{botaoPressionado=True}
+        _ -> ws {botaoPressionado=True}
 
 reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) 
     ws@(Worms {tela = MenuControlos , resolucao = InWindow _ (x,y) _,tipoControlos=tipo,teclasAtribuidas= l}) 
@@ -249,27 +258,33 @@ reageEventos (EventKey (MouseButton LeftButton) Up _ (mx,my)) ws@(Worms {estadoW
         && modo == Teams = ws { modojogo = PvP,numeroMinhocas=2}
     | dentrodoBotao (-(250*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) 
         = if n >= length l then ws {mapaSelecionado = 0}
-          else ws { mapaSelecionado = n +1}
+          else ws{mapaSelecionado=n+1}
     | dentrodoBotao (-(350*escalaX), 0) (mx,my) (80*escalaX) (80*escalaY) 
         = if n <= 0 then ws {mapaSelecionado = length l }
-          else ws { mapaSelecionado = n - 1 } 
+          else ws{mapaSelecionado=n-1}
     | dentrodoBotao (350*escalaX,0) (mx,my) (300*escalaX) (100*escalaY) 
         = if num == 1 then ws {numeroMinhocas = 1} else 
             if modo==Teams || (modo==PvE && num==2) then ws else  ws {numeroMinhocas = num -1}
     | dentrodoBotao (650*escalaX, 0) (mx,my) (300*escalaX) (100*escalaY) 
-        = if num == 5 || modo==Teams then ws {numeroMinhocas = num} else ws{numeroMinhocas = num + 1}
+        = if num == 5 || modo==Teams then ws else ws{numeroMinhocas = num + 1}
     --- BOTÃO START
     | dentrodoBotao (508*escalaX, -(350*escalaY)) (mx,my) (300*escalaX) (100*escalaY) 
         = let novaTela = case modo of
                             PvP -> PVP 
                             PvE -> Bots
                             Teams -> Tteams
-          in if novaTela == Bots && n>mB && n<6 then ws
+              e = encontraIndiceLista n l
+              u = case e of
+                    Nothing -> True
+                    Just es -> modo==Teams && length(minhocasEstado es) <4
+          in if (novaTela == Bots && n>mB && n<6 ) || u then ws
              else ws {tela=novaTela,estadoWorms = calculaEstadoJogo n l lM num}
     -- desenhaMapa
-    | dentrodoBotao (-(300*escalaX),(240*escalaY)) (mx,my) (800*escalaX) (375*escalaY) &&
-    encontraIndiceLista n l == Nothing
-            = ws{estadoWorms=estadoVazio,tela=DesenhaMapa,tipoControlos=TrocarArma}
+    | dentrodoBotao (-(300*escalaX),240*escalaY) (mx,my) (800*escalaX) (375*escalaY)
+            = case encontraIndiceLista n l of 
+                Nothing -> ws{estadoWorms=estadoVazio,tela=DesenhaMapa}
+                Just es -> if n>5 then ws{estadoWorms=es,tela=DesenhaMapa}
+                           else ws
     | otherwise = ws
  where escalaX = fromIntegral x / 1920
        escalaY = fromIntegral y / 1080
@@ -374,7 +389,7 @@ calculaEstadoJogo m e u n
                             2 -> [(4,0),(7,7),(5,12),(5,18),(1,9)]
                             3 -> [(1,4),(2,14),(8,15),(7,10),(7,5)]
                             4 -> [(3,6),(7,14),(6,7),(10,6),(10,17)]
-                            _ -> [(0,0),(0,0),(0,0),(0,0),(0,0)]
+                            _ -> [(8,18),(0,0),(0,0),(0,0),(0,0)]
                   in adicionaMinhocas l (encontraIndiceLista1 m e) u n
 
 adicionaMinhocas :: [Posicao] -> EstadoJogo -> [Minhocas] -> Int -> EstadoJogo

@@ -10,6 +10,7 @@ import Labs2025_1 (Jogadas(Dispara),EstadoJogo(mapaEstado, minhocasEstado, objet
 import Tarefa0_geral ( dimensaoMatriz,encontraIndiceLista1,encontraPosicaoMatriz1,ePosicaoValida,encontraIndiceLista)
 import Auxiliares(procuraTerrenos,ePosicaoEstadoLivre)
 import Tarefa3Nova(Danos)
+import Tempo(vencedorJogo)
 
 
 
@@ -33,7 +34,7 @@ desenha ws@(Worms {tela = telaAtual}) = case telaAtual of
     MenuJogo -> desenhaMenuJogo ws
     MenuControlos -> desenhaMenuControlos ws
     MenuCreditos -> desenhaMenuCreditos ws
-    FimJogo -> Blank
+    FimJogo -> desenhaFimJogo ws
     _ -> desenhaJogo ws
 
 desenhaJogo :: Worms -> Picture
@@ -295,7 +296,7 @@ desenhaTerrenos terreno mapa dist@(dy,dx) dime@(i,j) l lDanos
                 Pedra -> 4
                 Lava -> 3
                 Musgo -> 82
-                Neve-> 83
+                Neve-> 117
                 _ -> 0
 
 
@@ -426,7 +427,7 @@ desenhaMapaMenuJogo Worms{mapaSelecionado=n,modojogo =modo,mapaDesbloqueado=maxM
                 Just Estado{mapaEstado=m} -> m 
                 Nothing -> []
           d@(i,j) = dimensaoMatriz u
-          bloqueado = if n>maxMapa && n<5 && modo==PvE then Scale 0.15 0.2 (encontraIndiceLista1 81 im )
+          bloqueado = if n>maxMapa && n<=5 && modo==PvE then Scale 0.15 0.2 (encontraIndiceLista1 81 im )
                       else Blank
           dist = (resY/ fromIntegral i ,resX /fromIntegral j )
           mapaDesenhado | bloqueado== Blank = 
@@ -627,6 +628,87 @@ desenhaMenuCreditos (Worms {posrato = (mx,my), imagens = imgs, resolucao = InWin
               escalaX = floatX / 1920
               escalaY = floatY / 1080
 desenhaMenuCreditos _ = Blank
+
+desenhaFimJogo :: Worms -> Picture
+desenhaFimJogo Worms{pontosEquipa=l,resolucao= InWindow _ (x,y) _,modojogo=modo,nukeUsada=(b,j),
+    numeroMinhocas=m}
+    | b = if modo==PvE then
+            if j /=0 then 
+                Pictures[translate(-500*scaleX) (50*scaleY) $ scale 0.2 0.2 $ color white
+                    $ Text "A nuke foi detonada , a inteligencia artificial",
+                    translate(-200*scaleX) (20*scaleY) $ scale 0.2 0.2 $ color white
+                    $ Text "foi mais forte e pervaleceu,",
+                    translate(-200*scaleX) (20*scaleY) $ scale 0.2 0.2 $ color red
+                    $ Text "DERROTA"]
+            else Pictures[translate(-200*scaleX) (50*scaleY) $ scale 0.2 0.2 $ color white
+                    $ Text "Voce ganhou ,mas a que custo???",
+                    translate(-50*scaleX) (20*scaleY) $ scale 0.2 0.2 $ color white
+                    $ Text "nem sempre o fim justifica os meios...",
+                    translate(-150*scaleX) (scaleY) $ scale 0.2 0.2 $ color red
+                    $ Text "VITORIA"]
+          else Pictures[translate(-200*scaleX) (50*scaleY) $ scale 0.2 0.2 $ color white
+                    $ Text "Uma nuke foi detonada,todos perderam.",
+                    translate(-50*scaleX) (20*scaleY) $ scale 0.2 0.2 $ color white
+                    $ Text "ninguem vence numa guerra nuclear...",
+                    translate(-150*scaleX) (scaleY) $ scale 0.2 0.2 $ color red
+                    $ Text "EMPATE"]
+    | otherwise = 
+        if m<=1 then 
+            Pictures[translate(-(140*scaleX)) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
+                    $ Text "Nao houve jogo...",
+                        translate(-(360*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
+                            $ Text "para a proxima vez coloca minhocas no mapa",
+                        translate(-(160*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleY) $ color red
+                            $ Text "Derrota????"]
+        else
+        case modo of
+            PvE -> if vencedorJogo l 0 0 == 0 then 
+                        Pictures[translate(-(360*scaleX)) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
+                            $ Text "Parabens , Venceste a inteligencia artificial",
+                        translate(-(290*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
+                            $ Text "e desbloqueaste um novo MAPA",
+                        translate(-(150*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleX) $ color green
+                            $ Text "VITORIA"]
+                    else Pictures[translate(-(360*scaleX)) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
+                            $ Text "A inteligencia artificial foi superior,",
+                        translate(-(290*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleX) $ color white
+                            $ Text "foste derrotado por uma maquina...",
+                        translate(-(150*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleX) $ color red
+                                $ Text "DERROTA"]
+            Teams -> if m /=4 then
+                        Pictures[translate(-(140*scaleX)) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
+                                $ Text "Nao houve jogo,para jogares em equipa",
+                        translate(-(360*scaleX)) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
+                            $ Text "coloca 4 minhocas no mapa",
+                        translate(-(160*scaleX)) (-(60*scaleY)) $ scale (0.4*scaleX) (0.4*scaleY) $ color red
+                            $ Text "Derrota????"]
+                --------------------------------------------------------
+                     else Pictures[translate(-200*scaleX) (50*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
+                            $ Text $ "A equipa 1 obteve uma pontuacao de " ++ (show(encontraIndiceLista1 0 l)),
+                    translate(-50*scaleX) (20*scaleY) $ scale (0.2*scaleX) (0.2*scaleY) $ color white
+                            $ Text $ "A equipa 2 obteve uma pontuacao de " ++ (show(encontraIndiceLista1 1 l)),
+                    translate(-150*scaleX) (scaleY) $ scale (0.4*scaleX) (0.4*scaleY) $ color green
+                                $ Text $ "Parabens à equipa " ++ show(vencedorJogo l 0 0 +1) ++ " pela vitoria."]
+                ------------------------------------------------------------
+            _ -> Pictures[desenhaJogadores 1 m l (280*scaleY) (scaleX,scaleY),
+                        translate (-(390*scaleX)) (-(100*scaleY)) $ scale 0.3 0.3 $ color yellow
+                            $ Text $ "Parabens ao jogador " ++ show(vencedorJogo l 0 0 +1) ++ " pela vitoria."]
+        where scaleX = resX/1280
+              scaleY = resY/720
+              resX=fromIntegral x
+              resY = fromIntegral y
+desenhaFimJogo _ = Blank
+
+desenhaJogadores :: Int -> Int -> [Pontos] -> Float -> (Float,Float) -> Picture
+desenhaJogadores _ _ [] _ _ = Blank
+desenhaJogadores n m (h:t) f (scaleX,scaleY) 
+    | n>m = Blank
+    | otherwise 
+        = Pictures[translate (-(560*scaleX)) (f*scaleY) $ scale 0.2 0.2 $ color white
+            $ Text $ "O jogador " ++ show n ++  " obteve uma pontuacao de: " ++ show h
+                    ++ " Pontos",
+                desenhaJogadores (n+1) m t (f-50*scaleY) (scaleX,scaleY)]
+
 
 -- alberto , isto desenha o fundo--
 fundoMenu :: (Float , Float) -> Picture -> Picture
