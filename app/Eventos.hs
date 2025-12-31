@@ -75,7 +75,7 @@ O que esta função faz é procurar esse bool e , quando ele for true , trocar a
 Há porém dois desafios, quando o utilizador troca para a mesma tecla e quando troca para uma tecla que já esta a ser utilizada . 
 O primeiro é fácil de resolver , apenas verificamos se o novo char pertence à lista e , se pertencer , devolve a mesma lista ,mudando o bool para false. 
 O segundo é mais complicado. A maneira de resolver foi colocar a novaLista (com o char em Upper e Lower) , desativando o bool , e executando uma 
-nova função @trocaComandos@ , com a lista que estava no TipoJogada que queremos trocar , com o char que trocamos , e com a lista inteira de
+nova função 'trocaComandos' , com a lista que estava no TipoJogada que queremos trocar , com o char que trocamos , e com a lista inteira de
 controlos personalizados mas retirando este tipo de jogada à lista , pois este trocaComandos é suposto verificar se a pessoa está a trocar 
 de comandos e , portanto , não será necessário manter este na lista pois já foi adicionado à cabeça.
 -}
@@ -471,7 +471,7 @@ calculaPosicaoClique (cX,cY) (x,y) (l,c)
     Recebe um índice de mapa escolhido , uma lista de estadosJogo , a lista de minhocas com munições aleatórias
 e posição ainda não definida , e o número de minhocas selecionado pelo utilizador , 
 e retorna o estado que o utilizador escolheu com posições pré definidas pelos criadores(nós) para cada mapa,
-ou faz a função auxiliar @estadoPersonalizado@ , caso o mapa selecionado seja um mapa Personalizado
+ou faz a função auxiliar 'estadoPersonalizado' , caso o mapa selecionado seja um mapa Personalizado
 (pois o utilizador é que define as posições das minhocas nesse caso)-}
 calculaEstadoJogo :: NumMapa -> [EstadoJogo] -> [Minhocas] -> Int -> EstadoJogo
 calculaEstadoJogo m e u n 
@@ -514,11 +514,11 @@ mudarControlo t ((lChar,tipo,bool):t1) | t==tipo = ((lChar,tipo,True):t1)
                                        | otherwise = (lChar,tipo,bool):mudarControlo t t1
 -- |
 
-{-Função que coloca uma minhoca no Mapa Personalizado caso o utilizador tenha clicado dentro do mapa. 
+{-| Função que coloca uma minhoca no Mapa Personalizado caso o utilizador tenha clicado dentro do mapa. 
 Caso o estado personalizado do utilizador ja tiver 5 minhocas , então ele não pode inserir mais e , portanto
 , o estado mantem se igual.
 Caso contrário ,calcula a posição em que o utilizador clicou para inserir a minhoca utilizando a função 
-@calculaPosicaoClique@ e , com essa posição , executa a @colocaMinhoca@ -}
+'calculaPosicaoClique' e , com essa posição , executa a 'colocaMinhoca' -}
 minhocasPersonalizado :: (Float,Float) -> Worms -> Worms
 minhocasPersonalizado (mx,my) ws@(Worms {resolucao = InWindow _ (x,y) _,
     estadoWorms=estado@Estado{mapaEstado=m,minhocasEstado=lMe},selecaoDesenhar= tipo,minhocasJogo = l}) 
