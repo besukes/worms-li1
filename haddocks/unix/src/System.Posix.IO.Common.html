@@ -101,34 +101,34 @@ forall a b. Storable a =&gt; Int -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><span class="hs-number">2</span></span><span> </span><span class="annot"><span class="annottext">((Ptr CInt -&gt; IO (Fd, Fd)) -&gt; IO (Fd, Fd))
 -&gt; (Ptr CInt -&gt; IO (Fd, Fd)) -&gt; IO (Fd, Fd)
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679092457"><span class="annot"><span class="annottext">Ptr CInt
-</span><a href="#local-6989586621679092457"><span class="hs-identifier hs-var">p_fd</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679092477"><span class="annot"><span class="annottext">Ptr CInt
+</span><a href="#local-6989586621679092477"><span class="hs-identifier hs-var">p_fd</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-105"></span><span>    </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;createPipe&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Ptr CInt -&gt; IO CInt
 </span><a href="System.Posix.IO.Common.html#c_pipe"><span class="hs-identifier hs-var">c_pipe</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CInt
-</span><a href="#local-6989586621679092457"><span class="hs-identifier hs-var">p_fd</span></a></span><span class="hs-special">)</span><span>
-</span><span id="line-106"></span><span>    </span><span id="local-6989586621679092460"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092460"><span class="hs-identifier hs-var">rfd</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr CInt -&gt; Int -&gt; IO CInt
+</span><a href="#local-6989586621679092477"><span class="hs-identifier hs-var">p_fd</span></a></span><span class="hs-special">)</span><span>
+</span><span id="line-106"></span><span>    </span><span id="local-6989586621679092480"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092480"><span class="hs-identifier hs-var">rfd</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr CInt -&gt; Int -&gt; IO CInt
 forall a. Storable a =&gt; Ptr a -&gt; Int -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.Storable.html#peekElemOff/Foreign.Storable.html#peekElemOff"><span class="hs-identifier hs-var">peekElemOff</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CInt
-</span><a href="#local-6989586621679092457"><span class="hs-identifier hs-var">p_fd</span></a></span><span> </span><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679092477"><span class="hs-identifier hs-var">p_fd</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><span class="hs-number">0</span></span><span>
-</span><span id="line-107"></span><span>    </span><span id="local-6989586621679092462"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092462"><span class="hs-identifier hs-var">wfd</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr CInt -&gt; Int -&gt; IO CInt
+</span><span id="line-107"></span><span>    </span><span id="local-6989586621679092482"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092482"><span class="hs-identifier hs-var">wfd</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr CInt -&gt; Int -&gt; IO CInt
 forall a. Storable a =&gt; Ptr a -&gt; Int -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.Storable.html#peekElemOff/Foreign.Storable.html#peekElemOff"><span class="hs-identifier hs-var">peekElemOff</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CInt
-</span><a href="#local-6989586621679092457"><span class="hs-identifier hs-var">p_fd</span></a></span><span> </span><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679092477"><span class="hs-identifier hs-var">p_fd</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><span class="hs-number">1</span></span><span>
 </span><span id="line-108"></span><span>    </span><span class="annot"><span class="annottext">(Fd, Fd) -&gt; IO (Fd, Fd)
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; Fd
 </span><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-var">Fd</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092460"><span class="hs-identifier hs-var">rfd</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; Fd
+</span><a href="#local-6989586621679092480"><span class="hs-identifier hs-var">rfd</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; Fd
 </span><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-var">Fd</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092462"><span class="hs-identifier hs-var">wfd</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092482"><span class="hs-identifier hs-var">wfd</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-109"></span><span>
 </span><span id="line-110"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">unsafe</span></span><span> </span><span class="annot"><span class="hs-string">&quot;pipe&quot;</span></span><span>
 </span><span id="line-111"></span><span>   </span><span id="c_pipe"><span class="annot"><a href="System.Posix.IO.Common.html#c_pipe"><span class="hs-identifier hs-var">c_pipe</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Ptr.html#Ptr/GHC.Ptr.html#Ptr"><span class="hs-identifier hs-type">Ptr</span></a></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span>
@@ -145,40 +145,40 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><span id="line-132"></span><span class="annot"><span class="hs-comment">-- | May throw an exception if this is an invalid descriptor.</span></span><span>
 </span><span id="line-133"></span><span class="annot"><a href="System.Posix.IO.Common.html#dup"><span class="hs-identifier hs-type">dup</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span>
 </span><span id="line-134"></span><span id="dup"><span class="annot"><span class="annottext">dup :: Fd -&gt; IO Fd
-</span><a href="System.Posix.IO.Common.html#dup"><span class="hs-identifier hs-var hs-var">dup</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092464"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092464"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span> </span><span id="local-6989586621679092465"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092465"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
+</span><a href="System.Posix.IO.Common.html#dup"><span class="hs-identifier hs-var hs-var">dup</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092484"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092484"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span> </span><span id="local-6989586621679092485"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092485"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;dup&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; IO CInt
 </span><a href="System.Posix.IO.Common.html#c_dup"><span class="hs-identifier hs-var">c_dup</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092464"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span class="hs-special">;</span><span> </span><span class="annot"><span class="annottext">Fd -&gt; IO Fd
+</span><a href="#local-6989586621679092484"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span class="hs-special">;</span><span> </span><span class="annot"><span class="annottext">Fd -&gt; IO Fd
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; Fd
 </span><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-var">Fd</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092465"><span class="hs-identifier hs-var">r</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092485"><span class="hs-identifier hs-var">r</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-135"></span><span>
 </span><span id="line-136"></span><span class="annot"><span class="hs-comment">-- | May throw an exception if this is an invalid descriptor.</span></span><span>
 </span><span id="line-137"></span><span class="annot"><a href="System.Posix.IO.Common.html#dupTo"><span class="hs-identifier hs-type">dupTo</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span>
 </span><span id="line-138"></span><span id="dupTo"><span class="annot"><span class="annottext">dupTo :: Fd -&gt; Fd -&gt; IO Fd
-</span><a href="System.Posix.IO.Common.html#dupTo"><span class="hs-identifier hs-var hs-var">dupTo</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092468"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092468"><span class="hs-identifier hs-var">fd1</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092469"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092469"><span class="hs-identifier hs-var">fd2</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-139"></span><span>  </span><span id="local-6989586621679092470"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092470"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
+</span><a href="System.Posix.IO.Common.html#dupTo"><span class="hs-identifier hs-var hs-var">dupTo</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092488"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092488"><span class="hs-identifier hs-var">fd1</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092489"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092489"><span class="hs-identifier hs-var">fd2</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-139"></span><span>  </span><span id="local-6989586621679092490"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092490"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;dupTo&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; IO CInt
 </span><a href="System.Posix.IO.Common.html#c_dup2"><span class="hs-identifier hs-var">c_dup2</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092468"><span class="hs-identifier hs-var">fd1</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092469"><span class="hs-identifier hs-var">fd2</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092488"><span class="hs-identifier hs-var">fd1</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092489"><span class="hs-identifier hs-var">fd2</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-140"></span><span>  </span><span class="annot"><span class="annottext">Fd -&gt; IO Fd
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; Fd
 </span><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-var">Fd</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092470"><span class="hs-identifier hs-var">r</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092490"><span class="hs-identifier hs-var">r</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-141"></span><span>
 </span><span id="line-142"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">unsafe</span></span><span> </span><span class="annot"><span class="hs-string">&quot;dup&quot;</span></span><span>
 </span><span id="line-143"></span><span>   </span><span id="c_dup"><span class="annot"><a href="System.Posix.IO.Common.html#c_dup"><span class="hs-identifier hs-var">c_dup</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span>
@@ -205,7 +205,7 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><span id="line-157"></span><span class="hs-pragma">{-# LINE 157 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
 </span><span id="line-157"></span><span>
 </span><span id="line-158"></span><span class="hs-keyword">data</span><span> </span><span id="OpenMode"><span class="annot"><a href="System.Posix.IO.Common.html#OpenMode"><span class="hs-identifier hs-var">OpenMode</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span id="ReadOnly"><span class="annot"><a href="System.Posix.IO.Common.html#ReadOnly"><span class="hs-identifier hs-var">ReadOnly</span></a></span></span><span> </span><span class="hs-glyph">|</span><span> </span><span id="WriteOnly"><span class="annot"><a href="System.Posix.IO.Common.html#WriteOnly"><span class="hs-identifier hs-var">WriteOnly</span></a></span></span><span> </span><span class="hs-glyph">|</span><span> </span><span id="ReadWrite"><span class="annot"><a href="System.Posix.IO.Common.html#ReadWrite"><span class="hs-identifier hs-var">ReadWrite</span></a></span></span><span>
-</span><span id="line-159"></span><span>              </span><span class="hs-keyword">deriving</span><span> </span><span class="hs-special">(</span><span id="local-6989586621679092476"><span id="local-6989586621679092480"><span id="local-6989586621679092483"><span id="local-6989586621679092489"><span class="annot"><span class="annottext">ReadPrec [OpenMode]
+</span><span id="line-159"></span><span>              </span><span class="hs-keyword">deriving</span><span> </span><span class="hs-special">(</span><span id="local-6989586621679092496"><span id="local-6989586621679092500"><span id="local-6989586621679092503"><span id="local-6989586621679092509"><span class="annot"><span class="annottext">ReadPrec [OpenMode]
 ReadPrec OpenMode
 Int -&gt; ReadS OpenMode
 ReadS [OpenMode]
@@ -225,7 +225,7 @@ $creadPrec :: ReadPrec OpenMode
 readPrec :: ReadPrec OpenMode
 $creadListPrec :: ReadPrec [OpenMode]
 readListPrec :: ReadPrec [OpenMode]
-</span><a href="../../base-4.18.3.0/src/GHC.Read.html#Read/GHC.Read.html#Read"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Read</span></a></span></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092493"><span id="local-6989586621679092495"><span id="local-6989586621679092499"><span class="annot"><span class="annottext">Int -&gt; OpenMode -&gt; ShowS
+</span><a href="../../base-4.18.3.0/src/GHC.Read.html#Read/GHC.Read.html#Read"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Read</span></a></span></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092513"><span id="local-6989586621679092515"><span id="local-6989586621679092519"><span class="annot"><span class="annottext">Int -&gt; OpenMode -&gt; ShowS
 [OpenMode] -&gt; ShowS
 OpenMode -&gt; String
 (Int -&gt; OpenMode -&gt; ShowS)
@@ -238,7 +238,7 @@ $cshow :: OpenMode -&gt; String
 show :: OpenMode -&gt; String
 $cshowList :: [OpenMode] -&gt; ShowS
 showList :: [OpenMode] -&gt; ShowS
-</span><a href="../../base-4.18.3.0/src/GHC.Show.html#Show/GHC.Show.html#Show"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Show</span></a></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092503"><span id="local-6989586621679092505"><span class="annot"><span class="annottext">OpenMode -&gt; OpenMode -&gt; Bool
+</span><a href="../../base-4.18.3.0/src/GHC.Show.html#Show/GHC.Show.html#Show"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Show</span></a></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092523"><span id="local-6989586621679092525"><span class="annot"><span class="annottext">OpenMode -&gt; OpenMode -&gt; Bool
 (OpenMode -&gt; OpenMode -&gt; Bool)
 -&gt; (OpenMode -&gt; OpenMode -&gt; Bool) -&gt; Eq OpenMode
 forall a. (a -&gt; a -&gt; Bool) -&gt; (a -&gt; a -&gt; Bool) -&gt; Eq a
@@ -246,7 +246,7 @@ $c== :: OpenMode -&gt; OpenMode -&gt; Bool
 == :: OpenMode -&gt; OpenMode -&gt; Bool
 $c/= :: OpenMode -&gt; OpenMode -&gt; Bool
 /= :: OpenMode -&gt; OpenMode -&gt; Bool
-</span><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var">Eq</span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092512"><span id="local-6989586621679092514"><span id="local-6989586621679092516"><span id="local-6989586621679092520"><span id="local-6989586621679092523"><span id="local-6989586621679092526"><span id="local-6989586621679092529"><span class="annot"><span class="annottext">Eq OpenMode
+</span><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var">Eq</span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092532"><span id="local-6989586621679092534"><span id="local-6989586621679092536"><span id="local-6989586621679092540"><span id="local-6989586621679092543"><span id="local-6989586621679092546"><span id="local-6989586621679092549"><span class="annot"><span class="annottext">Eq OpenMode
 Eq OpenMode =&gt;
 (OpenMode -&gt; OpenMode -&gt; Ordering)
 -&gt; (OpenMode -&gt; OpenMode -&gt; Bool)
@@ -321,7 +321,7 @@ min :: OpenMode -&gt; OpenMode -&gt; OpenMode
 </span><span id="line-184"></span><span>                                 </span><span class="hs-comment">--</span><span>
 </span><span id="line-185"></span><span>                                 </span><span class="hs-comment">-- @since 2.8.0.0</span><span>
 </span><span id="line-186"></span><span> </span><span class="hs-special">}</span><span>
-</span><span id="line-187"></span><span> </span><span class="hs-keyword">deriving</span><span> </span><span class="hs-special">(</span><span id="local-6989586621679092544"><span id="local-6989586621679092548"><span id="local-6989586621679092551"><span id="local-6989586621679092589"><span class="annot"><span class="annottext">ReadPrec [OpenFileFlags]
+</span><span id="line-187"></span><span> </span><span class="hs-keyword">deriving</span><span> </span><span class="hs-special">(</span><span id="local-6989586621679092564"><span id="local-6989586621679092568"><span id="local-6989586621679092571"><span id="local-6989586621679092609"><span class="annot"><span class="annottext">ReadPrec [OpenFileFlags]
 ReadPrec OpenFileFlags
 Int -&gt; ReadS OpenFileFlags
 ReadS [OpenFileFlags]
@@ -341,7 +341,7 @@ $creadPrec :: ReadPrec OpenFileFlags
 readPrec :: ReadPrec OpenFileFlags
 $creadListPrec :: ReadPrec [OpenFileFlags]
 readListPrec :: ReadPrec [OpenFileFlags]
-</span><a href="../../base-4.18.3.0/src/GHC.Read.html#Read/GHC.Read.html#Read"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Read</span></a></span></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092593"><span id="local-6989586621679092610"><span id="local-6989586621679092614"><span class="annot"><span class="annottext">Int -&gt; OpenFileFlags -&gt; ShowS
+</span><a href="../../base-4.18.3.0/src/GHC.Read.html#Read/GHC.Read.html#Read"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Read</span></a></span></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092613"><span id="local-6989586621679092630"><span id="local-6989586621679092634"><span class="annot"><span class="annottext">Int -&gt; OpenFileFlags -&gt; ShowS
 [OpenFileFlags] -&gt; ShowS
 OpenFileFlags -&gt; String
 (Int -&gt; OpenFileFlags -&gt; ShowS)
@@ -356,7 +356,7 @@ $cshow :: OpenFileFlags -&gt; String
 show :: OpenFileFlags -&gt; String
 $cshowList :: [OpenFileFlags] -&gt; ShowS
 showList :: [OpenFileFlags] -&gt; ShowS
-</span><a href="../../base-4.18.3.0/src/GHC.Show.html#Show/GHC.Show.html#Show"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Show</span></a></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092618"><span id="local-6989586621679092633"><span class="annot"><span class="annottext">OpenFileFlags -&gt; OpenFileFlags -&gt; Bool
+</span><a href="../../base-4.18.3.0/src/GHC.Show.html#Show/GHC.Show.html#Show"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Show</span></a></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092638"><span id="local-6989586621679092653"><span class="annot"><span class="annottext">OpenFileFlags -&gt; OpenFileFlags -&gt; Bool
 (OpenFileFlags -&gt; OpenFileFlags -&gt; Bool)
 -&gt; (OpenFileFlags -&gt; OpenFileFlags -&gt; Bool) -&gt; Eq OpenFileFlags
 forall a. (a -&gt; a -&gt; Bool) -&gt; (a -&gt; a -&gt; Bool) -&gt; Eq a
@@ -364,7 +364,7 @@ $c== :: OpenFileFlags -&gt; OpenFileFlags -&gt; Bool
 == :: OpenFileFlags -&gt; OpenFileFlags -&gt; Bool
 $c/= :: OpenFileFlags -&gt; OpenFileFlags -&gt; Bool
 /= :: OpenFileFlags -&gt; OpenFileFlags -&gt; Bool
-</span><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var">Eq</span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092640"><span id="local-6989586621679092655"><span id="local-6989586621679092668"><span id="local-6989586621679092672"><span id="local-6989586621679092675"><span id="local-6989586621679092678"><span id="local-6989586621679092681"><span class="annot"><span class="annottext">Eq OpenFileFlags
+</span><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var">Eq</span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092660"><span id="local-6989586621679092675"><span id="local-6989586621679092688"><span id="local-6989586621679092692"><span id="local-6989586621679092695"><span id="local-6989586621679092698"><span id="local-6989586621679092701"><span class="annot"><span class="annottext">Eq OpenFileFlags
 Eq OpenFileFlags =&gt;
 (OpenFileFlags -&gt; OpenFileFlags -&gt; Ordering)
 -&gt; (OpenFileFlags -&gt; OpenFileFlags -&gt; Bool)
@@ -454,48 +454,48 @@ forall a. Maybe a
 </span><span id="line-215"></span><span>         </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.IO.Common.html#OpenFileFlags"><span class="hs-identifier hs-type">OpenFileFlags</span></a></span><span> </span><span class="annot"><span class="hs-comment">-- ^ Append, exclusive, etc.</span></span><span>
 </span><span id="line-216"></span><span>         </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span>
 </span><span id="line-217"></span><span id="openat_"><span class="annot"><span class="annottext">openat_ :: Maybe Fd -&gt; CString -&gt; OpenMode -&gt; OpenFileFlags -&gt; IO Fd
-</span><a href="System.Posix.IO.Common.html#openat_"><span class="hs-identifier hs-var hs-var">openat_</span></a></span></span><span> </span><span id="local-6989586621679092684"><span class="annot"><span class="annottext">Maybe Fd
-</span><a href="#local-6989586621679092684"><span class="hs-identifier hs-var">fdMay</span></a></span></span><span> </span><span id="local-6989586621679092685"><span class="annot"><span class="annottext">CString
-</span><a href="#local-6989586621679092685"><span class="hs-identifier hs-var">str</span></a></span></span><span> </span><span id="local-6989586621679092686"><span class="annot"><span class="annottext">OpenMode
-</span><a href="#local-6989586621679092686"><span class="hs-identifier hs-var">how</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.IO.Common.html#OpenFileFlags"><span class="hs-identifier hs-type">OpenFileFlags</span></a></span><span> </span><span id="local-6989586621679092687"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679092687"><span class="hs-identifier hs-var">appendFlag</span></a></span></span><span> </span><span id="local-6989586621679092688"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679092688"><span class="hs-identifier hs-var">exclusiveFlag</span></a></span></span><span> </span><span id="local-6989586621679092689"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679092689"><span class="hs-identifier hs-var">nocttyFlag</span></a></span></span><span>
-</span><span id="line-218"></span><span>                                </span><span id="local-6989586621679092690"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679092690"><span class="hs-identifier hs-var">nonBlockFlag</span></a></span></span><span> </span><span id="local-6989586621679092691"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679092691"><span class="hs-identifier hs-var">truncateFlag</span></a></span></span><span> </span><span id="local-6989586621679092692"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679092692"><span class="hs-identifier hs-var">nofollowFlag</span></a></span></span><span>
-</span><span id="line-219"></span><span>                                </span><span id="local-6989586621679092693"><span class="annot"><span class="annottext">Maybe FileMode
-</span><a href="#local-6989586621679092693"><span class="hs-identifier hs-var">creatFlag</span></a></span></span><span> </span><span id="local-6989586621679092694"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679092694"><span class="hs-identifier hs-var">cloexecFlag</span></a></span></span><span> </span><span id="local-6989586621679092695"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679092695"><span class="hs-identifier hs-var">directoryFlag</span></a></span></span><span>
-</span><span id="line-220"></span><span>                                </span><span id="local-6989586621679092696"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679092696"><span class="hs-identifier hs-var">syncFlag</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.IO.Common.html#openat_"><span class="hs-identifier hs-var hs-var">openat_</span></a></span></span><span> </span><span id="local-6989586621679092704"><span class="annot"><span class="annottext">Maybe Fd
+</span><a href="#local-6989586621679092704"><span class="hs-identifier hs-var">fdMay</span></a></span></span><span> </span><span id="local-6989586621679092705"><span class="annot"><span class="annottext">CString
+</span><a href="#local-6989586621679092705"><span class="hs-identifier hs-var">str</span></a></span></span><span> </span><span id="local-6989586621679092706"><span class="annot"><span class="annottext">OpenMode
+</span><a href="#local-6989586621679092706"><span class="hs-identifier hs-var">how</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.IO.Common.html#OpenFileFlags"><span class="hs-identifier hs-type">OpenFileFlags</span></a></span><span> </span><span id="local-6989586621679092707"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679092707"><span class="hs-identifier hs-var">appendFlag</span></a></span></span><span> </span><span id="local-6989586621679092708"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679092708"><span class="hs-identifier hs-var">exclusiveFlag</span></a></span></span><span> </span><span id="local-6989586621679092709"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679092709"><span class="hs-identifier hs-var">nocttyFlag</span></a></span></span><span>
+</span><span id="line-218"></span><span>                                </span><span id="local-6989586621679092710"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679092710"><span class="hs-identifier hs-var">nonBlockFlag</span></a></span></span><span> </span><span id="local-6989586621679092711"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679092711"><span class="hs-identifier hs-var">truncateFlag</span></a></span></span><span> </span><span id="local-6989586621679092712"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679092712"><span class="hs-identifier hs-var">nofollowFlag</span></a></span></span><span>
+</span><span id="line-219"></span><span>                                </span><span id="local-6989586621679092713"><span class="annot"><span class="annottext">Maybe FileMode
+</span><a href="#local-6989586621679092713"><span class="hs-identifier hs-var">creatFlag</span></a></span></span><span> </span><span id="local-6989586621679092714"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679092714"><span class="hs-identifier hs-var">cloexecFlag</span></a></span></span><span> </span><span id="local-6989586621679092715"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679092715"><span class="hs-identifier hs-var">directoryFlag</span></a></span></span><span>
+</span><span id="line-220"></span><span>                                </span><span id="local-6989586621679092716"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679092716"><span class="hs-identifier hs-var">syncFlag</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-221"></span><span>    </span><span class="annot"><span class="annottext">CInt -&gt; Fd
 </span><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-var">Fd</span></a></span><span> </span><span class="annot"><span class="annottext">(CInt -&gt; Fd) -&gt; IO CInt -&gt; IO Fd
 forall (f :: * -&gt; *) a b. Functor f =&gt; (a -&gt; b) -&gt; f a -&gt; f b
 </span><a href="../../base-4.18.3.0/src/Data.Functor.html#%3C%24%3E/Data.Functor.html#%3C%24%3E"><span class="hs-operator hs-var">&lt;$&gt;</span></a></span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CString -&gt; CInt -&gt; FileMode -&gt; IO CInt
 </span><a href="System.Posix.IO.Common.html#c_openat"><span class="hs-identifier hs-var">c_openat</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092699"><span class="hs-identifier hs-var">c_fd</span></a></span><span> </span><span class="annot"><span class="annottext">CString
-</span><a href="#local-6989586621679092685"><span class="hs-identifier hs-var">str</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092700"><span class="hs-identifier hs-var">all_flags</span></a></span><span> </span><span class="annot"><span class="annottext">FileMode
-</span><a href="#local-6989586621679092701"><span class="hs-identifier hs-var">mode_w</span></a></span><span>
+</span><a href="#local-6989586621679092719"><span class="hs-identifier hs-var">c_fd</span></a></span><span> </span><span class="annot"><span class="annottext">CString
+</span><a href="#local-6989586621679092705"><span class="hs-identifier hs-var">str</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092720"><span class="hs-identifier hs-var">all_flags</span></a></span><span> </span><span class="annot"><span class="annottext">FileMode
+</span><a href="#local-6989586621679092721"><span class="hs-identifier hs-var">mode_w</span></a></span><span>
 </span><span id="line-222"></span><span>  </span><span class="hs-keyword">where</span><span>
-</span><span id="line-223"></span><span>    </span><span id="local-6989586621679092699"><span class="annot"><span class="annottext">c_fd :: CInt
-</span><a href="#local-6989586621679092699"><span class="hs-identifier hs-var hs-var">c_fd</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; (Fd -&gt; CInt) -&gt; Maybe Fd -&gt; CInt
+</span><span id="line-223"></span><span>    </span><span id="local-6989586621679092719"><span class="annot"><span class="annottext">c_fd :: CInt
+</span><a href="#local-6989586621679092719"><span class="hs-identifier hs-var hs-var">c_fd</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; (Fd -&gt; CInt) -&gt; Maybe Fd -&gt; CInt
 forall b a. b -&gt; (a -&gt; b) -&gt; Maybe a -&gt; b
 </span><a href="../../base-4.18.3.0/src/Data.Maybe.html#maybe/Data.Maybe.html#maybe"><span class="hs-identifier hs-var">maybe</span></a></span><span> </span><span class="hs-special">(</span><span class="hs-glyph">-</span><span class="annot"><span class="annottext">CInt
-</span><span class="hs-number">100</span></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="hs-glyph">\</span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092705"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092705"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092705"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">Maybe Fd
-</span><a href="#local-6989586621679092684"><span class="hs-identifier hs-var">fdMay</span></a></span><span>
+</span><span class="hs-number">100</span></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="hs-glyph">\</span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092725"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092725"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092725"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">Maybe Fd
+</span><a href="#local-6989586621679092704"><span class="hs-identifier hs-var">fdMay</span></a></span><span>
 </span><span id="line-224"></span><span class="hs-pragma">{-# LINE 224 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
 </span><span id="line-224"></span><span>    </span><span class="hs-identifier">all_flags</span><span>  </span><span class="hs-glyph">=</span><span> </span><span class="hs-identifier">creat</span><span> </span><span class="hs-operator">.|.</span><span> </span><span class="hs-identifier">flags</span><span> </span><span class="hs-operator">.|.</span><span> </span><span class="hs-identifier">open_mode</span><span>
 </span><span id="line-225"></span><span>
-</span><span id="line-226"></span><span>    </span><span id="local-6989586621679092711"><span class="annot"><span class="annottext">flags :: CInt
-</span><a href="#local-6989586621679092711"><span class="hs-identifier hs-var hs-var">flags</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><span id="line-226"></span><span>    </span><span id="local-6989586621679092731"><span class="annot"><span class="annottext">flags :: CInt
+</span><a href="#local-6989586621679092731"><span class="hs-identifier hs-var hs-var">flags</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-227"></span><span>       </span><span class="hs-special">(</span><span class="hs-keyword">if</span><span> </span><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679092687"><span class="hs-identifier hs-var">appendFlag</span></a></span><span>       </span><span class="hs-keyword">then</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092707"><span class="hs-identifier hs-var">appendFlag</span></a></span><span>       </span><span class="hs-keyword">then</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">1024</span></span><span class="hs-special">)</span><span>    </span><span class="hs-keyword">else</span><span> </span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; CInt
 forall a. Bits a =&gt; a -&gt; a -&gt; a
@@ -532,23 +532,23 @@ forall a. Bits a =&gt; a -&gt; a -&gt; a
 </span><span id="line-235"></span><span>       </span><span class="hs-special">(</span><span class="hs-keyword">if</span><span> </span><span class="hs-identifier">syncFlag</span><span>         </span><span class="hs-keyword">then</span><span> </span><span class="hs-special">(</span><span class="hs-number">1052672</span><span class="hs-special">)</span><span>      </span><span class="hs-keyword">else</span><span> </span><span class="hs-number">0</span><span class="hs-special">)</span><span>
 </span><span id="line-236"></span><span class="hs-pragma">{-# LINE 236 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
 </span><span id="line-236"></span><span>
-</span><span id="line-237"></span><span>    </span><span class="hs-special">(</span><span id="local-6989586621679092709"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092709"><span class="hs-identifier hs-var">creat</span></a></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092701"><span class="annot"><span class="annottext">FileMode
-</span><a href="#local-6989586621679092701"><span class="hs-identifier hs-var">mode_w</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">Maybe FileMode
-</span><a href="#local-6989586621679092693"><span class="hs-identifier hs-var">creatFlag</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><span id="line-237"></span><span>    </span><span class="hs-special">(</span><span id="local-6989586621679092729"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092729"><span class="hs-identifier hs-var">creat</span></a></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092721"><span class="annot"><span class="annottext">FileMode
+</span><a href="#local-6989586621679092721"><span class="hs-identifier hs-var">mode_w</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">Maybe FileMode
+</span><a href="#local-6989586621679092713"><span class="hs-identifier hs-var">creatFlag</span></a></span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-238"></span><span>                        </span><span class="annot"><span class="annottext">Maybe FileMode
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Nothing/GHC.Maybe.html#Nothing"><span class="hs-identifier hs-var">Nothing</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">0</span></span><span class="hs-special">,</span><span class="annot"><span class="annottext">FileMode
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span>
-</span><span id="line-239"></span><span>                        </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-type">Just</span></a></span><span> </span><span id="local-6989586621679092744"><span class="annot"><span class="annottext">FileMode
-</span><a href="#local-6989586621679092744"><span class="hs-identifier hs-var">x</span></a></span></span><span>  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
+</span><span id="line-239"></span><span>                        </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-type">Just</span></a></span><span> </span><span id="local-6989586621679092764"><span class="annot"><span class="annottext">FileMode
+</span><a href="#local-6989586621679092764"><span class="hs-identifier hs-var">x</span></a></span></span><span>  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">64</span></span><span class="hs-special">)</span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">FileMode
-</span><a href="#local-6989586621679092744"><span class="hs-identifier hs-var">x</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092764"><span class="hs-identifier hs-var">x</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-240"></span><span class="hs-pragma">{-# LINE 240 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
 </span><span id="line-240"></span><span>
-</span><span id="line-241"></span><span>    </span><span id="local-6989586621679092712"><span class="annot"><span class="annottext">open_mode :: CInt
-</span><a href="#local-6989586621679092712"><span class="hs-identifier hs-var hs-var">open_mode</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">OpenMode
-</span><a href="#local-6989586621679092686"><span class="hs-identifier hs-var">how</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><span id="line-241"></span><span>    </span><span id="local-6989586621679092732"><span class="annot"><span class="annottext">open_mode :: CInt
+</span><a href="#local-6989586621679092732"><span class="hs-identifier hs-var hs-var">open_mode</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">OpenMode
+</span><a href="#local-6989586621679092706"><span class="hs-identifier hs-var">how</span></a></span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-242"></span><span>                   </span><span class="annot"><span class="annottext">OpenMode
 </span><a href="System.Posix.IO.Common.html#ReadOnly"><span class="hs-identifier hs-var">ReadOnly</span></a></span><span>  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span>
@@ -570,13 +570,13 @@ forall a. Bits a =&gt; a -&gt; a -&gt; a
 </span><span id="line-251"></span><span>
 </span><span id="line-252"></span><span class="annot"><a href="System.Posix.IO.Common.html#closeFd"><span class="hs-identifier hs-type">closeFd</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-253"></span><span id="closeFd"><span class="annot"><span class="annottext">closeFd :: Fd -&gt; IO ()
-</span><a href="System.Posix.IO.Common.html#closeFd"><span class="hs-identifier hs-var hs-var">closeFd</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092749"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092749"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
+</span><a href="System.Posix.IO.Common.html#closeFd"><span class="hs-identifier hs-var hs-var">closeFd</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092769"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092769"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;closeFd&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; IO CInt
 </span><a href="System.Posix.IO.Common.html#c_close"><span class="hs-identifier hs-var">c_close</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092749"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092769"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-254"></span><span class="hs-comment">-- Here we don't to retry on EINTR because according to</span><span>
 </span><span id="line-255"></span><span class="hs-comment">--  http://pubs.opengroup.org/onlinepubs/9699919799/functions/close.html</span><span>
 </span><span id="line-256"></span><span class="hs-comment">-- &quot;with errno set to [EINTR] [...] the state of fildes is unspecified&quot;</span><span>
@@ -606,18 +606,18 @@ forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><span id="line-280"></span><span class="hs-comment">-- standard Haskell IO library (see &quot;System.IO&quot;).</span><span>
 </span><span id="line-281"></span><span class="annot"><a href="System.Posix.IO.Common.html#fdToHandle"><span class="hs-identifier hs-type">fdToHandle</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Types.html#Handle/GHC.IO.Handle.Types.html#Handle"><span class="hs-identifier hs-type">Handle</span></a></span><span>
 </span><span id="line-282"></span><span id="fdToHandle"><span class="annot"><span class="annottext">fdToHandle :: Fd -&gt; IO Handle
-</span><a href="System.Posix.IO.Common.html#fdToHandle"><span class="hs-identifier hs-var hs-var">fdToHandle</span></a></span></span><span> </span><span id="local-6989586621679092752"><span class="annot"><span class="annottext">Fd
-</span><a href="#local-6989586621679092752"><span class="hs-identifier hs-var">fd</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; IO Handle
+</span><a href="System.Posix.IO.Common.html#fdToHandle"><span class="hs-identifier hs-var hs-var">fdToHandle</span></a></span></span><span> </span><span id="local-6989586621679092772"><span class="annot"><span class="annottext">Fd
+</span><a href="#local-6989586621679092772"><span class="hs-identifier hs-var">fd</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; IO Handle
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Handle.FD.html#fdToHandle/GHC.IO.Handle.FD.html#fdToHandle"><span class="hs-identifier hs-var">FD.fdToHandle</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Fd -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">Fd
-</span><a href="#local-6989586621679092752"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092772"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-283"></span><span>
 </span><span id="line-284"></span><span id="handleToFd"><span class="annot"><span class="annottext">handleToFd :: Handle -&gt; IO Fd
-</span><a href="System.Posix.IO.Common.html#handleToFd"><span class="hs-identifier hs-var hs-var">handleToFd</span></a></span></span><span> </span><span id="local-6989586621679092754"><span class="annot"><span class="annottext">h :: Handle
-</span><a href="#local-6989586621679092754"><span class="hs-identifier hs-var">h</span></a></span></span><span class="hs-glyph">@</span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Types.html#FileHandle/GHC.IO.Handle.Types.html#FileHandle"><span class="hs-identifier hs-type">FileHandle</span></a></span><span> </span><span class="annot"><span class="annottext">String
-</span><span class="hs-identifier">_</span></span><span> </span><span id="local-6989586621679092756"><span class="annot"><span class="annottext">MVar Handle__
-</span><a href="#local-6989586621679092756"><span class="hs-identifier hs-var">m</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="System.Posix.IO.Common.html#handleToFd"><span class="hs-identifier hs-var hs-var">handleToFd</span></a></span></span><span> </span><span id="local-6989586621679092774"><span class="annot"><span class="annottext">h :: Handle
+</span><a href="#local-6989586621679092774"><span class="hs-identifier hs-var">h</span></a></span></span><span class="hs-glyph">@</span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Types.html#FileHandle/GHC.IO.Handle.Types.html#FileHandle"><span class="hs-identifier hs-type">FileHandle</span></a></span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-identifier">_</span></span><span> </span><span id="local-6989586621679092776"><span class="annot"><span class="annottext">MVar Handle__
+</span><a href="#local-6989586621679092776"><span class="hs-identifier hs-var">m</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-285"></span><span>  </span><span class="annot"><span class="annottext">String
 -&gt; Handle
 -&gt; MVar Handle__
@@ -631,18 +631,18 @@ String
 -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Internals.html#withHandle%27/GHC.IO.Handle.Internals.html#withHandle%27"><span class="hs-identifier hs-var">withHandle'</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;handleToFd&quot;</span></span><span> </span><span class="annot"><span class="annottext">Handle
-</span><a href="#local-6989586621679092754"><span class="hs-identifier hs-var">h</span></a></span><span> </span><span class="annot"><span class="annottext">MVar Handle__
-</span><a href="#local-6989586621679092756"><span class="hs-identifier hs-var">m</span></a></span><span> </span><span class="annot"><span class="annottext">((Handle__ -&gt; IO (Handle__, Fd)) -&gt; IO Fd)
+</span><a href="#local-6989586621679092774"><span class="hs-identifier hs-var">h</span></a></span><span> </span><span class="annot"><span class="annottext">MVar Handle__
+</span><a href="#local-6989586621679092776"><span class="hs-identifier hs-var">m</span></a></span><span> </span><span class="annot"><span class="annottext">((Handle__ -&gt; IO (Handle__, Fd)) -&gt; IO Fd)
 -&gt; (Handle__ -&gt; IO (Handle__, Fd)) -&gt; IO Fd
 forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="annot"><span class="annottext">Handle -&gt; Handle__ -&gt; IO (Handle__, Fd)
 </span><a href="System.Posix.IO.Common.html#handleToFd%27"><span class="hs-identifier hs-var">handleToFd'</span></a></span><span> </span><span class="annot"><span class="annottext">Handle
-</span><a href="#local-6989586621679092754"><span class="hs-identifier hs-var">h</span></a></span><span>
-</span><span id="line-286"></span><span class="annot"><a href="System.Posix.IO.Common.html#handleToFd"><span class="hs-identifier hs-var">handleToFd</span></a></span><span> </span><span id="local-6989586621679092759"><span class="annot"><span class="annottext">h :: Handle
-</span><a href="#local-6989586621679092759"><span class="hs-identifier hs-var">h</span></a></span></span><span class="hs-glyph">@</span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Types.html#DuplexHandle/GHC.IO.Handle.Types.html#DuplexHandle"><span class="hs-identifier hs-type">DuplexHandle</span></a></span><span> </span><span class="annot"><span class="annottext">String
-</span><span class="hs-identifier">_</span></span><span> </span><span id="local-6989586621679092761"><span class="annot"><span class="annottext">MVar Handle__
-</span><a href="#local-6989586621679092761"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span id="local-6989586621679092762"><span class="annot"><span class="annottext">MVar Handle__
-</span><a href="#local-6989586621679092762"><span class="hs-identifier hs-var">w</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="#local-6989586621679092774"><span class="hs-identifier hs-var">h</span></a></span><span>
+</span><span id="line-286"></span><span class="annot"><a href="System.Posix.IO.Common.html#handleToFd"><span class="hs-identifier hs-var">handleToFd</span></a></span><span> </span><span id="local-6989586621679092779"><span class="annot"><span class="annottext">h :: Handle
+</span><a href="#local-6989586621679092779"><span class="hs-identifier hs-var">h</span></a></span></span><span class="hs-glyph">@</span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Types.html#DuplexHandle/GHC.IO.Handle.Types.html#DuplexHandle"><span class="hs-identifier hs-type">DuplexHandle</span></a></span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-identifier">_</span></span><span> </span><span id="local-6989586621679092781"><span class="annot"><span class="annottext">MVar Handle__
+</span><a href="#local-6989586621679092781"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span id="local-6989586621679092782"><span class="annot"><span class="annottext">MVar Handle__
+</span><a href="#local-6989586621679092782"><span class="hs-identifier hs-var">w</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-287"></span><span>  </span><span class="annot"><span class="annottext">Fd
 </span><span class="hs-identifier">_</span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String
 -&gt; Handle
@@ -657,13 +657,13 @@ String
 -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Internals.html#withHandle%27/GHC.IO.Handle.Internals.html#withHandle%27"><span class="hs-identifier hs-var">withHandle'</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;handleToFd&quot;</span></span><span> </span><span class="annot"><span class="annottext">Handle
-</span><a href="#local-6989586621679092759"><span class="hs-identifier hs-var">h</span></a></span><span> </span><span class="annot"><span class="annottext">MVar Handle__
-</span><a href="#local-6989586621679092761"><span class="hs-identifier hs-var">r</span></a></span><span> </span><span class="annot"><span class="annottext">((Handle__ -&gt; IO (Handle__, Fd)) -&gt; IO Fd)
+</span><a href="#local-6989586621679092779"><span class="hs-identifier hs-var">h</span></a></span><span> </span><span class="annot"><span class="annottext">MVar Handle__
+</span><a href="#local-6989586621679092781"><span class="hs-identifier hs-var">r</span></a></span><span> </span><span class="annot"><span class="annottext">((Handle__ -&gt; IO (Handle__, Fd)) -&gt; IO Fd)
 -&gt; (Handle__ -&gt; IO (Handle__, Fd)) -&gt; IO Fd
 forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="annot"><span class="annottext">Handle -&gt; Handle__ -&gt; IO (Handle__, Fd)
 </span><a href="System.Posix.IO.Common.html#handleToFd%27"><span class="hs-identifier hs-var">handleToFd'</span></a></span><span> </span><span class="annot"><span class="annottext">Handle
-</span><a href="#local-6989586621679092759"><span class="hs-identifier hs-var">h</span></a></span><span>
+</span><a href="#local-6989586621679092779"><span class="hs-identifier hs-var">h</span></a></span><span>
 </span><span id="line-288"></span><span>  </span><span class="annot"><span class="annottext">String
 -&gt; Handle
 -&gt; MVar Handle__
@@ -677,24 +677,24 @@ String
 -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Internals.html#withHandle%27/GHC.IO.Handle.Internals.html#withHandle%27"><span class="hs-identifier hs-var">withHandle'</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;handleToFd&quot;</span></span><span> </span><span class="annot"><span class="annottext">Handle
-</span><a href="#local-6989586621679092759"><span class="hs-identifier hs-var">h</span></a></span><span> </span><span class="annot"><span class="annottext">MVar Handle__
-</span><a href="#local-6989586621679092762"><span class="hs-identifier hs-var">w</span></a></span><span> </span><span class="annot"><span class="annottext">((Handle__ -&gt; IO (Handle__, Fd)) -&gt; IO Fd)
+</span><a href="#local-6989586621679092779"><span class="hs-identifier hs-var">h</span></a></span><span> </span><span class="annot"><span class="annottext">MVar Handle__
+</span><a href="#local-6989586621679092782"><span class="hs-identifier hs-var">w</span></a></span><span> </span><span class="annot"><span class="annottext">((Handle__ -&gt; IO (Handle__, Fd)) -&gt; IO Fd)
 -&gt; (Handle__ -&gt; IO (Handle__, Fd)) -&gt; IO Fd
 forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="annot"><span class="annottext">Handle -&gt; Handle__ -&gt; IO (Handle__, Fd)
 </span><a href="System.Posix.IO.Common.html#handleToFd%27"><span class="hs-identifier hs-var">handleToFd'</span></a></span><span> </span><span class="annot"><span class="annottext">Handle
-</span><a href="#local-6989586621679092759"><span class="hs-identifier hs-var">h</span></a></span><span>
+</span><a href="#local-6989586621679092779"><span class="hs-identifier hs-var">h</span></a></span><span>
 </span><span id="line-289"></span><span>  </span><span class="hs-comment">-- for a DuplexHandle, make sure we mark both sides as closed,</span><span>
 </span><span id="line-290"></span><span>  </span><span class="hs-comment">-- otherwise a finalizer will come along later and close the other</span><span>
 </span><span id="line-291"></span><span>  </span><span class="hs-comment">-- side. (#3914)</span><span>
 </span><span id="line-292"></span><span>
 </span><span id="line-293"></span><span class="annot"><a href="System.Posix.IO.Common.html#handleToFd%27"><span class="hs-identifier hs-type">handleToFd'</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Types.html#Handle/GHC.IO.Handle.Types.html#Handle"><span class="hs-identifier hs-type">Handle</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Types.html#Handle__/GHC.IO.Handle.Types.html#Handle__"><span class="hs-identifier hs-type">Handle__</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Types.html#Handle__/GHC.IO.Handle.Types.html#Handle__"><span class="hs-identifier hs-type">Handle__</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-294"></span><span id="handleToFd%27"><span class="annot"><span class="annottext">handleToFd' :: Handle -&gt; Handle__ -&gt; IO (Handle__, Fd)
-</span><a href="System.Posix.IO.Common.html#handleToFd%27"><span class="hs-identifier hs-var hs-var">handleToFd'</span></a></span></span><span> </span><span id="local-6989586621679092763"><span class="annot"><span class="annottext">Handle
-</span><a href="#local-6989586621679092763"><span class="hs-identifier hs-var">h</span></a></span></span><span> </span><span id="local-6989586621679092764"><span class="annot"><span class="annottext">h_ :: Handle__
-</span><a href="#local-6989586621679092764"><span class="hs-identifier hs-var">h_</span></a></span></span><span class="hs-glyph">@</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Types.html#Handle__/GHC.IO.Handle.Types.html#Handle__"><span class="hs-identifier hs-type">Handle__</span></a></span><span class="hs-special">{</span><span class="annot"><span class="annottext">haType :: Handle__ -&gt; HandleType
+</span><a href="System.Posix.IO.Common.html#handleToFd%27"><span class="hs-identifier hs-var hs-var">handleToFd'</span></a></span></span><span> </span><span id="local-6989586621679092783"><span class="annot"><span class="annottext">Handle
+</span><a href="#local-6989586621679092783"><span class="hs-identifier hs-var">h</span></a></span></span><span> </span><span id="local-6989586621679092784"><span class="annot"><span class="annottext">h_ :: Handle__
+</span><a href="#local-6989586621679092784"><span class="hs-identifier hs-var">h_</span></a></span></span><span class="hs-glyph">@</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Types.html#Handle__/GHC.IO.Handle.Types.html#Handle__"><span class="hs-identifier hs-type">Handle__</span></a></span><span class="hs-special">{</span><span class="annot"><span class="annottext">haType :: Handle__ -&gt; HandleType
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Types.html#haType/GHC.IO.Handle.Types.html#haType"><span class="hs-identifier hs-var">haType</span></a></span><span class="hs-glyph">=</span><span class="annot"><span class="annottext">HandleType
-</span><span class="hs-identifier">_</span></span><span class="hs-special">,</span><span id="local-6989586621679092780"><span id="local-6989586621679092781"><span id="local-6989586621679092782"><span id="local-6989586621679092783"><span id="local-6989586621679092784"><span id="local-6989586621679092785"><span id="local-6989586621679092786"><span id="local-6989586621679092787"><span id="local-6989586621679092788"><span id="local-6989586621679092789"><span id="local-6989586621679092790"><span id="local-6989586621679092791"><span class="annot"><span class="annottext">dev
+</span><span class="hs-identifier">_</span></span><span class="hs-special">,</span><span id="local-6989586621679092800"><span id="local-6989586621679092801"><span id="local-6989586621679092802"><span id="local-6989586621679092803"><span id="local-6989586621679092804"><span id="local-6989586621679092805"><span id="local-6989586621679092806"><span id="local-6989586621679092807"><span id="local-6989586621679092808"><span id="local-6989586621679092809"><span id="local-6989586621679092810"><span id="local-6989586621679092811"><span class="annot"><span class="annottext">dev
 Maybe (MVar Handle__)
 Maybe TextEncoding
 Maybe (TextEncoder enc_state)
@@ -729,11 +729,11 @@ haCodec :: Handle__ -&gt; Maybe TextEncoding
 haInputNL :: Handle__ -&gt; Newline
 haOutputNL :: Handle__ -&gt; Newline
 haOtherSide :: Handle__ -&gt; Maybe (MVar Handle__)
-</span><a href="#local-6989586621679092780"><span class="hs-glyph hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">..</span></a></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="hs-special">}</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="#local-6989586621679092800"><span class="hs-glyph hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">..</span></a></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="hs-special">}</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-295"></span><span>  </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">dev -&gt; Maybe FD
 forall a b. (Typeable a, Typeable b) =&gt; a -&gt; Maybe b
 </span><a href="../../base-4.18.3.0/src/Data.Typeable.html#cast/Data.Typeable.html#cast"><span class="hs-identifier hs-var">cast</span></a></span><span> </span><span class="annot"><span class="annottext">dev
-</span><a href="#local-6989586621679092780"><span class="hs-identifier hs-var">haDevice</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><a href="#local-6989586621679092800"><span class="hs-identifier hs-var">haDevice</span></a></span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-296"></span><span>    </span><span class="annot"><span class="annottext">Maybe FD
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Nothing/GHC.Maybe.html#Nothing"><span class="hs-identifier hs-var">Nothing</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">IOError -&gt; IO (Handle__, Fd)
 forall a. IOError -&gt; IO a
@@ -745,22 +745,22 @@ forall a. IOError -&gt; IO a
 </span><span class="hs-string">&quot;handleToFd&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Handle -&gt; Maybe Handle
 forall a. a -&gt; Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-var">Just</span></a></span><span> </span><span class="annot"><span class="annottext">Handle
-</span><a href="#local-6989586621679092763"><span class="hs-identifier hs-var">h</span></a></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">Maybe String
+</span><a href="#local-6989586621679092783"><span class="hs-identifier hs-var">h</span></a></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">Maybe String
 forall a. Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Nothing/GHC.Maybe.html#Nothing"><span class="hs-identifier hs-var">Nothing</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-298"></span><span>                        </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;handle is not a file descriptor&quot;</span></span><span class="hs-special">)</span><span>
-</span><span id="line-299"></span><span>    </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-type">Just</span></a></span><span> </span><span id="local-6989586621679092808"><span class="annot"><span class="annottext">FD
-</span><a href="#local-6989586621679092808"><span class="hs-identifier hs-var">fd</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-299"></span><span>    </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-type">Just</span></a></span><span> </span><span id="local-6989586621679092828"><span class="annot"><span class="annottext">FD
+</span><a href="#local-6989586621679092828"><span class="hs-identifier hs-var">fd</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-300"></span><span>     </span><span class="hs-comment">-- converting a Handle into an Fd effectively means</span><span>
 </span><span id="line-301"></span><span>     </span><span class="hs-comment">-- letting go of the Handle; it is put into a closed</span><span>
 </span><span id="line-302"></span><span>     </span><span class="hs-comment">-- state as a result.</span><span>
 </span><span id="line-303"></span><span>     </span><span class="annot"><span class="annottext">Handle__ -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Internals.html#flushWriteBuffer/GHC.IO.Handle.Internals.html#flushWriteBuffer"><span class="hs-identifier hs-var">flushWriteBuffer</span></a></span><span> </span><span class="annot"><span class="annottext">Handle__
-</span><a href="#local-6989586621679092764"><span class="hs-identifier hs-var">h_</span></a></span><span>
+</span><a href="#local-6989586621679092784"><span class="hs-identifier hs-var">h_</span></a></span><span>
 </span><span id="line-304"></span><span>     </span><span class="annot"><span class="annottext">FD -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/GHC.IO.FD.html#release/GHC.IO.FD.html#release"><span class="hs-identifier hs-var">FD.release</span></a></span><span> </span><span class="annot"><span class="annottext">FD
-</span><a href="#local-6989586621679092808"><span class="hs-identifier hs-var">fd</span></a></span><span>
+</span><a href="#local-6989586621679092828"><span class="hs-identifier hs-var">fd</span></a></span><span>
 </span><span id="line-305"></span><span>     </span><span class="annot"><span class="annottext">(Handle__, Fd) -&gt; IO (Handle__, Fd)
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
@@ -801,10 +801,10 @@ haCodec :: Maybe TextEncoding
 haInputNL :: Newline
 haOutputNL :: Newline
 haOtherSide :: Maybe (MVar Handle__)
-</span><a href="#local-6989586621679092780"><span class="hs-glyph hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">..</span></a></span><span class="hs-special">}</span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; Fd
+</span><a href="#local-6989586621679092800"><span class="hs-glyph hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">..</span></a></span><span class="hs-special">}</span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; Fd
 </span><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-var">Fd</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">FD -&gt; CInt
 </span><a href="../../base-4.18.3.0/src/GHC.IO.FD.html#fdFD/GHC.IO.FD.html#fdFD"><span class="hs-identifier hs-var">FD.fdFD</span></a></span><span> </span><span class="annot"><span class="annottext">FD
-</span><a href="#local-6989586621679092808"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092828"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-306"></span><span>
 </span><span id="line-307"></span><span>
 </span><span id="line-308"></span><span class="hs-comment">-- -----------------------------------------------------------------------------</span><span>
@@ -831,33 +831,33 @@ haOtherSide :: Maybe (MVar Handle__)
 </span><span id="line-322"></span><span class="annot"><span class="hs-comment">-- | May throw an exception if this is an invalid descriptor.</span></span><span>
 </span><span id="line-323"></span><span class="annot"><a href="System.Posix.IO.Common.html#queryFdOption"><span class="hs-identifier hs-type">queryFdOption</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.IO.Common.html#FdOption"><span class="hs-identifier hs-type">FdOption</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><span class="hs-identifier hs-type">Bool</span></span><span>
 </span><span id="line-324"></span><span id="queryFdOption"><span class="annot"><span class="annottext">queryFdOption :: Fd -&gt; FdOption -&gt; IO Bool
-</span><a href="System.Posix.IO.Common.html#queryFdOption"><span class="hs-identifier hs-var hs-var">queryFdOption</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092818"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092818"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092819"><span class="annot"><span class="annottext">FdOption
-</span><a href="#local-6989586621679092819"><span class="hs-identifier hs-var">opt</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-325"></span><span>  </span><span id="local-6989586621679092820"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092820"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
+</span><a href="System.Posix.IO.Common.html#queryFdOption"><span class="hs-identifier hs-var hs-var">queryFdOption</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092838"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092838"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092839"><span class="annot"><span class="annottext">FdOption
+</span><a href="#local-6989586621679092839"><span class="hs-identifier hs-var">opt</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-325"></span><span>  </span><span id="local-6989586621679092840"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092840"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;queryFdOption&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; IO CInt
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#c_fcntl_read/System.Posix.Internals.html#c_fcntl_read"><span class="hs-identifier hs-var">Base.c_fcntl_read</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092818"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092822"><span class="hs-identifier hs-var">flag</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092838"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092842"><span class="hs-identifier hs-var">flag</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-326"></span><span>  </span><span class="annot"><span class="annottext">Bool -&gt; IO Bool
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092820"><span class="hs-identifier hs-var">r</span></a></span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; CInt
+</span><a href="#local-6989586621679092840"><span class="hs-identifier hs-var">r</span></a></span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; CInt
 forall a. Bits a =&gt; a -&gt; a -&gt; a
 </span><a href="../../base-4.18.3.0/src/GHC.Bits.html#.%26./GHC.Bits.html#.%26."><span class="hs-operator hs-var">.&amp;.</span></a></span><span> </span><span class="annot"><span class="annottext">FdOption -&gt; CInt
 </span><a href="System.Posix.IO.Common.html#fdOption2Int"><span class="hs-identifier hs-var">fdOption2Int</span></a></span><span> </span><span class="annot"><span class="annottext">FdOption
-</span><a href="#local-6989586621679092819"><span class="hs-identifier hs-var">opt</span></a></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Bool
+</span><a href="#local-6989586621679092839"><span class="hs-identifier hs-var">opt</span></a></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Bool
 forall a. Eq a =&gt; a -&gt; a -&gt; Bool
 </span><span class="hs-operator hs-var">/=</span></span><span> </span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span>
 </span><span id="line-327"></span><span> </span><span class="hs-keyword">where</span><span>
-</span><span id="line-328"></span><span>  </span><span id="local-6989586621679092822"><span class="annot"><span class="annottext">flag :: CInt
-</span><a href="#local-6989586621679092822"><span class="hs-identifier hs-var hs-var">flag</span></a></span></span><span>    </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">FdOption
-</span><a href="#local-6989586621679092819"><span class="hs-identifier hs-var">opt</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><span id="line-328"></span><span>  </span><span id="local-6989586621679092842"><span class="annot"><span class="annottext">flag :: CInt
+</span><a href="#local-6989586621679092842"><span class="hs-identifier hs-var hs-var">flag</span></a></span></span><span>    </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">FdOption
+</span><a href="#local-6989586621679092839"><span class="hs-identifier hs-var">opt</span></a></span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-329"></span><span>              </span><span class="annot"><span class="annottext">FdOption
 </span><a href="System.Posix.IO.Common.html#CloseOnExec"><span class="hs-identifier hs-var">CloseOnExec</span></a></span><span>       </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">1</span></span><span class="hs-special">)</span><span>
@@ -870,49 +870,49 @@ forall a. Eq a =&gt; a -&gt; a -&gt; Bool
 </span><span id="line-332"></span><span class="annot"><span class="hs-comment">-- | May throw an exception if this is an invalid descriptor.</span></span><span>
 </span><span id="line-333"></span><span class="annot"><a href="System.Posix.IO.Common.html#setFdOption"><span class="hs-identifier hs-type">setFdOption</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.IO.Common.html#FdOption"><span class="hs-identifier hs-type">FdOption</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Bool</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-334"></span><span id="setFdOption"><span class="annot"><span class="annottext">setFdOption :: Fd -&gt; FdOption -&gt; Bool -&gt; IO ()
-</span><a href="System.Posix.IO.Common.html#setFdOption"><span class="hs-identifier hs-var hs-var">setFdOption</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092827"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092827"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092828"><span class="annot"><span class="annottext">FdOption
-</span><a href="#local-6989586621679092828"><span class="hs-identifier hs-var">opt</span></a></span></span><span> </span><span id="local-6989586621679092829"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679092829"><span class="hs-identifier hs-var">val</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-335"></span><span>  </span><span id="local-6989586621679092830"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092830"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
+</span><a href="System.Posix.IO.Common.html#setFdOption"><span class="hs-identifier hs-var hs-var">setFdOption</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092847"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092847"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092848"><span class="annot"><span class="annottext">FdOption
+</span><a href="#local-6989586621679092848"><span class="hs-identifier hs-var">opt</span></a></span></span><span> </span><span id="local-6989586621679092849"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679092849"><span class="hs-identifier hs-var">val</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-335"></span><span>  </span><span id="local-6989586621679092850"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092850"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;setFdOption&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; IO CInt
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#c_fcntl_read/System.Posix.Internals.html#c_fcntl_read"><span class="hs-identifier hs-var">Base.c_fcntl_read</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092827"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092831"><span class="hs-identifier hs-var">getflag</span></a></span><span class="hs-special">)</span><span>
-</span><span id="line-336"></span><span>  </span><span class="hs-keyword">let</span><span> </span><span id="local-6989586621679092835"><span class="annot"><span class="annottext">r' :: CInt
-</span><a href="#local-6989586621679092835"><span class="hs-identifier hs-var hs-var">r'</span></a></span></span><span> </span><span class="hs-glyph">|</span><span> </span><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679092829"><span class="hs-identifier hs-var">val</span></a></span><span>       </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092830"><span class="hs-identifier hs-var">r</span></a></span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; CInt
+</span><a href="#local-6989586621679092847"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092851"><span class="hs-identifier hs-var">getflag</span></a></span><span class="hs-special">)</span><span>
+</span><span id="line-336"></span><span>  </span><span class="hs-keyword">let</span><span> </span><span id="local-6989586621679092855"><span class="annot"><span class="annottext">r' :: CInt
+</span><a href="#local-6989586621679092855"><span class="hs-identifier hs-var hs-var">r'</span></a></span></span><span> </span><span class="hs-glyph">|</span><span> </span><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679092849"><span class="hs-identifier hs-var">val</span></a></span><span>       </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092850"><span class="hs-identifier hs-var">r</span></a></span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; CInt
 forall a. Bits a =&gt; a -&gt; a -&gt; a
 </span><a href="../../base-4.18.3.0/src/GHC.Bits.html#.%7C./GHC.Bits.html#.%7C."><span class="hs-operator hs-var">.|.</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092836"><span class="hs-identifier hs-var">opt_val</span></a></span><span>
+</span><a href="#local-6989586621679092856"><span class="hs-identifier hs-var">opt_val</span></a></span><span>
 </span><span id="line-337"></span><span>         </span><span class="hs-glyph">|</span><span> </span><span class="annot"><span class="annottext">Bool
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#otherwise/GHC.Base.html#otherwise"><span class="hs-identifier hs-var">otherwise</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092830"><span class="hs-identifier hs-var">r</span></a></span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; CInt
+</span><a href="#local-6989586621679092850"><span class="hs-identifier hs-var">r</span></a></span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; CInt
 forall a. Bits a =&gt; a -&gt; a -&gt; a
 </span><a href="../../base-4.18.3.0/src/GHC.Bits.html#.%26./GHC.Bits.html#.%26."><span class="hs-operator hs-var">.&amp;.</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; CInt
 forall a. Bits a =&gt; a -&gt; a
 </span><a href="../../base-4.18.3.0/src/GHC.Bits.html#complement/GHC.Bits.html#complement"><span class="hs-identifier hs-var">complement</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092836"><span class="hs-identifier hs-var">opt_val</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092856"><span class="hs-identifier hs-var">opt_val</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-338"></span><span>  </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;setFdOption&quot;</span></span><span>
 </span><span id="line-339"></span><span>                      </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; CLong -&gt; IO CInt
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#c_fcntl_write/System.Posix.Internals.html#c_fcntl_write"><span class="hs-identifier hs-var">Base.c_fcntl_write</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092827"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092839"><span class="hs-identifier hs-var">setflag</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; CLong
+</span><a href="#local-6989586621679092847"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092859"><span class="hs-identifier hs-var">setflag</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; CLong
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092835"><span class="hs-identifier hs-var">r'</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092855"><span class="hs-identifier hs-var">r'</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-340"></span><span> </span><span class="hs-keyword">where</span><span>
-</span><span id="line-341"></span><span>  </span><span class="hs-special">(</span><span id="local-6989586621679092831"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092831"><span class="hs-identifier hs-var">getflag</span></a></span></span><span class="hs-special">,</span><span id="local-6989586621679092839"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092839"><span class="hs-identifier hs-var">setflag</span></a></span></span><span class="hs-special">)</span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">FdOption
-</span><a href="#local-6989586621679092828"><span class="hs-identifier hs-var">opt</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><span id="line-341"></span><span>  </span><span class="hs-special">(</span><span id="local-6989586621679092851"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092851"><span class="hs-identifier hs-var">getflag</span></a></span></span><span class="hs-special">,</span><span id="local-6989586621679092859"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092859"><span class="hs-identifier hs-var">setflag</span></a></span></span><span class="hs-special">)</span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">FdOption
+</span><a href="#local-6989586621679092848"><span class="hs-identifier hs-var">opt</span></a></span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-342"></span><span>              </span><span class="annot"><span class="annottext">FdOption
 </span><a href="System.Posix.IO.Common.html#CloseOnExec"><span class="hs-identifier hs-var">CloseOnExec</span></a></span><span>       </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">1</span></span><span class="hs-special">)</span><span class="hs-special">,</span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
@@ -942,19 +942,19 @@ forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><span id="line-354"></span><span class="annot"><span class="hs-comment">-- | May throw an exception if this is an invalid descriptor.</span></span><span>
 </span><span id="line-355"></span><span class="annot"><a href="System.Posix.IO.Common.html#fdSeek"><span class="hs-identifier hs-type">fdSeek</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Device.html#SeekMode/GHC.IO.Device.html#SeekMode"><span class="hs-identifier hs-type">SeekMode</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#FileOffset/System.Posix.Types.html#FileOffset"><span class="hs-identifier hs-type">FileOffset</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#FileOffset/System.Posix.Types.html#FileOffset"><span class="hs-identifier hs-type">FileOffset</span></a></span><span>
 </span><span id="line-356"></span><span id="fdSeek"><span class="annot"><span class="annottext">fdSeek :: Fd -&gt; SeekMode -&gt; FileOffset -&gt; IO FileOffset
-</span><a href="System.Posix.IO.Common.html#fdSeek"><span class="hs-identifier hs-var hs-var">fdSeek</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092848"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092848"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092849"><span class="annot"><span class="annottext">SeekMode
-</span><a href="#local-6989586621679092849"><span class="hs-identifier hs-var">mode</span></a></span></span><span> </span><span id="local-6989586621679092850"><span class="annot"><span class="annottext">FileOffset
-</span><a href="#local-6989586621679092850"><span class="hs-identifier hs-var">off</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.IO.Common.html#fdSeek"><span class="hs-identifier hs-var hs-var">fdSeek</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092868"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092868"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092869"><span class="annot"><span class="annottext">SeekMode
+</span><a href="#local-6989586621679092869"><span class="hs-identifier hs-var">mode</span></a></span></span><span> </span><span id="local-6989586621679092870"><span class="annot"><span class="annottext">FileOffset
+</span><a href="#local-6989586621679092870"><span class="hs-identifier hs-var">off</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-357"></span><span>  </span><span class="annot"><span class="annottext">String -&gt; IO FileOffset -&gt; IO FileOffset
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;fdSeek&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; FileOffset -&gt; CInt -&gt; IO FileOffset
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#c_lseek/System.Posix.Internals.html#c_lseek"><span class="hs-identifier hs-var">Base.c_lseek</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092848"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="annot"><span class="annottext">FileOffset
-</span><a href="#local-6989586621679092850"><span class="hs-identifier hs-var">off</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">SeekMode -&gt; CInt
+</span><a href="#local-6989586621679092868"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="annot"><span class="annottext">FileOffset
+</span><a href="#local-6989586621679092870"><span class="hs-identifier hs-var">off</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">SeekMode -&gt; CInt
 </span><a href="System.Posix.IO.Common.html#mode2Int"><span class="hs-identifier hs-var">mode2Int</span></a></span><span> </span><span class="annot"><span class="annottext">SeekMode
-</span><a href="#local-6989586621679092849"><span class="hs-identifier hs-var">mode</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092869"><span class="hs-identifier hs-var">mode</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-358"></span><span>
 </span><span id="line-359"></span><span class="hs-comment">-- -----------------------------------------------------------------------------</span><span>
 </span><span id="line-360"></span><span class="hs-comment">-- Locking</span><span>
@@ -971,29 +971,29 @@ forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><span id="line-387"></span><span class="annot"><span class="hs-comment">-- | May throw an exception if this is an invalid descriptor.</span></span><span>
 </span><span id="line-388"></span><span class="annot"><a href="System.Posix.IO.Common.html#getLock"><span class="hs-identifier hs-type">getLock</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.IO.Common.html#FileLock"><span class="hs-identifier hs-type">FileLock</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Maybe/GHC.Maybe.html#Maybe"><span class="hs-identifier hs-type">Maybe</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><a href="System.Posix.IO.Common.html#FileLock"><span class="hs-identifier hs-type">FileLock</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-389"></span><span id="getLock"><span class="annot"><span class="annottext">getLock :: Fd -&gt; FileLock -&gt; IO (Maybe (ProcessID, FileLock))
-</span><a href="System.Posix.IO.Common.html#getLock"><span class="hs-identifier hs-var hs-var">getLock</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092855"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092855"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092856"><span class="annot"><span class="annottext">FileLock
-</span><a href="#local-6989586621679092856"><span class="hs-identifier hs-var">lock</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.IO.Common.html#getLock"><span class="hs-identifier hs-var hs-var">getLock</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092875"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092875"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092876"><span class="annot"><span class="annottext">FileLock
+</span><a href="#local-6989586621679092876"><span class="hs-identifier hs-var">lock</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-390"></span><span>  </span><span class="annot"><span class="annottext">FileLock
 -&gt; (Ptr CFLock -&gt; IO (Maybe (ProcessID, FileLock)))
 -&gt; IO (Maybe (ProcessID, FileLock))
 forall a. FileLock -&gt; (Ptr CFLock -&gt; IO a) -&gt; IO a
 </span><a href="System.Posix.IO.Common.html#allocaLock"><span class="hs-identifier hs-var">allocaLock</span></a></span><span> </span><span class="annot"><span class="annottext">FileLock
-</span><a href="#local-6989586621679092856"><span class="hs-identifier hs-var">lock</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CFLock -&gt; IO (Maybe (ProcessID, FileLock)))
+</span><a href="#local-6989586621679092876"><span class="hs-identifier hs-var">lock</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CFLock -&gt; IO (Maybe (ProcessID, FileLock)))
  -&gt; IO (Maybe (ProcessID, FileLock)))
 -&gt; (Ptr CFLock -&gt; IO (Maybe (ProcessID, FileLock)))
 -&gt; IO (Maybe (ProcessID, FileLock))
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679092858"><span class="annot"><span class="annottext">Ptr CFLock
-</span><a href="#local-6989586621679092858"><span class="hs-identifier hs-var">p_flock</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679092878"><span class="annot"><span class="annottext">Ptr CFLock
+</span><a href="#local-6989586621679092878"><span class="hs-identifier hs-var">p_flock</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-391"></span><span>    </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;getLock&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Ptr CFLock -&gt; IO CInt
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#c_fcntl_lock/System.Posix.Internals.html#c_fcntl_lock"><span class="hs-identifier hs-var">Base.c_fcntl_lock</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092855"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092875"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">5</span></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">Ptr CFLock
-</span><a href="#local-6989586621679092858"><span class="hs-identifier hs-var">p_flock</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092878"><span class="hs-identifier hs-var">p_flock</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-392"></span><span class="hs-pragma">{-# LINE 392 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
 </span><span id="line-392"></span><span>    </span><span class="hs-identifier">result</span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-identifier">bytes2ProcessIDAndLock</span><span> </span><span class="hs-identifier">p_flock</span><span>
 </span><span id="line-393"></span><span>    </span><span class="annot"><span class="annottext">Maybe (ProcessID, FileLock) -&gt; IO (Maybe (ProcessID, FileLock))
@@ -1002,11 +1002,11 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(ProcessID, FileLock) -&gt; Maybe (ProcessID, FileLock)
 forall {a} {b} {c} {d}.
 (a, (LockRequest, b, c, d)) -&gt; Maybe (a, (LockRequest, b, c, d))
-</span><a href="#local-6989586621679092862"><span class="hs-identifier hs-var">maybeResult</span></a></span><span> </span><span class="annot"><span class="annottext">(ProcessID, FileLock)
-</span><a href="#local-6989586621679092860"><span class="hs-identifier hs-var">result</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092882"><span class="hs-identifier hs-var">maybeResult</span></a></span><span> </span><span class="annot"><span class="annottext">(ProcessID, FileLock)
+</span><a href="#local-6989586621679092880"><span class="hs-identifier hs-var">result</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-394"></span><span>  </span><span class="hs-keyword">where</span><span>
-</span><span id="line-395"></span><span>    </span><span id="local-6989586621679092862"><span class="annot"><span class="annottext">maybeResult :: (a, (LockRequest, b, c, d)) -&gt; Maybe (a, (LockRequest, b, c, d))
-</span><a href="#local-6989586621679092862"><span class="hs-identifier hs-var hs-var">maybeResult</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">a
+</span><span id="line-395"></span><span>    </span><span id="local-6989586621679092882"><span class="annot"><span class="annottext">maybeResult :: (a, (LockRequest, b, c, d)) -&gt; Maybe (a, (LockRequest, b, c, d))
+</span><a href="#local-6989586621679092882"><span class="hs-identifier hs-var hs-var">maybeResult</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">a
 </span><span class="hs-identifier">_</span></span><span class="hs-special">,</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">LockRequest
 </span><a href="System.Posix.IO.Common.html#Unlock"><span class="hs-identifier hs-var">Unlock</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">b
 </span><span class="hs-identifier">_</span></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">c
@@ -1014,27 +1014,27 @@ forall {a} {b} {c} {d}.
 </span><span class="hs-identifier">_</span></span><span class="hs-special">)</span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Maybe (a, (LockRequest, b, c, d))
 forall a. Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Nothing/GHC.Maybe.html#Nothing"><span class="hs-identifier hs-var">Nothing</span></a></span><span>
-</span><span id="line-396"></span><span>    </span><span class="annot"><a href="#local-6989586621679092862"><span class="hs-identifier hs-var">maybeResult</span></a></span><span> </span><span id="local-6989586621679092863"><span class="annot"><span class="annottext">(a, (LockRequest, b, c, d))
-</span><a href="#local-6989586621679092863"><span class="hs-identifier hs-var">x</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">(a, (LockRequest, b, c, d)) -&gt; Maybe (a, (LockRequest, b, c, d))
+</span><span id="line-396"></span><span>    </span><span class="annot"><a href="#local-6989586621679092882"><span class="hs-identifier hs-var">maybeResult</span></a></span><span> </span><span id="local-6989586621679092883"><span class="annot"><span class="annottext">(a, (LockRequest, b, c, d))
+</span><a href="#local-6989586621679092883"><span class="hs-identifier hs-var">x</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">(a, (LockRequest, b, c, d)) -&gt; Maybe (a, (LockRequest, b, c, d))
 forall a. a -&gt; Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-var">Just</span></a></span><span> </span><span class="annot"><span class="annottext">(a, (LockRequest, b, c, d))
-</span><a href="#local-6989586621679092863"><span class="hs-identifier hs-var">x</span></a></span><span>
+</span><a href="#local-6989586621679092883"><span class="hs-identifier hs-var">x</span></a></span><span>
 </span><span id="line-397"></span><span>
-</span><span id="line-398"></span><span id="local-6989586621679092288"><span class="annot"><a href="System.Posix.IO.Common.html#allocaLock"><span class="hs-identifier hs-type">allocaLock</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="System.Posix.IO.Common.html#FileLock"><span class="hs-identifier hs-type">FileLock</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Ptr.html#Ptr/GHC.Ptr.html#Ptr"><span class="hs-identifier hs-type">Ptr</span></a></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#CFLock/System.Posix.Internals.html#CFLock"><span class="hs-identifier hs-type">Base.CFLock</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="#local-6989586621679092288"><span class="hs-identifier hs-type">a</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="#local-6989586621679092288"><span class="hs-identifier hs-type">a</span></a></span></span><span>
+</span><span id="line-398"></span><span id="local-6989586621679092308"><span class="annot"><a href="System.Posix.IO.Common.html#allocaLock"><span class="hs-identifier hs-type">allocaLock</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="System.Posix.IO.Common.html#FileLock"><span class="hs-identifier hs-type">FileLock</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Ptr.html#Ptr/GHC.Ptr.html#Ptr"><span class="hs-identifier hs-type">Ptr</span></a></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#CFLock/System.Posix.Internals.html#CFLock"><span class="hs-identifier hs-type">Base.CFLock</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="#local-6989586621679092308"><span class="hs-identifier hs-type">a</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="#local-6989586621679092308"><span class="hs-identifier hs-type">a</span></a></span></span><span>
 </span><span id="line-399"></span><span id="allocaLock"><span class="annot"><span class="annottext">allocaLock :: forall a. FileLock -&gt; (Ptr CFLock -&gt; IO a) -&gt; IO a
-</span><a href="System.Posix.IO.Common.html#allocaLock"><span class="hs-identifier hs-var hs-var">allocaLock</span></a></span></span><span> </span><span class="hs-special">(</span><span id="local-6989586621679092874"><span class="annot"><span class="annottext">LockRequest
-</span><a href="#local-6989586621679092874"><span class="hs-identifier hs-var">lockreq</span></a></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092875"><span class="annot"><span class="annottext">SeekMode
-</span><a href="#local-6989586621679092875"><span class="hs-identifier hs-var">mode</span></a></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092876"><span class="annot"><span class="annottext">FileOffset
-</span><a href="#local-6989586621679092876"><span class="hs-identifier hs-var">start</span></a></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092877"><span class="annot"><span class="annottext">FileOffset
-</span><a href="#local-6989586621679092877"><span class="hs-identifier hs-var">len</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092878"><span class="annot"><span class="annottext">Ptr CFLock -&gt; IO a
-</span><a href="#local-6989586621679092878"><span class="hs-identifier hs-var">io</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.IO.Common.html#allocaLock"><span class="hs-identifier hs-var hs-var">allocaLock</span></a></span></span><span> </span><span class="hs-special">(</span><span id="local-6989586621679092894"><span class="annot"><span class="annottext">LockRequest
+</span><a href="#local-6989586621679092894"><span class="hs-identifier hs-var">lockreq</span></a></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092895"><span class="annot"><span class="annottext">SeekMode
+</span><a href="#local-6989586621679092895"><span class="hs-identifier hs-var">mode</span></a></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092896"><span class="annot"><span class="annottext">FileOffset
+</span><a href="#local-6989586621679092896"><span class="hs-identifier hs-var">start</span></a></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679092897"><span class="annot"><span class="annottext">FileOffset
+</span><a href="#local-6989586621679092897"><span class="hs-identifier hs-var">len</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092898"><span class="annot"><span class="annottext">Ptr CFLock -&gt; IO a
+</span><a href="#local-6989586621679092898"><span class="hs-identifier hs-var">io</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-400"></span><span>  </span><span class="annot"><span class="annottext">Int -&gt; (Ptr CFLock -&gt; IO a) -&gt; IO a
 forall a b. Int -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/Foreign.Marshal.Alloc.html#allocaBytes/Foreign.Marshal.Alloc.html#allocaBytes"><span class="hs-identifier hs-var">allocaBytes</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int
 </span><span class="hs-number">32</span></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">((Ptr CFLock -&gt; IO a) -&gt; IO a) -&gt; (Ptr CFLock -&gt; IO a) -&gt; IO a
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679092880"><span class="annot"><span class="annottext">Ptr CFLock
-</span><a href="#local-6989586621679092880"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679092900"><span class="annot"><span class="annottext">Ptr CFLock
+</span><a href="#local-6989586621679092900"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-401"></span><span class="hs-pragma">{-# LINE 401 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
 </span><span id="line-401"></span><span>    </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span class="hs-identifier">hsc_ptr</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-identifier">pokeByteOff</span><span> </span><span class="hs-identifier">hsc_ptr</span><span> </span><span class="hs-number">0</span><span class="hs-special">)</span><span class="hs-special">)</span><span>   </span><span class="hs-identifier">p</span><span> </span><span class="hs-special">(</span><span class="hs-identifier">lockReq2Int</span><span> </span><span class="hs-identifier">lockreq</span><span> </span><span class="hs-glyph">::</span><span> </span><span class="hs-identifier">CShort</span><span class="hs-special">)</span><span>
 </span><span id="line-402"></span><span class="hs-pragma">{-# LINE 402 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
@@ -1059,17 +1059,17 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><span id="line-411"></span><span>
 </span><span id="line-412"></span><span class="annot"><a href="System.Posix.IO.Common.html#bytes2ProcessIDAndLock"><span class="hs-identifier hs-type">bytes2ProcessIDAndLock</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Ptr.html#Ptr/GHC.Ptr.html#Ptr"><span class="hs-identifier hs-type">Ptr</span></a></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#CFLock/System.Posix.Internals.html#CFLock"><span class="hs-identifier hs-type">Base.CFLock</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><a href="System.Posix.IO.Common.html#FileLock"><span class="hs-identifier hs-type">FileLock</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-413"></span><span id="bytes2ProcessIDAndLock"><span class="annot"><span class="annottext">bytes2ProcessIDAndLock :: Ptr CFLock -&gt; IO (ProcessID, FileLock)
-</span><a href="System.Posix.IO.Common.html#bytes2ProcessIDAndLock"><span class="hs-identifier hs-var hs-var">bytes2ProcessIDAndLock</span></a></span></span><span> </span><span id="local-6989586621679092887"><span class="annot"><span class="annottext">Ptr CFLock
-</span><a href="#local-6989586621679092887"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-414"></span><span>  </span><span id="local-6989586621679092888"><span class="annot"><span class="annottext">CShort
-</span><a href="#local-6989586621679092888"><span class="hs-identifier hs-var">req</span></a></span></span><span>   </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span id="local-6989586621679092889"><span class="annot"><span class="annottext">Ptr CFLock
-</span><a href="#local-6989586621679092889"><span class="hs-identifier hs-var">hsc_ptr</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Ptr CFLock -&gt; Int -&gt; IO CShort
+</span><a href="System.Posix.IO.Common.html#bytes2ProcessIDAndLock"><span class="hs-identifier hs-var hs-var">bytes2ProcessIDAndLock</span></a></span></span><span> </span><span id="local-6989586621679092907"><span class="annot"><span class="annottext">Ptr CFLock
+</span><a href="#local-6989586621679092907"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-414"></span><span>  </span><span id="local-6989586621679092908"><span class="annot"><span class="annottext">CShort
+</span><a href="#local-6989586621679092908"><span class="hs-identifier hs-var">req</span></a></span></span><span>   </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span id="local-6989586621679092909"><span class="annot"><span class="annottext">Ptr CFLock
+</span><a href="#local-6989586621679092909"><span class="hs-identifier hs-var">hsc_ptr</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Ptr CFLock -&gt; Int -&gt; IO CShort
 forall b. Ptr b -&gt; Int -&gt; IO CShort
 forall a b. Storable a =&gt; Ptr b -&gt; Int -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.Storable.html#peekByteOff/Foreign.Storable.html#peekByteOff"><span class="hs-identifier hs-var">peekByteOff</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CFLock
-</span><a href="#local-6989586621679092889"><span class="hs-identifier hs-var">hsc_ptr</span></a></span><span> </span><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679092909"><span class="hs-identifier hs-var">hsc_ptr</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span class="hs-special">)</span><span>   </span><span class="annot"><span class="annottext">Ptr CFLock
-</span><a href="#local-6989586621679092887"><span class="hs-identifier hs-var">p</span></a></span><span>
+</span><a href="#local-6989586621679092907"><span class="hs-identifier hs-var">p</span></a></span><span>
 </span><span id="line-415"></span><span class="hs-pragma">{-# LINE 415 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
 </span><span id="line-415"></span><span>  </span><span class="hs-identifier">mode</span><span>  </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span class="hs-identifier">hsc_ptr</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-identifier">peekByteOff</span><span> </span><span class="hs-identifier">hsc_ptr</span><span> </span><span class="hs-number">2</span><span class="hs-special">)</span><span class="hs-special">)</span><span> </span><span class="hs-identifier">p</span><span>
 </span><span id="line-416"></span><span class="hs-pragma">{-# LINE 416 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
@@ -1081,9 +1081,9 @@ forall a b. Storable a =&gt; Ptr b -&gt; Int -&gt; IO a
 </span><span id="line-419"></span><span class="hs-pragma">{-# LINE 419 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
 </span><span id="line-419"></span><span>  </span><span class="hs-identifier">return</span><span> </span><span class="hs-special">(</span><span class="hs-identifier">pid</span><span class="hs-special">,</span><span> </span><span class="hs-special">(</span><span class="hs-identifier">int2req</span><span> </span><span class="hs-identifier">req</span><span class="hs-special">,</span><span> </span><span class="hs-identifier">int2mode</span><span> </span><span class="hs-identifier">mode</span><span class="hs-special">,</span><span> </span><span class="hs-identifier">start</span><span class="hs-special">,</span><span> </span><span class="hs-identifier">len</span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-420"></span><span> </span><span class="hs-keyword">where</span><span>
-</span><span id="line-421"></span><span>  </span><span class="annot"><a href="#local-6989586621679092899"><span class="hs-identifier hs-type">int2req</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CShort/Foreign.C.Types.html#CShort"><span class="hs-identifier hs-type">CShort</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.IO.Common.html#LockRequest"><span class="hs-identifier hs-type">LockRequest</span></a></span><span>
-</span><span id="line-422"></span><span>  </span><span id="local-6989586621679092899"><span class="annot"><span class="annottext">int2req :: CShort -&gt; LockRequest
-</span><a href="#local-6989586621679092899"><span class="hs-identifier hs-var hs-var">int2req</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CShort
+</span><span id="line-421"></span><span>  </span><span class="annot"><a href="#local-6989586621679092919"><span class="hs-identifier hs-type">int2req</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CShort/Foreign.C.Types.html#CShort"><span class="hs-identifier hs-type">CShort</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.IO.Common.html#LockRequest"><span class="hs-identifier hs-type">LockRequest</span></a></span><span>
+</span><span id="line-422"></span><span>  </span><span id="local-6989586621679092919"><span class="annot"><span class="annottext">int2req :: CShort -&gt; LockRequest
+</span><a href="#local-6989586621679092919"><span class="hs-identifier hs-var hs-var">int2req</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CShort
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">LockRequest
 </span><a href="System.Posix.IO.Common.html#ReadLock"><span class="hs-identifier hs-var">ReadLock</span></a></span><span>
 </span><span id="line-423"></span><span class="hs-pragma">{-# LINE 423 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
@@ -1093,9 +1093,9 @@ forall a b. Storable a =&gt; Ptr b -&gt; Int -&gt; IO a
 </span><span id="line-425"></span><span class="hs-pragma">{-# LINE 425 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
 </span><span id="line-425"></span><span>  </span><span class="hs-identifier">int2req</span><span> </span><span class="hs-identifier">_</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-identifier">error</span><span> </span><span class="hs-operator">$</span><span> </span><span class="hs-string">&quot;int2req: bad argument&quot;</span><span>
 </span><span id="line-426"></span><span>
-</span><span id="line-427"></span><span>  </span><span class="annot"><a href="#local-6989586621679092900"><span class="hs-identifier hs-type">int2mode</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CShort/Foreign.C.Types.html#CShort"><span class="hs-identifier hs-type">CShort</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Device.html#SeekMode/GHC.IO.Device.html#SeekMode"><span class="hs-identifier hs-type">SeekMode</span></a></span><span>
-</span><span id="line-428"></span><span>  </span><span id="local-6989586621679092900"><span class="annot"><span class="annottext">int2mode :: CShort -&gt; SeekMode
-</span><a href="#local-6989586621679092900"><span class="hs-identifier hs-var hs-var">int2mode</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CShort
+</span><span id="line-427"></span><span>  </span><span class="annot"><a href="#local-6989586621679092920"><span class="hs-identifier hs-type">int2mode</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CShort/Foreign.C.Types.html#CShort"><span class="hs-identifier hs-type">CShort</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Device.html#SeekMode/GHC.IO.Device.html#SeekMode"><span class="hs-identifier hs-type">SeekMode</span></a></span><span>
+</span><span id="line-428"></span><span>  </span><span id="local-6989586621679092920"><span class="annot"><span class="annottext">int2mode :: CShort -&gt; SeekMode
+</span><a href="#local-6989586621679092920"><span class="hs-identifier hs-var hs-var">int2mode</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CShort
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">SeekMode
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Device.html#AbsoluteSeek/GHC.IO.Device.html#AbsoluteSeek"><span class="hs-identifier hs-var">AbsoluteSeek</span></a></span><span>
 </span><span id="line-429"></span><span class="hs-pragma">{-# LINE 429 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
@@ -1108,48 +1108,48 @@ forall a b. Storable a =&gt; Ptr b -&gt; Int -&gt; IO a
 </span><span id="line-433"></span><span class="annot"><span class="hs-comment">-- | May throw an exception if this is an invalid descriptor.</span></span><span>
 </span><span id="line-434"></span><span class="annot"><a href="System.Posix.IO.Common.html#setLock"><span class="hs-identifier hs-type">setLock</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.IO.Common.html#FileLock"><span class="hs-identifier hs-type">FileLock</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-435"></span><span id="setLock"><span class="annot"><span class="annottext">setLock :: Fd -&gt; FileLock -&gt; IO ()
-</span><a href="System.Posix.IO.Common.html#setLock"><span class="hs-identifier hs-var hs-var">setLock</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092902"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092902"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092903"><span class="annot"><span class="annottext">FileLock
-</span><a href="#local-6989586621679092903"><span class="hs-identifier hs-var">lock</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="System.Posix.IO.Common.html#setLock"><span class="hs-identifier hs-var hs-var">setLock</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092922"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092922"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092923"><span class="annot"><span class="annottext">FileLock
+</span><a href="#local-6989586621679092923"><span class="hs-identifier hs-var">lock</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-436"></span><span>  </span><span class="annot"><span class="annottext">FileLock -&gt; (Ptr CFLock -&gt; IO ()) -&gt; IO ()
 forall a. FileLock -&gt; (Ptr CFLock -&gt; IO a) -&gt; IO a
 </span><a href="System.Posix.IO.Common.html#allocaLock"><span class="hs-identifier hs-var">allocaLock</span></a></span><span> </span><span class="annot"><span class="annottext">FileLock
-</span><a href="#local-6989586621679092903"><span class="hs-identifier hs-var">lock</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CFLock -&gt; IO ()) -&gt; IO ()) -&gt; (Ptr CFLock -&gt; IO ()) -&gt; IO ()
+</span><a href="#local-6989586621679092923"><span class="hs-identifier hs-var">lock</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CFLock -&gt; IO ()) -&gt; IO ()) -&gt; (Ptr CFLock -&gt; IO ()) -&gt; IO ()
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679092904"><span class="annot"><span class="annottext">Ptr CFLock
-</span><a href="#local-6989586621679092904"><span class="hs-identifier hs-var">p_flock</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679092924"><span class="annot"><span class="annottext">Ptr CFLock
+</span><a href="#local-6989586621679092924"><span class="hs-identifier hs-var">p_flock</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
 </span><span id="line-437"></span><span>    </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;setLock&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Ptr CFLock -&gt; IO CInt
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#c_fcntl_lock/System.Posix.Internals.html#c_fcntl_lock"><span class="hs-identifier hs-var">Base.c_fcntl_lock</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092902"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092922"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">6</span></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">Ptr CFLock
-</span><a href="#local-6989586621679092904"><span class="hs-identifier hs-var">p_flock</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092924"><span class="hs-identifier hs-var">p_flock</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-438"></span><span class="hs-pragma">{-# LINE 438 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
 </span><span id="line-438"></span><span>
 </span><span id="line-439"></span><span class="annot"><span class="hs-comment">-- | May throw an exception if this is an invalid descriptor.</span></span><span>
 </span><span id="line-440"></span><span class="annot"><a href="System.Posix.IO.Common.html#waitToSetLock"><span class="hs-identifier hs-type">waitToSetLock</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.IO.Common.html#FileLock"><span class="hs-identifier hs-type">FileLock</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-441"></span><span id="waitToSetLock"><span class="annot"><span class="annottext">waitToSetLock :: Fd -&gt; FileLock -&gt; IO ()
-</span><a href="System.Posix.IO.Common.html#waitToSetLock"><span class="hs-identifier hs-var hs-var">waitToSetLock</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092905"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092905"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092906"><span class="annot"><span class="annottext">FileLock
-</span><a href="#local-6989586621679092906"><span class="hs-identifier hs-var">lock</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="System.Posix.IO.Common.html#waitToSetLock"><span class="hs-identifier hs-var hs-var">waitToSetLock</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-type">Fd</span></a></span><span> </span><span id="local-6989586621679092925"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092925"><span class="hs-identifier hs-var">fd</span></a></span></span><span class="hs-special">)</span><span> </span><span id="local-6989586621679092926"><span class="annot"><span class="annottext">FileLock
+</span><a href="#local-6989586621679092926"><span class="hs-identifier hs-var">lock</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-442"></span><span>  </span><span class="annot"><span class="annottext">FileLock -&gt; (Ptr CFLock -&gt; IO ()) -&gt; IO ()
 forall a. FileLock -&gt; (Ptr CFLock -&gt; IO a) -&gt; IO a
 </span><a href="System.Posix.IO.Common.html#allocaLock"><span class="hs-identifier hs-var">allocaLock</span></a></span><span> </span><span class="annot"><span class="annottext">FileLock
-</span><a href="#local-6989586621679092906"><span class="hs-identifier hs-var">lock</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CFLock -&gt; IO ()) -&gt; IO ()) -&gt; (Ptr CFLock -&gt; IO ()) -&gt; IO ()
+</span><a href="#local-6989586621679092926"><span class="hs-identifier hs-var">lock</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CFLock -&gt; IO ()) -&gt; IO ()) -&gt; (Ptr CFLock -&gt; IO ()) -&gt; IO ()
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679092907"><span class="annot"><span class="annottext">Ptr CFLock
-</span><a href="#local-6989586621679092907"><span class="hs-identifier hs-var">p_flock</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679092927"><span class="annot"><span class="annottext">Ptr CFLock
+</span><a href="#local-6989586621679092927"><span class="hs-identifier hs-var">p_flock</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
 </span><span id="line-443"></span><span>    </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;waitToSetLock&quot;</span></span><span>
 </span><span id="line-444"></span><span>        </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Ptr CFLock -&gt; IO CInt
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#c_fcntl_lock/System.Posix.Internals.html#c_fcntl_lock"><span class="hs-identifier hs-var">Base.c_fcntl_lock</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679092905"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679092925"><span class="hs-identifier hs-var">fd</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">7</span></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">Ptr CFLock
-</span><a href="#local-6989586621679092907"><span class="hs-identifier hs-var">p_flock</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679092927"><span class="hs-identifier hs-var">p_flock</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-445"></span><span class="hs-pragma">{-# LINE 445 &quot;libraries/unix/System/Posix/IO/Common.hsc&quot; #-}</span><span>
 </span><span id="line-445"></span><span>
 </span><span id="line-446"></span><span>
@@ -1165,18 +1165,18 @@ forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><span id="line-455"></span><span>          </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ByteCount/System.Posix.Types.html#ByteCount"><span class="hs-identifier hs-type">ByteCount</span></a></span><span> </span><span class="annot"><span class="hs-comment">-- ^ Maximum number of bytes to read</span></span><span>
 </span><span id="line-456"></span><span>          </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ByteCount/System.Posix.Types.html#ByteCount"><span class="hs-identifier hs-type">ByteCount</span></a></span><span> </span><span class="annot"><span class="hs-comment">-- ^ Number of bytes read (zero for EOF)</span></span><span>
 </span><span id="line-457"></span><span id="fdReadBuf"><span class="annot"><span class="annottext">fdReadBuf :: Fd -&gt; Ptr Word8 -&gt; ByteCount -&gt; IO ByteCount
-</span><a href="System.Posix.IO.Common.html#fdReadBuf"><span class="hs-identifier hs-var hs-var">fdReadBuf</span></a></span></span><span> </span><span id="local-6989586621679092908"><span class="annot"><span class="annottext">Fd
-</span><a href="#local-6989586621679092908"><span class="hs-identifier hs-var">_fd</span></a></span></span><span> </span><span id="local-6989586621679092909"><span class="annot"><span class="annottext">Ptr Word8
-</span><a href="#local-6989586621679092909"><span class="hs-identifier hs-var">_buf</span></a></span></span><span> </span><span class="annot"><span class="annottext">ByteCount
+</span><a href="System.Posix.IO.Common.html#fdReadBuf"><span class="hs-identifier hs-var hs-var">fdReadBuf</span></a></span></span><span> </span><span id="local-6989586621679092928"><span class="annot"><span class="annottext">Fd
+</span><a href="#local-6989586621679092928"><span class="hs-identifier hs-var">_fd</span></a></span></span><span> </span><span id="local-6989586621679092929"><span class="annot"><span class="annottext">Ptr Word8
+</span><a href="#local-6989586621679092929"><span class="hs-identifier hs-var">_buf</span></a></span></span><span> </span><span class="annot"><span class="annottext">ByteCount
 </span><span class="hs-number">0</span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">ByteCount -&gt; IO ByteCount
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="annot"><span class="annottext">ByteCount
 </span><span class="hs-number">0</span></span><span>
-</span><span id="line-458"></span><span class="annot"><a href="System.Posix.IO.Common.html#fdReadBuf"><span class="hs-identifier hs-var">fdReadBuf</span></a></span><span> </span><span id="local-6989586621679092910"><span class="annot"><span class="annottext">Fd
-</span><a href="#local-6989586621679092910"><span class="hs-identifier hs-var">fd</span></a></span></span><span> </span><span id="local-6989586621679092911"><span class="annot"><span class="annottext">Ptr Word8
-</span><a href="#local-6989586621679092911"><span class="hs-identifier hs-var">buf</span></a></span></span><span> </span><span id="local-6989586621679092912"><span class="annot"><span class="annottext">ByteCount
-</span><a href="#local-6989586621679092912"><span class="hs-identifier hs-var">nbytes</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><span id="line-458"></span><span class="annot"><a href="System.Posix.IO.Common.html#fdReadBuf"><span class="hs-identifier hs-var">fdReadBuf</span></a></span><span> </span><span id="local-6989586621679092930"><span class="annot"><span class="annottext">Fd
+</span><a href="#local-6989586621679092930"><span class="hs-identifier hs-var">fd</span></a></span></span><span> </span><span id="local-6989586621679092931"><span class="annot"><span class="annottext">Ptr Word8
+</span><a href="#local-6989586621679092931"><span class="hs-identifier hs-var">buf</span></a></span></span><span> </span><span id="local-6989586621679092932"><span class="annot"><span class="annottext">ByteCount
+</span><a href="#local-6989586621679092932"><span class="hs-identifier hs-var">nbytes</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-459"></span><span>  </span><span class="annot"><span class="annottext">(CSsize -&gt; ByteCount) -&gt; IO CSsize -&gt; IO ByteCount
 forall a b. (a -&gt; b) -&gt; IO a -&gt; IO b
 forall (f :: * -&gt; *) a b. Functor f =&gt; (a -&gt; b) -&gt; f a -&gt; f b
@@ -1195,11 +1195,11 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="System.Posix.IO.Common.html#c_safe_read"><span class="hs-identifier hs-var">c_safe_read</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Fd -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">Fd
-</span><a href="#local-6989586621679092910"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Ptr Word8 -&gt; CString
+</span><a href="#local-6989586621679092930"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Ptr Word8 -&gt; CString
 forall a b. Ptr a -&gt; Ptr b
 </span><a href="../../base-4.18.3.0/src/GHC.Ptr.html#castPtr/GHC.Ptr.html#castPtr"><span class="hs-identifier hs-var">castPtr</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr Word8
-</span><a href="#local-6989586621679092911"><span class="hs-identifier hs-var">buf</span></a></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">ByteCount
-</span><a href="#local-6989586621679092912"><span class="hs-identifier hs-var">nbytes</span></a></span><span>
+</span><a href="#local-6989586621679092931"><span class="hs-identifier hs-var">buf</span></a></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">ByteCount
+</span><a href="#local-6989586621679092932"><span class="hs-identifier hs-var">nbytes</span></a></span><span>
 </span><span id="line-462"></span><span>
 </span><span id="line-463"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">safe</span></span><span> </span><span class="annot"><span class="hs-string">&quot;read&quot;</span></span><span>
 </span><span id="line-464"></span><span>   </span><span id="c_safe_read"><span class="annot"><a href="System.Posix.IO.Common.html#c_safe_read"><span class="hs-identifier hs-var">c_safe_read</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Ptr.html#Ptr/GHC.Ptr.html#Ptr"><span class="hs-identifier hs-type">Ptr</span></a></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CChar/Foreign.C.Types.html#CChar"><span class="hs-identifier hs-type">CChar</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CSize/Foreign.C.Types.html#CSize"><span class="hs-identifier hs-type">CSize</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#CSsize/System.Posix.Types.html#CSsize"><span class="hs-identifier hs-type">CSsize</span></a></span><span>
@@ -1211,10 +1211,10 @@ forall a b. Ptr a -&gt; Ptr b
 </span><span id="line-470"></span><span>           </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ByteCount/System.Posix.Types.html#ByteCount"><span class="hs-identifier hs-type">ByteCount</span></a></span><span>    </span><span class="annot"><span class="hs-comment">-- ^ Maximum number of bytes to write</span></span><span>
 </span><span id="line-471"></span><span>           </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ByteCount/System.Posix.Types.html#ByteCount"><span class="hs-identifier hs-type">ByteCount</span></a></span><span> </span><span class="annot"><span class="hs-comment">-- ^ Number of bytes written</span></span><span>
 </span><span id="line-472"></span><span id="fdWriteBuf"><span class="annot"><span class="annottext">fdWriteBuf :: Fd -&gt; Ptr Word8 -&gt; ByteCount -&gt; IO ByteCount
-</span><a href="System.Posix.IO.Common.html#fdWriteBuf"><span class="hs-identifier hs-var hs-var">fdWriteBuf</span></a></span></span><span> </span><span id="local-6989586621679092918"><span class="annot"><span class="annottext">Fd
-</span><a href="#local-6989586621679092918"><span class="hs-identifier hs-var">fd</span></a></span></span><span> </span><span id="local-6989586621679092919"><span class="annot"><span class="annottext">Ptr Word8
-</span><a href="#local-6989586621679092919"><span class="hs-identifier hs-var">buf</span></a></span></span><span> </span><span id="local-6989586621679092920"><span class="annot"><span class="annottext">ByteCount
-</span><a href="#local-6989586621679092920"><span class="hs-identifier hs-var">len</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.IO.Common.html#fdWriteBuf"><span class="hs-identifier hs-var hs-var">fdWriteBuf</span></a></span></span><span> </span><span id="local-6989586621679092938"><span class="annot"><span class="annottext">Fd
+</span><a href="#local-6989586621679092938"><span class="hs-identifier hs-var">fd</span></a></span></span><span> </span><span id="local-6989586621679092939"><span class="annot"><span class="annottext">Ptr Word8
+</span><a href="#local-6989586621679092939"><span class="hs-identifier hs-var">buf</span></a></span></span><span> </span><span id="local-6989586621679092940"><span class="annot"><span class="annottext">ByteCount
+</span><a href="#local-6989586621679092940"><span class="hs-identifier hs-var">len</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-473"></span><span>  </span><span class="annot"><span class="annottext">(CSsize -&gt; ByteCount) -&gt; IO CSsize -&gt; IO ByteCount
 forall a b. (a -&gt; b) -&gt; IO a -&gt; IO b
 forall (f :: * -&gt; *) a b. Functor f =&gt; (a -&gt; b) -&gt; f a -&gt; f b
@@ -1233,11 +1233,11 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="System.Posix.IO.Common.html#c_safe_write"><span class="hs-identifier hs-var">c_safe_write</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Fd -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">Fd
-</span><a href="#local-6989586621679092918"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Ptr Word8 -&gt; CString
+</span><a href="#local-6989586621679092938"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Ptr Word8 -&gt; CString
 forall a b. Ptr a -&gt; Ptr b
 </span><a href="../../base-4.18.3.0/src/GHC.Ptr.html#castPtr/GHC.Ptr.html#castPtr"><span class="hs-identifier hs-var">castPtr</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr Word8
-</span><a href="#local-6989586621679092919"><span class="hs-identifier hs-var">buf</span></a></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">ByteCount
-</span><a href="#local-6989586621679092920"><span class="hs-identifier hs-var">len</span></a></span><span>
+</span><a href="#local-6989586621679092939"><span class="hs-identifier hs-var">buf</span></a></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">ByteCount
+</span><a href="#local-6989586621679092940"><span class="hs-identifier hs-var">len</span></a></span><span>
 </span><span id="line-476"></span><span>
 </span><span id="line-477"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">safe</span></span><span> </span><span class="annot"><span class="hs-string">&quot;write&quot;</span></span><span>
 </span><span id="line-478"></span><span>   </span><span id="c_safe_write"><span class="annot"><a href="System.Posix.IO.Common.html#c_safe_write"><span class="hs-identifier hs-var">c_safe_write</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Ptr.html#Ptr/GHC.Ptr.html#Ptr"><span class="hs-identifier hs-type">Ptr</span></a></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CChar/Foreign.C.Types.html#CChar"><span class="hs-identifier hs-type">CChar</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CSize/Foreign.C.Types.html#CSize"><span class="hs-identifier hs-type">CSize</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#CSsize/System.Posix.Types.html#CSsize"><span class="hs-identifier hs-type">CSsize</span></a></span><span>

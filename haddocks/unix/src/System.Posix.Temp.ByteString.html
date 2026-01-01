@@ -53,11 +53,11 @@
 </span><span id="line-60"></span><span class="hs-comment">-- so shouldn't be considered safe.</span><span>
 </span><span id="line-61"></span><span class="annot"><a href="System.Posix.Temp.ByteString.html#mkstemp"><span class="hs-identifier hs-type">mkstemp</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../bytestring-0.11.5.4/src/Data.ByteString.Internal.Type.html#ByteString/Data.ByteString.Internal.Type.html#ByteString"><span class="hs-identifier hs-type">ByteString</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.ByteString.FilePath.html#RawFilePath"><span class="hs-identifier hs-type">RawFilePath</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Handle.Types.html#Handle/GHC.IO.Handle.Types.html#Handle"><span class="hs-identifier hs-type">Handle</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-62"></span><span id="mkstemp"><span class="annot"><span class="annottext">mkstemp :: ByteString -&gt; IO (ByteString, Handle)
-</span><a href="System.Posix.Temp.ByteString.html#mkstemp"><span class="hs-identifier hs-var hs-var">mkstemp</span></a></span></span><span> </span><span id="local-6989586621679095997"><span class="annot"><span class="annottext">ByteString
-</span><a href="#local-6989586621679095997"><span class="hs-identifier hs-var">template'</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-63"></span><span>  </span><span class="hs-keyword">let</span><span> </span><span id="local-6989586621679095998"><span class="annot"><span class="annottext">template :: ByteString
-</span><a href="#local-6989586621679095998"><span class="hs-identifier hs-var hs-var">template</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">ByteString
-</span><a href="#local-6989586621679095997"><span class="hs-identifier hs-var">template'</span></a></span><span> </span><span class="annot"><span class="annottext">ByteString -&gt; ByteString -&gt; ByteString
+</span><a href="System.Posix.Temp.ByteString.html#mkstemp"><span class="hs-identifier hs-var hs-var">mkstemp</span></a></span></span><span> </span><span id="local-6989586621679096017"><span class="annot"><span class="annottext">ByteString
+</span><a href="#local-6989586621679096017"><span class="hs-identifier hs-var">template'</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-63"></span><span>  </span><span class="hs-keyword">let</span><span> </span><span id="local-6989586621679096018"><span class="annot"><span class="annottext">template :: ByteString
+</span><a href="#local-6989586621679096018"><span class="hs-identifier hs-var hs-var">template</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">ByteString
+</span><a href="#local-6989586621679096017"><span class="hs-identifier hs-var">template'</span></a></span><span> </span><span class="annot"><span class="annottext">ByteString -&gt; ByteString -&gt; ByteString
 </span><a href="../../bytestring-0.11.5.4/src/Data.ByteString.html#append/Data.ByteString.html#append"><span class="hs-operator hs-var">`B.append`</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">String -&gt; ByteString
 </span><a href="../../bytestring-0.11.5.4/src/Data.ByteString.Char8.html#pack/Data.ByteString.Char8.html#pack"><span class="hs-identifier hs-var">BC.pack</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;XXXXXX&quot;</span></span><span class="hs-special">)</span><span>
@@ -65,33 +65,33 @@
 -&gt; (CString -&gt; IO (ByteString, Handle)) -&gt; IO (ByteString, Handle)
 forall a. ByteString -&gt; (CString -&gt; IO a) -&gt; IO a
 </span><a href="System.Posix.ByteString.FilePath.html#withFilePath"><span class="hs-identifier hs-var">withFilePath</span></a></span><span> </span><span class="annot"><span class="annottext">ByteString
-</span><a href="#local-6989586621679095998"><span class="hs-identifier hs-var">template</span></a></span><span> </span><span class="annot"><span class="annottext">((CString -&gt; IO (ByteString, Handle)) -&gt; IO (ByteString, Handle))
+</span><a href="#local-6989586621679096018"><span class="hs-identifier hs-var">template</span></a></span><span> </span><span class="annot"><span class="annottext">((CString -&gt; IO (ByteString, Handle)) -&gt; IO (ByteString, Handle))
 -&gt; (CString -&gt; IO (ByteString, Handle)) -&gt; IO (ByteString, Handle)
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span> </span><span id="local-6989586621679096002"><span class="annot"><span class="annottext">CString
-</span><a href="#local-6989586621679096002"><span class="hs-identifier hs-var">ptr</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-65"></span><span>    </span><span id="local-6989586621679096003"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679096003"><span class="hs-identifier hs-var">fd</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span> </span><span id="local-6989586621679096022"><span class="annot"><span class="annottext">CString
+</span><a href="#local-6989586621679096022"><span class="hs-identifier hs-var">ptr</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-65"></span><span>    </span><span id="local-6989586621679096023"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679096023"><span class="hs-identifier hs-var">fd</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;mkstemp&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CString -&gt; IO CInt
 </span><a href="System.Posix.Temp.ByteString.html#c_mkstemp"><span class="hs-identifier hs-var">c_mkstemp</span></a></span><span> </span><span class="annot"><span class="annottext">CString
-</span><a href="#local-6989586621679096002"><span class="hs-identifier hs-var">ptr</span></a></span><span class="hs-special">)</span><span>
-</span><span id="line-66"></span><span>    </span><span id="local-6989586621679096005"><span class="annot"><span class="annottext">ByteString
-</span><a href="#local-6989586621679096005"><span class="hs-identifier hs-var">name</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CString -&gt; IO ByteString
+</span><a href="#local-6989586621679096022"><span class="hs-identifier hs-var">ptr</span></a></span><span class="hs-special">)</span><span>
+</span><span id="line-66"></span><span>    </span><span id="local-6989586621679096025"><span class="annot"><span class="annottext">ByteString
+</span><a href="#local-6989586621679096025"><span class="hs-identifier hs-var">name</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CString -&gt; IO ByteString
 </span><a href="System.Posix.ByteString.FilePath.html#peekFilePath"><span class="hs-identifier hs-var">peekFilePath</span></a></span><span> </span><span class="annot"><span class="annottext">CString
-</span><a href="#local-6989586621679096002"><span class="hs-identifier hs-var">ptr</span></a></span><span>
-</span><span id="line-67"></span><span>    </span><span id="local-6989586621679096007"><span class="annot"><span class="annottext">Handle
-</span><a href="#local-6989586621679096007"><span class="hs-identifier hs-var">h</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Fd -&gt; IO Handle
+</span><a href="#local-6989586621679096022"><span class="hs-identifier hs-var">ptr</span></a></span><span>
+</span><span id="line-67"></span><span>    </span><span id="local-6989586621679096027"><span class="annot"><span class="annottext">Handle
+</span><a href="#local-6989586621679096027"><span class="hs-identifier hs-var">h</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Fd -&gt; IO Handle
 </span><a href="System.Posix.IO.Common.html#fdToHandle"><span class="hs-identifier hs-var">fdToHandle</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; Fd
 </span><a href="../../base-4.18.3.0/src/System.Posix.Types.html#Fd/System.Posix.Types.html#Fd"><span class="hs-identifier hs-var">Fd</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679096003"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679096023"><span class="hs-identifier hs-var">fd</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-68"></span><span>    </span><span class="annot"><span class="annottext">(ByteString, Handle) -&gt; IO (ByteString, Handle)
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ByteString
-</span><a href="#local-6989586621679096005"><span class="hs-identifier hs-var">name</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">Handle
-</span><a href="#local-6989586621679096007"><span class="hs-identifier hs-var">h</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679096025"><span class="hs-identifier hs-var">name</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">Handle
+</span><a href="#local-6989586621679096027"><span class="hs-identifier hs-var">h</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-69"></span><span>
 </span><span id="line-70"></span><span>
 </span><span id="line-71"></span><span class="hs-pragma">{-# LINE 71 &quot;libraries/unix/System/Posix/Temp/ByteString.hsc&quot; #-}</span><span>
@@ -138,11 +138,11 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><span id="line-107"></span><span class="hs-comment">-- so shouldn't be considered safe.</span><span>
 </span><span id="line-108"></span><span class="annot"><a href="System.Posix.Temp.ByteString.html#mkdtemp"><span class="hs-identifier hs-type">mkdtemp</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../bytestring-0.11.5.4/src/Data.ByteString.Internal.Type.html#ByteString/Data.ByteString.Internal.Type.html#ByteString"><span class="hs-identifier hs-type">ByteString</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="System.Posix.ByteString.FilePath.html#RawFilePath"><span class="hs-identifier hs-type">RawFilePath</span></a></span><span>
 </span><span id="line-109"></span><span id="mkdtemp"><span class="annot"><span class="annottext">mkdtemp :: ByteString -&gt; IO ByteString
-</span><a href="System.Posix.Temp.ByteString.html#mkdtemp"><span class="hs-identifier hs-var hs-var">mkdtemp</span></a></span></span><span> </span><span id="local-6989586621679096024"><span class="annot"><span class="annottext">ByteString
-</span><a href="#local-6989586621679096024"><span class="hs-identifier hs-var">template'</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-110"></span><span>  </span><span class="hs-keyword">let</span><span> </span><span id="local-6989586621679096025"><span class="annot"><span class="annottext">template :: ByteString
-</span><a href="#local-6989586621679096025"><span class="hs-identifier hs-var hs-var">template</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">ByteString
-</span><a href="#local-6989586621679096024"><span class="hs-identifier hs-var">template'</span></a></span><span> </span><span class="annot"><span class="annottext">ByteString -&gt; ByteString -&gt; ByteString
+</span><a href="System.Posix.Temp.ByteString.html#mkdtemp"><span class="hs-identifier hs-var hs-var">mkdtemp</span></a></span></span><span> </span><span id="local-6989586621679096044"><span class="annot"><span class="annottext">ByteString
+</span><a href="#local-6989586621679096044"><span class="hs-identifier hs-var">template'</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-110"></span><span>  </span><span class="hs-keyword">let</span><span> </span><span id="local-6989586621679096045"><span class="annot"><span class="annottext">template :: ByteString
+</span><a href="#local-6989586621679096045"><span class="hs-identifier hs-var hs-var">template</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">ByteString
+</span><a href="#local-6989586621679096044"><span class="hs-identifier hs-var">template'</span></a></span><span> </span><span class="annot"><span class="annottext">ByteString -&gt; ByteString -&gt; ByteString
 </span><a href="../../bytestring-0.11.5.4/src/Data.ByteString.html#append/Data.ByteString.html#append"><span class="hs-operator hs-var">`B.append`</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">String -&gt; ByteString
 </span><a href="../../bytestring-0.11.5.4/src/Data.ByteString.Char8.html#pack/Data.ByteString.Char8.html#pack"><span class="hs-identifier hs-var">BC.pack</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;XXXXXX&quot;</span></span><span class="hs-special">)</span><span>

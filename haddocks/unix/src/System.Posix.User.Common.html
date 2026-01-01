@@ -37,17 +37,17 @@
 </span><span id="line-35"></span><span>
 </span><span id="line-36"></span><span class="annot"><a href="System.Posix.User.Common.html#unpackGroupEntry"><span class="hs-identifier hs-type">unpackGroupEntry</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Ptr.html#Ptr/GHC.Ptr.html#Ptr"><span class="hs-identifier hs-type">Ptr</span></a></span><span> </span><span class="annot"><a href="System.Posix.User.Common.html#CGroup"><span class="hs-identifier hs-type">CGroup</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="System.Posix.User.Common.html#GroupEntry"><span class="hs-identifier hs-type">GroupEntry</span></a></span><span>
 </span><span id="line-37"></span><span id="unpackGroupEntry"><span class="annot"><span class="annottext">unpackGroupEntry :: Ptr CGroup -&gt; IO GroupEntry
-</span><a href="System.Posix.User.Common.html#unpackGroupEntry"><span class="hs-identifier hs-var hs-var">unpackGroupEntry</span></a></span></span><span> </span><span id="local-6989586621679098041"><span class="annot"><span class="annottext">Ptr CGroup
-</span><a href="#local-6989586621679098041"><span class="hs-identifier hs-var">ptr</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-38"></span><span>   </span><span id="local-6989586621679098042"><span class="annot"><span class="annottext">ByteString
-</span><a href="#local-6989586621679098042"><span class="hs-identifier hs-var">name</span></a></span></span><span>    </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span id="local-6989586621679098043"><span class="annot"><span class="annottext">Ptr CGroup
-</span><a href="#local-6989586621679098043"><span class="hs-identifier hs-var">hsc_ptr</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Ptr CGroup -&gt; Int -&gt; IO CString
+</span><a href="System.Posix.User.Common.html#unpackGroupEntry"><span class="hs-identifier hs-var hs-var">unpackGroupEntry</span></a></span></span><span> </span><span id="local-6989586621679098061"><span class="annot"><span class="annottext">Ptr CGroup
+</span><a href="#local-6989586621679098061"><span class="hs-identifier hs-var">ptr</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-38"></span><span>   </span><span id="local-6989586621679098062"><span class="annot"><span class="annottext">ByteString
+</span><a href="#local-6989586621679098062"><span class="hs-identifier hs-var">name</span></a></span></span><span>    </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span id="local-6989586621679098063"><span class="annot"><span class="annottext">Ptr CGroup
+</span><a href="#local-6989586621679098063"><span class="hs-identifier hs-var">hsc_ptr</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Ptr CGroup -&gt; Int -&gt; IO CString
 forall b. Ptr b -&gt; Int -&gt; IO CString
 forall a b. Storable a =&gt; Ptr b -&gt; Int -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.Storable.html#peekByteOff/Foreign.Storable.html#peekByteOff"><span class="hs-identifier hs-var">peekByteOff</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CGroup
-</span><a href="#local-6989586621679098043"><span class="hs-identifier hs-var">hsc_ptr</span></a></span><span> </span><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679098063"><span class="hs-identifier hs-var">hsc_ptr</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">Ptr CGroup
-</span><a href="#local-6989586621679098041"><span class="hs-identifier hs-var">ptr</span></a></span><span> </span><span class="annot"><span class="annottext">IO CString -&gt; (CString -&gt; IO ByteString) -&gt; IO ByteString
+</span><a href="#local-6989586621679098061"><span class="hs-identifier hs-var">ptr</span></a></span><span> </span><span class="annot"><span class="annottext">IO CString -&gt; (CString -&gt; IO ByteString) -&gt; IO ByteString
 forall a b. IO a -&gt; (a -&gt; IO b) -&gt; IO b
 forall (m :: * -&gt; *) a b. Monad m =&gt; m a -&gt; (a -&gt; m b) -&gt; m b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%3E%3E%3D/GHC.Base.html#%3E%3E%3D"><span class="hs-operator hs-var">&gt;&gt;=</span></a></span><span> </span><span class="annot"><span class="annottext">CString -&gt; IO ByteString
@@ -65,24 +65,24 @@ forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ByteString -&gt; ByteString -&gt; GroupID -&gt; [ByteString] -&gt; GroupEntry
 </span><a href="System.Posix.User.Common.html#GroupEntry"><span class="hs-identifier hs-var">GroupEntry</span></a></span><span> </span><span class="annot"><span class="annottext">ByteString
-</span><a href="#local-6989586621679098042"><span class="hs-identifier hs-var">name</span></a></span><span> </span><span class="annot"><span class="annottext">ByteString
-</span><a href="#local-6989586621679098045"><span class="hs-identifier hs-var">passwd</span></a></span><span> </span><span class="annot"><span class="annottext">GroupID
-</span><a href="#local-6989586621679098047"><span class="hs-identifier hs-var">gid</span></a></span><span> </span><span class="annot"><span class="annottext">[ByteString]
-</span><a href="#local-6989586621679098051"><span class="hs-identifier hs-var">members</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679098062"><span class="hs-identifier hs-var">name</span></a></span><span> </span><span class="annot"><span class="annottext">ByteString
+</span><a href="#local-6989586621679098065"><span class="hs-identifier hs-var">passwd</span></a></span><span> </span><span class="annot"><span class="annottext">GroupID
+</span><a href="#local-6989586621679098067"><span class="hs-identifier hs-var">gid</span></a></span><span> </span><span class="annot"><span class="annottext">[ByteString]
+</span><a href="#local-6989586621679098071"><span class="hs-identifier hs-var">members</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-44"></span><span>
 </span><span id="line-45"></span><span class="annot"><a href="System.Posix.User.Common.html#unpackUserEntry"><span class="hs-identifier hs-type">unpackUserEntry</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Ptr.html#Ptr/GHC.Ptr.html#Ptr"><span class="hs-identifier hs-type">Ptr</span></a></span><span> </span><span class="annot"><a href="System.Posix.User.Common.html#CPasswd"><span class="hs-identifier hs-type">CPasswd</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="System.Posix.User.Common.html#UserEntry"><span class="hs-identifier hs-type">UserEntry</span></a></span><span>
 </span><span id="line-46"></span><span id="unpackUserEntry"><span class="annot"><span class="annottext">unpackUserEntry :: Ptr CPasswd -&gt; IO UserEntry
-</span><a href="System.Posix.User.Common.html#unpackUserEntry"><span class="hs-identifier hs-var hs-var">unpackUserEntry</span></a></span></span><span> </span><span id="local-6989586621679098057"><span class="annot"><span class="annottext">Ptr CPasswd
-</span><a href="#local-6989586621679098057"><span class="hs-identifier hs-var">ptr</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-47"></span><span>   </span><span id="local-6989586621679098058"><span class="annot"><span class="annottext">ByteString
-</span><a href="#local-6989586621679098058"><span class="hs-identifier hs-var">name</span></a></span></span><span>   </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span id="local-6989586621679098059"><span class="annot"><span class="annottext">Ptr CPasswd
-</span><a href="#local-6989586621679098059"><span class="hs-identifier hs-var">hsc_ptr</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Ptr CPasswd -&gt; Int -&gt; IO CString
+</span><a href="System.Posix.User.Common.html#unpackUserEntry"><span class="hs-identifier hs-var hs-var">unpackUserEntry</span></a></span></span><span> </span><span id="local-6989586621679098077"><span class="annot"><span class="annottext">Ptr CPasswd
+</span><a href="#local-6989586621679098077"><span class="hs-identifier hs-var">ptr</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-47"></span><span>   </span><span id="local-6989586621679098078"><span class="annot"><span class="annottext">ByteString
+</span><a href="#local-6989586621679098078"><span class="hs-identifier hs-var">name</span></a></span></span><span>   </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span id="local-6989586621679098079"><span class="annot"><span class="annottext">Ptr CPasswd
+</span><a href="#local-6989586621679098079"><span class="hs-identifier hs-var">hsc_ptr</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Ptr CPasswd -&gt; Int -&gt; IO CString
 forall b. Ptr b -&gt; Int -&gt; IO CString
 forall a b. Storable a =&gt; Ptr b -&gt; Int -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.Storable.html#peekByteOff/Foreign.Storable.html#peekByteOff"><span class="hs-identifier hs-var">peekByteOff</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CPasswd
-</span><a href="#local-6989586621679098059"><span class="hs-identifier hs-var">hsc_ptr</span></a></span><span> </span><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679098079"><span class="hs-identifier hs-var">hsc_ptr</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span class="hs-special">)</span><span>   </span><span class="annot"><span class="annottext">Ptr CPasswd
-</span><a href="#local-6989586621679098057"><span class="hs-identifier hs-var">ptr</span></a></span><span> </span><span class="annot"><span class="annottext">IO CString -&gt; (CString -&gt; IO ByteString) -&gt; IO ByteString
+</span><a href="#local-6989586621679098077"><span class="hs-identifier hs-var">ptr</span></a></span><span> </span><span class="annot"><span class="annottext">IO CString -&gt; (CString -&gt; IO ByteString) -&gt; IO ByteString
 forall a b. IO a -&gt; (a -&gt; IO b) -&gt; IO b
 forall (m :: * -&gt; *) a b. Monad m =&gt; m a -&gt; (a -&gt; m b) -&gt; m b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%3E%3E%3D/GHC.Base.html#%3E%3E%3D"><span class="hs-operator hs-var">&gt;&gt;=</span></a></span><span> </span><span class="annot"><span class="annottext">CString -&gt; IO ByteString
@@ -96,15 +96,15 @@ forall (m :: * -&gt; *) a b. Monad m =&gt; m a -&gt; (a -&gt; m b) -&gt; m b
 </span><span id="line-51"></span><span class="hs-pragma">{-# LINE 51 &quot;libraries/unix/System/Posix/User/Common.hsc&quot; #-}</span><span>
 </span><span id="line-51"></span><span>
 </span><span id="line-52"></span><span class="hs-pragma">{-# LINE 54 &quot;libraries/unix/System/Posix/User/Common.hsc&quot; #-}</span><span>
-</span><span id="line-54"></span><span>   </span><span id="local-6989586621679098066"><span class="annot"><span class="annottext">ByteString
-</span><a href="#local-6989586621679098066"><span class="hs-identifier hs-var">gecos</span></a></span></span><span>  </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span id="local-6989586621679098067"><span class="annot"><span class="annottext">Ptr CPasswd
-</span><a href="#local-6989586621679098067"><span class="hs-identifier hs-var">hsc_ptr</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Ptr CPasswd -&gt; Int -&gt; IO CString
+</span><span id="line-54"></span><span>   </span><span id="local-6989586621679098086"><span class="annot"><span class="annottext">ByteString
+</span><a href="#local-6989586621679098086"><span class="hs-identifier hs-var">gecos</span></a></span></span><span>  </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span id="local-6989586621679098087"><span class="annot"><span class="annottext">Ptr CPasswd
+</span><a href="#local-6989586621679098087"><span class="hs-identifier hs-var">hsc_ptr</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Ptr CPasswd -&gt; Int -&gt; IO CString
 forall b. Ptr b -&gt; Int -&gt; IO CString
 forall a b. Storable a =&gt; Ptr b -&gt; Int -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.Storable.html#peekByteOff/Foreign.Storable.html#peekByteOff"><span class="hs-identifier hs-var">peekByteOff</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CPasswd
-</span><a href="#local-6989586621679098067"><span class="hs-identifier hs-var">hsc_ptr</span></a></span><span> </span><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679098087"><span class="hs-identifier hs-var">hsc_ptr</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><span class="hs-number">24</span></span><span class="hs-special">)</span><span class="hs-special">)</span><span>  </span><span class="annot"><span class="annottext">Ptr CPasswd
-</span><a href="#local-6989586621679098057"><span class="hs-identifier hs-var">ptr</span></a></span><span> </span><span class="annot"><span class="annottext">IO CString -&gt; (CString -&gt; IO ByteString) -&gt; IO ByteString
+</span><a href="#local-6989586621679098077"><span class="hs-identifier hs-var">ptr</span></a></span><span> </span><span class="annot"><span class="annottext">IO CString -&gt; (CString -&gt; IO ByteString) -&gt; IO ByteString
 forall a b. IO a -&gt; (a -&gt; IO b) -&gt; IO b
 forall (m :: * -&gt; *) a b. Monad m =&gt; m a -&gt; (a -&gt; m b) -&gt; m b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%3E%3E%3D/GHC.Base.html#%3E%3E%3D"><span class="hs-operator hs-var">&gt;&gt;=</span></a></span><span> </span><span class="annot"><span class="annottext">CString -&gt; IO ByteString
@@ -137,7 +137,7 @@ forall (m :: * -&gt; *) a b. Monad m =&gt; m a -&gt; (a -&gt; m b) -&gt; m b
 </span><a href="System.Posix.User.Common.html#homeDirectory"><span class="hs-identifier hs-var hs-var">homeDirectory</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../bytestring-0.11.5.4/src/Data.ByteString.Internal.Type.html#ByteString/Data.ByteString.Internal.Type.html#ByteString"><span class="hs-identifier hs-type">ByteString</span></a></span><span class="hs-special">,</span><span>     </span><span class="annot"><span class="hs-comment">-- ^ Home directory (pw_dir)</span></span><span>
 </span><span id="line-70"></span><span>   </span><span id="userShell"><span class="annot"><span class="annottext">UserEntry -&gt; ByteString
 </span><a href="System.Posix.User.Common.html#userShell"><span class="hs-identifier hs-var hs-var">userShell</span></a></span></span><span>     </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../bytestring-0.11.5.4/src/Data.ByteString.Internal.Type.html#ByteString/Data.ByteString.Internal.Type.html#ByteString"><span class="hs-identifier hs-type">ByteString</span></a></span><span>      </span><span class="annot"><span class="hs-comment">-- ^ Default shell (pw_shell)</span></span><span>
-</span><span id="line-71"></span><span> </span><span class="hs-special">}</span><span> </span><span class="hs-keyword">deriving</span><span> </span><span class="hs-special">(</span><span id="local-6989586621679098081"><span id="local-6989586621679098095"><span id="local-6989586621679098099"><span class="annot"><span class="annottext">Int -&gt; UserEntry -&gt; ShowS
+</span><span id="line-71"></span><span> </span><span class="hs-special">}</span><span> </span><span class="hs-keyword">deriving</span><span> </span><span class="hs-special">(</span><span id="local-6989586621679098101"><span id="local-6989586621679098115"><span id="local-6989586621679098119"><span class="annot"><span class="annottext">Int -&gt; UserEntry -&gt; ShowS
 [UserEntry] -&gt; ShowS
 UserEntry -&gt; String
 (Int -&gt; UserEntry -&gt; ShowS)
@@ -152,7 +152,7 @@ $cshow :: UserEntry -&gt; String
 show :: UserEntry -&gt; String
 $cshowList :: [UserEntry] -&gt; ShowS
 showList :: [UserEntry] -&gt; ShowS
-</span><a href="../../base-4.18.3.0/src/GHC.Show.html#Show/GHC.Show.html#Show"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Show</span></a></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679098103"><span id="local-6989586621679098107"><span id="local-6989586621679098110"><span id="local-6989586621679098140"><span class="annot"><span class="annottext">ReadPrec [UserEntry]
+</span><a href="../../base-4.18.3.0/src/GHC.Show.html#Show/GHC.Show.html#Show"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Show</span></a></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679098123"><span id="local-6989586621679098127"><span id="local-6989586621679098130"><span id="local-6989586621679098160"><span class="annot"><span class="annottext">ReadPrec [UserEntry]
 ReadPrec UserEntry
 Int -&gt; ReadS UserEntry
 ReadS [UserEntry]
@@ -172,7 +172,7 @@ $creadPrec :: ReadPrec UserEntry
 readPrec :: ReadPrec UserEntry
 $creadListPrec :: ReadPrec [UserEntry]
 readListPrec :: ReadPrec [UserEntry]
-</span><a href="../../base-4.18.3.0/src/GHC.Read.html#Read/GHC.Read.html#Read"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Read</span></a></span></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679098144"><span id="local-6989586621679098156"><span class="annot"><span class="annottext">UserEntry -&gt; UserEntry -&gt; Bool
+</span><a href="../../base-4.18.3.0/src/GHC.Read.html#Read/GHC.Read.html#Read"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Read</span></a></span></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679098164"><span id="local-6989586621679098176"><span class="annot"><span class="annottext">UserEntry -&gt; UserEntry -&gt; Bool
 (UserEntry -&gt; UserEntry -&gt; Bool)
 -&gt; (UserEntry -&gt; UserEntry -&gt; Bool) -&gt; Eq UserEntry
 forall a. (a -&gt; a -&gt; Bool) -&gt; (a -&gt; a -&gt; Bool) -&gt; Eq a
@@ -192,7 +192,7 @@ $c/= :: UserEntry -&gt; UserEntry -&gt; Bool
 </span><a href="System.Posix.User.Common.html#groupID"><span class="hs-identifier hs-var hs-var">groupID</span></a></span></span><span>       </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#GroupID/System.Posix.Types.html#GroupID"><span class="hs-identifier hs-type">GroupID</span></a></span><span class="hs-special">,</span><span>      </span><span class="annot"><span class="hs-comment">-- ^ The unique numeric ID for this group (gr_gid)</span></span><span>
 </span><span id="line-78"></span><span>  </span><span id="groupMembers"><span class="annot"><span class="annottext">GroupEntry -&gt; [ByteString]
 </span><a href="System.Posix.User.Common.html#groupMembers"><span class="hs-identifier hs-var hs-var">groupMembers</span></a></span></span><span>  </span><span class="hs-glyph">::</span><span> </span><span class="hs-special">[</span><span class="annot"><a href="../../bytestring-0.11.5.4/src/Data.ByteString.Internal.Type.html#ByteString/Data.ByteString.Internal.Type.html#ByteString"><span class="hs-identifier hs-type">ByteString</span></a></span><span class="hs-special">]</span><span>  </span><span class="annot"><span class="hs-comment">-- ^ A list of zero or more usernames that are members (gr_mem)</span></span><span>
-</span><span id="line-79"></span><span> </span><span class="hs-special">}</span><span> </span><span class="hs-keyword">deriving</span><span> </span><span class="hs-special">(</span><span id="local-6989586621679098165"><span id="local-6989586621679098173"><span id="local-6989586621679098177"><span class="annot"><span class="annottext">Int -&gt; GroupEntry -&gt; ShowS
+</span><span id="line-79"></span><span> </span><span class="hs-special">}</span><span> </span><span class="hs-keyword">deriving</span><span> </span><span class="hs-special">(</span><span id="local-6989586621679098185"><span id="local-6989586621679098193"><span id="local-6989586621679098197"><span class="annot"><span class="annottext">Int -&gt; GroupEntry -&gt; ShowS
 [GroupEntry] -&gt; ShowS
 GroupEntry -&gt; String
 (Int -&gt; GroupEntry -&gt; ShowS)
@@ -207,7 +207,7 @@ $cshow :: GroupEntry -&gt; String
 show :: GroupEntry -&gt; String
 $cshowList :: [GroupEntry] -&gt; ShowS
 showList :: [GroupEntry] -&gt; ShowS
-</span><a href="../../base-4.18.3.0/src/GHC.Show.html#Show/GHC.Show.html#Show"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Show</span></a></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679098180"><span id="local-6989586621679098184"><span id="local-6989586621679098187"><span id="local-6989586621679098205"><span class="annot"><span class="annottext">ReadPrec [GroupEntry]
+</span><a href="../../base-4.18.3.0/src/GHC.Show.html#Show/GHC.Show.html#Show"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Show</span></a></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679098200"><span id="local-6989586621679098204"><span id="local-6989586621679098207"><span id="local-6989586621679098225"><span class="annot"><span class="annottext">ReadPrec [GroupEntry]
 ReadPrec GroupEntry
 Int -&gt; ReadS GroupEntry
 ReadS [GroupEntry]
@@ -227,7 +227,7 @@ $creadPrec :: ReadPrec GroupEntry
 readPrec :: ReadPrec GroupEntry
 $creadListPrec :: ReadPrec [GroupEntry]
 readListPrec :: ReadPrec [GroupEntry]
-</span><a href="../../base-4.18.3.0/src/GHC.Read.html#Read/GHC.Read.html#Read"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Read</span></a></span></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679098208"><span id="local-6989586621679098215"><span class="annot"><span class="annottext">GroupEntry -&gt; GroupEntry -&gt; Bool
+</span><a href="../../base-4.18.3.0/src/GHC.Read.html#Read/GHC.Read.html#Read"><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Read</span></a></span></span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679098228"><span id="local-6989586621679098235"><span class="annot"><span class="annottext">GroupEntry -&gt; GroupEntry -&gt; Bool
 (GroupEntry -&gt; GroupEntry -&gt; Bool)
 -&gt; (GroupEntry -&gt; GroupEntry -&gt; Bool) -&gt; Eq GroupEntry
 forall a. (a -&gt; a -&gt; Bool) -&gt; (a -&gt; a -&gt; Bool) -&gt; Eq a

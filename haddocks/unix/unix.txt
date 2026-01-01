@@ -801,9 +801,6 @@ specialDeviceIDX :: ExtendedFileStatus -> DeviceID
 -- | The mount ID of the mount containing the file. This is the same number
 --   reported by name_to_handle_at(2) and corresponds to the number in the
 --   first field in one of the records in <i>proc</i>self/mountinfo.
-
--- | <i>Warning: mountIDX: not available on this platform, will throw error
---   (CPP guard: <tt>#if HAVE_STATX_MNT_ID</tt>)</i>
 mountIDX :: ExtendedFileStatus -> Word64
 
 -- | The file is compressed by the filesystem and may take extra resources
@@ -833,16 +830,10 @@ fileEncryptedX :: ExtendedFileStatus -> Bool
 --   from it will be verified against a cryptographic hash that covers the
 --   entire file (e.g., via a Merkle tree). This is an extended attribute.
 --   Since Linux 5.5.
-
--- | <i>Warning: fileVerityX: not available on this platform, will default
---   to <a>False</a> (CPP guard: <tt>#if STATX_ATTR_VERITY</tt>)</i>
 fileVerityX :: ExtendedFileStatus -> Bool
 
 -- | The file is in the DAX (cpu direct access) state. This is an extended
 --   attribute. Since Linux 5.8.
-
--- | <i>Warning: fileDaxX: not available on this platform, will default to
---   <a>False</a> (CPP guard: <tt>#if STATX_ATTR_DAX</tt>)</i>
 fileDaxX :: ExtendedFileStatus -> Bool
 
 -- | Checks if this file is a block device.
@@ -1485,9 +1476,6 @@ specialDeviceIDX :: ExtendedFileStatus -> DeviceID
 -- | The mount ID of the mount containing the file. This is the same number
 --   reported by name_to_handle_at(2) and corresponds to the number in the
 --   first field in one of the records in <i>proc</i>self/mountinfo.
-
--- | <i>Warning: mountIDX: not available on this platform, will throw error
---   (CPP guard: <tt>#if HAVE_STATX_MNT_ID</tt>)</i>
 mountIDX :: ExtendedFileStatus -> Word64
 
 -- | The file is compressed by the filesystem and may take extra resources
@@ -1517,16 +1505,10 @@ fileEncryptedX :: ExtendedFileStatus -> Bool
 --   from it will be verified against a cryptographic hash that covers the
 --   entire file (e.g., via a Merkle tree). This is an extended attribute.
 --   Since Linux 5.5.
-
--- | <i>Warning: fileVerityX: not available on this platform, will default
---   to <a>False</a> (CPP guard: <tt>#if STATX_ATTR_VERITY</tt>)</i>
 fileVerityX :: ExtendedFileStatus -> Bool
 
 -- | The file is in the DAX (cpu direct access) state. This is an extended
 --   attribute. Since Linux 5.8.
-
--- | <i>Warning: fileDaxX: not available on this platform, will default to
---   <a>False</a> (CPP guard: <tt>#if STATX_ATTR_DAX</tt>)</i>
 fileDaxX :: ExtendedFileStatus -> Bool
 
 -- | Checks if this file is a block device.
@@ -2947,9 +2929,6 @@ specialDeviceIDX :: ExtendedFileStatus -> DeviceID
 -- | The mount ID of the mount containing the file. This is the same number
 --   reported by name_to_handle_at(2) and corresponds to the number in the
 --   first field in one of the records in <i>proc</i>self/mountinfo.
-
--- | <i>Warning: mountIDX: not available on this platform, will throw error
---   (CPP guard: <tt>#if HAVE_STATX_MNT_ID</tt>)</i>
 mountIDX :: ExtendedFileStatus -> Word64
 
 -- | The file is compressed by the filesystem and may take extra resources
@@ -2979,16 +2958,10 @@ fileEncryptedX :: ExtendedFileStatus -> Bool
 --   from it will be verified against a cryptographic hash that covers the
 --   entire file (e.g., via a Merkle tree). This is an extended attribute.
 --   Since Linux 5.5.
-
--- | <i>Warning: fileVerityX: not available on this platform, will default
---   to <a>False</a> (CPP guard: <tt>#if STATX_ATTR_VERITY</tt>)</i>
 fileVerityX :: ExtendedFileStatus -> Bool
 
 -- | The file is in the DAX (cpu direct access) state. This is an extended
 --   attribute. Since Linux 5.8.
-
--- | <i>Warning: fileDaxX: not available on this platform, will default to
---   <a>False</a> (CPP guard: <tt>#if STATX_ATTR_DAX</tt>)</i>
 fileDaxX :: ExtendedFileStatus -> Bool
 
 -- | Checks if this file is a block device.

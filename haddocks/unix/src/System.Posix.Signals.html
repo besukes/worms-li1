@@ -460,16 +460,16 @@
 </span><span id="line-374"></span><span class="hs-pragma">{-# LINE 380 &quot;libraries/unix/System/Posix/Signals.hsc&quot; #-}</span><span>
 </span><span id="line-380"></span><span>
 </span><span id="line-381"></span><span id="signalProcess"><span class="annot"><span class="annottext">signalProcess :: CInt -&gt; ProcessID -&gt; IO ()
-</span><a href="System.Posix.Signals.html#signalProcess"><span class="hs-identifier hs-var hs-var">signalProcess</span></a></span></span><span> </span><span id="local-6989586621679095644"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095644"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span id="local-6989586621679095645"><span class="annot"><span class="annottext">ProcessID
-</span><a href="#local-6989586621679095645"><span class="hs-identifier hs-var">pid</span></a></span></span><span>
+</span><a href="System.Posix.Signals.html#signalProcess"><span class="hs-identifier hs-var hs-var">signalProcess</span></a></span></span><span> </span><span id="local-6989586621679095664"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095664"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span id="local-6989586621679095665"><span class="annot"><span class="annottext">ProcessID
+</span><a href="#local-6989586621679095665"><span class="hs-identifier hs-var">pid</span></a></span></span><span>
 </span><span id="line-382"></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;signalProcess&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ProcessID -&gt; CInt -&gt; IO CInt
 </span><a href="System.Posix.Signals.html#c_kill"><span class="hs-identifier hs-var">c_kill</span></a></span><span> </span><span class="annot"><span class="annottext">ProcessID
-</span><a href="#local-6989586621679095645"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095644"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095665"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095664"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-383"></span><span>
 </span><span id="line-384"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">unsafe</span></span><span> </span><span class="annot"><span class="hs-string">&quot;kill&quot;</span></span><span>
 </span><span id="line-385"></span><span>  </span><span id="c_kill"><span class="annot"><a href="System.Posix.Signals.html#c_kill"><span class="hs-identifier hs-var">c_kill</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#CPid/System.Posix.Types.html#CPid"><span class="hs-identifier hs-type">CPid</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span>
@@ -485,16 +485,16 @@ forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><span id="line-394"></span><span class="hs-pragma">{-# LINE 400 &quot;libraries/unix/System/Posix/Signals.hsc&quot; #-}</span><span>
 </span><span id="line-400"></span><span>
 </span><span id="line-401"></span><span id="signalProcessGroup"><span class="annot"><span class="annottext">signalProcessGroup :: CInt -&gt; ProcessID -&gt; IO ()
-</span><a href="System.Posix.Signals.html#signalProcessGroup"><span class="hs-identifier hs-var hs-var">signalProcessGroup</span></a></span></span><span> </span><span id="local-6989586621679095650"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095650"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span id="local-6989586621679095651"><span class="annot"><span class="annottext">ProcessID
-</span><a href="#local-6989586621679095651"><span class="hs-identifier hs-var">pgid</span></a></span></span><span>
+</span><a href="System.Posix.Signals.html#signalProcessGroup"><span class="hs-identifier hs-var hs-var">signalProcessGroup</span></a></span></span><span> </span><span id="local-6989586621679095670"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095670"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span id="local-6989586621679095671"><span class="annot"><span class="annottext">ProcessID
+</span><a href="#local-6989586621679095671"><span class="hs-identifier hs-var">pgid</span></a></span></span><span>
 </span><span id="line-402"></span><span>  </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;signalProcessGroup&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ProcessID -&gt; CInt -&gt; IO CInt
 </span><a href="System.Posix.Signals.html#c_killpg"><span class="hs-identifier hs-var">c_killpg</span></a></span><span> </span><span class="annot"><span class="annottext">ProcessID
-</span><a href="#local-6989586621679095651"><span class="hs-identifier hs-var">pgid</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095650"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095671"><span class="hs-identifier hs-var">pgid</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095670"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-403"></span><span>
 </span><span id="line-404"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">unsafe</span></span><span> </span><span class="annot"><span class="hs-string">&quot;killpg&quot;</span></span><span>
 </span><span id="line-405"></span><span>  </span><span id="c_killpg"><span class="annot"><a href="System.Posix.Signals.html#c_killpg"><span class="hs-identifier hs-var">c_killpg</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#CPid/System.Posix.Types.html#CPid"><span class="hs-identifier hs-type">CPid</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span>
@@ -509,13 +509,13 @@ forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><span id="line-413"></span><span class="hs-pragma">{-# LINE 419 &quot;libraries/unix/System/Posix/Signals.hsc&quot; #-}</span><span>
 </span><span id="line-419"></span><span>
 </span><span id="line-420"></span><span id="raiseSignal"><span class="annot"><span class="annottext">raiseSignal :: CInt -&gt; IO ()
-</span><a href="System.Posix.Signals.html#raiseSignal"><span class="hs-identifier hs-var hs-var">raiseSignal</span></a></span></span><span> </span><span id="local-6989586621679095653"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095653"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
+</span><a href="System.Posix.Signals.html#raiseSignal"><span class="hs-identifier hs-var hs-var">raiseSignal</span></a></span></span><span> </span><span id="local-6989586621679095673"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095673"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;raiseSignal&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; IO CInt
 </span><a href="System.Posix.Signals.html#c_raise"><span class="hs-identifier hs-var">c_raise</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095653"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095673"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-421"></span><span>
 </span><span id="line-422"></span><span class="hs-comment">-- See also note in GHC's rts/RtsUtils.c</span><span>
 </span><span id="line-423"></span><span class="hs-comment">-- This is somewhat fragile because we need to keep the</span><span>
@@ -599,10 +599,10 @@ forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><span id="line-495"></span><span class="hs-pragma">{-# LINE 506 &quot;libraries/unix/System/Posix/Signals.hsc&quot; #-}</span><span>
 </span><span id="line-506"></span><span>
 </span><span id="line-507"></span><span id="installHandler"><span class="annot"><span class="annottext">installHandler :: CInt -&gt; Handler -&gt; Maybe SignalSet -&gt; IO Handler
-</span><a href="System.Posix.Signals.html#installHandler"><span class="hs-identifier hs-var hs-var">installHandler</span></a></span></span><span> </span><span id="local-6989586621679095664"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095664"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span id="local-6989586621679095665"><span class="annot"><span class="annottext">Handler
-</span><a href="#local-6989586621679095665"><span class="hs-identifier hs-var">handler</span></a></span></span><span> </span><span id="local-6989586621679095666"><span class="annot"><span class="annottext">Maybe SignalSet
-</span><a href="#local-6989586621679095666"><span class="hs-identifier hs-var">_maybe_mask</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="System.Posix.Signals.html#installHandler"><span class="hs-identifier hs-var hs-var">installHandler</span></a></span></span><span> </span><span id="local-6989586621679095684"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095684"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span id="local-6989586621679095685"><span class="annot"><span class="annottext">Handler
+</span><a href="#local-6989586621679095685"><span class="hs-identifier hs-var">handler</span></a></span></span><span> </span><span id="local-6989586621679095686"><span class="annot"><span class="annottext">Maybe SignalSet
+</span><a href="#local-6989586621679095686"><span class="hs-identifier hs-var">_maybe_mask</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-508"></span><span>  </span><span class="annot"><span class="annottext">IO ()
 </span><a href="../../base-4.18.3.0/src/GHC.Conc.IO.html#ensureIOManagerIsRunning/GHC.Conc.IO.html#ensureIOManagerIsRunning"><span class="hs-identifier hs-var">ensureIOManagerIsRunning</span></a></span><span>  </span><span class="hs-comment">-- for the threaded RTS</span><span>
 </span><span id="line-509"></span><span>
@@ -610,22 +610,22 @@ forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><span id="line-511"></span><span>  </span><span class="hs-comment">-- if we're setting a handler,</span><span>
 </span><span id="line-512"></span><span>  </span><span class="hs-comment">--   if the previous action was handle, then setHandler is ok</span><span>
 </span><span id="line-513"></span><span>  </span><span class="hs-comment">--   if the previous action was IGN/DFL, then setHandler followed by sig_install</span><span>
-</span><span id="line-514"></span><span>  </span><span class="hs-special">(</span><span id="local-6989586621679095668"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095668"><span class="hs-identifier hs-var">old_action</span></a></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679095669"><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
-</span><a href="#local-6989586621679095669"><span class="hs-identifier hs-var">old_handler</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">&lt;-</span><span>
+</span><span id="line-514"></span><span>  </span><span class="hs-special">(</span><span id="local-6989586621679095688"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095688"><span class="hs-identifier hs-var">old_action</span></a></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621679095689"><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095689"><span class="hs-identifier hs-var">old_handler</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">&lt;-</span><span>
 </span><span id="line-515"></span><span>    </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">Handler
-</span><a href="#local-6989586621679095665"><span class="hs-identifier hs-var">handler</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><a href="#local-6989586621679095685"><span class="hs-identifier hs-var">handler</span></a></span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-516"></span><span>      </span><span class="annot"><span class="annottext">Handler
 </span><a href="System.Posix.Signals.html#Ignore"><span class="hs-identifier hs-var">Ignore</span></a></span><span>  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-517"></span><span>        </span><span id="local-6989586621679095670"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095670"><span class="hs-identifier hs-var">old_action</span></a></span></span><span>  </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Ptr CSigset -&gt; IO CInt
+</span><span id="line-517"></span><span>        </span><span id="local-6989586621679095690"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095690"><span class="hs-identifier hs-var">old_action</span></a></span></span><span>  </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Ptr CSigset -&gt; IO CInt
 </span><a href="System.Posix.Signals.html#stg_sig_install"><span class="hs-identifier hs-var">stg_sig_install</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095664"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="hs-identifier">STG_SIG_IGN</span><span> </span><span class="hs-identifier">nullPtr</span><span>
-</span><span id="line-518"></span><span>        </span><span id="local-6989586621679095673"><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
-</span><a href="#local-6989586621679095673"><span class="hs-identifier hs-var">old_handler</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095684"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="hs-identifier">STG_SIG_IGN</span><span> </span><span class="hs-identifier">nullPtr</span><span>
+</span><span id="line-518"></span><span>        </span><span id="local-6989586621679095693"><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095693"><span class="hs-identifier hs-var">old_handler</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt
 -&gt; Maybe (HandlerFun, Dynamic) -&gt; IO (Maybe (HandlerFun, Dynamic))
 </span><a href="../../base-4.18.3.0/src/GHC.Conc.Signal.html#setHandler/GHC.Conc.Signal.html#setHandler"><span class="hs-identifier hs-var">setHandler</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095664"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095684"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
 forall a. Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Nothing/GHC.Maybe.html#Nothing"><span class="hs-identifier hs-var">Nothing</span></a></span><span>
 </span><span id="line-519"></span><span>        </span><span class="annot"><span class="annottext">(CInt, Maybe (HandlerFun, Dynamic))
@@ -633,20 +633,20 @@ forall a. Maybe a
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095670"><span class="hs-identifier hs-var">old_action</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
-</span><a href="#local-6989586621679095673"><span class="hs-identifier hs-var">old_handler</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095690"><span class="hs-identifier hs-var">old_action</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095693"><span class="hs-identifier hs-var">old_handler</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-520"></span><span>
 </span><span id="line-521"></span><span>      </span><span class="annot"><span class="annottext">Handler
 </span><a href="System.Posix.Signals.html#Default"><span class="hs-identifier hs-var">Default</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-522"></span><span>        </span><span id="local-6989586621679095675"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095675"><span class="hs-identifier hs-var">old_action</span></a></span></span><span>  </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Ptr CSigset -&gt; IO CInt
+</span><span id="line-522"></span><span>        </span><span id="local-6989586621679095695"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095695"><span class="hs-identifier hs-var">old_action</span></a></span></span><span>  </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Ptr CSigset -&gt; IO CInt
 </span><a href="System.Posix.Signals.html#stg_sig_install"><span class="hs-identifier hs-var">stg_sig_install</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095664"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="hs-identifier">STG_SIG_DFL</span><span> </span><span class="hs-identifier">nullPtr</span><span>
-</span><span id="line-523"></span><span>        </span><span id="local-6989586621679095676"><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
-</span><a href="#local-6989586621679095676"><span class="hs-identifier hs-var">old_handler</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095684"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="hs-identifier">STG_SIG_DFL</span><span> </span><span class="hs-identifier">nullPtr</span><span>
+</span><span id="line-523"></span><span>        </span><span id="local-6989586621679095696"><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095696"><span class="hs-identifier hs-var">old_handler</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt
 -&gt; Maybe (HandlerFun, Dynamic) -&gt; IO (Maybe (HandlerFun, Dynamic))
 </span><a href="../../base-4.18.3.0/src/GHC.Conc.Signal.html#setHandler/GHC.Conc.Signal.html#setHandler"><span class="hs-identifier hs-var">setHandler</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095664"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095684"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
 forall a. Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Nothing/GHC.Maybe.html#Nothing"><span class="hs-identifier hs-var">Nothing</span></a></span><span>
 </span><span id="line-524"></span><span>        </span><span class="annot"><span class="annottext">(CInt, Maybe (HandlerFun, Dynamic))
@@ -654,70 +654,70 @@ forall a. Maybe a
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095675"><span class="hs-identifier hs-var">old_action</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
-</span><a href="#local-6989586621679095676"><span class="hs-identifier hs-var">old_handler</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095695"><span class="hs-identifier hs-var">old_action</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095696"><span class="hs-identifier hs-var">old_handler</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-525"></span><span>
-</span><span id="line-526"></span><span>      </span><span id="local-6989586621679095677"><span class="annot"><span class="annottext">Handler
-</span><a href="#local-6989586621679095677"><span class="hs-identifier hs-var">_some_kind_of_catch</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-526"></span><span>      </span><span id="local-6989586621679095697"><span class="annot"><span class="annottext">Handler
+</span><a href="#local-6989586621679095697"><span class="hs-identifier hs-var">_some_kind_of_catch</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-527"></span><span>        </span><span class="hs-comment">-- I don't think it's possible to get CatchOnce right.  If</span><span>
 </span><span id="line-528"></span><span>        </span><span class="hs-comment">-- there's a signal in flight, then we might run the handler</span><span>
 </span><span id="line-529"></span><span>        </span><span class="hs-comment">-- more than once.</span><span>
-</span><span id="line-530"></span><span>        </span><span class="hs-keyword">let</span><span> </span><span id="local-6989586621679095679"><span class="annot"><span class="annottext">dyn :: Dynamic
-</span><a href="#local-6989586621679095679"><span class="hs-identifier hs-var hs-var">dyn</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Handler -&gt; Dynamic
+</span><span id="line-530"></span><span>        </span><span class="hs-keyword">let</span><span> </span><span id="local-6989586621679095699"><span class="annot"><span class="annottext">dyn :: Dynamic
+</span><a href="#local-6989586621679095699"><span class="hs-identifier hs-var hs-var">dyn</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Handler -&gt; Dynamic
 forall a. Typeable a =&gt; a -&gt; Dynamic
 </span><a href="../../base-4.18.3.0/src/Data.Dynamic.html#toDyn/Data.Dynamic.html#toDyn"><span class="hs-identifier hs-var">toDyn</span></a></span><span> </span><span class="annot"><span class="annottext">Handler
-</span><a href="#local-6989586621679095665"><span class="hs-identifier hs-var">handler</span></a></span><span>
-</span><span id="line-531"></span><span>        </span><span id="local-6989586621679095680"><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
-</span><a href="#local-6989586621679095680"><span class="hs-identifier hs-var">old_handler</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">Handler
-</span><a href="#local-6989586621679095665"><span class="hs-identifier hs-var">handler</span></a></span><span> </span><span class="hs-keyword">of</span><span>
-</span><span id="line-532"></span><span>            </span><span class="annot"><a href="System.Posix.Signals.html#Catch"><span class="hs-identifier hs-type">Catch</span></a></span><span>         </span><span id="local-6989586621679095681"><span class="annot"><span class="annottext">IO ()
-</span><a href="#local-6989586621679095681"><span class="hs-identifier hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095685"><span class="hs-identifier hs-var">handler</span></a></span><span>
+</span><span id="line-531"></span><span>        </span><span id="local-6989586621679095700"><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095700"><span class="hs-identifier hs-var">old_handler</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">Handler
+</span><a href="#local-6989586621679095685"><span class="hs-identifier hs-var">handler</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><span id="line-532"></span><span>            </span><span class="annot"><a href="System.Posix.Signals.html#Catch"><span class="hs-identifier hs-type">Catch</span></a></span><span>         </span><span id="local-6989586621679095701"><span class="annot"><span class="annottext">IO ()
+</span><a href="#local-6989586621679095701"><span class="hs-identifier hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">CInt
 -&gt; Maybe (HandlerFun, Dynamic) -&gt; IO (Maybe (HandlerFun, Dynamic))
 </span><a href="../../base-4.18.3.0/src/GHC.Conc.Signal.html#setHandler/GHC.Conc.Signal.html#setHandler"><span class="hs-identifier hs-var">setHandler</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095664"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(HandlerFun, Dynamic) -&gt; Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095684"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(HandlerFun, Dynamic) -&gt; Maybe (HandlerFun, Dynamic)
 forall a. a -&gt; Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-var">Just</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">IO () -&gt; HandlerFun
 forall a b. a -&gt; b -&gt; a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#const/GHC.Base.html#const"><span class="hs-identifier hs-var">const</span></a></span><span> </span><span class="annot"><span class="annottext">IO ()
-</span><a href="#local-6989586621679095681"><span class="hs-identifier hs-var">action</span></a></span><span class="hs-special">,</span><span class="annot"><span class="annottext">Dynamic
-</span><a href="#local-6989586621679095679"><span class="hs-identifier hs-var">dyn</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
-</span><span id="line-533"></span><span>            </span><span class="annot"><a href="System.Posix.Signals.html#CatchOnce"><span class="hs-identifier hs-type">CatchOnce</span></a></span><span>     </span><span id="local-6989586621679095683"><span class="annot"><span class="annottext">IO ()
-</span><a href="#local-6989586621679095683"><span class="hs-identifier hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095701"><span class="hs-identifier hs-var">action</span></a></span><span class="hs-special">,</span><span class="annot"><span class="annottext">Dynamic
+</span><a href="#local-6989586621679095699"><span class="hs-identifier hs-var">dyn</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
+</span><span id="line-533"></span><span>            </span><span class="annot"><a href="System.Posix.Signals.html#CatchOnce"><span class="hs-identifier hs-type">CatchOnce</span></a></span><span>     </span><span id="local-6989586621679095703"><span class="annot"><span class="annottext">IO ()
+</span><a href="#local-6989586621679095703"><span class="hs-identifier hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">CInt
 -&gt; Maybe (HandlerFun, Dynamic) -&gt; IO (Maybe (HandlerFun, Dynamic))
 </span><a href="../../base-4.18.3.0/src/GHC.Conc.Signal.html#setHandler/GHC.Conc.Signal.html#setHandler"><span class="hs-identifier hs-var">setHandler</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095664"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(HandlerFun, Dynamic) -&gt; Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095684"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(HandlerFun, Dynamic) -&gt; Maybe (HandlerFun, Dynamic)
 forall a. a -&gt; Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-var">Just</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">IO () -&gt; HandlerFun
 forall a b. a -&gt; b -&gt; a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#const/GHC.Base.html#const"><span class="hs-identifier hs-var">const</span></a></span><span> </span><span class="annot"><span class="annottext">IO ()
-</span><a href="#local-6989586621679095683"><span class="hs-identifier hs-var">action</span></a></span><span class="hs-special">,</span><span class="annot"><span class="annottext">Dynamic
-</span><a href="#local-6989586621679095679"><span class="hs-identifier hs-var">dyn</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
-</span><span id="line-534"></span><span>            </span><span class="annot"><a href="System.Posix.Signals.html#CatchInfo"><span class="hs-identifier hs-type">CatchInfo</span></a></span><span>     </span><span id="local-6989586621679095684"><span class="annot"><span class="annottext">SignalInfo -&gt; IO ()
-</span><a href="#local-6989586621679095684"><span class="hs-identifier hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095703"><span class="hs-identifier hs-var">action</span></a></span><span class="hs-special">,</span><span class="annot"><span class="annottext">Dynamic
+</span><a href="#local-6989586621679095699"><span class="hs-identifier hs-var">dyn</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
+</span><span id="line-534"></span><span>            </span><span class="annot"><a href="System.Posix.Signals.html#CatchInfo"><span class="hs-identifier hs-type">CatchInfo</span></a></span><span>     </span><span id="local-6989586621679095704"><span class="annot"><span class="annottext">SignalInfo -&gt; IO ()
+</span><a href="#local-6989586621679095704"><span class="hs-identifier hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">CInt
 -&gt; Maybe (HandlerFun, Dynamic) -&gt; IO (Maybe (HandlerFun, Dynamic))
 </span><a href="../../base-4.18.3.0/src/GHC.Conc.Signal.html#setHandler/GHC.Conc.Signal.html#setHandler"><span class="hs-identifier hs-var">setHandler</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095664"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(HandlerFun, Dynamic) -&gt; Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095684"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(HandlerFun, Dynamic) -&gt; Maybe (HandlerFun, Dynamic)
 forall a. a -&gt; Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-var">Just</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(SignalInfo -&gt; IO ()) -&gt; HandlerFun
 </span><a href="System.Posix.Signals.html#getinfo"><span class="hs-identifier hs-var">getinfo</span></a></span><span> </span><span class="annot"><span class="annottext">SignalInfo -&gt; IO ()
-</span><a href="#local-6989586621679095684"><span class="hs-identifier hs-var">action</span></a></span><span class="hs-special">,</span><span class="annot"><span class="annottext">Dynamic
-</span><a href="#local-6989586621679095679"><span class="hs-identifier hs-var">dyn</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
-</span><span id="line-535"></span><span>            </span><span class="annot"><a href="System.Posix.Signals.html#CatchInfoOnce"><span class="hs-identifier hs-type">CatchInfoOnce</span></a></span><span> </span><span id="local-6989586621679095686"><span class="annot"><span class="annottext">SignalInfo -&gt; IO ()
-</span><a href="#local-6989586621679095686"><span class="hs-identifier hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095704"><span class="hs-identifier hs-var">action</span></a></span><span class="hs-special">,</span><span class="annot"><span class="annottext">Dynamic
+</span><a href="#local-6989586621679095699"><span class="hs-identifier hs-var">dyn</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
+</span><span id="line-535"></span><span>            </span><span class="annot"><a href="System.Posix.Signals.html#CatchInfoOnce"><span class="hs-identifier hs-type">CatchInfoOnce</span></a></span><span> </span><span id="local-6989586621679095706"><span class="annot"><span class="annottext">SignalInfo -&gt; IO ()
+</span><a href="#local-6989586621679095706"><span class="hs-identifier hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">CInt
 -&gt; Maybe (HandlerFun, Dynamic) -&gt; IO (Maybe (HandlerFun, Dynamic))
 </span><a href="../../base-4.18.3.0/src/GHC.Conc.Signal.html#setHandler/GHC.Conc.Signal.html#setHandler"><span class="hs-identifier hs-var">setHandler</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095664"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(HandlerFun, Dynamic) -&gt; Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095684"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(HandlerFun, Dynamic) -&gt; Maybe (HandlerFun, Dynamic)
 forall a. a -&gt; Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-var">Just</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(SignalInfo -&gt; IO ()) -&gt; HandlerFun
 </span><a href="System.Posix.Signals.html#getinfo"><span class="hs-identifier hs-var">getinfo</span></a></span><span> </span><span class="annot"><span class="annottext">SignalInfo -&gt; IO ()
-</span><a href="#local-6989586621679095686"><span class="hs-identifier hs-var">action</span></a></span><span class="hs-special">,</span><span class="annot"><span class="annottext">Dynamic
-</span><a href="#local-6989586621679095679"><span class="hs-identifier hs-var">dyn</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095706"><span class="hs-identifier hs-var">action</span></a></span><span class="hs-special">,</span><span class="annot"><span class="annottext">Dynamic
+</span><a href="#local-6989586621679095699"><span class="hs-identifier hs-var">dyn</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-536"></span><span>
 </span><span id="line-537"></span><span class="hs-pragma">{-# LINE 539 &quot;libraries/unix/System/Posix/Signals.hsc&quot; #-}</span><span>
 </span><span id="line-539"></span><span>
-</span><span id="line-540"></span><span>        </span><span class="hs-keyword">let</span><span> </span><span id="local-6989586621679095695"><span class="annot"><span class="annottext">action :: CInt
-</span><a href="#local-6989586621679095695"><span class="hs-identifier hs-var hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">Handler
-</span><a href="#local-6989586621679095665"><span class="hs-identifier hs-var">handler</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><span id="line-540"></span><span>        </span><span class="hs-keyword">let</span><span> </span><span id="local-6989586621679095715"><span class="annot"><span class="annottext">action :: CInt
+</span><a href="#local-6989586621679095715"><span class="hs-identifier hs-var hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">Handler
+</span><a href="#local-6989586621679095685"><span class="hs-identifier hs-var">handler</span></a></span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-541"></span><span>                </span><span class="annot"><a href="System.Posix.Signals.html#Catch"><span class="hs-identifier hs-type">Catch</span></a></span><span> </span><span class="annot"><span class="annottext">IO ()
 </span><span class="hs-identifier">_</span></span><span>         </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-identifier">STG_SIG_HAN</span><span>
 </span><span id="line-542"></span><span>                </span><span class="annot"><a href="System.Posix.Signals.html#CatchOnce"><span class="hs-identifier hs-type">CatchOnce</span></a></span><span> </span><span class="annot"><span class="annottext">IO ()
@@ -729,11 +729,11 @@ forall a. a -&gt; Maybe a
 </span><span id="line-545"></span><span>
 </span><span id="line-546"></span><span class="hs-pragma">{-# LINE 548 &quot;libraries/unix/System/Posix/Signals.hsc&quot; #-}</span><span>
 </span><span id="line-548"></span><span>
-</span><span id="line-549"></span><span>        </span><span id="local-6989586621679095696"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095696"><span class="hs-identifier hs-var">old_action</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Ptr CSigset -&gt; IO CInt
+</span><span id="line-549"></span><span>        </span><span id="local-6989586621679095716"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095716"><span class="hs-identifier hs-var">old_action</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Ptr CSigset -&gt; IO CInt
 </span><a href="System.Posix.Signals.html#stg_sig_install"><span class="hs-identifier hs-var">stg_sig_install</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095664"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095695"><span class="hs-identifier hs-var">action</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095684"><span class="hs-identifier hs-var">sig</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095715"><span class="hs-identifier hs-var">action</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
 forall a. Ptr a
 </span><a href="../../base-4.18.3.0/src/GHC.Ptr.html#nullPtr/GHC.Ptr.html#nullPtr"><span class="hs-identifier hs-var">nullPtr</span></a></span><span>
 </span><span id="line-550"></span><span>                   </span><span class="hs-comment">-- mask is pointless, so leave it NULL</span><span>
@@ -743,12 +743,12 @@ forall a. Ptr a
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095696"><span class="hs-identifier hs-var">old_action</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
-</span><a href="#local-6989586621679095680"><span class="hs-identifier hs-var">old_handler</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095716"><span class="hs-identifier hs-var">old_action</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
+</span><a href="#local-6989586621679095700"><span class="hs-identifier hs-var">old_handler</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-553"></span><span>
 </span><span id="line-554"></span><span>  </span><span class="hs-keyword">case</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
-</span><a href="#local-6989586621679095669"><span class="hs-identifier hs-var">old_handler</span></a></span><span class="hs-special">,</span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095668"><span class="hs-identifier hs-var">old_action</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-keyword">of</span><span>
+</span><a href="#local-6989586621679095689"><span class="hs-identifier hs-var">old_handler</span></a></span><span class="hs-special">,</span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095688"><span class="hs-identifier hs-var">old_action</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-555"></span><span>    </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
 </span><span class="hs-identifier">_</span></span><span class="hs-special">,</span><span>       </span><span class="hs-identifier">STG_SIG_DFL</span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-identifier">return</span><span> </span><span class="hs-operator">$</span><span> </span><span class="hs-identifier">Default</span><span>
 </span><span id="line-556"></span><span>    </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Maybe (HandlerFun, Dynamic)
@@ -763,28 +763,28 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="annot"><span class="annottext">Handler
 </span><a href="System.Posix.Signals.html#Ignore"><span class="hs-identifier hs-var">Ignore</span></a></span><span>
 </span><span id="line-558"></span><span>    </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-type">Just</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">HandlerFun
-</span><span class="hs-identifier">_</span></span><span class="hs-special">,</span><span id="local-6989586621679095697"><span class="annot"><span class="annottext">Dynamic
-</span><a href="#local-6989586621679095697"><span class="hs-identifier hs-var">dyn</span></a></span></span><span class="hs-special">)</span><span class="hs-special">,</span><span>  </span><span class="annot"><span class="annottext">CInt
+</span><span class="hs-identifier">_</span></span><span class="hs-special">,</span><span id="local-6989586621679095717"><span class="annot"><span class="annottext">Dynamic
+</span><a href="#local-6989586621679095717"><span class="hs-identifier hs-var">dyn</span></a></span></span><span class="hs-special">)</span><span class="hs-special">,</span><span>  </span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-identifier">_</span></span><span class="hs-special">)</span><span>
-</span><span id="line-559"></span><span>        </span><span class="hs-glyph">|</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-type">Just</span></a></span><span> </span><span id="local-6989586621679095698"><span class="annot"><span class="annottext">Handler
-</span><a href="#local-6989586621679095698"><span class="hs-identifier hs-var">h</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Dynamic -&gt; Maybe Handler
+</span><span id="line-559"></span><span>        </span><span class="hs-glyph">|</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-type">Just</span></a></span><span> </span><span id="local-6989586621679095718"><span class="annot"><span class="annottext">Handler
+</span><a href="#local-6989586621679095718"><span class="hs-identifier hs-var">h</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Dynamic -&gt; Maybe Handler
 forall a. Typeable a =&gt; Dynamic -&gt; Maybe a
 </span><a href="../../base-4.18.3.0/src/Data.Dynamic.html#fromDynamic/Data.Dynamic.html#fromDynamic"><span class="hs-identifier hs-var">fromDynamic</span></a></span><span> </span><span class="annot"><span class="annottext">Dynamic
-</span><a href="#local-6989586621679095697"><span class="hs-identifier hs-var">dyn</span></a></span><span>  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Handler -&gt; IO Handler
+</span><a href="#local-6989586621679095717"><span class="hs-identifier hs-var">dyn</span></a></span><span>  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Handler -&gt; IO Handler
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="annot"><span class="annottext">Handler
-</span><a href="#local-6989586621679095698"><span class="hs-identifier hs-var">h</span></a></span><span>
-</span><span id="line-560"></span><span>        </span><span class="hs-glyph">|</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-type">Just</span></a></span><span> </span><span id="local-6989586621679095700"><span class="annot"><span class="annottext">IO ()
-</span><a href="#local-6989586621679095700"><span class="hs-identifier hs-var">io</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Dynamic -&gt; Maybe (IO ())
+</span><a href="#local-6989586621679095718"><span class="hs-identifier hs-var">h</span></a></span><span>
+</span><span id="line-560"></span><span>        </span><span class="hs-glyph">|</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-type">Just</span></a></span><span> </span><span id="local-6989586621679095720"><span class="annot"><span class="annottext">IO ()
+</span><a href="#local-6989586621679095720"><span class="hs-identifier hs-var">io</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Dynamic -&gt; Maybe (IO ())
 forall a. Typeable a =&gt; Dynamic -&gt; Maybe a
 </span><a href="../../base-4.18.3.0/src/Data.Dynamic.html#fromDynamic/Data.Dynamic.html#fromDynamic"><span class="hs-identifier hs-var">fromDynamic</span></a></span><span> </span><span class="annot"><span class="annottext">Dynamic
-</span><a href="#local-6989586621679095697"><span class="hs-identifier hs-var">dyn</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Handler -&gt; IO Handler
+</span><a href="#local-6989586621679095717"><span class="hs-identifier hs-var">dyn</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Handler -&gt; IO Handler
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">IO () -&gt; Handler
 </span><a href="System.Posix.Signals.html#Catch"><span class="hs-identifier hs-var">Catch</span></a></span><span> </span><span class="annot"><span class="annottext">IO ()
-</span><a href="#local-6989586621679095700"><span class="hs-identifier hs-var">io</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095720"><span class="hs-identifier hs-var">io</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-561"></span><span>        </span><span class="hs-comment">-- handlers put there by the base package have type IO ()</span><span>
 </span><span id="line-562"></span><span>        </span><span class="hs-glyph">|</span><span> </span><span class="annot"><span class="annottext">Bool
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#otherwise/GHC.Base.html#otherwise"><span class="hs-identifier hs-var">otherwise</span></a></span><span>                  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Handler -&gt; IO Handler
@@ -802,38 +802,38 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><span id="line-570"></span><span>
 </span><span id="line-571"></span><span class="annot"><a href="System.Posix.Signals.html#getinfo"><span class="hs-identifier hs-type">getinfo</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.Signals.html#SignalInfo"><span class="hs-identifier hs-type">SignalInfo</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#ForeignPtr/GHC.ForeignPtr.html#ForeignPtr"><span class="hs-identifier hs-type">ForeignPtr</span></a></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Word.html#Word8/GHC.Word.html#Word8"><span class="hs-identifier hs-type">Word8</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-572"></span><span id="getinfo"><span class="annot"><span class="annottext">getinfo :: (SignalInfo -&gt; IO ()) -&gt; HandlerFun
-</span><a href="System.Posix.Signals.html#getinfo"><span class="hs-identifier hs-var hs-var">getinfo</span></a></span></span><span> </span><span id="local-6989586621679095701"><span class="annot"><span class="annottext">SignalInfo -&gt; IO ()
-</span><a href="#local-6989586621679095701"><span class="hs-identifier hs-var">handler</span></a></span></span><span> </span><span id="local-6989586621679095702"><span class="annot"><span class="annottext">ForeignPtr Word8
-</span><a href="#local-6989586621679095702"><span class="hs-identifier hs-var">fp_info</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-573"></span><span>  </span><span id="local-6989586621679095703"><span class="annot"><span class="annottext">SignalInfo
-</span><a href="#local-6989586621679095703"><span class="hs-identifier hs-var">si</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">ForeignPtr Word8 -&gt; IO SignalInfo
+</span><a href="System.Posix.Signals.html#getinfo"><span class="hs-identifier hs-var hs-var">getinfo</span></a></span></span><span> </span><span id="local-6989586621679095721"><span class="annot"><span class="annottext">SignalInfo -&gt; IO ()
+</span><a href="#local-6989586621679095721"><span class="hs-identifier hs-var">handler</span></a></span></span><span> </span><span id="local-6989586621679095722"><span class="annot"><span class="annottext">ForeignPtr Word8
+</span><a href="#local-6989586621679095722"><span class="hs-identifier hs-var">fp_info</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-573"></span><span>  </span><span id="local-6989586621679095723"><span class="annot"><span class="annottext">SignalInfo
+</span><a href="#local-6989586621679095723"><span class="hs-identifier hs-var">si</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">ForeignPtr Word8 -&gt; IO SignalInfo
 </span><a href="System.Posix.Signals.html#unmarshalSigInfo"><span class="hs-identifier hs-var">unmarshalSigInfo</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr Word8
-</span><a href="#local-6989586621679095702"><span class="hs-identifier hs-var">fp_info</span></a></span><span>
+</span><a href="#local-6989586621679095722"><span class="hs-identifier hs-var">fp_info</span></a></span><span>
 </span><span id="line-574"></span><span>  </span><span class="annot"><span class="annottext">SignalInfo -&gt; IO ()
-</span><a href="#local-6989586621679095701"><span class="hs-identifier hs-var">handler</span></a></span><span> </span><span class="annot"><span class="annottext">SignalInfo
-</span><a href="#local-6989586621679095703"><span class="hs-identifier hs-var">si</span></a></span><span>
+</span><a href="#local-6989586621679095721"><span class="hs-identifier hs-var">handler</span></a></span><span> </span><span class="annot"><span class="annottext">SignalInfo
+</span><a href="#local-6989586621679095723"><span class="hs-identifier hs-var">si</span></a></span><span>
 </span><span id="line-575"></span><span>
 </span><span id="line-576"></span><span class="annot"><a href="System.Posix.Signals.html#unmarshalSigInfo"><span class="hs-identifier hs-type">unmarshalSigInfo</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#ForeignPtr/GHC.ForeignPtr.html#ForeignPtr"><span class="hs-identifier hs-type">ForeignPtr</span></a></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Word.html#Word8/GHC.Word.html#Word8"><span class="hs-identifier hs-type">Word8</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalInfo"><span class="hs-identifier hs-type">SignalInfo</span></a></span><span>
 </span><span id="line-577"></span><span id="unmarshalSigInfo"><span class="annot"><span class="annottext">unmarshalSigInfo :: ForeignPtr Word8 -&gt; IO SignalInfo
-</span><a href="System.Posix.Signals.html#unmarshalSigInfo"><span class="hs-identifier hs-var hs-var">unmarshalSigInfo</span></a></span></span><span> </span><span id="local-6989586621679095705"><span class="annot"><span class="annottext">ForeignPtr Word8
-</span><a href="#local-6989586621679095705"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="System.Posix.Signals.html#unmarshalSigInfo"><span class="hs-identifier hs-var hs-var">unmarshalSigInfo</span></a></span></span><span> </span><span id="local-6989586621679095725"><span class="annot"><span class="annottext">ForeignPtr Word8
+</span><a href="#local-6989586621679095725"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-578"></span><span>  </span><span class="annot"><span class="annottext">ForeignPtr Word8 -&gt; (Ptr Word8 -&gt; IO SignalInfo) -&gt; IO SignalInfo
 forall a b. ForeignPtr a -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#withForeignPtr/GHC.ForeignPtr.html#withForeignPtr"><span class="hs-identifier hs-var">withForeignPtr</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr Word8
-</span><a href="#local-6989586621679095705"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr Word8 -&gt; IO SignalInfo) -&gt; IO SignalInfo)
+</span><a href="#local-6989586621679095725"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr Word8 -&gt; IO SignalInfo) -&gt; IO SignalInfo)
 -&gt; (Ptr Word8 -&gt; IO SignalInfo) -&gt; IO SignalInfo
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095707"><span class="annot"><span class="annottext">Ptr Word8
-</span><a href="#local-6989586621679095707"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-579"></span><span>    </span><span id="local-6989586621679095708"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095708"><span class="hs-identifier hs-var">sig</span></a></span></span><span>   </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span id="local-6989586621679095709"><span class="annot"><span class="annottext">Ptr Word8
-</span><a href="#local-6989586621679095709"><span class="hs-identifier hs-var">hsc_ptr</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Ptr Word8 -&gt; Int -&gt; IO CInt
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095727"><span class="annot"><span class="annottext">Ptr Word8
+</span><a href="#local-6989586621679095727"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-579"></span><span>    </span><span id="local-6989586621679095728"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095728"><span class="hs-identifier hs-var">sig</span></a></span></span><span>   </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span id="local-6989586621679095729"><span class="annot"><span class="annottext">Ptr Word8
+</span><a href="#local-6989586621679095729"><span class="hs-identifier hs-var">hsc_ptr</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Ptr Word8 -&gt; Int -&gt; IO CInt
 forall b. Ptr b -&gt; Int -&gt; IO CInt
 forall a b. Storable a =&gt; Ptr b -&gt; Int -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.Storable.html#peekByteOff/Foreign.Storable.html#peekByteOff"><span class="hs-identifier hs-var">peekByteOff</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr Word8
-</span><a href="#local-6989586621679095709"><span class="hs-identifier hs-var">hsc_ptr</span></a></span><span> </span><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679095729"><span class="hs-identifier hs-var">hsc_ptr</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">Ptr Word8
-</span><a href="#local-6989586621679095707"><span class="hs-identifier hs-var">p</span></a></span><span>
+</span><a href="#local-6989586621679095727"><span class="hs-identifier hs-var">p</span></a></span><span>
 </span><span id="line-580"></span><span class="hs-pragma">{-# LINE 580 &quot;libraries/unix/System/Posix/Signals.hsc&quot; #-}</span><span>
 </span><span id="line-580"></span><span>    </span><span class="hs-identifier">errno</span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span class="hs-identifier">hsc_ptr</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-identifier">peekByteOff</span><span> </span><span class="hs-identifier">hsc_ptr</span><span> </span><span class="hs-number">4</span><span class="hs-special">)</span><span class="hs-special">)</span><span> </span><span class="hs-identifier">p</span><span>
 </span><span id="line-581"></span><span class="hs-pragma">{-# LINE 581 &quot;libraries/unix/System/Posix/Signals.hsc&quot; #-}</span><span>
@@ -858,14 +858,14 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><span id="line-593"></span><span>      </span><span class="annot"><a href="System.Posix.Signals.html#SignalInfo"><span class="hs-identifier hs-type">SignalInfo</span></a></span><span> </span><span class="hs-special">{</span><span>
 </span><span id="line-594"></span><span>        </span><span class="annot"><span class="annottext">siginfoSignal :: CInt
 </span><a href="System.Posix.Signals.html#siginfoSignal"><span class="hs-identifier hs-var">siginfoSignal</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095708"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">,</span><span>
+</span><a href="#local-6989586621679095728"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">,</span><span>
 </span><span id="line-595"></span><span>        </span><span class="annot"><span class="annottext">siginfoError :: Errno
 </span><a href="System.Posix.Signals.html#siginfoError"><span class="hs-identifier hs-var">siginfoError</span></a></span><span>  </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; Errno
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#Errno/Foreign.C.Error.html#Errno"><span class="hs-identifier hs-var">Errno</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095711"><span class="hs-identifier hs-var">errno</span></a></span><span class="hs-special">,</span><span>
+</span><a href="#local-6989586621679095731"><span class="hs-identifier hs-var">errno</span></a></span><span class="hs-special">,</span><span>
 </span><span id="line-596"></span><span>        </span><span class="annot"><span class="annottext">siginfoSpecific :: SignalSpecificInfo
 </span><a href="System.Posix.Signals.html#siginfoSpecific"><span class="hs-identifier hs-var">siginfoSpecific</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">SignalSpecificInfo
-</span><a href="#local-6989586621679095713"><span class="hs-identifier hs-var">extra</span></a></span><span> </span><span class="hs-special">}</span><span>
+</span><a href="#local-6989586621679095733"><span class="hs-identifier hs-var">extra</span></a></span><span> </span><span class="hs-special">}</span><span>
 </span><span id="line-597"></span><span>
 </span><span id="line-598"></span><span>
 </span><span id="line-599"></span><span class="hs-pragma">{-# LINE 599 &quot;libraries/unix/System/Posix/Signals.hsc&quot; #-}</span><span>
@@ -880,21 +880,21 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><span id="line-613"></span><span class="hs-comment">--   alarm at least @i@ seconds in the future.</span><span>
 </span><span id="line-614"></span><span class="annot"><a href="System.Posix.Signals.html#scheduleAlarm"><span class="hs-identifier hs-type">scheduleAlarm</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Int</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><span class="hs-identifier hs-type">Int</span></span><span>
 </span><span id="line-615"></span><span id="scheduleAlarm"><span class="annot"><span class="annottext">scheduleAlarm :: Int -&gt; IO Int
-</span><a href="System.Posix.Signals.html#scheduleAlarm"><span class="hs-identifier hs-var hs-var">scheduleAlarm</span></a></span></span><span> </span><span id="local-6989586621679095723"><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679095723"><span class="hs-identifier hs-var">secs</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-616"></span><span>   </span><span id="local-6989586621679095724"><span class="annot"><span class="annottext">CUInt
-</span><a href="#local-6989586621679095724"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CUInt -&gt; IO CUInt
+</span><a href="System.Posix.Signals.html#scheduleAlarm"><span class="hs-identifier hs-var hs-var">scheduleAlarm</span></a></span></span><span> </span><span id="local-6989586621679095743"><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679095743"><span class="hs-identifier hs-var">secs</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-616"></span><span>   </span><span id="local-6989586621679095744"><span class="annot"><span class="annottext">CUInt
+</span><a href="#local-6989586621679095744"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CUInt -&gt; IO CUInt
 </span><a href="System.Posix.Signals.html#c_alarm"><span class="hs-identifier hs-var">c_alarm</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int -&gt; CUInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679095723"><span class="hs-identifier hs-var">secs</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095743"><span class="hs-identifier hs-var">secs</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-617"></span><span>   </span><span class="annot"><span class="annottext">Int -&gt; IO Int
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CUInt -&gt; Int
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">CUInt
-</span><a href="#local-6989586621679095724"><span class="hs-identifier hs-var">r</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095744"><span class="hs-identifier hs-var">r</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-618"></span><span>
 </span><span id="line-619"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">unsafe</span></span><span> </span><span class="annot"><span class="hs-string">&quot;alarm&quot;</span></span><span>
 </span><span id="line-620"></span><span>  </span><span id="c_alarm"><span class="annot"><a href="System.Posix.Signals.html#c_alarm"><span class="hs-identifier hs-var">c_alarm</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CUInt/Foreign.C.Types.html#CUInt"><span class="hs-identifier hs-type">CUInt</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CUInt/Foreign.C.Types.html#CUInt"><span class="hs-identifier hs-type">CUInt</span></a></span><span>
@@ -914,10 +914,10 @@ forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><span id="line-642"></span><span class="hs-comment">-- installing new signal handlers.</span><span>
 </span><span id="line-643"></span><span class="annot"><a href="System.Posix.Signals.html#setStoppedChildFlag"><span class="hs-identifier hs-type">setStoppedChildFlag</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Bool</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><span class="hs-identifier hs-type">Bool</span></span><span>
 </span><span id="line-644"></span><span id="setStoppedChildFlag"><span class="annot"><span class="annottext">setStoppedChildFlag :: Bool -&gt; IO Bool
-</span><a href="System.Posix.Signals.html#setStoppedChildFlag"><span class="hs-identifier hs-var hs-var">setStoppedChildFlag</span></a></span></span><span> </span><span id="local-6989586621679095727"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679095727"><span class="hs-identifier hs-var">b</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-645"></span><span>    </span><span id="local-6989586621679095728"><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679095728"><span class="hs-identifier hs-var">rc</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr Int -&gt; IO Int
+</span><a href="System.Posix.Signals.html#setStoppedChildFlag"><span class="hs-identifier hs-var hs-var">setStoppedChildFlag</span></a></span></span><span> </span><span id="local-6989586621679095747"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679095747"><span class="hs-identifier hs-var">b</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-645"></span><span>    </span><span id="local-6989586621679095748"><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679095748"><span class="hs-identifier hs-var">rc</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr Int -&gt; IO Int
 forall a. Storable a =&gt; Ptr a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.Storable.html#peek/Foreign.Storable.html#peek"><span class="hs-identifier hs-var">peek</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr Int
 </span><a href="System.Posix.Signals.html#nocldstop"><span class="hs-identifier hs-var">nocldstop</span></a></span><span>
@@ -930,12 +930,12 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 forall a. Enum a =&gt; a -&gt; Int
 </span><a href="../../base-4.18.3.0/src/GHC.Enum.html#fromEnum/GHC.Enum.html#fromEnum"><span class="hs-identifier hs-var">fromEnum</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Bool -&gt; Bool
 </span><span class="hs-identifier hs-var">not</span></span><span> </span><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679095727"><span class="hs-identifier hs-var">b</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095747"><span class="hs-identifier hs-var">b</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-647"></span><span>    </span><span class="annot"><span class="annottext">Bool -&gt; IO Bool
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679095728"><span class="hs-identifier hs-var">rc</span></a></span><span> </span><span class="annot"><span class="annottext">Int -&gt; Int -&gt; Bool
+</span><a href="#local-6989586621679095748"><span class="hs-identifier hs-var">rc</span></a></span><span> </span><span class="annot"><span class="annottext">Int -&gt; Int -&gt; Bool
 forall a. Eq a =&gt; a -&gt; a -&gt; Bool
 </span><span class="hs-operator hs-var">==</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int
 </span><span class="hs-number">0</span></span><span class="hs-glyph">::</span><span class="annot"><span class="hs-identifier hs-type">Int</span></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
@@ -944,8 +944,8 @@ forall a. Eq a =&gt; a -&gt; a -&gt; Bool
 </span><span id="line-650"></span><span class="annot"><a href="System.Posix.Signals.html#queryStoppedChildFlag"><span class="hs-identifier hs-type">queryStoppedChildFlag</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><span class="hs-identifier hs-type">Bool</span></span><span>
 </span><span id="line-651"></span><span id="queryStoppedChildFlag"><span class="annot"><span class="annottext">queryStoppedChildFlag :: IO Bool
 </span><a href="System.Posix.Signals.html#queryStoppedChildFlag"><span class="hs-identifier hs-var hs-var">queryStoppedChildFlag</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-652"></span><span>    </span><span id="local-6989586621679095733"><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679095733"><span class="hs-identifier hs-var">rc</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr Int -&gt; IO Int
+</span><span id="line-652"></span><span>    </span><span id="local-6989586621679095753"><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679095753"><span class="hs-identifier hs-var">rc</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr Int -&gt; IO Int
 forall a. Storable a =&gt; Ptr a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.Storable.html#peek/Foreign.Storable.html#peek"><span class="hs-identifier hs-var">peek</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr Int
 </span><a href="System.Posix.Signals.html#nocldstop"><span class="hs-identifier hs-var">nocldstop</span></a></span><span>
@@ -953,7 +953,7 @@ forall a. Storable a =&gt; Ptr a -&gt; IO a
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679095733"><span class="hs-identifier hs-var">rc</span></a></span><span> </span><span class="annot"><span class="annottext">Int -&gt; Int -&gt; Bool
+</span><a href="#local-6989586621679095753"><span class="hs-identifier hs-var">rc</span></a></span><span> </span><span class="annot"><span class="annottext">Int -&gt; Int -&gt; Bool
 forall a. Eq a =&gt; a -&gt; a -&gt; Bool
 </span><span class="hs-operator hs-var">==</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int
 </span><span class="hs-number">0</span></span><span class="hs-glyph">::</span><span class="annot"><span class="hs-identifier hs-type">Int</span></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
@@ -982,8 +982,8 @@ forall a. IO a -&gt; a
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Unsafe.html#unsafePerformIO/GHC.IO.Unsafe.html#unsafePerformIO"><span class="hs-identifier hs-var">unsafePerformIO</span></a></span><span> </span><span class="annot"><span class="annottext">(IO SignalSet -&gt; SignalSet) -&gt; IO SignalSet -&gt; SignalSet
 forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-707"></span><span>  </span><span id="local-6989586621679095735"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095735"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO (ForeignPtr CSigset)
+</span><span id="line-707"></span><span>  </span><span id="local-6989586621679095755"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095755"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO (ForeignPtr CSigset)
 forall a. Int -&gt; IO (ForeignPtr a)
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#mallocForeignPtrBytes/GHC.ForeignPtr.html#mallocForeignPtrBytes"><span class="hs-identifier hs-var">mallocForeignPtrBytes</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#sizeof_sigset_t/System.Posix.Internals.html#sizeof_sigset_t"><span class="hs-identifier hs-var">sizeof_sigset_t</span></a></span><span>
@@ -993,7 +993,7 @@ forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><span class="hs-string">&quot;emptySignalSet&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; (Ptr CSigset -&gt; IO CInt) -&gt; IO CInt
 forall a b. ForeignPtr a -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#withForeignPtr/GHC.ForeignPtr.html#withForeignPtr"><span class="hs-identifier hs-var">withForeignPtr</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095735"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO CInt) -&gt; IO CInt)
+</span><a href="#local-6989586621679095755"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO CInt) -&gt; IO CInt)
 -&gt; (Ptr CSigset -&gt; IO CInt) -&gt; IO CInt
 forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset -&gt; IO CInt
@@ -1003,7 +1003,7 @@ forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; SignalSet
 </span><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-var">SignalSet</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095735"><span class="hs-identifier hs-var">fp</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095755"><span class="hs-identifier hs-var">fp</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-710"></span><span>
 </span><span id="line-711"></span><span class="annot"><a href="System.Posix.Signals.html#fullSignalSet"><span class="hs-identifier hs-type">fullSignalSet</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span>
 </span><span id="line-712"></span><span id="fullSignalSet"><span class="annot"><span class="annottext">fullSignalSet :: SignalSet
@@ -1012,8 +1012,8 @@ forall a. IO a -&gt; a
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Unsafe.html#unsafePerformIO/GHC.IO.Unsafe.html#unsafePerformIO"><span class="hs-identifier hs-var">unsafePerformIO</span></a></span><span> </span><span class="annot"><span class="annottext">(IO SignalSet -&gt; SignalSet) -&gt; IO SignalSet -&gt; SignalSet
 forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-713"></span><span>  </span><span id="local-6989586621679095739"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095739"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO (ForeignPtr CSigset)
+</span><span id="line-713"></span><span>  </span><span id="local-6989586621679095759"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095759"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO (ForeignPtr CSigset)
 forall a. Int -&gt; IO (ForeignPtr a)
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#mallocForeignPtrBytes/GHC.ForeignPtr.html#mallocForeignPtrBytes"><span class="hs-identifier hs-var">mallocForeignPtrBytes</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#sizeof_sigset_t/System.Posix.Internals.html#sizeof_sigset_t"><span class="hs-identifier hs-var">sizeof_sigset_t</span></a></span><span>
@@ -1023,7 +1023,7 @@ forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><span class="hs-string">&quot;fullSignalSet&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; (Ptr CSigset -&gt; IO CInt) -&gt; IO CInt
 forall a b. ForeignPtr a -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#withForeignPtr/GHC.ForeignPtr.html#withForeignPtr"><span class="hs-identifier hs-var">withForeignPtr</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095739"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO CInt) -&gt; IO CInt)
+</span><a href="#local-6989586621679095759"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO CInt) -&gt; IO CInt)
 -&gt; (Ptr CSigset -&gt; IO CInt) -&gt; IO CInt
 forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset -&gt; IO CInt
@@ -1033,7 +1033,7 @@ forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; SignalSet
 </span><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-var">SignalSet</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095739"><span class="hs-identifier hs-var">fp</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095759"><span class="hs-identifier hs-var">fp</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-716"></span><span>
 </span><span id="line-717"></span><span class="hs-comment">-- | A set of signals reserved for use by the implementation.  In GHC, this will normally</span><span>
 </span><span id="line-718"></span><span class="hs-comment">-- include either `sigVTALRM` or `sigALRM`.</span><span>
@@ -1049,109 +1049,109 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><span id="line-724"></span><span class="hs-keyword">infixr</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#addSignal"><span class="hs-operator hs-type">`addSignal`</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#deleteSignal"><span class="hs-operator hs-type">`deleteSignal`</span></a></span><span>
 </span><span id="line-725"></span><span class="annot"><a href="System.Posix.Signals.html#addSignal"><span class="hs-identifier hs-type">addSignal</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#Signal"><span class="hs-identifier hs-type">Signal</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span>
 </span><span id="line-726"></span><span id="addSignal"><span class="annot"><span class="annottext">addSignal :: CInt -&gt; SignalSet -&gt; SignalSet
-</span><a href="System.Posix.Signals.html#addSignal"><span class="hs-identifier hs-var hs-var">addSignal</span></a></span></span><span> </span><span id="local-6989586621679095742"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095742"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span id="local-6989586621679095743"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095743"><span class="hs-identifier hs-var">fp1</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">IO SignalSet -&gt; SignalSet
+</span><a href="System.Posix.Signals.html#addSignal"><span class="hs-identifier hs-var hs-var">addSignal</span></a></span></span><span> </span><span id="local-6989586621679095762"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095762"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span id="local-6989586621679095763"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095763"><span class="hs-identifier hs-var">fp1</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">IO SignalSet -&gt; SignalSet
 forall a. IO a -&gt; a
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Unsafe.html#unsafePerformIO/GHC.IO.Unsafe.html#unsafePerformIO"><span class="hs-identifier hs-var">unsafePerformIO</span></a></span><span> </span><span class="annot"><span class="annottext">(IO SignalSet -&gt; SignalSet) -&gt; IO SignalSet -&gt; SignalSet
 forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-727"></span><span>  </span><span id="local-6989586621679095744"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095744"><span class="hs-identifier hs-var">fp2</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO (ForeignPtr CSigset)
+</span><span id="line-727"></span><span>  </span><span id="local-6989586621679095764"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095764"><span class="hs-identifier hs-var">fp2</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO (ForeignPtr CSigset)
 forall a. Int -&gt; IO (ForeignPtr a)
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#mallocForeignPtrBytes/GHC.ForeignPtr.html#mallocForeignPtrBytes"><span class="hs-identifier hs-var">mallocForeignPtrBytes</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#sizeof_sigset_t/System.Posix.Internals.html#sizeof_sigset_t"><span class="hs-identifier hs-var">sizeof_sigset_t</span></a></span><span>
 </span><span id="line-728"></span><span>  </span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. ForeignPtr a -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#withForeignPtr/GHC.ForeignPtr.html#withForeignPtr"><span class="hs-identifier hs-var">withForeignPtr</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095743"><span class="hs-identifier hs-var">fp1</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
+</span><a href="#local-6989586621679095763"><span class="hs-identifier hs-var">fp1</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
 -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095745"><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095745"><span class="hs-identifier hs-var">p1</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095765"><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095765"><span class="hs-identifier hs-var">p1</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
 </span><span id="line-729"></span><span>    </span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. ForeignPtr a -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#withForeignPtr/GHC.ForeignPtr.html#withForeignPtr"><span class="hs-identifier hs-var">withForeignPtr</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095744"><span class="hs-identifier hs-var">fp2</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
+</span><a href="#local-6989586621679095764"><span class="hs-identifier hs-var">fp2</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
 -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095746"><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095746"><span class="hs-identifier hs-var">p2</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095766"><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095766"><span class="hs-identifier hs-var">p2</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-730"></span><span>      </span><span class="annot"><span class="annottext">Ptr CSigset -&gt; Ptr CSigset -&gt; Int -&gt; IO ()
 forall a. Ptr a -&gt; Ptr a -&gt; Int -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.Marshal.Utils.html#copyBytes/Foreign.Marshal.Utils.html#copyBytes"><span class="hs-identifier hs-var">copyBytes</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095746"><span class="hs-identifier hs-var">p2</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095745"><span class="hs-identifier hs-var">p1</span></a></span><span> </span><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679095766"><span class="hs-identifier hs-var">p2</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095765"><span class="hs-identifier hs-var">p1</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#sizeof_sigset_t/System.Posix.Internals.html#sizeof_sigset_t"><span class="hs-identifier hs-var">sizeof_sigset_t</span></a></span><span>
 </span><span id="line-731"></span><span>      </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;addSignal&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Ptr CSigset -&gt; CInt -&gt; IO CInt
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#c_sigaddset/System.Posix.Internals.html#c_sigaddset"><span class="hs-identifier hs-var">c_sigaddset</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095746"><span class="hs-identifier hs-var">p2</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095742"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095766"><span class="hs-identifier hs-var">p2</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095762"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-732"></span><span>  </span><span class="annot"><span class="annottext">SignalSet -&gt; IO SignalSet
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; SignalSet
 </span><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-var">SignalSet</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095744"><span class="hs-identifier hs-var">fp2</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095764"><span class="hs-identifier hs-var">fp2</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-733"></span><span>
 </span><span id="line-734"></span><span class="annot"><a href="System.Posix.Signals.html#deleteSignal"><span class="hs-identifier hs-type">deleteSignal</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#Signal"><span class="hs-identifier hs-type">Signal</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span>
 </span><span id="line-735"></span><span id="deleteSignal"><span class="annot"><span class="annottext">deleteSignal :: CInt -&gt; SignalSet -&gt; SignalSet
-</span><a href="System.Posix.Signals.html#deleteSignal"><span class="hs-identifier hs-var hs-var">deleteSignal</span></a></span></span><span> </span><span id="local-6989586621679095749"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095749"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span id="local-6989586621679095750"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095750"><span class="hs-identifier hs-var">fp1</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">IO SignalSet -&gt; SignalSet
+</span><a href="System.Posix.Signals.html#deleteSignal"><span class="hs-identifier hs-var hs-var">deleteSignal</span></a></span></span><span> </span><span id="local-6989586621679095769"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095769"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span id="local-6989586621679095770"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095770"><span class="hs-identifier hs-var">fp1</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">IO SignalSet -&gt; SignalSet
 forall a. IO a -&gt; a
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Unsafe.html#unsafePerformIO/GHC.IO.Unsafe.html#unsafePerformIO"><span class="hs-identifier hs-var">unsafePerformIO</span></a></span><span> </span><span class="annot"><span class="annottext">(IO SignalSet -&gt; SignalSet) -&gt; IO SignalSet -&gt; SignalSet
 forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-736"></span><span>  </span><span id="local-6989586621679095751"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095751"><span class="hs-identifier hs-var">fp2</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO (ForeignPtr CSigset)
+</span><span id="line-736"></span><span>  </span><span id="local-6989586621679095771"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095771"><span class="hs-identifier hs-var">fp2</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO (ForeignPtr CSigset)
 forall a. Int -&gt; IO (ForeignPtr a)
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#mallocForeignPtrBytes/GHC.ForeignPtr.html#mallocForeignPtrBytes"><span class="hs-identifier hs-var">mallocForeignPtrBytes</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#sizeof_sigset_t/System.Posix.Internals.html#sizeof_sigset_t"><span class="hs-identifier hs-var">sizeof_sigset_t</span></a></span><span>
 </span><span id="line-737"></span><span>  </span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. ForeignPtr a -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#withForeignPtr/GHC.ForeignPtr.html#withForeignPtr"><span class="hs-identifier hs-var">withForeignPtr</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095750"><span class="hs-identifier hs-var">fp1</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
+</span><a href="#local-6989586621679095770"><span class="hs-identifier hs-var">fp1</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
 -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095752"><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095752"><span class="hs-identifier hs-var">p1</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095772"><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095772"><span class="hs-identifier hs-var">p1</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
 </span><span id="line-738"></span><span>    </span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. ForeignPtr a -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#withForeignPtr/GHC.ForeignPtr.html#withForeignPtr"><span class="hs-identifier hs-var">withForeignPtr</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095751"><span class="hs-identifier hs-var">fp2</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
+</span><a href="#local-6989586621679095771"><span class="hs-identifier hs-var">fp2</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
 -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095753"><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095753"><span class="hs-identifier hs-var">p2</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095773"><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095773"><span class="hs-identifier hs-var">p2</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-739"></span><span>      </span><span class="annot"><span class="annottext">Ptr CSigset -&gt; Ptr CSigset -&gt; Int -&gt; IO ()
 forall a. Ptr a -&gt; Ptr a -&gt; Int -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.Marshal.Utils.html#copyBytes/Foreign.Marshal.Utils.html#copyBytes"><span class="hs-identifier hs-var">copyBytes</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095753"><span class="hs-identifier hs-var">p2</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095752"><span class="hs-identifier hs-var">p1</span></a></span><span> </span><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679095773"><span class="hs-identifier hs-var">p2</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095772"><span class="hs-identifier hs-var">p1</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#sizeof_sigset_t/System.Posix.Internals.html#sizeof_sigset_t"><span class="hs-identifier hs-var">sizeof_sigset_t</span></a></span><span>
 </span><span id="line-740"></span><span>      </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;deleteSignal&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Ptr CSigset -&gt; CInt -&gt; IO CInt
 </span><a href="System.Posix.Signals.html#c_sigdelset"><span class="hs-identifier hs-var">c_sigdelset</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095753"><span class="hs-identifier hs-var">p2</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095749"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095773"><span class="hs-identifier hs-var">p2</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095769"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-741"></span><span>  </span><span class="annot"><span class="annottext">SignalSet -&gt; IO SignalSet
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; SignalSet
 </span><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-var">SignalSet</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095751"><span class="hs-identifier hs-var">fp2</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095771"><span class="hs-identifier hs-var">fp2</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-742"></span><span>
 </span><span id="line-743"></span><span class="annot"><a href="System.Posix.Signals.html#inSignalSet"><span class="hs-identifier hs-type">inSignalSet</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#Signal"><span class="hs-identifier hs-type">Signal</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Bool</span></span><span>
 </span><span id="line-744"></span><span id="inSignalSet"><span class="annot"><span class="annottext">inSignalSet :: CInt -&gt; SignalSet -&gt; Bool
-</span><a href="System.Posix.Signals.html#inSignalSet"><span class="hs-identifier hs-var hs-var">inSignalSet</span></a></span></span><span> </span><span id="local-6989586621679095755"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095755"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span id="local-6989586621679095756"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095756"><span class="hs-identifier hs-var">fp</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">IO Bool -&gt; Bool
+</span><a href="System.Posix.Signals.html#inSignalSet"><span class="hs-identifier hs-var hs-var">inSignalSet</span></a></span></span><span> </span><span id="local-6989586621679095775"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095775"><span class="hs-identifier hs-var">sig</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span id="local-6989586621679095776"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095776"><span class="hs-identifier hs-var">fp</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">IO Bool -&gt; Bool
 forall a. IO a -&gt; a
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Unsafe.html#unsafePerformIO/GHC.IO.Unsafe.html#unsafePerformIO"><span class="hs-identifier hs-var">unsafePerformIO</span></a></span><span> </span><span class="annot"><span class="annottext">(IO Bool -&gt; Bool) -&gt; IO Bool -&gt; Bool
 forall a b. (a -&gt; b) -&gt; a -&gt; b
@@ -1159,24 +1159,24 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><span id="line-745"></span><span>  </span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; (Ptr CSigset -&gt; IO Bool) -&gt; IO Bool
 forall a b. ForeignPtr a -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#withForeignPtr/GHC.ForeignPtr.html#withForeignPtr"><span class="hs-identifier hs-var">withForeignPtr</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095756"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO Bool) -&gt; IO Bool)
+</span><a href="#local-6989586621679095776"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO Bool) -&gt; IO Bool)
 -&gt; (Ptr CSigset -&gt; IO Bool) -&gt; IO Bool
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095757"><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095757"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-746"></span><span>    </span><span id="local-6989586621679095758"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095758"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095777"><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095777"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-746"></span><span>    </span><span id="local-6989586621679095778"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095778"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;inSignalSet&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Ptr CSigset -&gt; CInt -&gt; IO CInt
 </span><a href="System.Posix.Signals.html#c_sigismember"><span class="hs-identifier hs-var">c_sigismember</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095757"><span class="hs-identifier hs-var">p</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095755"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095777"><span class="hs-identifier hs-var">p</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095775"><span class="hs-identifier hs-var">sig</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-747"></span><span>    </span><span class="annot"><span class="annottext">Bool -&gt; IO Bool
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095758"><span class="hs-identifier hs-var">r</span></a></span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Bool
+</span><a href="#local-6989586621679095778"><span class="hs-identifier hs-var">r</span></a></span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Bool
 forall a. Eq a =&gt; a -&gt; a -&gt; Bool
 </span><span class="hs-operator hs-var">/=</span></span><span> </span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span>
@@ -1192,19 +1192,19 @@ forall a. Eq a =&gt; a -&gt; a -&gt; Bool
 </span><span id="line-777"></span><span class="annot"><a href="System.Posix.Signals.html#getSignalMask"><span class="hs-identifier hs-type">getSignalMask</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span>
 </span><span id="line-778"></span><span id="getSignalMask"><span class="annot"><span class="annottext">getSignalMask :: IO SignalSet
 </span><a href="System.Posix.Signals.html#getSignalMask"><span class="hs-identifier hs-var hs-var">getSignalMask</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-779"></span><span>  </span><span id="local-6989586621679095762"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095762"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO (ForeignPtr CSigset)
+</span><span id="line-779"></span><span>  </span><span id="local-6989586621679095782"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095782"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO (ForeignPtr CSigset)
 forall a. Int -&gt; IO (ForeignPtr a)
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#mallocForeignPtrBytes/GHC.ForeignPtr.html#mallocForeignPtrBytes"><span class="hs-identifier hs-var">mallocForeignPtrBytes</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#sizeof_sigset_t/System.Posix.Internals.html#sizeof_sigset_t"><span class="hs-identifier hs-var">sizeof_sigset_t</span></a></span><span>
 </span><span id="line-780"></span><span>  </span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. ForeignPtr a -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#withForeignPtr/GHC.ForeignPtr.html#withForeignPtr"><span class="hs-identifier hs-var">withForeignPtr</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095762"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
+</span><a href="#local-6989586621679095782"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
 -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095763"><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095763"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095783"><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095783"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
 </span><span id="line-781"></span><span>    </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
@@ -1213,35 +1213,35 @@ forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><span class="hs-number">0</span></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
 forall a. Ptr a
 </span><a href="../../base-4.18.3.0/src/GHC.Ptr.html#nullPtr/GHC.Ptr.html#nullPtr"><span class="hs-identifier hs-var">nullPtr</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095763"><span class="hs-identifier hs-var">p</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095783"><span class="hs-identifier hs-var">p</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-782"></span><span>  </span><span class="annot"><span class="annottext">SignalSet -&gt; IO SignalSet
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; SignalSet
 </span><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-var">SignalSet</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095762"><span class="hs-identifier hs-var">fp</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095782"><span class="hs-identifier hs-var">fp</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-783"></span><span>
 </span><span id="line-784"></span><span class="annot"><a href="System.Posix.Signals.html#sigProcMask"><span class="hs-identifier hs-type">sigProcMask</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Base.html#String/GHC.Base.html#String"><span class="hs-identifier hs-type">String</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-785"></span><span id="sigProcMask"><span class="annot"><span class="annottext">sigProcMask :: String -&gt; CInt -&gt; SignalSet -&gt; IO ()
-</span><a href="System.Posix.Signals.html#sigProcMask"><span class="hs-identifier hs-var hs-var">sigProcMask</span></a></span></span><span> </span><span id="local-6989586621679095766"><span class="annot"><span class="annottext">String
-</span><a href="#local-6989586621679095766"><span class="hs-identifier hs-var">fn</span></a></span></span><span> </span><span id="local-6989586621679095767"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095767"><span class="hs-identifier hs-var">how</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span id="local-6989586621679095768"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095768"><span class="hs-identifier hs-var">set</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.Signals.html#sigProcMask"><span class="hs-identifier hs-var hs-var">sigProcMask</span></a></span></span><span> </span><span id="local-6989586621679095786"><span class="annot"><span class="annottext">String
+</span><a href="#local-6989586621679095786"><span class="hs-identifier hs-var">fn</span></a></span></span><span> </span><span id="local-6989586621679095787"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679095787"><span class="hs-identifier hs-var">how</span></a></span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span id="local-6989586621679095788"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095788"><span class="hs-identifier hs-var">set</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-786"></span><span>  </span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. ForeignPtr a -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#withForeignPtr/GHC.ForeignPtr.html#withForeignPtr"><span class="hs-identifier hs-var">withForeignPtr</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095768"><span class="hs-identifier hs-var">set</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
+</span><a href="#local-6989586621679095788"><span class="hs-identifier hs-var">set</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
 -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095769"><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095769"><span class="hs-identifier hs-var">p_set</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095789"><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095789"><span class="hs-identifier hs-var">p_set</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
 </span><span id="line-787"></span><span>    </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
-</span><a href="#local-6989586621679095766"><span class="hs-identifier hs-var">fn</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; Ptr CSigset -&gt; Ptr CSigset -&gt; IO CInt
+</span><a href="#local-6989586621679095786"><span class="hs-identifier hs-var">fn</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; Ptr CSigset -&gt; Ptr CSigset -&gt; IO CInt
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#c_sigprocmask/System.Posix.Internals.html#c_sigprocmask"><span class="hs-identifier hs-var">c_sigprocmask</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679095767"><span class="hs-identifier hs-var">how</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095769"><span class="hs-identifier hs-var">p_set</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095787"><span class="hs-identifier hs-var">how</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095789"><span class="hs-identifier hs-var">p_set</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
 forall a. Ptr a
 </span><a href="../../base-4.18.3.0/src/GHC.Ptr.html#nullPtr/GHC.Ptr.html#nullPtr"><span class="hs-identifier hs-var">nullPtr</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-788"></span><span>
@@ -1249,8 +1249,8 @@ forall a. Ptr a
 </span><span id="line-790"></span><span class="hs-comment">--   @SIG_SETMASK@ to block all interrupts in @mask@.</span><span>
 </span><span id="line-791"></span><span class="annot"><a href="System.Posix.Signals.html#setSignalMask"><span class="hs-identifier hs-type">setSignalMask</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-792"></span><span id="setSignalMask"><span class="annot"><span class="annottext">setSignalMask :: SignalSet -&gt; IO ()
-</span><a href="System.Posix.Signals.html#setSignalMask"><span class="hs-identifier hs-var hs-var">setSignalMask</span></a></span></span><span> </span><span id="local-6989586621679095770"><span class="annot"><span class="annottext">SignalSet
-</span><a href="#local-6989586621679095770"><span class="hs-identifier hs-var">set</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String -&gt; CInt -&gt; SignalSet -&gt; IO ()
+</span><a href="System.Posix.Signals.html#setSignalMask"><span class="hs-identifier hs-var hs-var">setSignalMask</span></a></span></span><span> </span><span id="local-6989586621679095790"><span class="annot"><span class="annottext">SignalSet
+</span><a href="#local-6989586621679095790"><span class="hs-identifier hs-var">set</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String -&gt; CInt -&gt; SignalSet -&gt; IO ()
 </span><a href="System.Posix.Signals.html#sigProcMask"><span class="hs-identifier hs-var">sigProcMask</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;setSignalMask&quot;</span></span><span> </span><span class="hs-special">(</span><span class="hs-identifier">CONST_SIG_SETMASK</span><span> </span><span class="hs-glyph">::</span><span> </span><span class="hs-identifier">CInt</span><span class="hs-special">)</span><span> </span><span class="hs-identifier">set</span><span>
 </span><span id="line-793"></span><span>
@@ -1259,8 +1259,8 @@ forall a. Ptr a
 </span><span id="line-796"></span><span class="hs-comment">--  set of blocked interrupts.</span><span>
 </span><span id="line-797"></span><span class="annot"><a href="System.Posix.Signals.html#blockSignals"><span class="hs-identifier hs-type">blockSignals</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-798"></span><span id="blockSignals"><span class="annot"><span class="annottext">blockSignals :: SignalSet -&gt; IO ()
-</span><a href="System.Posix.Signals.html#blockSignals"><span class="hs-identifier hs-var hs-var">blockSignals</span></a></span></span><span> </span><span id="local-6989586621679095771"><span class="annot"><span class="annottext">SignalSet
-</span><a href="#local-6989586621679095771"><span class="hs-identifier hs-var">set</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String -&gt; CInt -&gt; SignalSet -&gt; IO ()
+</span><a href="System.Posix.Signals.html#blockSignals"><span class="hs-identifier hs-var hs-var">blockSignals</span></a></span></span><span> </span><span id="local-6989586621679095791"><span class="annot"><span class="annottext">SignalSet
+</span><a href="#local-6989586621679095791"><span class="hs-identifier hs-var">set</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String -&gt; CInt -&gt; SignalSet -&gt; IO ()
 </span><a href="System.Posix.Signals.html#sigProcMask"><span class="hs-identifier hs-var">sigProcMask</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;blockSignals&quot;</span></span><span> </span><span class="hs-special">(</span><span class="hs-identifier">CONST_SIG_BLOCK</span><span> </span><span class="hs-glyph">::</span><span> </span><span class="hs-identifier">CInt</span><span class="hs-special">)</span><span> </span><span class="hs-identifier">set</span><span>
 </span><span id="line-799"></span><span>
@@ -1269,8 +1269,8 @@ forall a. Ptr a
 </span><span id="line-802"></span><span class="hs-comment">--   set of blocked interrupts.</span><span>
 </span><span id="line-803"></span><span class="annot"><a href="System.Posix.Signals.html#unblockSignals"><span class="hs-identifier hs-type">unblockSignals</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-804"></span><span id="unblockSignals"><span class="annot"><span class="annottext">unblockSignals :: SignalSet -&gt; IO ()
-</span><a href="System.Posix.Signals.html#unblockSignals"><span class="hs-identifier hs-var hs-var">unblockSignals</span></a></span></span><span> </span><span id="local-6989586621679095772"><span class="annot"><span class="annottext">SignalSet
-</span><a href="#local-6989586621679095772"><span class="hs-identifier hs-var">set</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String -&gt; CInt -&gt; SignalSet -&gt; IO ()
+</span><a href="System.Posix.Signals.html#unblockSignals"><span class="hs-identifier hs-var hs-var">unblockSignals</span></a></span></span><span> </span><span id="local-6989586621679095792"><span class="annot"><span class="annottext">SignalSet
+</span><a href="#local-6989586621679095792"><span class="hs-identifier hs-var">set</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String -&gt; CInt -&gt; SignalSet -&gt; IO ()
 </span><a href="System.Posix.Signals.html#sigProcMask"><span class="hs-identifier hs-var">sigProcMask</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;unblockSignals&quot;</span></span><span> </span><span class="hs-special">(</span><span class="hs-identifier">CONST_SIG_UNBLOCK</span><span> </span><span class="hs-glyph">::</span><span> </span><span class="hs-identifier">CInt</span><span class="hs-special">)</span><span> </span><span class="hs-identifier">set</span><span>
 </span><span id="line-805"></span><span>
@@ -1285,31 +1285,31 @@ forall a. Ptr a
 </span><span id="line-824"></span><span class="annot"><a href="System.Posix.Signals.html#getPendingSignals"><span class="hs-identifier hs-type">getPendingSignals</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span>
 </span><span id="line-825"></span><span id="getPendingSignals"><span class="annot"><span class="annottext">getPendingSignals :: IO SignalSet
 </span><a href="System.Posix.Signals.html#getPendingSignals"><span class="hs-identifier hs-var hs-var">getPendingSignals</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-826"></span><span>  </span><span id="local-6989586621679095773"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095773"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO (ForeignPtr CSigset)
+</span><span id="line-826"></span><span>  </span><span id="local-6989586621679095793"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095793"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO (ForeignPtr CSigset)
 forall a. Int -&gt; IO (ForeignPtr a)
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#mallocForeignPtrBytes/GHC.ForeignPtr.html#mallocForeignPtrBytes"><span class="hs-identifier hs-var">mallocForeignPtrBytes</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><a href="../../base-4.18.3.0/src/System.Posix.Internals.html#sizeof_sigset_t/System.Posix.Internals.html#sizeof_sigset_t"><span class="hs-identifier hs-var">sizeof_sigset_t</span></a></span><span>
 </span><span id="line-827"></span><span>  </span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. ForeignPtr a -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#withForeignPtr/GHC.ForeignPtr.html#withForeignPtr"><span class="hs-identifier hs-var">withForeignPtr</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095773"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
+</span><a href="#local-6989586621679095793"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
 -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095774"><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095774"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095794"><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095794"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span>
 </span><span id="line-828"></span><span>   </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;getPendingSignals&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Ptr CSigset -&gt; IO CInt
 </span><a href="System.Posix.Signals.html#c_sigpending"><span class="hs-identifier hs-var">c_sigpending</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095774"><span class="hs-identifier hs-var">p</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095794"><span class="hs-identifier hs-var">p</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-829"></span><span>  </span><span class="annot"><span class="annottext">SignalSet -&gt; IO SignalSet
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; SignalSet
 </span><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-var">SignalSet</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095773"><span class="hs-identifier hs-var">fp</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679095793"><span class="hs-identifier hs-var">fp</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-830"></span><span>
 </span><span id="line-831"></span><span class="hs-comment">-- | @awaitSignal iset@ suspends execution until an interrupt is received.</span><span>
 </span><span id="line-832"></span><span class="hs-comment">-- If @iset@ is @Just s@, @awaitSignal@ calls @sigsuspend@, installing</span><span>
@@ -1326,37 +1326,37 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><span id="line-843"></span><span class="hs-comment">-- signal handler runs as promptly as possible.</span><span>
 </span><span id="line-844"></span><span class="annot"><a href="System.Posix.Signals.html#awaitSignal"><span class="hs-identifier hs-type">awaitSignal</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Maybe/GHC.Maybe.html#Maybe"><span class="hs-identifier hs-type">Maybe</span></a></span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-845"></span><span id="awaitSignal"><span class="annot"><span class="annottext">awaitSignal :: Maybe SignalSet -&gt; IO ()
-</span><a href="System.Posix.Signals.html#awaitSignal"><span class="hs-identifier hs-var hs-var">awaitSignal</span></a></span></span><span> </span><span id="local-6989586621679095776"><span class="annot"><span class="annottext">Maybe SignalSet
-</span><a href="#local-6989586621679095776"><span class="hs-identifier hs-var">maybe_sigset</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-846"></span><span>  </span><span id="local-6989586621679095777"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095777"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">Maybe SignalSet
-</span><a href="#local-6989586621679095776"><span class="hs-identifier hs-var">maybe_sigset</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><a href="System.Posix.Signals.html#awaitSignal"><span class="hs-identifier hs-var hs-var">awaitSignal</span></a></span></span><span> </span><span id="local-6989586621679095796"><span class="annot"><span class="annottext">Maybe SignalSet
+</span><a href="#local-6989586621679095796"><span class="hs-identifier hs-var">maybe_sigset</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-846"></span><span>  </span><span id="local-6989586621679095797"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095797"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">Maybe SignalSet
+</span><a href="#local-6989586621679095796"><span class="hs-identifier hs-var">maybe_sigset</span></a></span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-847"></span><span>          </span><span class="annot"><span class="annottext">Maybe SignalSet
-</span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Nothing/GHC.Maybe.html#Nothing"><span class="hs-identifier hs-var">Nothing</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span id="local-6989586621679095778"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095778"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">IO SignalSet
+</span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Nothing/GHC.Maybe.html#Nothing"><span class="hs-identifier hs-var">Nothing</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span> </span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span id="local-6989586621679095798"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095798"><span class="hs-identifier hs-var">fp</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">IO SignalSet
 </span><a href="System.Posix.Signals.html#getSignalMask"><span class="hs-identifier hs-var">getSignalMask</span></a></span><span class="hs-special">;</span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; IO (ForeignPtr CSigset)
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095778"><span class="hs-identifier hs-var">fp</span></a></span><span>
-</span><span id="line-848"></span><span>          </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-type">Just</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span id="local-6989586621679095779"><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095779"><span class="hs-identifier hs-var">fp</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; IO (ForeignPtr CSigset)
+</span><a href="#local-6989586621679095798"><span class="hs-identifier hs-var">fp</span></a></span><span>
+</span><span id="line-848"></span><span>          </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-type">Just</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="System.Posix.Signals.html#SignalSet"><span class="hs-identifier hs-type">SignalSet</span></a></span><span> </span><span id="local-6989586621679095799"><span class="annot"><span class="annottext">ForeignPtr CSigset
+</span><a href="#local-6989586621679095799"><span class="hs-identifier hs-var">fp</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; IO (ForeignPtr CSigset)
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095779"><span class="hs-identifier hs-var">fp</span></a></span><span>
+</span><a href="#local-6989586621679095799"><span class="hs-identifier hs-var">fp</span></a></span><span>
 </span><span id="line-849"></span><span>  </span><span class="annot"><span class="annottext">ForeignPtr CSigset -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. ForeignPtr a -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/GHC.ForeignPtr.html#withForeignPtr/GHC.ForeignPtr.html#withForeignPtr"><span class="hs-identifier hs-var">withForeignPtr</span></a></span><span> </span><span class="annot"><span class="annottext">ForeignPtr CSigset
-</span><a href="#local-6989586621679095777"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
+</span><a href="#local-6989586621679095797"><span class="hs-identifier hs-var">fp</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CSigset -&gt; IO ()) -&gt; IO ())
 -&gt; (Ptr CSigset -&gt; IO ()) -&gt; IO ()
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095780"><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095780"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679095800"><span class="annot"><span class="annottext">Ptr CSigset
+</span><a href="#local-6989586621679095800"><span class="hs-identifier hs-var">p</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-850"></span><span>  </span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-identifier">_</span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr CSigset -&gt; IO CInt
 </span><a href="System.Posix.Signals.html#c_sigsuspend"><span class="hs-identifier hs-var">c_sigsuspend</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CSigset
-</span><a href="#local-6989586621679095780"><span class="hs-identifier hs-var">p</span></a></span><span>
+</span><a href="#local-6989586621679095800"><span class="hs-identifier hs-var">p</span></a></span><span>
 </span><span id="line-851"></span><span>  </span><span class="annot"><span class="annottext">() -&gt; IO ()
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a

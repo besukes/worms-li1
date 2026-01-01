@@ -90,8 +90,8 @@ forall a b. Int -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><span class="hs-number">390</span></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">((Ptr CUtsname -&gt; IO SystemID) -&gt; IO SystemID)
 -&gt; (Ptr CUtsname -&gt; IO SystemID) -&gt; IO SystemID
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679097881"><span class="annot"><span class="annottext">Ptr CUtsname
-</span><a href="#local-6989586621679097881"><span class="hs-identifier hs-var">p_sid</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679097901"><span class="annot"><span class="annottext">Ptr CUtsname
+</span><a href="#local-6989586621679097901"><span class="hs-identifier hs-var">p_sid</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-83"></span><span class="hs-pragma">{-# LINE 83 &quot;libraries/unix/System/Posix/Unistd.hsc&quot; #-}</span><span>
 </span><span id="line-83"></span><span>    </span><span class="hs-identifier">throwErrnoIfMinus1_</span><span> </span><span class="hs-string">&quot;getSystemID&quot;</span><span> </span><span class="hs-special">(</span><span class="hs-identifier">c_uname</span><span> </span><span class="hs-identifier">p_sid</span><span class="hs-special">)</span><span>
 </span><span id="line-84"></span><span>    </span><span class="hs-identifier">sysN</span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-identifier">peekCString</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span class="hs-identifier">hsc_ptr</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-identifier">hsc_ptr</span><span> </span><span class="hs-special">`</span><span class="hs-identifier">plusPtr</span><span class="hs-special">`</span><span> </span><span class="hs-number">0</span><span class="hs-special">)</span><span class="hs-special">)</span><span> </span><span class="hs-identifier">p_sid</span><span class="hs-special">)</span><span>
@@ -136,19 +136,19 @@ forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="annot"><span class="annottext">Int
 </span><span class="hs-number">0</span></span><span>
-</span><span id="line-115"></span><span class="annot"><a href="System.Posix.Unistd.html#sleep"><span class="hs-identifier hs-var">sleep</span></a></span><span> </span><span id="local-6989586621679097895"><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679097895"><span class="hs-identifier hs-var">secs</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span> </span><span id="local-6989586621679097896"><span class="annot"><span class="annottext">CUInt
-</span><a href="#local-6989586621679097896"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CUInt -&gt; IO CUInt
+</span><span id="line-115"></span><span class="annot"><a href="System.Posix.Unistd.html#sleep"><span class="hs-identifier hs-var">sleep</span></a></span><span> </span><span id="local-6989586621679097915"><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679097915"><span class="hs-identifier hs-var">secs</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span> </span><span id="local-6989586621679097916"><span class="annot"><span class="annottext">CUInt
+</span><a href="#local-6989586621679097916"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CUInt -&gt; IO CUInt
 </span><a href="System.Posix.Unistd.html#c_sleep"><span class="hs-identifier hs-var">c_sleep</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int -&gt; CUInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679097895"><span class="hs-identifier hs-var">secs</span></a></span><span class="hs-special">)</span><span class="hs-special">;</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO Int
+</span><a href="#local-6989586621679097915"><span class="hs-identifier hs-var">secs</span></a></span><span class="hs-special">)</span><span class="hs-special">;</span><span> </span><span class="annot"><span class="annottext">Int -&gt; IO Int
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CUInt -&gt; Int
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">CUInt
-</span><a href="#local-6989586621679097896"><span class="hs-identifier hs-var">r</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679097916"><span class="hs-identifier hs-var">r</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-116"></span><span>
 </span><span id="line-117"></span><span class="hs-pragma">{-# WARNING</span><span> </span><span class="hs-pragma">sleep</span><span> </span><span class="hs-pragma">&quot;This function has several shortcomings (see documentation). Please consider using Control.Concurrent.threadDelay instead.&quot;</span><span> </span><span class="hs-pragma">#-}</span><span>
 </span><span id="line-118"></span><span>
@@ -165,7 +165,7 @@ forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><span id="line-129"></span><span class="hs-comment">--</span><span>
 </span><span id="line-130"></span><span class="annot"><a href="System.Posix.Unistd.html#usleep"><span class="hs-identifier hs-type">usleep</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Int</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-131"></span><span>
-</span><span id="line-132"></span><span id="usleep"></span><span id="local-6989586621679097898"></span><span class="hs-pragma">{-# LINE 132 &quot;libraries/unix/System/Posix/Unistd.hsc&quot; #-}</span><span>
+</span><span id="line-132"></span><span id="usleep"></span><span id="local-6989586621679097918"></span><span class="hs-pragma">{-# LINE 132 &quot;libraries/unix/System/Posix/Unistd.hsc&quot; #-}</span><span>
 </span><span id="line-132"></span><span class="hs-identifier">usleep</span><span> </span><span class="hs-identifier">usecs</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-identifier">nanosleep</span><span> </span><span class="hs-special">(</span><span class="hs-identifier">fromIntegral</span><span> </span><span class="hs-identifier">usecs</span><span> </span><span class="hs-operator">*</span><span> </span><span class="hs-number">1000</span><span class="hs-special">)</span><span>
 </span><span id="line-133"></span><span>
 </span><span id="line-134"></span><span class="hs-pragma">{-# LINE 149 &quot;libraries/unix/System/Posix/Unistd.hsc&quot; #-}</span><span>
@@ -182,16 +182,16 @@ forall a b. (Integral a, Num b) =&gt; a -&gt; b
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
-</span><span id="line-159"></span><span class="annot"><a href="System.Posix.Unistd.html#nanosleep"><span class="hs-identifier hs-var">nanosleep</span></a></span><span> </span><span id="local-6989586621679097900"><span class="annot"><span class="annottext">Integer
-</span><a href="#local-6989586621679097900"><span class="hs-identifier hs-var">nsecs</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-159"></span><span class="annot"><a href="System.Posix.Unistd.html#nanosleep"><span class="hs-identifier hs-var">nanosleep</span></a></span><span> </span><span id="local-6989586621679097920"><span class="annot"><span class="annottext">Integer
+</span><a href="#local-6989586621679097920"><span class="hs-identifier hs-var">nsecs</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-160"></span><span>  </span><span class="annot"><span class="annottext">Int -&gt; (Ptr CTimeSpec -&gt; IO ()) -&gt; IO ()
 forall a b. Int -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/Foreign.Marshal.Alloc.html#allocaBytes/Foreign.Marshal.Alloc.html#allocaBytes"><span class="hs-identifier hs-var">allocaBytes</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int
 </span><span class="hs-number">16</span></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">((Ptr CTimeSpec -&gt; IO ()) -&gt; IO ())
 -&gt; (Ptr CTimeSpec -&gt; IO ()) -&gt; IO ()
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679097901"><span class="annot"><span class="annottext">Ptr CTimeSpec
-</span><a href="#local-6989586621679097901"><span class="hs-identifier hs-var">pts1</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679097921"><span class="annot"><span class="annottext">Ptr CTimeSpec
+</span><a href="#local-6989586621679097921"><span class="hs-identifier hs-var">pts1</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-161"></span><span class="hs-pragma">{-# LINE 161 &quot;libraries/unix/System/Posix/Unistd.hsc&quot; #-}</span><span>
 </span><span id="line-161"></span><span>  </span><span class="hs-identifier">allocaBytes</span><span> </span><span class="hs-special">(</span><span class="hs-number">16</span><span class="hs-special">)</span><span> </span><span class="hs-operator">$</span><span> </span><span class="hs-glyph">\</span><span class="hs-identifier">pts2</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-162"></span><span class="hs-pragma">{-# LINE 162 &quot;libraries/unix/System/Posix/Unistd.hsc&quot; #-}</span><span>
@@ -238,10 +238,10 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><span id="line-197"></span><span>
 </span><span id="line-198"></span><span class="annot"><a href="System.Posix.Unistd.html#getSysVar"><span class="hs-identifier hs-type">getSysVar</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="System.Posix.Unistd.html#SysVar"><span class="hs-identifier hs-type">SysVar</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><span class="hs-identifier hs-type">Integer</span></span><span>
 </span><span id="line-199"></span><span id="getSysVar"><span class="annot"><span class="annottext">getSysVar :: SysVar -&gt; IO Integer
-</span><a href="System.Posix.Unistd.html#getSysVar"><span class="hs-identifier hs-var hs-var">getSysVar</span></a></span></span><span> </span><span id="local-6989586621679097950"><span class="annot"><span class="annottext">SysVar
-</span><a href="#local-6989586621679097950"><span class="hs-identifier hs-var">v</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.Unistd.html#getSysVar"><span class="hs-identifier hs-var hs-var">getSysVar</span></a></span></span><span> </span><span id="local-6989586621679097970"><span class="annot"><span class="annottext">SysVar
+</span><a href="#local-6989586621679097970"><span class="hs-identifier hs-var">v</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-200"></span><span>    </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">SysVar
-</span><a href="#local-6989586621679097950"><span class="hs-identifier hs-var">v</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><a href="#local-6989586621679097970"><span class="hs-identifier hs-var">v</span></a></span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-201"></span><span>      </span><span class="annot"><span class="annottext">SysVar
 </span><a href="System.Posix.Unistd.html#ArgumentLimit"><span class="hs-identifier hs-var">ArgumentLimit</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; IO Integer
 </span><a href="System.Posix.Unistd.html#sysconf"><span class="hs-identifier hs-var">sysconf</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
@@ -264,22 +264,22 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><span id="line-209"></span><span>
 </span><span id="line-210"></span><span class="annot"><a href="System.Posix.Unistd.html#sysconf"><span class="hs-identifier hs-type">sysconf</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><span class="hs-identifier hs-type">Integer</span></span><span>
 </span><span id="line-211"></span><span id="sysconf"><span class="annot"><span class="annottext">sysconf :: CInt -&gt; IO Integer
-</span><a href="System.Posix.Unistd.html#sysconf"><span class="hs-identifier hs-var hs-var">sysconf</span></a></span></span><span> </span><span id="local-6989586621679097952"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679097952"><span class="hs-identifier hs-var">n</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-212"></span><span>  </span><span id="local-6989586621679097953"><span class="annot"><span class="annottext">CLong
-</span><a href="#local-6989586621679097953"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CLong -&gt; IO CLong
+</span><a href="System.Posix.Unistd.html#sysconf"><span class="hs-identifier hs-var hs-var">sysconf</span></a></span></span><span> </span><span id="local-6989586621679097972"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679097972"><span class="hs-identifier hs-var">n</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-212"></span><span>  </span><span id="local-6989586621679097973"><span class="annot"><span class="annottext">CLong
+</span><a href="#local-6989586621679097973"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CLong -&gt; IO CLong
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;getSysVar&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt -&gt; IO CLong
 </span><a href="System.Posix.Unistd.html#c_sysconf"><span class="hs-identifier hs-var">c_sysconf</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679097952"><span class="hs-identifier hs-var">n</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679097972"><span class="hs-identifier hs-var">n</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-213"></span><span>  </span><span class="annot"><span class="annottext">Integer -&gt; IO Integer
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CLong -&gt; Integer
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">CLong
-</span><a href="#local-6989586621679097953"><span class="hs-identifier hs-var">r</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679097973"><span class="hs-identifier hs-var">r</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-214"></span><span>
 </span><span id="line-215"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">unsafe</span></span><span> </span><span class="annot"><span class="hs-string">&quot;sysconf&quot;</span></span><span>
 </span><span id="line-216"></span><span>  </span><span id="c_sysconf"><span class="annot"><a href="System.Posix.Unistd.html#c_sysconf"><span class="hs-identifier hs-var">c_sysconf</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CLong/Foreign.C.Types.html#CLong"><span class="hs-identifier hs-type">CLong</span></a></span><span>

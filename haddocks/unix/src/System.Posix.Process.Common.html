@@ -147,14 +147,14 @@
 </span><span id="line-162"></span><span class="hs-comment">--   'ProcessGroupID' for process @pid@.</span><span>
 </span><span id="line-163"></span><span class="annot"><a href="System.Posix.Process.Common.html#getProcessGroupIDOf"><span class="hs-identifier hs-type">getProcessGroupIDOf</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessGroupID/System.Posix.Types.html#ProcessGroupID"><span class="hs-identifier hs-type">ProcessGroupID</span></a></span><span>
 </span><span id="line-164"></span><span id="getProcessGroupIDOf"><span class="annot"><span class="annottext">getProcessGroupIDOf :: CPid -&gt; IO CPid
-</span><a href="System.Posix.Process.Common.html#getProcessGroupIDOf"><span class="hs-identifier hs-var hs-var">getProcessGroupIDOf</span></a></span></span><span> </span><span id="local-6989586621679094464"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094464"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.Process.Common.html#getProcessGroupIDOf"><span class="hs-identifier hs-var hs-var">getProcessGroupIDOf</span></a></span></span><span> </span><span id="local-6989586621679094484"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094484"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-165"></span><span>  </span><span class="annot"><span class="annottext">String -&gt; IO CPid -&gt; IO CPid
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;getProcessGroupIDOf&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid -&gt; IO CPid
 </span><a href="System.Posix.Process.Common.html#c_getpgid"><span class="hs-identifier hs-var">c_getpgid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094464"><span class="hs-identifier hs-var">pid</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094484"><span class="hs-identifier hs-var">pid</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-166"></span><span>
 </span><span id="line-167"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">unsafe</span></span><span> </span><span class="annot"><span class="hs-string">&quot;getpgid&quot;</span></span><span>
 </span><span id="line-168"></span><span>  </span><span id="c_getpgid"><span class="annot"><a href="System.Posix.Process.Common.html#c_getpgid"><span class="hs-identifier hs-var">c_getpgid</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#CPid/System.Posix.Types.html#CPid"><span class="hs-identifier hs-type">CPid</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#CPid/System.Posix.Types.html#CPid"><span class="hs-identifier hs-type">CPid</span></a></span><span>
@@ -182,20 +182,20 @@ createProcessGroup = do
 </span><span id="line-195"></span><span class="hs-comment">--   process @pid@ a new process group leader.</span><span>
 </span><span id="line-196"></span><span class="annot"><a href="System.Posix.Process.Common.html#createProcessGroupFor"><span class="hs-identifier hs-type">createProcessGroupFor</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessGroupID/System.Posix.Types.html#ProcessGroupID"><span class="hs-identifier hs-type">ProcessGroupID</span></a></span><span>
 </span><span id="line-197"></span><span id="createProcessGroupFor"><span class="annot"><span class="annottext">createProcessGroupFor :: CPid -&gt; IO CPid
-</span><a href="System.Posix.Process.Common.html#createProcessGroupFor"><span class="hs-identifier hs-var hs-var">createProcessGroupFor</span></a></span></span><span> </span><span id="local-6989586621679094467"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094467"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="System.Posix.Process.Common.html#createProcessGroupFor"><span class="hs-identifier hs-var hs-var">createProcessGroupFor</span></a></span></span><span> </span><span id="local-6989586621679094487"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094487"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-198"></span><span>  </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;createProcessGroupFor&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid -&gt; CPid -&gt; IO CInt
 </span><a href="System.Posix.Process.Common.html#c_setpgid"><span class="hs-identifier hs-var">c_setpgid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094467"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094487"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span>
 </span><span id="line-199"></span><span>  </span><span class="annot"><span class="annottext">CPid -&gt; IO CPid
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094467"><span class="hs-identifier hs-var">pid</span></a></span><span>
+</span><a href="#local-6989586621679094487"><span class="hs-identifier hs-var">pid</span></a></span><span>
 </span><span id="line-200"></span><span>
 </span><span id="line-201"></span><span>
 </span><span id="line-202"></span><span class="hs-pragma">{-# LINE 202 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
@@ -207,15 +207,15 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><span id="line-213"></span><span class="hs-comment">--   'ProcessGroupID' of the current process to @pgid@.</span><span>
 </span><span id="line-214"></span><span class="annot"><a href="System.Posix.Process.Common.html#joinProcessGroup"><span class="hs-identifier hs-type">joinProcessGroup</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessGroupID/System.Posix.Types.html#ProcessGroupID"><span class="hs-identifier hs-type">ProcessGroupID</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-215"></span><span id="joinProcessGroup"><span class="annot"><span class="annottext">joinProcessGroup :: CPid -&gt; IO ()
-</span><a href="System.Posix.Process.Common.html#joinProcessGroup"><span class="hs-identifier hs-var hs-var">joinProcessGroup</span></a></span></span><span> </span><span id="local-6989586621679094470"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094470"><span class="hs-identifier hs-var">pgid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.Process.Common.html#joinProcessGroup"><span class="hs-identifier hs-var hs-var">joinProcessGroup</span></a></span></span><span> </span><span id="local-6989586621679094490"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094490"><span class="hs-identifier hs-var">pgid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-216"></span><span>  </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;joinProcessGroup&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid -&gt; CPid -&gt; IO CInt
 </span><a href="System.Posix.Process.Common.html#c_setpgid"><span class="hs-identifier hs-var">c_setpgid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
 </span><span class="hs-number">0</span></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094470"><span class="hs-identifier hs-var">pgid</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094490"><span class="hs-identifier hs-var">pgid</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-217"></span><span>
 </span><span id="line-218"></span><span>
 </span><span id="line-219"></span><span class="hs-pragma">{-# LINE 219 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
@@ -238,16 +238,16 @@ setProcessGroupID pgid =
 </span><span id="line-241"></span><span class="hs-comment">--   'ProcessGroupIDOf' for process @pid@ to @pgid@.</span><span>
 </span><span id="line-242"></span><span class="annot"><a href="System.Posix.Process.Common.html#setProcessGroupIDOf"><span class="hs-identifier hs-type">setProcessGroupIDOf</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessGroupID/System.Posix.Types.html#ProcessGroupID"><span class="hs-identifier hs-type">ProcessGroupID</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-243"></span><span id="setProcessGroupIDOf"><span class="annot"><span class="annottext">setProcessGroupIDOf :: CPid -&gt; CPid -&gt; IO ()
-</span><a href="System.Posix.Process.Common.html#setProcessGroupIDOf"><span class="hs-identifier hs-var hs-var">setProcessGroupIDOf</span></a></span></span><span> </span><span id="local-6989586621679094471"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094471"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span id="local-6989586621679094472"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094472"><span class="hs-identifier hs-var">pgid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.Process.Common.html#setProcessGroupIDOf"><span class="hs-identifier hs-var hs-var">setProcessGroupIDOf</span></a></span></span><span> </span><span id="local-6989586621679094491"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094491"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span id="local-6989586621679094492"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094492"><span class="hs-identifier hs-var">pgid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-244"></span><span>  </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;setProcessGroupIDOf&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid -&gt; CPid -&gt; IO CInt
 </span><a href="System.Posix.Process.Common.html#c_setpgid"><span class="hs-identifier hs-var">c_setpgid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094471"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094472"><span class="hs-identifier hs-var">pgid</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094491"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094492"><span class="hs-identifier hs-var">pgid</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-245"></span><span>
 </span><span id="line-246"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">unsafe</span></span><span> </span><span class="annot"><span class="hs-string">&quot;setpgid&quot;</span></span><span>
 </span><span id="line-247"></span><span>  </span><span id="c_setpgid"><span class="annot"><a href="System.Posix.Process.Common.html#c_setpgid"><span class="hs-identifier hs-var">c_setpgid</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#CPid/System.Posix.Types.html#CPid"><span class="hs-identifier hs-type">CPid</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#CPid/System.Posix.Types.html#CPid"><span class="hs-identifier hs-type">CPid</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span>
@@ -306,8 +306,8 @@ forall a b. Int -&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><span class="hs-number">32</span></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">((Ptr CTms -&gt; IO ProcessTimes) -&gt; IO ProcessTimes)
 -&gt; (Ptr CTms -&gt; IO ProcessTimes) -&gt; IO ProcessTimes
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679094481"><span class="annot"><span class="annottext">Ptr CTms
-</span><a href="#local-6989586621679094481"><span class="hs-identifier hs-var">p_tms</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679094501"><span class="annot"><span class="annottext">Ptr CTms
+</span><a href="#local-6989586621679094501"><span class="hs-identifier hs-var">p_tms</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-290"></span><span class="hs-pragma">{-# LINE 290 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
 </span><span id="line-290"></span><span>     </span><span class="hs-identifier">elapsed</span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-identifier">throwErrnoIfMinus1</span><span> </span><span class="hs-string">&quot;getProcessTimes&quot;</span><span> </span><span class="hs-special">(</span><span class="hs-identifier">c_times</span><span> </span><span class="hs-identifier">p_tms</span><span class="hs-special">)</span><span>
 </span><span id="line-291"></span><span>     </span><span class="hs-identifier">ut</span><span>  </span><span class="hs-glyph">&lt;-</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-glyph">\</span><span class="hs-identifier">hsc_ptr</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-identifier">peekByteOff</span><span> </span><span class="hs-identifier">hsc_ptr</span><span> </span><span class="hs-number">0</span><span class="hs-special">)</span><span class="hs-special">)</span><span>  </span><span class="hs-identifier">p_tms</span><span>
@@ -352,32 +352,32 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><span id="line-345"></span><span>
 </span><span id="line-346"></span><span class="annot"><a href="System.Posix.Process.Common.html#nice"><span class="hs-identifier hs-type">nice</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Int</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-347"></span><span id="nice"><span class="annot"><span class="annottext">nice :: Int -&gt; IO ()
-</span><a href="System.Posix.Process.Common.html#nice"><span class="hs-identifier hs-var hs-var">nice</span></a></span></span><span> </span><span id="local-6989586621679094494"><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679094494"><span class="hs-identifier hs-var">prio</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="System.Posix.Process.Common.html#nice"><span class="hs-identifier hs-var hs-var">nice</span></a></span></span><span> </span><span id="local-6989586621679094514"><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679094514"><span class="hs-identifier hs-var">prio</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-348"></span><span>  </span><span class="annot"><span class="annottext">IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#resetErrno/Foreign.C.Error.html#resetErrno"><span class="hs-identifier hs-var">resetErrno</span></a></span><span>
-</span><span id="line-349"></span><span>  </span><span id="local-6989586621679094496"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679094496"><span class="hs-identifier hs-var">res</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; IO CInt
+</span><span id="line-349"></span><span>  </span><span id="local-6989586621679094516"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679094516"><span class="hs-identifier hs-var">res</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; IO CInt
 </span><a href="System.Posix.Process.Common.html#c_nice"><span class="hs-identifier hs-var">c_nice</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679094494"><span class="hs-identifier hs-var">prio</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094514"><span class="hs-identifier hs-var">prio</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-350"></span><span>  </span><span class="annot"><span class="annottext">Bool -&gt; IO () -&gt; IO ()
 forall (f :: * -&gt; *). Applicative f =&gt; Bool -&gt; f () -&gt; f ()
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#when/GHC.Base.html#when"><span class="hs-identifier hs-var">when</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679094496"><span class="hs-identifier hs-var">res</span></a></span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Bool
+</span><a href="#local-6989586621679094516"><span class="hs-identifier hs-var">res</span></a></span><span> </span><span class="annot"><span class="annottext">CInt -&gt; CInt -&gt; Bool
 forall a. Eq a =&gt; a -&gt; a -&gt; Bool
 </span><span class="hs-operator hs-var">==</span></span><span> </span><span class="hs-glyph">-</span><span class="annot"><span class="annottext">CInt
 </span><span class="hs-number">1</span></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">(IO () -&gt; IO ()) -&gt; IO () -&gt; IO ()
 forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-351"></span><span>    </span><span id="local-6989586621679094499"><span class="annot"><span class="annottext">Errno
-</span><a href="#local-6989586621679094499"><span class="hs-identifier hs-var">err</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">IO Errno
+</span><span id="line-351"></span><span>    </span><span id="local-6989586621679094519"><span class="annot"><span class="annottext">Errno
+</span><a href="#local-6989586621679094519"><span class="hs-identifier hs-var">err</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">IO Errno
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#getErrno/Foreign.C.Error.html#getErrno"><span class="hs-identifier hs-var">getErrno</span></a></span><span>
 </span><span id="line-352"></span><span>    </span><span class="annot"><span class="annottext">Bool -&gt; IO () -&gt; IO ()
 forall (f :: * -&gt; *). Applicative f =&gt; Bool -&gt; f () -&gt; f ()
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#when/GHC.Base.html#when"><span class="hs-identifier hs-var">when</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Errno
-</span><a href="#local-6989586621679094499"><span class="hs-identifier hs-var">err</span></a></span><span> </span><span class="annot"><span class="annottext">Errno -&gt; Errno -&gt; Bool
+</span><a href="#local-6989586621679094519"><span class="hs-identifier hs-var">err</span></a></span><span> </span><span class="annot"><span class="annottext">Errno -&gt; Errno -&gt; Bool
 forall a. Eq a =&gt; a -&gt; a -&gt; Bool
 </span><span class="hs-operator hs-var">/=</span></span><span> </span><span class="annot"><span class="annottext">Errno
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#eOK/Foreign.C.Error.html#eOK"><span class="hs-identifier hs-var">eOK</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">String -&gt; IO ()
@@ -399,10 +399,10 @@ forall a. String -&gt; IO a
 </span><span id="line-364"></span><span class="hs-pragma">{-# LINE 378 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
 </span><span id="line-378"></span><span>
 </span><span id="line-379"></span><span id="getProcessPriority"><span class="annot"><span class="annottext">getProcessPriority :: CPid -&gt; IO Int
-</span><a href="System.Posix.Process.Common.html#getProcessPriority"><span class="hs-identifier hs-var hs-var">getProcessPriority</span></a></span></span><span> </span><span id="local-6989586621679094504"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094504"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-380"></span><span>  </span><span id="local-6989586621679094505"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679094505"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
+</span><a href="System.Posix.Process.Common.html#getProcessPriority"><span class="hs-identifier hs-var hs-var">getProcessPriority</span></a></span></span><span> </span><span id="local-6989586621679094524"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094524"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-380"></span><span>  </span><span id="local-6989586621679094525"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679094525"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;getProcessPriority&quot;</span></span><span> </span><span class="annot"><span class="annottext">(IO CInt -&gt; IO CInt) -&gt; IO CInt -&gt; IO CInt
@@ -413,15 +413,15 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094504"><span class="hs-identifier hs-var">pid</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094524"><span class="hs-identifier hs-var">pid</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-382"></span><span class="hs-pragma">{-# LINE 382 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
 </span><span id="line-382"></span><span>  </span><span class="hs-identifier">return</span><span> </span><span class="hs-special">(</span><span class="hs-identifier">fromIntegral</span><span> </span><span class="hs-identifier">r</span><span class="hs-special">)</span><span>
 </span><span id="line-383"></span><span>
 </span><span id="line-384"></span><span id="getProcessGroupPriority"><span class="annot"><span class="annottext">getProcessGroupPriority :: CPid -&gt; IO Int
-</span><a href="System.Posix.Process.Common.html#getProcessGroupPriority"><span class="hs-identifier hs-var hs-var">getProcessGroupPriority</span></a></span></span><span> </span><span id="local-6989586621679094507"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094507"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-385"></span><span>  </span><span id="local-6989586621679094508"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679094508"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
+</span><a href="System.Posix.Process.Common.html#getProcessGroupPriority"><span class="hs-identifier hs-var hs-var">getProcessGroupPriority</span></a></span></span><span> </span><span id="local-6989586621679094527"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094527"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-385"></span><span>  </span><span id="local-6989586621679094528"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679094528"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;getProcessPriority&quot;</span></span><span> </span><span class="annot"><span class="annottext">(IO CInt -&gt; IO CInt) -&gt; IO CInt -&gt; IO CInt
@@ -432,15 +432,15 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><span class="hs-number">1</span></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094507"><span class="hs-identifier hs-var">pid</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094527"><span class="hs-identifier hs-var">pid</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-387"></span><span class="hs-pragma">{-# LINE 387 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
 </span><span id="line-387"></span><span>  </span><span class="hs-identifier">return</span><span> </span><span class="hs-special">(</span><span class="hs-identifier">fromIntegral</span><span> </span><span class="hs-identifier">r</span><span class="hs-special">)</span><span>
 </span><span id="line-388"></span><span>
 </span><span id="line-389"></span><span id="getUserPriority"><span class="annot"><span class="annottext">getUserPriority :: UserID -&gt; IO Int
-</span><a href="System.Posix.Process.Common.html#getUserPriority"><span class="hs-identifier hs-var hs-var">getUserPriority</span></a></span></span><span> </span><span id="local-6989586621679094509"><span class="annot"><span class="annottext">UserID
-</span><a href="#local-6989586621679094509"><span class="hs-identifier hs-var">uid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-390"></span><span>  </span><span id="local-6989586621679094510"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679094510"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
+</span><a href="System.Posix.Process.Common.html#getUserPriority"><span class="hs-identifier hs-var hs-var">getUserPriority</span></a></span></span><span> </span><span id="local-6989586621679094529"><span class="annot"><span class="annottext">UserID
+</span><a href="#local-6989586621679094529"><span class="hs-identifier hs-var">uid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-390"></span><span>  </span><span id="local-6989586621679094530"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679094530"><span class="hs-identifier hs-var">r</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO CInt
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;getUserPriority&quot;</span></span><span> </span><span class="annot"><span class="annottext">(IO CInt -&gt; IO CInt) -&gt; IO CInt -&gt; IO CInt
@@ -451,7 +451,7 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><span class="hs-number">2</span></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">UserID -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">UserID
-</span><a href="#local-6989586621679094509"><span class="hs-identifier hs-var">uid</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094529"><span class="hs-identifier hs-var">uid</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-392"></span><span class="hs-pragma">{-# LINE 392 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
 </span><span id="line-392"></span><span>  </span><span class="hs-identifier">return</span><span> </span><span class="hs-special">(</span><span class="hs-identifier">fromIntegral</span><span> </span><span class="hs-identifier">r</span><span class="hs-special">)</span><span>
 </span><span id="line-393"></span><span>
@@ -469,9 +469,9 @@ forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><span id="line-404"></span><span class="hs-pragma">{-# LINE 418 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
 </span><span id="line-418"></span><span>
 </span><span id="line-419"></span><span id="setProcessPriority"><span class="annot"><span class="annottext">setProcessPriority :: CPid -&gt; Int -&gt; IO ()
-</span><a href="System.Posix.Process.Common.html#setProcessPriority"><span class="hs-identifier hs-var hs-var">setProcessPriority</span></a></span></span><span> </span><span id="local-6989586621679094511"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094511"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span id="local-6989586621679094512"><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679094512"><span class="hs-identifier hs-var">val</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.Process.Common.html#setProcessPriority"><span class="hs-identifier hs-var hs-var">setProcessPriority</span></a></span></span><span> </span><span id="local-6989586621679094531"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094531"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span id="local-6989586621679094532"><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679094532"><span class="hs-identifier hs-var">val</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-420"></span><span>  </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
@@ -483,16 +483,16 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094511"><span class="hs-identifier hs-var">pid</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int -&gt; CInt
+</span><a href="#local-6989586621679094531"><span class="hs-identifier hs-var">pid</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679094512"><span class="hs-identifier hs-var">val</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094532"><span class="hs-identifier hs-var">val</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-422"></span><span class="hs-pragma">{-# LINE 422 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
 </span><span id="line-422"></span><span>
 </span><span id="line-423"></span><span id="setProcessGroupPriority"><span class="annot"><span class="annottext">setProcessGroupPriority :: CPid -&gt; Int -&gt; IO ()
-</span><a href="System.Posix.Process.Common.html#setProcessGroupPriority"><span class="hs-identifier hs-var hs-var">setProcessGroupPriority</span></a></span></span><span> </span><span id="local-6989586621679094514"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094514"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span id="local-6989586621679094515"><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679094515"><span class="hs-identifier hs-var">val</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.Process.Common.html#setProcessGroupPriority"><span class="hs-identifier hs-var hs-var">setProcessGroupPriority</span></a></span></span><span> </span><span id="local-6989586621679094534"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094534"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span id="local-6989586621679094535"><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679094535"><span class="hs-identifier hs-var">val</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-424"></span><span>  </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
@@ -504,16 +504,16 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><span class="hs-number">1</span></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094514"><span class="hs-identifier hs-var">pid</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int -&gt; CInt
+</span><a href="#local-6989586621679094534"><span class="hs-identifier hs-var">pid</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679094515"><span class="hs-identifier hs-var">val</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094535"><span class="hs-identifier hs-var">val</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-426"></span><span class="hs-pragma">{-# LINE 426 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
 </span><span id="line-426"></span><span>
 </span><span id="line-427"></span><span id="setUserPriority"><span class="annot"><span class="annottext">setUserPriority :: UserID -&gt; Int -&gt; IO ()
-</span><a href="System.Posix.Process.Common.html#setUserPriority"><span class="hs-identifier hs-var hs-var">setUserPriority</span></a></span></span><span> </span><span id="local-6989586621679094516"><span class="annot"><span class="annottext">UserID
-</span><a href="#local-6989586621679094516"><span class="hs-identifier hs-var">uid</span></a></span></span><span> </span><span id="local-6989586621679094517"><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679094517"><span class="hs-identifier hs-var">val</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.Process.Common.html#setUserPriority"><span class="hs-identifier hs-var hs-var">setUserPriority</span></a></span></span><span> </span><span id="local-6989586621679094536"><span class="annot"><span class="annottext">UserID
+</span><a href="#local-6989586621679094536"><span class="hs-identifier hs-var">uid</span></a></span></span><span> </span><span id="local-6989586621679094537"><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679094537"><span class="hs-identifier hs-var">val</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-428"></span><span>  </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
@@ -525,10 +525,10 @@ forall a b. (a -&gt; b) -&gt; a -&gt; b
 </span><span class="hs-number">2</span></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">UserID -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">UserID
-</span><a href="#local-6989586621679094516"><span class="hs-identifier hs-var">uid</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int -&gt; CInt
+</span><a href="#local-6989586621679094536"><span class="hs-identifier hs-var">uid</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Int -&gt; CInt
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679094517"><span class="hs-identifier hs-var">val</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094537"><span class="hs-identifier hs-var">val</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-430"></span><span class="hs-pragma">{-# LINE 430 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
 </span><span id="line-430"></span><span>
 </span><span id="line-431"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">unsafe</span></span><span> </span><span class="annot"><span class="hs-string">&quot;setpriority&quot;</span></span><span>
@@ -564,30 +564,30 @@ long as only one capability is being used.
 </span><span id="line-471"></span><span>
 </span><span id="line-472"></span><span class="annot"><a href="System.Posix.Process.Common.html#forkProcess"><span class="hs-identifier hs-type">forkProcess</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span>
 </span><span id="line-473"></span><span id="forkProcess"><span class="annot"><span class="annottext">forkProcess :: IO () -&gt; IO CPid
-</span><a href="System.Posix.Process.Common.html#forkProcess"><span class="hs-identifier hs-var hs-var">forkProcess</span></a></span></span><span> </span><span id="local-6989586621679094518"><span class="annot"><span class="annottext">IO ()
-</span><a href="#local-6989586621679094518"><span class="hs-identifier hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="System.Posix.Process.Common.html#forkProcess"><span class="hs-identifier hs-var hs-var">forkProcess</span></a></span></span><span> </span><span id="local-6989586621679094538"><span class="annot"><span class="annottext">IO ()
+</span><a href="#local-6989586621679094538"><span class="hs-identifier hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-474"></span><span>  </span><span class="hs-comment">-- wrap action to re-establish caller's masking state, as</span><span>
 </span><span id="line-475"></span><span>  </span><span class="hs-comment">-- 'forkProcessPrim' starts in 'MaskedInterruptible' state by</span><span>
 </span><span id="line-476"></span><span>  </span><span class="hs-comment">-- default; see also #1048</span><span>
-</span><span id="line-477"></span><span>  </span><span id="local-6989586621679094519"><span class="annot"><span class="annottext">MaskingState
-</span><a href="#local-6989586621679094519"><span class="hs-identifier hs-var">mstate</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">IO MaskingState
+</span><span id="line-477"></span><span>  </span><span id="local-6989586621679094539"><span class="annot"><span class="annottext">MaskingState
+</span><a href="#local-6989586621679094539"><span class="hs-identifier hs-var">mstate</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">IO MaskingState
 </span><a href="../../base-4.18.3.0/src/GHC.IO.html#getMaskingState/GHC.IO.html#getMaskingState"><span class="hs-identifier hs-var">getMaskingState</span></a></span><span>
-</span><span id="line-478"></span><span>  </span><span class="hs-keyword">let</span><span> </span><span id="local-6989586621679094520"><span class="annot"><span class="annottext">action' :: IO ()
-</span><a href="#local-6989586621679094520"><span class="hs-identifier hs-var hs-var">action'</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">MaskingState
-</span><a href="#local-6989586621679094519"><span class="hs-identifier hs-var">mstate</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><span id="line-478"></span><span>  </span><span class="hs-keyword">let</span><span> </span><span id="local-6989586621679094540"><span class="annot"><span class="annottext">action' :: IO ()
+</span><a href="#local-6989586621679094540"><span class="hs-identifier hs-var hs-var">action'</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">MaskingState
+</span><a href="#local-6989586621679094539"><span class="hs-identifier hs-var">mstate</span></a></span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-479"></span><span>          </span><span class="annot"><span class="annottext">MaskingState
 </span><a href="../../base-4.18.3.0/src/GHC.IO.html#Unmasked/GHC.IO.html#Unmasked"><span class="hs-identifier hs-var">Unmasked</span></a></span><span>              </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">IO () -&gt; IO ()
 forall a. IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/GHC.IO.html#unsafeUnmask/GHC.IO.html#unsafeUnmask"><span class="hs-identifier hs-var">unsafeUnmask</span></a></span><span> </span><span class="annot"><span class="annottext">IO ()
-</span><a href="#local-6989586621679094518"><span class="hs-identifier hs-var">action</span></a></span><span>
+</span><a href="#local-6989586621679094538"><span class="hs-identifier hs-var">action</span></a></span><span>
 </span><span id="line-480"></span><span>          </span><span class="annot"><span class="annottext">MaskingState
 </span><a href="../../base-4.18.3.0/src/GHC.IO.html#MaskedInterruptible/GHC.IO.html#MaskedInterruptible"><span class="hs-identifier hs-var">MaskedInterruptible</span></a></span><span>   </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">IO ()
-</span><a href="#local-6989586621679094518"><span class="hs-identifier hs-var">action</span></a></span><span>
+</span><a href="#local-6989586621679094538"><span class="hs-identifier hs-var">action</span></a></span><span>
 </span><span id="line-481"></span><span>          </span><span class="annot"><span class="annottext">MaskingState
 </span><a href="../../base-4.18.3.0/src/GHC.IO.html#MaskedUninterruptible/GHC.IO.html#MaskedUninterruptible"><span class="hs-identifier hs-var">MaskedUninterruptible</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">IO () -&gt; IO ()
 forall a. IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/GHC.IO.html#uninterruptibleMask_/GHC.IO.html#uninterruptibleMask_"><span class="hs-identifier hs-var">uninterruptibleMask_</span></a></span><span> </span><span class="annot"><span class="annottext">IO ()
-</span><a href="#local-6989586621679094518"><span class="hs-identifier hs-var">action</span></a></span><span>
+</span><a href="#local-6989586621679094538"><span class="hs-identifier hs-var">action</span></a></span><span>
 </span><span id="line-482"></span><span>
 </span><span id="line-483"></span><span>  </span><span class="annot"><span class="annottext">IO (StablePtr (IO ()))
 -&gt; (StablePtr (IO ()) -&gt; IO ())
@@ -600,29 +600,29 @@ forall a. a -&gt; IO (StablePtr a)
 </span><a href="../../base-4.18.3.0/src/GHC.Stable.html#newStablePtr/GHC.Stable.html#newStablePtr"><span class="hs-identifier hs-var">newStablePtr</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">IO () -&gt; IO ()
 forall a. IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/GHC.TopHandler.html#runIO/GHC.TopHandler.html#runIO"><span class="hs-identifier hs-var">runIO</span></a></span><span> </span><span class="annot"><span class="annottext">IO ()
-</span><a href="#local-6989586621679094520"><span class="hs-identifier hs-var">action'</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094540"><span class="hs-identifier hs-var">action'</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-485"></span><span>    </span><span class="annot"><span class="annottext">StablePtr (IO ()) -&gt; IO ()
 forall a. StablePtr a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/GHC.Stable.html#freeStablePtr/GHC.Stable.html#freeStablePtr"><span class="hs-identifier hs-var">freeStablePtr</span></a></span><span>
-</span><span id="line-486"></span><span>    </span><span class="hs-special">(</span><span class="hs-glyph">\</span><span id="local-6989586621679094524"><span class="annot"><span class="annottext">StablePtr (IO ())
-</span><a href="#local-6989586621679094524"><span class="hs-identifier hs-var">stable</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CPid -&gt; IO CPid
+</span><span id="line-486"></span><span>    </span><span class="hs-special">(</span><span class="hs-glyph">\</span><span id="local-6989586621679094544"><span class="annot"><span class="annottext">StablePtr (IO ())
+</span><a href="#local-6989586621679094544"><span class="hs-identifier hs-var">stable</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CPid -&gt; IO CPid
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1/Foreign.C.Error.html#throwErrnoIfMinus1"><span class="hs-identifier hs-var">throwErrnoIfMinus1</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;forkProcess&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">StablePtr (IO ()) -&gt; IO CPid
 </span><a href="System.Posix.Process.Common.html#forkProcessPrim"><span class="hs-identifier hs-var">forkProcessPrim</span></a></span><span> </span><span class="annot"><span class="annottext">StablePtr (IO ())
-</span><a href="#local-6989586621679094524"><span class="hs-identifier hs-var">stable</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094544"><span class="hs-identifier hs-var">stable</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-487"></span><span>
 </span><span id="line-488"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-string">&quot;forkProcess&quot;</span></span><span> </span><span id="forkProcessPrim"><span class="annot"><a href="System.Posix.Process.Common.html#forkProcessPrim"><span class="hs-identifier hs-var">forkProcessPrim</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Stable.html#StablePtr/GHC.Stable.html#StablePtr"><span class="hs-identifier hs-type">StablePtr</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#CPid/System.Posix.Types.html#CPid"><span class="hs-identifier hs-type">CPid</span></a></span><span>
 </span><span id="line-489"></span><span>
 </span><span id="line-490"></span><span class="hs-comment">-- | Variant of 'forkProcess' in the style of 'forkIOWithUnmask'.</span><span>
 </span><span id="line-491"></span><span class="hs-comment">--</span><span>
 </span><span id="line-492"></span><span class="hs-comment">-- @since 2.7.0.0</span><span>
-</span><span id="line-493"></span><span class="annot"><a href="System.Posix.Process.Common.html#forkProcessWithUnmask"><span class="hs-identifier hs-type">forkProcessWithUnmask</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-keyword">forall</span><span> </span><span id="local-6989586621679094526"><span class="annot"><a href="#local-6989586621679094526"><span class="hs-identifier hs-type">a</span></a></span></span><span> </span><span class="hs-operator">.</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="#local-6989586621679094526"><span class="hs-identifier hs-type">a</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="#local-6989586621679094526"><span class="hs-identifier hs-type">a</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span>
+</span><span id="line-493"></span><span class="annot"><a href="System.Posix.Process.Common.html#forkProcessWithUnmask"><span class="hs-identifier hs-type">forkProcessWithUnmask</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="hs-special">(</span><span class="hs-special">(</span><span class="hs-keyword">forall</span><span> </span><span id="local-6989586621679094546"><span class="annot"><a href="#local-6989586621679094546"><span class="hs-identifier hs-type">a</span></a></span></span><span> </span><span class="hs-operator">.</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="#local-6989586621679094546"><span class="hs-identifier hs-type">a</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="#local-6989586621679094546"><span class="hs-identifier hs-type">a</span></a></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span class="hs-special">)</span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span>
 </span><span id="line-494"></span><span id="forkProcessWithUnmask"><span class="annot"><span class="annottext">forkProcessWithUnmask :: ((forall a. IO a -&gt; IO a) -&gt; IO ()) -&gt; IO CPid
-</span><a href="System.Posix.Process.Common.html#forkProcessWithUnmask"><span class="hs-identifier hs-var hs-var">forkProcessWithUnmask</span></a></span></span><span> </span><span id="local-6989586621679094527"><span class="annot"><span class="annottext">(forall a. IO a -&gt; IO a) -&gt; IO ()
-</span><a href="#local-6989586621679094527"><span class="hs-identifier hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">IO () -&gt; IO CPid
+</span><a href="System.Posix.Process.Common.html#forkProcessWithUnmask"><span class="hs-identifier hs-var hs-var">forkProcessWithUnmask</span></a></span></span><span> </span><span id="local-6989586621679094547"><span class="annot"><span class="annottext">(forall a. IO a -&gt; IO a) -&gt; IO ()
+</span><a href="#local-6989586621679094547"><span class="hs-identifier hs-var">action</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">IO () -&gt; IO CPid
 </span><a href="System.Posix.Process.Common.html#forkProcess"><span class="hs-identifier hs-var">forkProcess</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(forall a. IO a -&gt; IO a) -&gt; IO ()
-</span><a href="#local-6989586621679094527"><span class="hs-identifier hs-var">action</span></a></span><span> </span><span class="annot"><span class="annottext">IO a -&gt; IO a
+</span><a href="#local-6989586621679094547"><span class="hs-identifier hs-var">action</span></a></span><span> </span><span class="annot"><span class="annottext">IO a -&gt; IO a
 forall a. IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/GHC.IO.html#unsafeUnmask/GHC.IO.html#unsafeUnmask"><span class="hs-identifier hs-var">unsafeUnmask</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-495"></span><span>
@@ -643,10 +643,10 @@ forall a. IO a -&gt; IO a
 </span><span id="line-515"></span><span class="hs-comment">--   options for @waitpid@, otherwise not.</span><span>
 </span><span id="line-516"></span><span class="annot"><a href="System.Posix.Process.Common.html#getProcessStatus"><span class="hs-identifier hs-type">getProcessStatus</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Bool</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Bool</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Maybe/GHC.Maybe.html#Maybe"><span class="hs-identifier hs-type">Maybe</span></a></span><span> </span><span class="annot"><a href="System.Posix.Process.Internals.html#ProcessStatus"><span class="hs-identifier hs-type">ProcessStatus</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-517"></span><span id="getProcessStatus"><span class="annot"><span class="annottext">getProcessStatus :: Bool -&gt; Bool -&gt; CPid -&gt; IO (Maybe ProcessStatus)
-</span><a href="System.Posix.Process.Common.html#getProcessStatus"><span class="hs-identifier hs-var hs-var">getProcessStatus</span></a></span></span><span> </span><span id="local-6989586621679094528"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679094528"><span class="hs-identifier hs-var">block</span></a></span></span><span> </span><span id="local-6989586621679094529"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679094529"><span class="hs-identifier hs-var">stopped</span></a></span></span><span> </span><span id="local-6989586621679094530"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094530"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.Process.Common.html#getProcessStatus"><span class="hs-identifier hs-var hs-var">getProcessStatus</span></a></span></span><span> </span><span id="local-6989586621679094548"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679094548"><span class="hs-identifier hs-var">block</span></a></span></span><span> </span><span id="local-6989586621679094549"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679094549"><span class="hs-identifier hs-var">stopped</span></a></span></span><span> </span><span id="local-6989586621679094550"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094550"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-518"></span><span>  </span><span class="annot"><span class="annottext">(Ptr CInt -&gt; IO (Maybe ProcessStatus)) -&gt; IO (Maybe ProcessStatus)
 forall a b. Storable a =&gt; (Ptr a -&gt; IO b) -&gt; IO b
 </span><a href="../../base-4.18.3.0/src/Foreign.Marshal.Alloc.html#alloca/Foreign.Marshal.Alloc.html#alloca"><span class="hs-identifier hs-var">alloca</span></a></span><span> </span><span class="annot"><span class="annottext">((Ptr CInt -&gt; IO (Maybe ProcessStatus))
@@ -654,22 +654,22 @@ forall a b. Storable a =&gt; (Ptr a -&gt; IO b) -&gt; IO b
 -&gt; (Ptr CInt -&gt; IO (Maybe ProcessStatus))
 -&gt; IO (Maybe ProcessStatus)
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679094531"><span class="annot"><span class="annottext">Ptr CInt
-</span><a href="#local-6989586621679094531"><span class="hs-identifier hs-var">wstatp</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-519"></span><span>    </span><span id="local-6989586621679094532"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094532"><span class="hs-identifier hs-var">pid'</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CPid -&gt; IO CPid
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679094551"><span class="annot"><span class="annottext">Ptr CInt
+</span><a href="#local-6989586621679094551"><span class="hs-identifier hs-var">wstatp</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-519"></span><span>    </span><span id="local-6989586621679094552"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094552"><span class="hs-identifier hs-var">pid'</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CPid -&gt; IO CPid
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1Retry/Foreign.C.Error.html#throwErrnoIfMinus1Retry"><span class="hs-identifier hs-var">throwErrnoIfMinus1Retry</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;getProcessStatus&quot;</span></span><span>
 </span><span id="line-520"></span><span>                </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid -&gt; Ptr CInt -&gt; CInt -&gt; IO CPid
 </span><a href="System.Posix.Process.Common.html#c_waitpid"><span class="hs-identifier hs-var">c_waitpid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094530"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CInt
-</span><a href="#local-6989586621679094531"><span class="hs-identifier hs-var">wstatp</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Bool -&gt; Bool -&gt; CInt
+</span><a href="#local-6989586621679094550"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CInt
+</span><a href="#local-6989586621679094551"><span class="hs-identifier hs-var">wstatp</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Bool -&gt; Bool -&gt; CInt
 </span><a href="System.Posix.Process.Common.html#waitOptions"><span class="hs-identifier hs-var">waitOptions</span></a></span><span> </span><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679094528"><span class="hs-identifier hs-var">block</span></a></span><span> </span><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679094529"><span class="hs-identifier hs-var">stopped</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094548"><span class="hs-identifier hs-var">block</span></a></span><span> </span><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679094549"><span class="hs-identifier hs-var">stopped</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-521"></span><span>    </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094532"><span class="hs-identifier hs-var">pid'</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><a href="#local-6989586621679094552"><span class="hs-identifier hs-var">pid'</span></a></span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-522"></span><span>      </span><span class="annot"><span class="annottext">CPid
 </span><span class="hs-number">0</span></span><span>  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Maybe ProcessStatus -&gt; IO (Maybe ProcessStatus)
 forall a. a -&gt; IO a
@@ -678,17 +678,17 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 forall a. Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Nothing/GHC.Maybe.html#Nothing"><span class="hs-identifier hs-var">Nothing</span></a></span><span>
 </span><span id="line-523"></span><span>      </span><span class="annot"><span class="annottext">CPid
-</span><span class="hs-identifier">_</span></span><span>  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span> </span><span id="local-6989586621679094536"><span class="annot"><span class="annottext">ProcessStatus
-</span><a href="#local-6989586621679094536"><span class="hs-identifier hs-var">ps</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr CInt -&gt; IO ProcessStatus
+</span><span class="hs-identifier">_</span></span><span>  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span> </span><span id="local-6989586621679094556"><span class="annot"><span class="annottext">ProcessStatus
+</span><a href="#local-6989586621679094556"><span class="hs-identifier hs-var">ps</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr CInt -&gt; IO ProcessStatus
 </span><a href="System.Posix.Process.Common.html#readWaitStatus"><span class="hs-identifier hs-var">readWaitStatus</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CInt
-</span><a href="#local-6989586621679094531"><span class="hs-identifier hs-var">wstatp</span></a></span><span>
+</span><a href="#local-6989586621679094551"><span class="hs-identifier hs-var">wstatp</span></a></span><span>
 </span><span id="line-524"></span><span>               </span><span class="annot"><span class="annottext">Maybe ProcessStatus -&gt; IO (Maybe ProcessStatus)
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ProcessStatus -&gt; Maybe ProcessStatus
 forall a. a -&gt; Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-var">Just</span></a></span><span> </span><span class="annot"><span class="annottext">ProcessStatus
-</span><a href="#local-6989586621679094536"><span class="hs-identifier hs-var">ps</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094556"><span class="hs-identifier hs-var">ps</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-525"></span><span>
 </span><span id="line-526"></span><span class="hs-comment">-- safe/interruptible, because this call might block</span><span>
 </span><span id="line-527"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">interruptible</span></span><span> </span><span class="annot"><span class="hs-string">&quot;waitpid&quot;</span></span><span>
@@ -715,10 +715,10 @@ forall a. a -&gt; Maybe a
 </span><span id="line-556"></span><span>                      </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessGroupID/System.Posix.Types.html#ProcessGroupID"><span class="hs-identifier hs-type">ProcessGroupID</span></a></span><span>
 </span><span id="line-557"></span><span>                      </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Maybe/GHC.Maybe.html#Maybe"><span class="hs-identifier hs-type">Maybe</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><a href="System.Posix.Process.Internals.html#ProcessStatus"><span class="hs-identifier hs-type">ProcessStatus</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-558"></span><span id="getGroupProcessStatus"><span class="annot"><span class="annottext">getGroupProcessStatus :: Bool -&gt; Bool -&gt; CPid -&gt; IO (Maybe (CPid, ProcessStatus))
-</span><a href="System.Posix.Process.Common.html#getGroupProcessStatus"><span class="hs-identifier hs-var hs-var">getGroupProcessStatus</span></a></span></span><span> </span><span id="local-6989586621679094538"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679094538"><span class="hs-identifier hs-var">block</span></a></span></span><span> </span><span id="local-6989586621679094539"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679094539"><span class="hs-identifier hs-var">stopped</span></a></span></span><span> </span><span id="local-6989586621679094540"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094540"><span class="hs-identifier hs-var">pgid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.Process.Common.html#getGroupProcessStatus"><span class="hs-identifier hs-var hs-var">getGroupProcessStatus</span></a></span></span><span> </span><span id="local-6989586621679094558"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679094558"><span class="hs-identifier hs-var">block</span></a></span></span><span> </span><span id="local-6989586621679094559"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679094559"><span class="hs-identifier hs-var">stopped</span></a></span></span><span> </span><span id="local-6989586621679094560"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094560"><span class="hs-identifier hs-var">pgid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-559"></span><span>  </span><span class="annot"><span class="annottext">(Ptr CInt -&gt; IO (Maybe (CPid, ProcessStatus)))
 -&gt; IO (Maybe (CPid, ProcessStatus))
 forall a b. Storable a =&gt; (Ptr a -&gt; IO b) -&gt; IO b
@@ -727,22 +727,22 @@ forall a b. Storable a =&gt; (Ptr a -&gt; IO b) -&gt; IO b
 -&gt; (Ptr CInt -&gt; IO (Maybe (CPid, ProcessStatus)))
 -&gt; IO (Maybe (CPid, ProcessStatus))
 forall a b. (a -&gt; b) -&gt; a -&gt; b
-</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679094541"><span class="annot"><span class="annottext">Ptr CInt
-</span><a href="#local-6989586621679094541"><span class="hs-identifier hs-var">wstatp</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-560"></span><span>    </span><span id="local-6989586621679094542"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094542"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CPid -&gt; IO CPid
+</span><a href="../../base-4.18.3.0/src/GHC.Base.html#%24/GHC.Base.html#%24"><span class="hs-operator hs-var">$</span></a></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621679094561"><span class="annot"><span class="annottext">Ptr CInt
+</span><a href="#local-6989586621679094561"><span class="hs-identifier hs-var">wstatp</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-560"></span><span>    </span><span id="local-6989586621679094562"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094562"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">String -&gt; IO CPid -&gt; IO CPid
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1Retry/Foreign.C.Error.html#throwErrnoIfMinus1Retry"><span class="hs-identifier hs-var">throwErrnoIfMinus1Retry</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;getGroupProcessStatus&quot;</span></span><span>
 </span><span id="line-561"></span><span>                </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid -&gt; Ptr CInt -&gt; CInt -&gt; IO CPid
 </span><a href="System.Posix.Process.Common.html#c_waitpid"><span class="hs-identifier hs-var">c_waitpid</span></a></span><span> </span><span class="hs-special">(</span><span class="hs-glyph">-</span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094540"><span class="hs-identifier hs-var">pgid</span></a></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">Ptr CInt
-</span><a href="#local-6989586621679094541"><span class="hs-identifier hs-var">wstatp</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Bool -&gt; Bool -&gt; CInt
+</span><a href="#local-6989586621679094560"><span class="hs-identifier hs-var">pgid</span></a></span><span class="hs-special">)</span><span> </span><span class="annot"><span class="annottext">Ptr CInt
+</span><a href="#local-6989586621679094561"><span class="hs-identifier hs-var">wstatp</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">Bool -&gt; Bool -&gt; CInt
 </span><a href="System.Posix.Process.Common.html#waitOptions"><span class="hs-identifier hs-var">waitOptions</span></a></span><span> </span><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679094538"><span class="hs-identifier hs-var">block</span></a></span><span> </span><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679094539"><span class="hs-identifier hs-var">stopped</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094558"><span class="hs-identifier hs-var">block</span></a></span><span> </span><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679094559"><span class="hs-identifier hs-var">stopped</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-562"></span><span>    </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094542"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><a href="#local-6989586621679094562"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="hs-keyword">of</span><span>
 </span><span id="line-563"></span><span>      </span><span class="annot"><span class="annottext">CPid
 </span><span class="hs-number">0</span></span><span>  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Maybe (CPid, ProcessStatus) -&gt; IO (Maybe (CPid, ProcessStatus))
 forall a. a -&gt; IO a
@@ -751,18 +751,18 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 forall a. Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Nothing/GHC.Maybe.html#Nothing"><span class="hs-identifier hs-var">Nothing</span></a></span><span>
 </span><span id="line-564"></span><span>      </span><span class="annot"><span class="annottext">CPid
-</span><span class="hs-identifier">_</span></span><span>  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span> </span><span id="local-6989586621679094543"><span class="annot"><span class="annottext">ProcessStatus
-</span><a href="#local-6989586621679094543"><span class="hs-identifier hs-var">ps</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr CInt -&gt; IO ProcessStatus
+</span><span class="hs-identifier">_</span></span><span>  </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span> </span><span id="local-6989586621679094563"><span class="annot"><span class="annottext">ProcessStatus
+</span><a href="#local-6989586621679094563"><span class="hs-identifier hs-var">ps</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr CInt -&gt; IO ProcessStatus
 </span><a href="System.Posix.Process.Common.html#readWaitStatus"><span class="hs-identifier hs-var">readWaitStatus</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CInt
-</span><a href="#local-6989586621679094541"><span class="hs-identifier hs-var">wstatp</span></a></span><span>
+</span><a href="#local-6989586621679094561"><span class="hs-identifier hs-var">wstatp</span></a></span><span>
 </span><span id="line-565"></span><span>               </span><span class="annot"><span class="annottext">Maybe (CPid, ProcessStatus) -&gt; IO (Maybe (CPid, ProcessStatus))
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">(CPid, ProcessStatus) -&gt; Maybe (CPid, ProcessStatus)
 forall a. a -&gt; Maybe a
 </span><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Just/GHC.Maybe.html#Just"><span class="hs-identifier hs-var">Just</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094542"><span class="hs-identifier hs-var">pid</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">ProcessStatus
-</span><a href="#local-6989586621679094543"><span class="hs-identifier hs-var">ps</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094562"><span class="hs-identifier hs-var">pid</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">ProcessStatus
+</span><a href="#local-6989586621679094563"><span class="hs-identifier hs-var">ps</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-566"></span><span>
 </span><span id="line-567"></span><span>
 </span><span id="line-568"></span><span class="hs-pragma">{-# LINE 568 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
@@ -782,12 +782,12 @@ forall a. a -&gt; Maybe a
 </span><span id="line-587"></span><span class="hs-comment">--   @WUNTRACED@ is set in the options for @waitpid@, otherwise not.</span><span>
 </span><span id="line-588"></span><span class="annot"><a href="System.Posix.Process.Common.html#getAnyProcessStatus"><span class="hs-identifier hs-type">getAnyProcessStatus</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Bool</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Bool</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Maybe.html#Maybe/GHC.Maybe.html#Maybe"><span class="hs-identifier hs-type">Maybe</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span class="hs-special">,</span><span> </span><span class="annot"><a href="System.Posix.Process.Internals.html#ProcessStatus"><span class="hs-identifier hs-type">ProcessStatus</span></a></span><span class="hs-special">)</span><span class="hs-special">)</span><span>
 </span><span id="line-589"></span><span id="getAnyProcessStatus"><span class="annot"><span class="annottext">getAnyProcessStatus :: Bool -&gt; Bool -&gt; IO (Maybe (CPid, ProcessStatus))
-</span><a href="System.Posix.Process.Common.html#getAnyProcessStatus"><span class="hs-identifier hs-var hs-var">getAnyProcessStatus</span></a></span></span><span> </span><span id="local-6989586621679094544"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679094544"><span class="hs-identifier hs-var">block</span></a></span></span><span> </span><span id="local-6989586621679094545"><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679094545"><span class="hs-identifier hs-var">stopped</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Bool -&gt; Bool -&gt; CPid -&gt; IO (Maybe (CPid, ProcessStatus))
+</span><a href="System.Posix.Process.Common.html#getAnyProcessStatus"><span class="hs-identifier hs-var hs-var">getAnyProcessStatus</span></a></span></span><span> </span><span id="local-6989586621679094564"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679094564"><span class="hs-identifier hs-var">block</span></a></span></span><span> </span><span id="local-6989586621679094565"><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679094565"><span class="hs-identifier hs-var">stopped</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Bool -&gt; Bool -&gt; CPid -&gt; IO (Maybe (CPid, ProcessStatus))
 </span><a href="System.Posix.Process.Common.html#getGroupProcessStatus"><span class="hs-identifier hs-var">getGroupProcessStatus</span></a></span><span> </span><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679094544"><span class="hs-identifier hs-var">block</span></a></span><span> </span><span class="annot"><span class="annottext">Bool
-</span><a href="#local-6989586621679094545"><span class="hs-identifier hs-var">stopped</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094564"><span class="hs-identifier hs-var">block</span></a></span><span> </span><span class="annot"><span class="annottext">Bool
+</span><a href="#local-6989586621679094565"><span class="hs-identifier hs-var">stopped</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
 </span><span class="hs-number">1</span></span><span>
 </span><span id="line-590"></span><span>
 </span><span id="line-591"></span><span>
@@ -817,16 +817,16 @@ forall a. a -&gt; Maybe a
 </span><span id="line-603"></span><span>
 </span><span id="line-604"></span><span class="annot"><a href="System.Posix.Process.Common.html#readWaitStatus"><span class="hs-identifier hs-type">readWaitStatus</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.Ptr.html#Ptr/GHC.Ptr.html#Ptr"><span class="hs-identifier hs-type">Ptr</span></a></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="System.Posix.Process.Internals.html#ProcessStatus"><span class="hs-identifier hs-type">ProcessStatus</span></a></span><span>
 </span><span id="line-605"></span><span id="readWaitStatus"><span class="annot"><span class="annottext">readWaitStatus :: Ptr CInt -&gt; IO ProcessStatus
-</span><a href="System.Posix.Process.Common.html#readWaitStatus"><span class="hs-identifier hs-var hs-var">readWaitStatus</span></a></span></span><span> </span><span id="local-6989586621679094546"><span class="annot"><span class="annottext">Ptr CInt
-</span><a href="#local-6989586621679094546"><span class="hs-identifier hs-var">wstatp</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
-</span><span id="line-606"></span><span>  </span><span id="local-6989586621679094547"><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679094547"><span class="hs-identifier hs-var">wstat</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr CInt -&gt; IO CInt
+</span><a href="System.Posix.Process.Common.html#readWaitStatus"><span class="hs-identifier hs-var hs-var">readWaitStatus</span></a></span></span><span> </span><span id="local-6989586621679094566"><span class="annot"><span class="annottext">Ptr CInt
+</span><a href="#local-6989586621679094566"><span class="hs-identifier hs-var">wstatp</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-606"></span><span>  </span><span id="local-6989586621679094567"><span class="annot"><span class="annottext">CInt
+</span><a href="#local-6989586621679094567"><span class="hs-identifier hs-var">wstat</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Ptr CInt -&gt; IO CInt
 forall a. Storable a =&gt; Ptr a -&gt; IO a
 </span><a href="../../base-4.18.3.0/src/Foreign.Storable.html#peek/Foreign.Storable.html#peek"><span class="hs-identifier hs-var">peek</span></a></span><span> </span><span class="annot"><span class="annottext">Ptr CInt
-</span><a href="#local-6989586621679094546"><span class="hs-identifier hs-var">wstatp</span></a></span><span>
+</span><a href="#local-6989586621679094566"><span class="hs-identifier hs-var">wstatp</span></a></span><span>
 </span><span id="line-607"></span><span>  </span><span class="annot"><span class="annottext">CInt -&gt; IO ProcessStatus
 </span><a href="System.Posix.Process.Internals.html#decipherWaitStatus"><span class="hs-identifier hs-var">decipherWaitStatus</span></a></span><span> </span><span class="annot"><span class="annottext">CInt
-</span><a href="#local-6989586621679094547"><span class="hs-identifier hs-var">wstat</span></a></span><span>
+</span><a href="#local-6989586621679094567"><span class="hs-identifier hs-var">wstat</span></a></span><span>
 </span><span id="line-608"></span><span>
 </span><span id="line-609"></span><span>
 </span><span id="line-610"></span><span class="hs-pragma">{-# LINE 610 &quot;libraries/unix/System/Posix/Process/Common.hsc&quot; #-}</span><span>
@@ -843,32 +843,32 @@ forall a. Storable a =&gt; Ptr a -&gt; IO a
 </span><span id="line-620"></span><span class="hs-comment">--   @ExitCode -&gt; IO ()@.</span><span>
 </span><span id="line-621"></span><span class="hs-comment">--</span><span>
 </span><span id="line-622"></span><span class="hs-comment">-- @since 2.8.0.0</span><span>
-</span><span id="line-623"></span><span id="local-6989586621679094286"><span class="annot"><a href="System.Posix.Process.Common.html#exitImmediately"><span class="hs-identifier hs-type">exitImmediately</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Exception.html#ExitCode/GHC.IO.Exception.html#ExitCode"><span class="hs-identifier hs-type">ExitCode</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="#local-6989586621679094286"><span class="hs-identifier hs-type">a</span></a></span></span><span>
+</span><span id="line-623"></span><span id="local-6989586621679094306"><span class="annot"><a href="System.Posix.Process.Common.html#exitImmediately"><span class="hs-identifier hs-type">exitImmediately</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Exception.html#ExitCode/GHC.IO.Exception.html#ExitCode"><span class="hs-identifier hs-type">ExitCode</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="#local-6989586621679094306"><span class="hs-identifier hs-type">a</span></a></span></span><span>
 </span><span id="line-624"></span><span id="exitImmediately"><span class="annot"><span class="annottext">exitImmediately :: forall a. ExitCode -&gt; IO a
-</span><a href="System.Posix.Process.Common.html#exitImmediately"><span class="hs-identifier hs-var hs-var">exitImmediately</span></a></span></span><span> </span><span id="local-6989586621679094552"><span class="annot"><span class="annottext">ExitCode
-</span><a href="#local-6989586621679094552"><span class="hs-identifier hs-var">status</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="System.Posix.Process.Common.html#exitImmediately"><span class="hs-identifier hs-var hs-var">exitImmediately</span></a></span></span><span> </span><span id="local-6989586621679094572"><span class="annot"><span class="annottext">ExitCode
+</span><a href="#local-6989586621679094572"><span class="hs-identifier hs-var">status</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-625"></span><span>    </span><span class="annot"><span class="annottext">()
 </span><span class="hs-identifier">_</span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">CInt -&gt; IO ()
 </span><a href="System.Posix.Process.Common.html#c_exit"><span class="hs-identifier hs-var">c_exit</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">ExitCode -&gt; CInt
 forall {a}. Num a =&gt; ExitCode -&gt; a
-</span><a href="#local-6989586621679094554"><span class="hs-identifier hs-var">exitcode2Int</span></a></span><span> </span><span class="annot"><span class="annottext">ExitCode
-</span><a href="#local-6989586621679094552"><span class="hs-identifier hs-var">status</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094574"><span class="hs-identifier hs-var">exitcode2Int</span></a></span><span> </span><span class="annot"><span class="annottext">ExitCode
+</span><a href="#local-6989586621679094572"><span class="hs-identifier hs-var">status</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-626"></span><span>    </span><span class="hs-comment">-- The above will exit the program, but need the following to satisfy</span><span>
 </span><span id="line-627"></span><span>    </span><span class="hs-comment">-- the type signature.</span><span>
 </span><span id="line-628"></span><span>    </span><span class="annot"><span class="annottext">ExitCode -&gt; IO a
 forall a. ExitCode -&gt; IO a
 </span><a href="System.Posix.Process.Common.html#exitImmediately"><span class="hs-identifier hs-var">exitImmediately</span></a></span><span> </span><span class="annot"><span class="annottext">ExitCode
-</span><a href="#local-6989586621679094552"><span class="hs-identifier hs-var">status</span></a></span><span>
+</span><a href="#local-6989586621679094572"><span class="hs-identifier hs-var">status</span></a></span><span>
 </span><span id="line-629"></span><span>  </span><span class="hs-keyword">where</span><span>
-</span><span id="line-630"></span><span>    </span><span id="local-6989586621679094554"><span class="annot"><span class="annottext">exitcode2Int :: ExitCode -&gt; a
-</span><a href="#local-6989586621679094554"><span class="hs-identifier hs-var hs-var">exitcode2Int</span></a></span></span><span> </span><span class="annot"><span class="annottext">ExitCode
+</span><span id="line-630"></span><span>    </span><span id="local-6989586621679094574"><span class="annot"><span class="annottext">exitcode2Int :: ExitCode -&gt; a
+</span><a href="#local-6989586621679094574"><span class="hs-identifier hs-var hs-var">exitcode2Int</span></a></span></span><span> </span><span class="annot"><span class="annottext">ExitCode
 </span><a href="../../base-4.18.3.0/src/GHC.IO.Exception.html#ExitSuccess/GHC.IO.Exception.html#ExitSuccess"><span class="hs-identifier hs-var">ExitSuccess</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">a
 </span><span class="hs-number">0</span></span><span>
-</span><span id="line-631"></span><span>    </span><span class="annot"><a href="#local-6989586621679094554"><span class="hs-identifier hs-var">exitcode2Int</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Exception.html#ExitFailure/GHC.IO.Exception.html#ExitFailure"><span class="hs-identifier hs-type">ExitFailure</span></a></span><span> </span><span id="local-6989586621679094561"><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679094561"><span class="hs-identifier hs-var">n</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Int -&gt; a
+</span><span id="line-631"></span><span>    </span><span class="annot"><a href="#local-6989586621679094574"><span class="hs-identifier hs-var">exitcode2Int</span></a></span><span> </span><span class="hs-special">(</span><span class="annot"><a href="../../base-4.18.3.0/src/GHC.IO.Exception.html#ExitFailure/GHC.IO.Exception.html#ExitFailure"><span class="hs-identifier hs-type">ExitFailure</span></a></span><span> </span><span id="local-6989586621679094581"><span class="annot"><span class="annottext">Int
+</span><a href="#local-6989586621679094581"><span class="hs-identifier hs-var">n</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Int -&gt; a
 forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><a href="../../base-4.18.3.0/src/GHC.Real.html#fromIntegral/GHC.Real.html#fromIntegral"><span class="hs-identifier hs-var">fromIntegral</span></a></span><span> </span><span class="annot"><span class="annottext">Int
-</span><a href="#local-6989586621679094561"><span class="hs-identifier hs-var">n</span></a></span><span>
+</span><a href="#local-6989586621679094581"><span class="hs-identifier hs-var">n</span></a></span><span>
 </span><span id="line-632"></span><span>
 </span><span id="line-633"></span><span class="hs-keyword">foreign</span><span> </span><span class="hs-keyword">import</span><span> </span><span class="annot"><span class="hs-keyword">ccall</span></span><span> </span><span class="annot"><span class="hs-keyword">unsafe</span></span><span> </span><span class="annot"><span class="hs-string">&quot;exit&quot;</span></span><span>
 </span><span id="line-634"></span><span>  </span><span id="c_exit"><span class="annot"><a href="System.Posix.Process.Common.html#c_exit"><span class="hs-identifier hs-var">c_exit</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/Foreign.C.Types.html#CInt/Foreign.C.Types.html#CInt"><span class="hs-identifier hs-type">CInt</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
@@ -887,20 +887,20 @@ forall a b. (Integral a, Num b) =&gt; a -&gt; b
 </span><span id="line-658"></span><span class="hs-comment">--   process a new process group leader in future versions.</span><span>
 </span><span id="line-659"></span><span class="annot"><a href="System.Posix.Process.Common.html#createProcessGroup"><span class="hs-identifier hs-type">createProcessGroup</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessGroupID/System.Posix.Types.html#ProcessGroupID"><span class="hs-identifier hs-type">ProcessGroupID</span></a></span><span>
 </span><span id="line-660"></span><span id="createProcessGroup"><span class="annot"><span class="annottext">createProcessGroup :: CPid -&gt; IO CPid
-</span><a href="System.Posix.Process.Common.html#createProcessGroup"><span class="hs-identifier hs-var hs-var">createProcessGroup</span></a></span></span><span> </span><span id="local-6989586621679094562"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094562"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><a href="System.Posix.Process.Common.html#createProcessGroup"><span class="hs-identifier hs-var hs-var">createProcessGroup</span></a></span></span><span> </span><span id="local-6989586621679094582"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094582"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
 </span><span id="line-661"></span><span>  </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;createProcessGroup&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid -&gt; CPid -&gt; IO CInt
 </span><a href="System.Posix.Process.Common.html#c_setpgid"><span class="hs-identifier hs-var">c_setpgid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094562"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094582"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
 </span><span class="hs-number">0</span></span><span class="hs-special">)</span><span>
 </span><span id="line-662"></span><span>  </span><span class="annot"><span class="annottext">CPid -&gt; IO CPid
 forall a. a -&gt; IO a
 forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><a href="../../base-4.18.3.0/src/GHC.Base.html#return/GHC.Base.html#return"><span class="hs-identifier hs-var">return</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094562"><span class="hs-identifier hs-var">pid</span></a></span><span>
+</span><a href="#local-6989586621679094582"><span class="hs-identifier hs-var">pid</span></a></span><span>
 </span><span id="line-663"></span><span>
 </span><span id="line-664"></span><span class="hs-pragma">{-# DEPRECATED</span><span> </span><span class="hs-pragma">setProcessGroupID</span><span> </span><span class="hs-pragma">&quot;This function is scheduled to be replaced by something different in the future, we therefore recommend that you do not use this version and use 'setProcessGroupIDOf' instead.&quot;</span><span> </span><span class="hs-pragma">#-}</span><span> </span><span class="hs-comment">-- deprecated in 7.2</span><span>
 </span><span id="line-665"></span><span class="hs-comment">-- | @'setProcessGroupID' pid pgid@ calls @setpgid@ to set the</span><span>
@@ -910,16 +910,16 @@ forall (m :: * -&gt; *) a. Monad m =&gt; a -&gt; m a
 </span><span id="line-669"></span><span class="hs-comment">--   for the current process in future versions.</span><span>
 </span><span id="line-670"></span><span class="annot"><a href="System.Posix.Process.Common.html#setProcessGroupID"><span class="hs-identifier hs-type">setProcessGroupID</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessID/System.Posix.Types.html#ProcessID"><span class="hs-identifier hs-type">ProcessID</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><a href="../../base-4.18.3.0/src/System.Posix.Types.html#ProcessGroupID/System.Posix.Types.html#ProcessGroupID"><span class="hs-identifier hs-type">ProcessGroupID</span></a></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">IO</span></span><span> </span><span class="hs-special">(</span><span class="hs-special">)</span><span>
 </span><span id="line-671"></span><span id="setProcessGroupID"><span class="annot"><span class="annottext">setProcessGroupID :: CPid -&gt; CPid -&gt; IO ()
-</span><a href="System.Posix.Process.Common.html#setProcessGroupID"><span class="hs-identifier hs-var hs-var">setProcessGroupID</span></a></span></span><span> </span><span id="local-6989586621679094563"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094563"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span id="local-6989586621679094564"><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094564"><span class="hs-identifier hs-var">pgid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
+</span><a href="System.Posix.Process.Common.html#setProcessGroupID"><span class="hs-identifier hs-var hs-var">setProcessGroupID</span></a></span></span><span> </span><span id="local-6989586621679094583"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094583"><span class="hs-identifier hs-var">pid</span></a></span></span><span> </span><span id="local-6989586621679094584"><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094584"><span class="hs-identifier hs-var">pgid</span></a></span></span><span> </span><span class="hs-glyph">=</span><span>
 </span><span id="line-672"></span><span>  </span><span class="annot"><span class="annottext">String -&gt; IO CInt -&gt; IO ()
 forall a. (Eq a, Num a) =&gt; String -&gt; IO a -&gt; IO ()
 </span><a href="../../base-4.18.3.0/src/Foreign.C.Error.html#throwErrnoIfMinus1_/Foreign.C.Error.html#throwErrnoIfMinus1_"><span class="hs-identifier hs-var">throwErrnoIfMinus1_</span></a></span><span> </span><span class="annot"><span class="annottext">String
 </span><span class="hs-string">&quot;setProcessGroupID&quot;</span></span><span> </span><span class="hs-special">(</span><span class="annot"><span class="annottext">CPid -&gt; CPid -&gt; IO CInt
 </span><a href="System.Posix.Process.Common.html#c_setpgid"><span class="hs-identifier hs-var">c_setpgid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094563"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
-</span><a href="#local-6989586621679094564"><span class="hs-identifier hs-var">pgid</span></a></span><span class="hs-special">)</span><span>
+</span><a href="#local-6989586621679094583"><span class="hs-identifier hs-var">pid</span></a></span><span> </span><span class="annot"><span class="annottext">CPid
+</span><a href="#local-6989586621679094584"><span class="hs-identifier hs-var">pgid</span></a></span><span class="hs-special">)</span><span>
 </span><span id="line-673"></span><span>
 </span><span id="line-674"></span><span class="hs-comment">-- -----------------------------------------------------------------------------</span><span>
 </span><span id="line-675"></span><span>
