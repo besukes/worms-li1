@@ -20,14 +20,11 @@ import Tempo
 import Control.Monad (when)
 import Text.Read
 import Graphics.Gloss.Interface.IO.Game (playIO)
-import qualified SDL.Mixer as Mix 
-import qualified SDL  
-import SDL.Mixer (HasVolume(setVolume),playing)
 import System.Random(randomRIO)
 import Labs2025_1
 import GHC.Conc (threadDelay)
 import System.Exit(exitSuccess)
-
+import System.Process
 
 
 
@@ -37,22 +34,25 @@ fundo = black
 -- | careegaSomFundo | 
 --
 -- -> Lista de 'Chunk's com todas as músicas para o ambiente do jogo
-carregaSomFundo :: IO [Mix.Chunk]
-carregaSomFundo = sequence [Mix.load "app/sons/fundo.wav", Mix.load "app/sons/karliah.wav", Mix.load "app/sons/contour4.wav",
- Mix.load "app/sons/ELEISON.wav", Mix.load "app/sons/11_59.wav", Mix.load "app/sons/KW.wav", Mix.load "app/sons/Kyrie.wav" ]
+carregaSomFundo :: IO [FilePath]
+carregaSomFundo = return ["app/sons/fundo.wav","app/sons/karliah.wav","app/sons/contour4.wav",
+ "app/sons/ELEISON.wav","app/sons/11_59.wav", "app/sons/KW.wav", "app/sons/Kyrie.wav" ]
 -- | carregaSomSelecao |
 --
 -- -> 'Chunk' com o som que é ouvido ao pressionar qualquer botão 
-carregaSomSelecao :: IO Mix.Chunk
-carregaSomSelecao = Mix.load "app/sons/selecao.wav" :: IO Mix.Chunk
+carregaSomSelecao :: IO FilePath
+carregaSomSelecao = return "app/sons/selecao.wav"
 -- | carregaSomInicio |
 --
 -- -> 'Chunk' com o som que é ouvido ao entrar no modo PVP
-carregaSomInicio :: IO Mix.Chunk
-carregaSomInicio = Mix.load "app/sons/Inicio.wav" :: IO Mix.Chunk
+carregaSomInicio :: IO FilePath
+carregaSomInicio = return "app/sons/Inicio.wav" 
 
 
-
+playSound :: FilePath -> IO ()
+playSound sound = do
+    system $ "play " ++ sound
+    return ()
 
 
 
@@ -136,17 +136,13 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                                    minhocasJogo = listaDeMinhocas , modojogo = PvP,mapaDesbloqueado=0,
                                    pontosEquipa=[0,0,0,0,0], saida = False,botaoPressionado=False,
                                    nukeUsada=(False,0)}
-          SDL.initialize [SDL.InitAudio]
-          Mix.openAudio Mix.defaultAudio 256
 
           somSelecao <- carregaSomSelecao
           somInicio <- carregaSomInicio
           musicasFundo <- carregaSomFundo
           
 
-          tocarMusicaAleatoria musicasFundo (volume initialState)
-          setVolume 100 somSelecao
-          setVolume 40 somInicio
+          tocarMusicaAleatoria musicasFundo 
          
           
 
@@ -156,37 +152,35 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
                  initialState
                  (return . desenha)
                  (\e w -> do let w' = reageEventos e w
-                             cb <- playing 7
-                             musicaAtiva <- playing 2
+                             cb <- return False
+                             musicaAtiva <- return False
 
                                     
                              when (tela w /= tela w') $ 
                                if not(cb) then
                                    if tela w' == PVP then  
-                                      Mix.play somInicio
-                                   else Mix.play somSelecao
+                                      playSound somInicio
+                                   else playSound somSelecao
                                 else threadDelay 100000
 
                              when (modojogo w /= modojogo w') $
                                  if not(cb) then
-                                  Mix.play somSelecao
+                                  playSound somSelecao
                                   else threadDelay 100000
                              when (mapaSelecionado w /= mapaSelecionado w') $
                                  if not(cb) then
-                                  Mix.play somSelecao
+                                  playSound somSelecao
                                   else threadDelay 100000
                              when (tipoControlos w /= tipoControlos w') $
                                  if not(cb) then
-                                  Mix.play somSelecao
+                                  playSound somSelecao
                                   else threadDelay 100000
                              when (teclasAtribuidas w /= teclasAtribuidas w') $
                                  if not(cb) then
-                                  Mix.play somSelecao
+                                  playSound somSelecao
                                   else threadDelay 100000
-                             when (not (musicaAtiva)) $ tocarMusicaAleatoria musicasFundo (volume w)
+--                             when (not (musicaAtiva)) $ tocarMusicaAleatoria musicasFundo
                              -- aqui , infelizmente , tenho de dar setVolume ao channel , não posso ao Chunk porque tinha de o guardar  
-                             when (volume w /= volume w') $ do
-                              Mix.setVolume (volume w') (2 :: Mix.Channel)
                              when (saida w /= saida w') $ do
                                exitSuccess
                             
@@ -198,11 +192,10 @@ main = do putStrLn "Escolhe a resolução desejada para jogar:"
 -- | tocarMusicaAleatoria | 
 --
 -- -> Função , que em par com 'randomChoice' , randomiza dentro de uma lista de 'Chunk's , a música de fundo do Jogo
-tocarMusicaAleatoria :: [Mix.Chunk] -> Int -> IO ()
-tocarMusicaAleatoria musicas vol = do
+tocarMusicaAleatoria :: [FilePath] -> IO ()
+tocarMusicaAleatoria musicas = do
     chunk <- randomChoice musicas
-    _ <- Mix.playOn 2 0 chunk 
-    Mix.setVolume vol chunk
+    playSound chunk 
 -- | randomChoice |
 --
 -- -> Função auxiliar que de uma lista de A, retorna um indice que no minimo é o primeiro valor da lista , e no máximo é o ultimo valor da lista
