@@ -135,9 +135,9 @@ removeMinhoca p
 em teclas para alterar o tipo de desenho , como também mudar de telas tendo em conta os cliques em botões , etc..|-}
 reageEventos :: Event -> Worms -> Worms
 reageEventos (EventKey (Char '1') Down _ _) w@Worms { tela = DesenhaMapa,selecaoDesenhar= tipo} 
-    = w{selecaoDesenhar=case tipo of
+    = w{selecaoDesenhar = case tipo of
                             Minhocas -> T Ar
-                                T _ -> Minhocas
+                            T _ -> Minhocas
         }
 reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = DesenhaMapa,selecaoDesenhar= tipo} 
     = w{selecaoDesenhar=case tipo of
