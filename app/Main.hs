@@ -215,7 +215,7 @@ cria5Minhocas n l =
      mE <- randomRIO(0,10)
      mL <- randomRIO(0,3)
      mP <- randomRIO(0,2)
-     pN :: Int <- randomRIO(18,68) 
+     pN :: Int <- randomRIO(1,68) 
      let mN = if pN==67 then 1 else 0
      mM <- randomRIO(0,2)
      cria5Minhocas (n-1) (Minhoca{posicaoMinhoca=Nothing,vidaMinhoca=Viva 100,bazucaMinhoca=mB,dinamiteMinhoca=mD,
