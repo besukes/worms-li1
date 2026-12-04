@@ -134,12 +134,11 @@ removeMinhoca p
 {-| Serve para guardar todos os eventos que o utilizador faça , desde clicar em teclas para trocar de arma , ou clicar 
 em teclas para alterar o tipo de desenho , como também mudar de telas tendo em conta os cliques em botões , etc..|-}
 reageEventos :: Event -> Worms -> Worms
-reageEventos (EventKey (Char '1') Down _ _) w@Worms { tela = tl,selecaoDesenhar= tipo,tipoControlos=TrocarArma} 
-    = case tl of
-        DesenhaMapa -> w{selecaoDesenhar=case tipo of
-                                            Minhocas -> T Ar
-                                            T _ -> Minhocas}
-        _ -> w
+reageEventos (EventKey (Char '1') Down _ _) w@Worms { tela = DesenhaMapa,selecaoDesenhar= tipo} 
+    = w{selecaoDesenhar=case tipo of
+                            Minhocas -> T Ar
+                                T _ -> Minhocas
+        }
 reageEventos (EventKey (Char '2') Down _ _) w@Worms { tela = DesenhaMapa,selecaoDesenhar= tipo} 
     = w{selecaoDesenhar=case tipo of
             T terreno -> novoTerreno terreno
