@@ -1,5 +1,18 @@
 # Laboratórios de Informática / Programação I
 
+## Correr o Projeto
+
+Para abrir o projeto e começar a jogar terá de executar o comando :
+
+```bash
+  cabal run worms-game
+```
+Tem várias funcionalidades como diferentes mapas , modo de campanhã/progressão contra bots , customização de mapas e personalização de controlos , tal como música
+e várias armas e efeitos para descobrir. 
+<br>
+Os mais sortudos poderão experienciar uma NUKE que destroi o mapa todo (1/67 chance)..
+
+
 ## Interpretador
 
 Para abrir o interpretador do Haskell (GHCi) com o projeto carregado, utilize o comando `repl` do Cabal
