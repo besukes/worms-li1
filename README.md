@@ -26,7 +26,7 @@ cabal repl
 A plataforma de feedback associada ao projecto fornece também a funcionalidade de correr testes unitários sobre as várias tarefas.
 Para isso, o projeto contém vários executáveis, `t<N>-feedback`, em que `N` é o número da tarefa. Por exemplo, para a Tarefa 1 o executável é `t1-feedback`.
 
-Pode correr cada executável, por exemplo para a Tarefa 1, pode utilizar o comando:
+Pode correr cada executável, por exemplo para a Tarefa 1, pode utilizar o comando: 
 
 ```bash
 cabal run t1-feedback
